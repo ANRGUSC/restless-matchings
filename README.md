@@ -7,6 +7,8 @@ LaTeX source for *Learning Restless Matchings: Dynamic-Oracle Regret and Efficie
 | Short | [main.tex](wiopt2027/main.tex) | Conference paper |
 | Long | [extended.tex](wiopt2027/extended.tex) | Conference paper with additional proofs, replication details, and appendices |
 
+Read the [short PDF](https://github.com/ANRGUSC/restless-matchings/blob/pdfs/restless-matchings-short.pdf) or the [long PDF](https://github.com/ANRGUSC/restless-matchings/blob/pdfs/restless-matchings-long.pdf). A successful build of `main` updates both links.
+
 ## Compile locally
 
 With pdfLaTeX, BibTeX, and latexmk installed, run these commands from the repository root.

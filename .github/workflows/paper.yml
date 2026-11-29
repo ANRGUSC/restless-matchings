@@ -1,6 +1,10 @@
 name: Build paper PDFs
 
-on: [push, pull_request, workflow_dispatch]
+on:
+  push:
+    branches-ignore: [pdfs]
+  pull_request:
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -27,3 +31,37 @@ jobs:
           name: restless-matchings-pdfs
           path: output/pdf/*.pdf
           if-no-files-found: error
+
+  publish:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: paper
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    concurrency: publish-paper-pdfs
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: restless-matchings-pdfs
+          path: ${{ runner.temp }}/paper-pdfs
+      - name: Update the PDFs linked from the README
+        run: |
+          if [[ "$(git ls-remote origin refs/heads/main | cut -f1)" != "$GITHUB_SHA" ]]; then
+            echo "A newer source revision is on main."
+            exit 0
+          fi
+          if [[ -n "$(git ls-remote origin refs/heads/pdfs)" ]]; then
+            git fetch --depth=1 origin refs/heads/pdfs
+            git switch -c pdfs FETCH_HEAD
+          else
+            git switch --orphan pdfs
+          fi
+          cp "$RUNNER_TEMP"/paper-pdfs/*.pdf .
+          git add restless-matchings-short.pdf restless-matchings-long.pdf
+          if ! git diff --cached --quiet; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "Build PDFs from $GITHUB_SHA"
+            git push origin HEAD:refs/heads/pdfs
+          fi
