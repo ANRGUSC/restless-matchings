@@ -1,0 +1,5 @@
+/.lake/
+/.proof-atlas-tools/
+/.proof-atlas-activity/
+/dist/
+/__pycache__/

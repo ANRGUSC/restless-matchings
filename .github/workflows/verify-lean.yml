@@ -1,0 +1,75 @@
+name: Verify Lean proofs
+on:
+  push:
+    branches: [main]
+    paths: ['lean-proofs/**', '.github/workflows/verify-lean.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    env:
+      MATHLIB_NO_CACHE_ON_UPDATE: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install the pinned Lean toolchain
+        run: |
+          curl --fail --silent --show-error --location https://elan.lean-lang.org/elan-init.sh -o "$RUNNER_TEMP/elan-init.sh"
+          sh "$RUNNER_TEMP/elan-init.sh" -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Restore Lean and dependency caches
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.elan/toolchains
+            lean-proofs/.lake/packages
+          key: lean-linux-${{ hashFiles('lean-proofs/lean-toolchain','lean-proofs/lakefile.toml') }}-v1
+      - name: Build and inspect theorem axioms
+        working-directory: lean-proofs
+        run: |
+          mkdir -p "$RUNNER_TEMP/evidence"
+          set -o pipefail
+          {
+            lake --version
+            lake update
+            mapfile -t modules < <(awk '/^import Mathlib/ {print $2}' Statements/*.lean Proofs/*.lean | sort -u)
+            lake exe cache get "${modules[@]}"
+            lake build
+          } 2>&1 | tee "$RUNNER_TEMP/evidence/build.log"
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lean-build-${{ github.sha }}
+          path: ${{ runner.temp }}/evidence/
+  record:
+    needs: check
+    if: always()
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    concurrency: lean-check-record
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: lean-build-${{ github.sha }}
+          path: ${{ runner.temp }}/receipt
+      - name: Save the compiler transcript for this source revision
+        env:
+          RESULT: ${{ needs.check.result }}
+        run: |
+          if git ls-remote --exit-code origin refs/heads/lean-checks >/dev/null; then
+            git fetch --depth=1 origin refs/heads/lean-checks
+            git switch -c lean-checks FETCH_HEAD
+          else
+            git switch --orphan lean-checks
+          fi
+          mkdir -p "$GITHUB_SHA"
+          cp "$RUNNER_TEMP/receipt/build.log" "$GITHUB_SHA/build.log"
+          printf '%s\n%s/actions/runs/%s/attempts/%s\n' "$RESULT" "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" > "$GITHUB_SHA/result.txt"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f "$GITHUB_SHA"
+          git diff --cached --quiet || git commit -m "Record Lean check for $GITHUB_SHA"
+          git push origin HEAD:refs/heads/lean-checks
