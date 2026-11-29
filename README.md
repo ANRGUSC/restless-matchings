@@ -1,0 +1,23 @@
+# Learning Restless Matchings
+
+LaTeX source for *Learning Restless Matchings: Dynamic-Oracle Regret and Efficient Approximation* by Bhaskar Krishnamachari.
+
+| Edition | Entry point | Contents |
+| --- | --- | --- |
+| Short | [main.tex](wiopt2027/main.tex) | Conference paper |
+| Long | [extended.tex](wiopt2027/extended.tex) | Conference paper with additional proofs, replication details, and appendices |
+
+## Compile locally
+
+With pdfLaTeX, BibTeX, and latexmk installed, run these commands from the repository root.
+
+```sh
+cd wiopt2027
+latexmk -pdf -halt-on-error main.tex extended.tex
+```
+
+The outputs are `wiopt2027/main.pdf` (short) and `wiopt2027/extended.pdf` (long). Both editions use the same main text and bibliography. Edit [additional.tex](wiopt2027/additional.tex) for material exclusive to the long edition. The figure is included in the repository. To regenerate it or reproduce the numerical experiments, see the [experiment instructions](wiopt2027/BUILD.md).
+
+## Download PDFs from GitHub
+
+Each push and pull request builds both editions. Open **Actions → Build paper PDFs**, select the run for your commit, and download **restless-matchings-pdfs** under **Artifacts**. The archive contains `restless-matchings-short.pdf` and `restless-matchings-long.pdf`. You can also rebuild from the workflow’s **Run workflow** menu.

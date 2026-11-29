@@ -1,0 +1,22 @@
+\section{Further planning results}
+\begin{proposition}[Approximate planning decomposition]\label{prop:planning}
+Suppose a stationary policy for $Q$ has scalar gain at least $g_Q-\varepsilon_{\rm plan}$ and a Poisson bias $u_Q$ of span at most $B_0$. Let $b$ bound the change in $u_Q$ when only one edge label changes. For an exploitation block of length $L$, its expected shortfall from $Lg_P$ under $P$ is at most
+\[
+ B_0+L\varepsilon_{\rm plan}+LH\Lambda(2+\Lambda+b)\Delta(P,Q),
+\]
+where $\Delta$ is maximum transition-row total variation. A global span bound allows $b=B_0$. The sharper exact-planner coefficient follows when $b\le\Lambda$.
+\end{proposition}
+\begin{proof}
+Replacing $Q$ by $P$ in the policy's Poisson equation changes expected reward by at most $H\Lambda \Delta(P,Q)$. Replace the selected-edge observation laws one at a time. Each substitution changes expected next bias by at most $b\Lambda \Delta(P,Q)$ by~\eqref{eq:power}, and there are at most $H$ substitutions. Telescoping costs at most $B_0$ at the endpoints. The optimal-gain comparison in Lemma~\ref{lem:transfer} costs $LH\Lambda(1+\Lambda)\Delta(P,Q)$. Adding the planning shortfall gives the bound.
+\end{proof}
+
+
+\section{Why the Clairvoyant Comparator Is Too Strong}
+Consider one user and two independent channels whose current states are fresh fair bits at every round.  A learner that observes only its chosen channel earns expected reward $1/2$.  A full-state oracle chooses a good channel whenever one exists and earns $3/4$.  The expected gap is $T/4$.  Thus even in an i.i.d. specialization, sublinear regret to a pre-action full-state genie is impossible without extra sensing.  The same-information genie avoids this information mismatch.
+
+\section{Optimistic Planning after the Cyclic Cover}
+Let $\mathcal C_q$ be the product transition confidence set induced by~\eqref{eq:confidence}.  Choose
+\begin{equation}
+Q^+\in\arg\max_{Q\in\mathcal C_q}g_Q,
+\end{equation}
+and exploit with $\pi_{Q^+}$.  On the confidence event, $g_{Q^+}\ge g_P$ and $\Delta(P,Q^+)\le2\beta(q,\delta)$.  The transfer proof uses one optimism comparison and a doubled radius, giving the order in Theorem~\ref{thm:main}.  The cover length and commitment time are unchanged. Optimism changes the model used for planning and requires a joint optimization over the confidence set.

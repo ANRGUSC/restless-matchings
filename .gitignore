@@ -1,0 +1,11 @@
+/restless-matchings-wiopt2027-source.zip
+/tmp/
+/wiopt2027/*.aux
+/wiopt2027/*.blg
+/wiopt2027/*.fdb_latexmk
+/wiopt2027/*.fls
+/wiopt2027/*.log
+/wiopt2027/*.out
+/wiopt2027/main.pdf
+/wiopt2027/extended.pdf
+__pycache__/
