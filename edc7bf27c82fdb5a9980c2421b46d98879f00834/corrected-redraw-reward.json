@@ -1,0 +1,1877 @@
+{
+  "declaration": "RestlessMatchings.RedrawRegret.correctedRedrawLearning",
+  "contract": "Contracts/CorrectedRedrawReal.lean",
+  "expected": "RestlessMatchings.RedrawRegret.CorrectedRedrawLearning",
+  "toolchain": "leanprover/lean4:v4.27.0",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "targets": [
+    "Proofs.CorrectedRedrawReal"
+  ],
+  "input_scope": "module-closure",
+  "checked_inputs": {
+    "Contracts/CorrectedRedrawReal.lean": "b4457f9a322fc0f5760dbcf2268150d241ff478db14427fef99f9f1917568719",
+    "Proofs/AverageSpan.lean": "05755731680243138375bd4ad2817761ecfbe9e62d8154c7cb61613c31cb99f9",
+    "Proofs/BPMCertificate.lean": "2eb6e6c3c532312b9976fca62500a2cdb32b111e75caf57738ee0dbbc1a3b021",
+    "Proofs/BPMFactor.lean": "ed19765707cdaa8c87b88f2578e3e3aeb46b313370d0ab222785bf29dff1600f",
+    "Proofs/BPMGreedy.lean": "50fc182dd3a8bf9959f0a025529f92cab43b0c7774ca5a33b087d0a3e0abd72c",
+    "Proofs/BPMModel.lean": "cb0ca6e0b74948a6c24c24c9f3fe36f83043ad006e61f2b68d74da59972f70be",
+    "Proofs/BPMScheduler.lean": "bfee840152725da84ffdbf85838aeae9ff3aae80fca0b2fb99adfaf34fb22e67",
+    "Proofs/BPMTrueSlot.lean": "abf001d26bf7fcd8c518bafba6488b344241b3bf6dd8b86b548f8cd65f0ae371",
+    "Proofs/Balance.lean": "8f9dec772695d23b838ab0ee674e2ee1f18d17581a52f2ead34a1a4108498659",
+    "Proofs/BalanceExistence.lean": "d1cdecd8b960ba791ad1fba6472900d96eae167b015c531fb53eb40461b5a806",
+    "Proofs/BiasPerturbation.lean": "986085dcbd5aaca4317f9475fbfceef74abcac4339cfe3ec4a19568733a00df4",
+    "Proofs/CCM.lean": "2433ee9ff769a40e8eb11ec548dedc92a5c1ce28f1a8dc181b8f75cbcdb6c76c",
+    "Proofs/Capping.lean": "294500e305ce5e02232869df79e38a05d7713f1b381247d417b639bec37db2d1",
+    "Proofs/Certificate.lean": "e05b65e3a9539be8444056825ca10a0ef3c2c2d1318397459e9f7017b2694c53",
+    "Proofs/CorrectedRedraw.lean": "738576ac851980cf9f4bba14f4217dded5738124c181cc924209bd4d190fd72a",
+    "Proofs/CorrectedRedrawCover.lean": "b28afbf4a2afe95c8b9cb10fee9e3ec4b397d3df869628988d534be05095448c",
+    "Proofs/CorrectedRedrawRate.lean": "4208001e3363c516d1f8e6a7d3f9756c20646a5720591eace8a612ce3132f02a",
+    "Proofs/CorrectedRedrawReal.lean": "ca596156f90c29c507e27ee8148d4e3276f9ca02c9738cc5e1619f6875a5f14d",
+    "Proofs/CorrectedRedrawRows.lean": "a3f93b0e2df51261dbd3747159c41295973caf40762108835f41ef52725f4b49",
+    "Proofs/Discount.lean": "1e2d264975043e208b1bef66f48adc10b4e0354b18f314db00f6990539728ed0",
+    "Proofs/DyadicPrices.lean": "8e716ff46460c11c9dc7865cf4679d5172f4589e9d0984b5a99da761fe4cf893",
+    "Proofs/DyadicSchedule.lean": "f13f01422888daea3b65aa5de634fd6792ea42dd02b5066baf5eded477cb5af0",
+    "Proofs/Estimation.lean": "a0e7523b2c8fc28bea35d531103cbd40070bce695718f54b884118c8998f2878",
+    "Proofs/FinitePlanner.lean": "22ee5339e327cc4d706929489ccd73fc06aae6e38806254e26eb4d6019554062",
+    "Proofs/GreedyFactor.lean": "e94f822ceeeba8dd0ccb67ddf5cbac6edca54cbe67a70a7ea529130e2bc8808f",
+    "Proofs/Horizon.lean": "2004f1bc9125ca00623026b7e1d6fd7e9c98c26632f288f7a44efd624b9c9942",
+    "Proofs/LocalOptimum.lean": "bce5dfdb5ddeec14d974a32285f8b81ce213456458a25b1cb255d50b8bc10a03",
+    "Proofs/MainRegret.lean": "af353f0967b37ad9c69acf1b38bea5773289cb9cc3378e2efc546d7f3750999f",
+    "Proofs/OracleRegret.lean": "e4abdf4fc555bfba09dc2c317be2afe7ee3a2f7fef915196b4a7ef453caa5bae",
+    "Proofs/PlannerConstruction.lean": "4cb31984720586cbc89fa343ea4af9d389772b101a55c4df5dcf8718362c1cd9",
+    "Proofs/Planning.lean": "83e0a187bd82e31e1ed3175e33565c4a611c13c1b3a10e9e182224bd083f8318",
+    "Proofs/Prediction.lean": "3c74e1715ce42a25a610d4671c29407bce9a3b0072637174fb3030846bc7a263",
+    "Proofs/RationalLP.lean": "230175ca3e3099e66b831d5549cb0299373824e2269913a2b8d8dfcc8fda2ec7",
+    "Proofs/Redraw.lean": "dd6e0c2c4995c496436837faafc1c864fcd32e33b23f5dc26f0dbeb7e16bdf3e",
+    "Proofs/RedrawApprox.lean": "debbd66fd35866bf076cbf31d6378ab2061da49f32fae7a7c2492b746c446c0d",
+    "Proofs/RedrawAsymptotics.lean": "0dc066143883595c26926b34bec488aa82c98cdbf170a216094b070de3f21ca9",
+    "Proofs/RedrawCutoff.lean": "69bd9455a16a86520788bf994b99c474d45a051cfc05ffb08d156adcf0f391a4",
+    "Proofs/RedrawFit.lean": "5d29067364d6b2174a9fee36c9da1ab099aa07f617ef7f42b608bc3c971abfaf",
+    "Proofs/RedrawInitialization.lean": "037768f5b08af6f17a9a4e304bcaef647bc7445967fb0c9b561cb71d400fc2f8",
+    "Proofs/RedrawLP.lean": "f3467173e26602754330d3f56015fecca5fbc172fc963ca90ed549e555f7056a",
+    "Proofs/RedrawLearning.lean": "4a31a2d46896b7db059589c87641e0ef438dcb285e67fd0a6a15ad33bab5d150",
+    "Proofs/RedrawPlanner.lean": "eef6f2a6a023c4378691de935ada1021233dd8865d19548a6b2aadd901810330",
+    "Proofs/RedrawRegret.lean": "4a306183feb91512adbc3b6e933129f6755f73277f03f802aba5c1b3e6630185",
+    "Proofs/RedrawScheduleRegret.lean": "954c8887d1a45e25b669755151c507f2170fb917837be2f0095102c2b7d0032f",
+    "Proofs/Regret.lean": "4726c6e4e7b423e895ee37a4ade91012f3fb21c4ed60fa12b5b550a9fb6bfa82",
+    "Proofs/RoundedPrices.lean": "b5d950a2ab3bddf973f392c64f248b9dd2cacc780d637a78b4b49cf67e3c66a0",
+    "Proofs/Span.lean": "6f4ae1c0043569edee71d497879d530ec2d64cac4342a3155500624f92f9a18e",
+    "Proofs/StatisticalRedraw.lean": "96c7ed92ea8b5c8308fbd1e12cd2d64f38924bd2db6adf89cdbed330ecd3bdb9",
+    "Proofs/Thresholds.lean": "95d81d2fbc15b5a218d54df6cc805ec0d9501dcbcdcc2c5b6023a8c8da407755",
+    "Proofs/UniformEstimation.lean": "3f4ad87efe0b802bc37c1e5198782c9467913143f149d8962fded758642d9b1b",
+    "Proofs/UniformRedraw.lean": "eef9b74443b9a40ca643e7e8543587508a1d207943dd4f4254e31f9211d122fb",
+    "Statements/AverageSpan.lean": "b69afa3b7c2a7b292e4409931bc73916ddb3083134343920422603e9c0084f7f",
+    "Statements/BPMCertificate.lean": "45b6e34b28397e615dbb690d9c8f861cfa6f61f7b7329f77e3d2fea55c209a0d",
+    "Statements/BPMFactor.lean": "1940f1f573cc574b4130ece1e4d6feb72f83048c4f040fd4953c533e9ff0d398",
+    "Statements/BPMGreedy.lean": "7e2ef43661c5fe1bc362083804fbb6a88a0cf37d6b3f4fe6374548905a757165",
+    "Statements/BPMModel.lean": "edf1ea274396938bd5ec2f4a6bfc675f6bbad7fdc2d8746fb13db3be11ab233e",
+    "Statements/BPMScheduler.lean": "4e6e1323798d008512a69e4eafb9b76662756d0fb1d533ce4f4696f8676ba0fa",
+    "Statements/BPMTrueSlot.lean": "2ee5342e9cdd05a3da1f0d8f8118c57650713c6c9dff90991830b0d63811a083",
+    "Statements/Balance.lean": "c16a47be96cc023f746053d586c4edaf1f3a47a790c469b5550dfbfbf87dcb54",
+    "Statements/BiasPerturbation.lean": "c480e7827ce691eeeb88198f58f97aa25b8a6dad6c589a922d858e560f804358",
+    "Statements/CCM.lean": "5b6acf7e08c1968509c3999419f207c6f8e27988bf94631a609da4e677228f95",
+    "Statements/Capping.lean": "a7117aefe3e3c6e45b219ec9c63f0a09e14edb41b44890bea98b823937093f08",
+    "Statements/Certificate.lean": "7e11e2f82dc0d5b12c2b40e76c09b41aeaaab7bb76bd83f33e80047937ea55d7",
+    "Statements/CorrectedRedraw.lean": "77581d683fff08596958e3b99828032077d8cc18186d512d93d41ccd4e38cef7",
+    "Statements/CorrectedRedrawReal.lean": "86cb9f7260f76390c7051e607e2f880913899cc23f7e0c9fe0ebd8873575b67f",
+    "Statements/DesignatedCertificate.lean": "a12080b99d3f0960e4ef31a85e07d9e16f34f515b5215505ececcbac7b3248e5",
+    "Statements/Discount.lean": "356b7d820175af806b9653bab28df4afae508f8be73739708fefa99e0bd9d38d",
+    "Statements/DyadicPrices.lean": "5b1947636a4364ea1c2bf36ef1af91567b5a8797a33db40b796f076a2c6bdcfb",
+    "Statements/Estimation.lean": "e0ee5e4c1041521b709fabc464b38e0f62a6b4a41702228d458987619f9fb35c",
+    "Statements/FinitePlanner.lean": "c2ac0b517074e69dd6f4afd93c29d8926f6cb34afccccd32d6c4d982b2e66feb",
+    "Statements/GreedyFactor.lean": "ed4c9de64f8f1cdd92345f79fcc01dccefe04cf46e7f0a29740616465042cd6d",
+    "Statements/Horizon.lean": "73ecfc605ed5d334cd398bb2b4ca59865a711741c196c51836a096f543c99ce1",
+    "Statements/LocalOptimum.lean": "8a51360013d5ac36f99dccc8f149f6e6d2df805d1902b892622cf84725968db9",
+    "Statements/MainRegret.lean": "13c456ed368b46c88bcffe87bd350fdba5528b78c774733c255cb520e3d0a69b",
+    "Statements/OracleRegret.lean": "9ce4ad789ce07681c2b371c3c14a6c1bef1165672a2d5711eaa39ff71701bb8e",
+    "Statements/PlannerConstruction.lean": "a53683e8375c086ba97d5e6b44f16f14e2d5c3fa0c6944aa9dca5280e876428c",
+    "Statements/Planning.lean": "8b32143fb11214ded0a9a0f8e309ad306ff5eed23adad7dd9f9a99b615fba2a9",
+    "Statements/Prediction.lean": "b3acf0333670082cd0d3147ac92d65cd0e61041535a87255ecc6d8ee5b154db0",
+    "Statements/Redraw.lean": "4ab40b1871070cb07ef8efe597ea1d00cc1fcbef167ddb3ab8a297b77fbaee67",
+    "Statements/RedrawApprox.lean": "cb1703ce6c03fc9117526a3acc898b4d53510388e3507277e78dbcb49def8d66",
+    "Statements/RedrawAsymptotics.lean": "77d36f4f03221a466cfba32dfc73cbc91ff801945b708985648c80a547c728ee",
+    "Statements/RedrawCutoff.lean": "631f5e5dd10327314fbe598df44ce11523ecf73bce087dc680ce030c3f26c630",
+    "Statements/RedrawFit.lean": "d7dff437b72675ad2734e474f1dfedcd064cf6556fa7633deb81b323d189564b",
+    "Statements/RedrawInitialization.lean": "17708cf0a7ea8f88a359035308102222be4976a99f48250a87855069d93632fb",
+    "Statements/RedrawLP.lean": "d6790b513d1607d19462d5cb1b100bb4c09a868342524acf24938d2586b2e0d3",
+    "Statements/RedrawLearning.lean": "cd92ebcd20b1c121fe0a1fdf134d5c9ebcbe6e81962d1b92c784715a28e519b3",
+    "Statements/RedrawPlanner.lean": "e0d48b075de8953661bdb43c5b3341dc50519127a38d2fed2287f0ec2c005a79",
+    "Statements/RedrawRegret.lean": "08ea3f44c86a572cb7ed8230d6ee700389d7928f1870bda1b346e7f84619c1d1",
+    "Statements/RedrawRuntimePolicy.lean": "54338a797ed40ce249948421f1272e584a4f37847b154e04501d174b97eae664",
+    "Statements/RedrawScheduleRegret.lean": "ad79a2dee6b90f1ffd66329c1a1c35f19ee77fcef21db894fd2cc1550b8edc32",
+    "Statements/Regret.lean": "2c58720776f89d694e00a4f96e15d1c9cb98d3740b499e3cba5b853cfd9c02b9",
+    "Statements/RoundedPrices.lean": "2278f5ac8d732d682a68ca9de767dccab682f3df0b3df3139becbdfffaff1316",
+    "Statements/Span.lean": "cf91cc7e5e72dabb0c24a40f5e1c3e8bbbcd5eaae7126874839ed8f41ce46697",
+    "Statements/Thresholds.lean": "3dd405ea0746b83d35cd43cdcf577f27521213e122df38069ef696f26958bfe1",
+    "Statements/UniformEstimation.lean": "20a31c5238cd14d5bac525a053c018f7a07960d712b38f9164544b7618d3c83b",
+    "Statements/UniformRedraw.lean": "f3792af9070eae4ef45dd7a672c5c357215ec7af025b3054f2916dd732e3145a",
+    "lake-manifest.json": "0a160c5b861bfb9b89740d158320d6cd4b4f69b9354e4e1b6f83d82fd9cf0da8",
+    "lakefile.toml": "9b69cd5ee84d9b9a864d377382b505bc37d7da62ec18989871d5050e8d60b806",
+    "lean-toolchain": "d55ca0039a5479db5b38919d005b2c427b89b3be4f0184a20f2f4eae931f5bdb"
+  },
+  "statements": [
+    "Statements"
+  ],
+  "lean_output": "'RestlessMatchings.RedrawRegret.correctedRedrawLearning' depends on axioms: [propext, Classical.choice, Quot.sound]",
+  "statement": {
+    "expected": "RestlessMatchings.RedrawRegret.CorrectedRedrawLearning",
+    "sha256": "cad4336edbbd51b8b00adeed6f1d1b779733bb36136cc0639586ab429f2a3db3",
+    "constants": [
+      {
+        "name": "RestlessMatchings.BiasPerturbation.nextLabel",
+        "file": "Statements/BiasPerturbation.lean",
+        "lines": [
+          15,
+          21
+        ],
+        "sha256": "9fdfab3f9f298f97a1ed439d7446b955fc609b30807e6955935608cbf7cee578"
+      },
+      {
+        "name": "RestlessMatchings.BiasPerturbation.nextLabel.match_1",
+        "file": "Statements/BiasPerturbation.lean",
+        "lines": null,
+        "sha256": "d84c39260fb8968584a54f0d69ecb17485b3b20c0b46a4140bcdce6bbd65ff3b"
+      },
+      {
+        "name": "RestlessMatchings.CCM.horizonModel",
+        "file": "Statements/CCM.lean",
+        "lines": [
+          7,
+          8
+        ],
+        "sha256": "d8a642d02217c9ac79492d67606a33b88c92df16328bce17ba712dcf031b634e"
+      },
+      {
+        "name": "RestlessMatchings.Estimation.Steps",
+        "file": "Statements/Estimation.lean",
+        "lines": [
+          7,
+          10
+        ],
+        "sha256": "dcceccb517dc35db5693d1a141621a0aeea3daf8fa31ac95cb27292fb235c428"
+      },
+      {
+        "name": "RestlessMatchings.Estimation.Steps.match_1",
+        "file": "Statements/Estimation.lean",
+        "lines": null,
+        "sha256": "6f5d759bb94354ae9d882c98d85922a0c69bc5343f3646804a8bb2a20a503e9c"
+      },
+      {
+        "name": "RestlessMatchings.Estimation.indicator",
+        "file": "Statements/Estimation.lean",
+        "lines": [
+          17,
+          19
+        ],
+        "sha256": "41142d1aa7974a46ed7af06609f9e251c35d478b8ea730320f4809db1ec7373a"
+      },
+      {
+        "name": "RestlessMatchings.Estimation.paths",
+        "file": "Statements/Estimation.lean",
+        "lines": [
+          12,
+          15
+        ],
+        "sha256": "48ed01b86a380c6013fe72f60e5f162881bf65748b496412b72a226746f6e563"
+      },
+      {
+        "name": "RestlessMatchings.Estimation.probability",
+        "file": "Statements/Estimation.lean",
+        "lines": [
+          21,
+          22
+        ],
+        "sha256": "111cd2a9682bf5d82962f7e13a558e40fd8f2beebac9ca82c545468b4865cb07"
+      },
+      {
+        "name": "RestlessMatchings.Horizon.Optimum",
+        "file": "Statements/Horizon.lean",
+        "lines": [
+          15,
+          22
+        ],
+        "sha256": "fea976d524dd449a4fa9888b7866fcf5bab8878ee43b17d3a0e5c4b5a1e84a81"
+      },
+      {
+        "name": "RestlessMatchings.Horizon.Optimum.mk",
+        "file": "Statements/Horizon.lean",
+        "lines": [
+          17,
+          17
+        ],
+        "sha256": "5af21785f25344683b0735f99d909669b1d6e0612de8adf4b487ed75841ebe25"
+      },
+      {
+        "name": "RestlessMatchings.Horizon.Optimum.value",
+        "file": "Statements/Horizon.lean",
+        "lines": [
+          18,
+          18
+        ],
+        "sha256": "f0e0e9a55db9ac8711b259153dd50adf3b0b4ae82327a62279741e4f88919e04"
+      },
+      {
+        "name": "RestlessMatchings.Horizon.Process",
+        "file": "Statements/Horizon.lean",
+        "lines": [
+          7,
+          10
+        ],
+        "sha256": "ebef9a0cbe383068c74e001f5c526c0da6f756ea67ae3b3db05b0608e023b2a6"
+      },
+      {
+        "name": "RestlessMatchings.Horizon.Process.mk",
+        "file": "Statements/Horizon.lean",
+        "lines": [
+          8,
+          8
+        ],
+        "sha256": "619e3b441fd5f775f891ce8eb510a98296bcb26adb2551efd092347aa528c8c1"
+      },
+      {
+        "name": "RestlessMatchings.Horizon.Process.next",
+        "file": "Statements/Horizon.lean",
+        "lines": [
+          10,
+          10
+        ],
+        "sha256": "192c04ed7e608e4318db8666374854033dc4df887ae80939f8bcdf61bb573058"
+      },
+      {
+        "name": "RestlessMatchings.Horizon.Process.reward",
+        "file": "Statements/Horizon.lean",
+        "lines": [
+          9,
+          9
+        ],
+        "sha256": "093a462edbb4963d515b8b3794154881aa412014ebaf8becfd390e7048f7a48a"
+      },
+      {
+        "name": "RestlessMatchings.Horizon.backup",
+        "file": "Statements/Horizon.lean",
+        "lines": [
+          12,
+          13
+        ],
+        "sha256": "470bee73e0b948e4d07d29c200d64a32fab027c9d7df1b6c56be6f25f59caaba"
+      },
+      {
+        "name": "RestlessMatchings.MainRegret.Assignment",
+        "file": "Statements/MainRegret.lean",
+        "lines": [
+          13,
+          13
+        ],
+        "sha256": "449303a49515a684c64a8c9d8769e17e7d081ffe30e9d79e5a4913807ebe8e5d"
+      },
+      {
+        "name": "RestlessMatchings.MainRegret.Block",
+        "file": "Statements/MainRegret.lean",
+        "lines": [
+          35,
+          35
+        ],
+        "sha256": "859f0b763c05b05be9c042b9ab29e73a6de583f8f2e325f9a066456db7ef7090"
+      },
+      {
+        "name": "RestlessMatchings.MainRegret.Data",
+        "file": "Statements/MainRegret.lean",
+        "lines": [
+          36,
+          36
+        ],
+        "sha256": "03f4c586fd04e51c75d927e358109b520dd456b91f630f87d21806dddf1b9a0f"
+      },
+      {
+        "name": "RestlessMatchings.MainRegret.Edge",
+        "file": "Statements/MainRegret.lean",
+        "lines": [
+          12,
+          12
+        ],
+        "sha256": "3ea06bc1730f1b527b45dbe081cb5526f5d7218484554131f25369d2c55ec2f0"
+      },
+      {
+        "name": "RestlessMatchings.MainRegret.Kernel",
+        "file": "Statements/MainRegret.lean",
+        "lines": [
+          14,
+          14
+        ],
+        "sha256": "f9e5cc614110efe6571a8d765d9f66f41fa29377f9c202236643a2771bc685f7"
+      },
+      {
+        "name": "RestlessMatchings.MainRegret.Label",
+        "file": "Statements/MainRegret.lean",
+        "lines": [
+          16,
+          18
+        ],
+        "sha256": "6e3342375033357595f6f42c137079e31cf1f69557ff6ab0fc983d84d6fabf70"
+      },
+      {
+        "name": "RestlessMatchings.MainRegret.Label.casesOn",
+        "file": "Statements/MainRegret.lean",
+        "lines": [
+          16,
+          18
+        ],
+        "sha256": "c60be50ded1c9ea075dff13d8539618a319545459995fb89c7dd66b3195b2371"
+      },
+      {
+        "name": "RestlessMatchings.MainRegret.Label.rec",
+        "file": "Statements/MainRegret.lean",
+        "lines": [
+          16,
+          18
+        ],
+        "sha256": "296f6fc198a9349398c32758a2f1c951080aa42f0716def15051ff1cf7fb5d31"
+      },
+      {
+        "name": "RestlessMatchings.MainRegret.Label.seen",
+        "file": "Statements/MainRegret.lean",
+        "lines": [
+          18,
+          18
+        ],
+        "sha256": "a449713c36c7ba9071f6298a0d92572af7e8e54fb8d5787078412b4f07903f95"
+      },
+      {
+        "name": "RestlessMatchings.MainRegret.Label.unseen",
+        "file": "Statements/MainRegret.lean",
+        "lines": [
+          17,
+          17
+        ],
+        "sha256": "0857cfcec63f79d52ad917e68f6bd1ab0170ea0b46012a6fbb9634715a552fce"
+      },
+      {
+        "name": "RestlessMatchings.MainRegret.blockLaw",
+        "file": "Statements/MainRegret.lean",
+        "lines": [
+          53,
+          55
+        ],
+        "sha256": "fa0c5bcb6ce3750b7c86f0639ed375a5154b5f449e17a7d3fb2deea32404b3d0"
+      },
+      {
+        "name": "RestlessMatchings.MainRegret.coverIndex",
+        "file": "Statements/MainRegret.lean",
+        "lines": [
+          46,
+          47
+        ],
+        "sha256": "df5d9ec863d01e4942dbca0e83bc9a3d332e30bb1eac164c71d288e931b4ed69"
+      },
+      {
+        "name": "RestlessMatchings.MainRegret.design",
+        "file": "Statements/MainRegret.lean",
+        "lines": [
+          20,
+          33
+        ],
+        "sha256": "c371758fc5d7f6e6a4a6370f2ad1289b672e79b90c37e1808fe7f7e6f9dd9a8d"
+      },
+      {
+        "name": "RestlessMatchings.MainRegret.design.match_1",
+        "file": "Statements/MainRegret.lean",
+        "lines": null,
+        "sha256": "95f518dda31ebd8b95d60634c32c8c80d09e689ff416319efd66e284fc4d2ea5"
+      },
+      {
+        "name": "RestlessMatchings.MainRegret.explorationLaw",
+        "file": "Statements/MainRegret.lean",
+        "lines": [
+          68,
+          74
+        ],
+        "sha256": "1e18d1376f5844cf081077a701a8cb5df95b65c253de393676d9cc8402f6e985"
+      },
+      {
+        "name": "RestlessMatchings.MainRegret.explorationLaw._proof_1",
+        "file": "Statements/MainRegret.lean",
+        "lines": null,
+        "sha256": "8a71e054d7fd95b0e1b644cf2fec04811023da59221e7042683c952f4e789027"
+      },
+      {
+        "name": "RestlessMatchings.MainRegret.explorationReward",
+        "file": "Statements/MainRegret.lean",
+        "lines": [
+          76,
+          78
+        ],
+        "sha256": "7a0360797c3498633c9da5665fd09988ece70367decf44a86fefc9924392dfca"
+      },
+      {
+        "name": "RestlessMatchings.MainRegret.finalState",
+        "file": "Statements/MainRegret.lean",
+        "lines": [
+          38,
+          40
+        ],
+        "sha256": "ce041a5cd4bdad6df2bade8ccbc525f4ea80a873b1522310ae8f454d35a8813e"
+      },
+      {
+        "name": "RestlessMatchings.MainRegret.finalState.match_1",
+        "file": "Statements/MainRegret.lean",
+        "lines": null,
+        "sha256": "774525b28dc890d8edf50752668a1ed092649db06d7ff4939e907c571b54efa3"
+      },
+      {
+        "name": "RestlessMatchings.MainRegret.independent",
+        "file": "Statements/MainRegret.lean",
+        "lines": [
+          57,
+          62
+        ],
+        "sha256": "e7e17ea251635a638b78462cf0973ac6c2b00569edfa6453a809978e1ac0642f"
+      },
+      {
+        "name": "RestlessMatchings.MainRegret.independent.match_1",
+        "file": "Statements/MainRegret.lean",
+        "lines": null,
+        "sha256": "c7e7a0cbc2739e9fa6d5a503266252dc0514f5956436d5f2580f692f31d49d1e"
+      },
+      {
+        "name": "RestlessMatchings.MainRegret.initialTrace",
+        "file": "Statements/MainRegret.lean",
+        "lines": [
+          64,
+          66
+        ],
+        "sha256": "1b644834756bb7e4e59b2e224a28cfc9bb2fe5796607a3d7346e83754538d784"
+      },
+      {
+        "name": "RestlessMatchings.MainRegret.initialTrace.match_1",
+        "file": "Statements/MainRegret.lean",
+        "lines": null,
+        "sha256": "6f5d759bb94354ae9d882c98d85922a0c69bc5343f3646804a8bb2a20a503e9c"
+      },
+      {
+        "name": "RestlessMatchings.MainRegret.paid",
+        "file": "Statements/MainRegret.lean",
+        "lines": [
+          42,
+          44
+        ],
+        "sha256": "4c0b5f57e53cef2d2e77a40ae347aa980145e95700bbb4f2e9d5f32b939425f0"
+      },
+      {
+        "name": "RestlessMatchings.MainRegret.startLaw",
+        "file": "Statements/MainRegret.lean",
+        "lines": [
+          49,
+          51
+        ],
+        "sha256": "4f32bd900ec2fface2622539e80ffef6f253a8d0713505c06d0e04d8ee538033"
+      },
+      {
+        "name": "RestlessMatchings.Planning.BPM.Channels",
+        "file": "Statements/BPMModel.lean",
+        "lines": [
+          22,
+          25
+        ],
+        "sha256": "e155fc35c1d04d6a1c33d38f232a79403261ae3b1a6cee99090f1afb2c1a867c"
+      },
+      {
+        "name": "RestlessMatchings.Planning.BPM.Channels.mk",
+        "file": "Statements/BPMModel.lean",
+        "lines": [
+          22,
+          22
+        ],
+        "sha256": "ed8b6f747430e85d8ca306703508d8b3b4445d62ee38eabdce72f6abf59ea924"
+      },
+      {
+        "name": "RestlessMatchings.Planning.BPM.Channels.model",
+        "file": "Statements/BPMModel.lean",
+        "lines": [
+          30,
+          33
+        ],
+        "sha256": "f6eeb3d908cade70aa8f1e3287b59b9174c42da7a1e643f74fe6df1bee5199de"
+      },
+      {
+        "name": "RestlessMatchings.Planning.BPM.Channels.predictive",
+        "file": "Statements/BPMModel.lean",
+        "lines": [
+          27,
+          28
+        ],
+        "sha256": "d8874097c7545e89f244b51edb8b123c6dc861b8559dc20d2404be2b45310d4e"
+      },
+      {
+        "name": "RestlessMatchings.Planning.BPM.Channels.reward",
+        "file": "Statements/BPMModel.lean",
+        "lines": [
+          23,
+          23
+        ],
+        "sha256": "5b99d66d8d91b9ac20d9449c9a823c81b123f4989059e97f5bdef7bebd1ce413"
+      },
+      {
+        "name": "RestlessMatchings.Planning.BPM.Channels.row",
+        "file": "Statements/BPMModel.lean",
+        "lines": [
+          25,
+          25
+        ],
+        "sha256": "cc4a562a15bccf22430bb876c8d01026b700b08a0300ee841a29d3ef0a223471"
+      },
+      {
+        "name": "RestlessMatchings.Planning.BPM.ImplementsGreedy",
+        "file": "Statements/GreedyFactor.lean",
+        "lines": [
+          21,
+          25
+        ],
+        "sha256": "fc898f446a3007b1b2306fe64e0b59b9413f5a29ebcd199db27724bac96ce37e"
+      },
+      {
+        "name": "RestlessMatchings.Planning.BPM.Labels",
+        "file": "Statements/BPMModel.lean",
+        "lines": [
+          9,
+          9
+        ],
+        "sha256": "f3aaac2c01ec25f5110fe43c83eab39fe68da94fc9fd978698b9893dc70d9754"
+      },
+      {
+        "name": "RestlessMatchings.Planning.BPM.LocalRules",
+        "file": "Statements/BPMScheduler.lean",
+        "lines": [
+          48,
+          60
+        ],
+        "sha256": "88bfd502edf3c9dee8b716737e0c327db01ec916739809bac4572f94d7246825"
+      },
+      {
+        "name": "RestlessMatchings.Planning.BPM.LocalRules.mk",
+        "file": "Statements/BPMScheduler.lean",
+        "lines": [
+          48,
+          48
+        ],
+        "sha256": "82289b6f8f20ae9745ece1383e6b346dcaa9ee60fa15354130996f25de44540a"
+      },
+      {
+        "name": "RestlessMatchings.Planning.BPM.Prices",
+        "file": "Statements/BPMScheduler.lean",
+        "lines": [
+          9,
+          14
+        ],
+        "sha256": "b35e44040964cdd6a072e874eb594391b99620bb3c852206f0eba6da0dbda58b"
+      },
+      {
+        "name": "RestlessMatchings.Planning.BPM.Prices.Valid",
+        "file": "Statements/BPMScheduler.lean",
+        "lines": [
+          26,
+          27
+        ],
+        "sha256": "d9e8422ae0680b64c20f5e0310aa86f6a0bce0b17e1467b5152ddb95eda94301"
+      },
+      {
+        "name": "RestlessMatchings.Planning.BPM.Prices.drift",
+        "file": "Statements/BPMScheduler.lean",
+        "lines": [
+          12,
+          12
+        ],
+        "sha256": "b211e2a26180136b517948c06b77b4b17aa947c5d374021d9fa63c27a2d46093"
+      },
+      {
+        "name": "RestlessMatchings.Planning.BPM.Prices.eligible",
+        "file": "Statements/BPMScheduler.lean",
+        "lines": [
+          22,
+          24
+        ],
+        "sha256": "e49128b7e0f863f82d99cda540c0d719be33de41a1dfeab494fd53efed5a6302"
+      },
+      {
+        "name": "RestlessMatchings.Planning.BPM.Prices.factor",
+        "file": "Statements/BPMScheduler.lean",
+        "lines": [
+          13,
+          13
+        ],
+        "sha256": "6322d6364de5a1fe774ba6c290d3a33cdedf4c53363f9a40a916c934f7a9b671"
+      },
+      {
+        "name": "RestlessMatchings.Planning.BPM.Prices.good",
+        "file": "Statements/BPMScheduler.lean",
+        "lines": [
+          19,
+          20
+        ],
+        "sha256": "d9dd6ef6f15ac18881a2ea0714b67fb6f74e53739b816273128316c6c59e831e"
+      },
+      {
+        "name": "RestlessMatchings.Planning.BPM.Prices.mk",
+        "file": "Statements/BPMScheduler.lean",
+        "lines": [
+          9,
+          9
+        ],
+        "sha256": "9d27fa86a8189b6315a5c23c3e14b97c6b58cca914d54ab45631df5be5b60109"
+      },
+      {
+        "name": "RestlessMatchings.Planning.BPM.Prices.threshold",
+        "file": "Statements/BPMScheduler.lean",
+        "lines": [
+          14,
+          14
+        ],
+        "sha256": "c4848e04e97ae3b791a49900085098297f603acd21e172ad59d367bc8012ec50"
+      },
+      {
+        "name": "RestlessMatchings.Planning.BPM.Prices.v",
+        "file": "Statements/BPMScheduler.lean",
+        "lines": [
+          11,
+          11
+        ],
+        "sha256": "072c6ff83b024f3502954d76159a31cb83a626f4e94f331c53dd745805375e08"
+      },
+      {
+        "name": "RestlessMatchings.Planning.BPM.Prices.w",
+        "file": "Statements/BPMScheduler.lean",
+        "lines": [
+          10,
+          10
+        ],
+        "sha256": "b8e1165f2826fce0be19c510cf404a3b59abb3c6a2a05f9912591ab4bfca4ee4"
+      },
+      {
+        "name": "RestlessMatchings.Planning.BPM.Schedule",
+        "file": "Statements/BPMScheduler.lean",
+        "lines": [
+          35,
+          46
+        ],
+        "sha256": "9b3cbc3f595623218dc3bcc619e0588c4665a01fae1de5ba078e529bcbb04f6a"
+      },
+      {
+        "name": "RestlessMatchings.Planning.BPM.Schedule.after_valid",
+        "file": "Statements/BPMScheduler.lean",
+        "lines": [
+          77,
+          92
+        ],
+        "sha256": "1ce6daa93aa1a1d0e29b24abd3bef4ca0a885cdd2528f1731c835d8c2eebebfb"
+      },
+      {
+        "name": "RestlessMatchings.Planning.BPM.Schedule.choose",
+        "file": "Statements/BPMScheduler.lean",
+        "lines": [
+          41,
+          41
+        ],
+        "sha256": "accbdd3f7eedfd6eea0a592416b64fa7462fffb92f32b040e9419b02a401d4c6"
+      },
+      {
+        "name": "RestlessMatchings.Planning.BPM.Schedule.mk",
+        "file": "Statements/BPMScheduler.lean",
+        "lines": [
+          39,
+          39
+        ],
+        "sha256": "27432e14e5e99377616a7e49315c2e2b0a83e124c7574c4c20534d7d90dc42f7"
+      },
+      {
+        "name": "RestlessMatchings.Planning.BPM.Schedule.model",
+        "file": "Statements/BPMScheduler.lean",
+        "lines": [
+          94,
+          98
+        ],
+        "sha256": "09893b09118681045e1f71410b2fc7197207c1a147fc03439f3e1fcc5d41153e"
+      },
+      {
+        "name": "RestlessMatchings.Planning.BPM.Schedule.pad",
+        "file": "Statements/BPMScheduler.lean",
+        "lines": [
+          42,
+          42
+        ],
+        "sha256": "74b4da48ff393dac1493be664a84562a60cb0a7aa3c419adffec5f62ab85fd06"
+      },
+      {
+        "name": "RestlessMatchings.Planning.BPM.after",
+        "file": "Statements/BPMModel.lean",
+        "lines": [
+          18,
+          20
+        ],
+        "sha256": "0fb1dac421794eafe3906547aca7c5185aad994c8245d63aedc7cc057dc51c3e"
+      },
+      {
+        "name": "RestlessMatchings.Planning.BPM.age",
+        "file": "Statements/BPMModel.lean",
+        "lines": [
+          11,
+          13
+        ],
+        "sha256": "4041e8f09249be10ac7c87bd6470aebbb5cab5cc0a30ddb2b56749b59665d07e"
+      },
+      {
+        "name": "RestlessMatchings.Planning.BPM.aged",
+        "file": "Statements/BPMModel.lean",
+        "lines": [
+          15,
+          16
+        ],
+        "sha256": "fa02855c2d96082fb7c72702b8f485619d2f2ef48b17072bf214dddb4f9896f9"
+      },
+      {
+        "name": "RestlessMatchings.Planning.BPM.greedy",
+        "file": "Statements/BPMGreedy.lean",
+        "lines": [
+          8,
+          13
+        ],
+        "sha256": "4f0ee5fc8944e60f6df67ff33e3ebd414144bbe830f9cefb3f86f32f6dd910c9"
+      },
+      {
+        "name": "RestlessMatchings.Planning.BPM.greedy.match_1",
+        "file": "Statements/BPMGreedy.lean",
+        "lines": null,
+        "sha256": "f2a63a7a86e8f39b261728d51fbd4ce0d78585925c5bebdc7a2f1d4e35ec2fd7"
+      },
+      {
+        "name": "RestlessMatchings.Planning.DistinctEndpoints",
+        "file": "Statements/Planning.lean",
+        "lines": [
+          158,
+          159
+        ],
+        "sha256": "34a48758546e7b8b8280d36cb00ce04c364da5d6ee91c7fb26ac7ee3311bc0b8"
+      },
+      {
+        "name": "RestlessMatchings.Planning.InformationDesign",
+        "file": "Statements/Planning.lean",
+        "lines": [
+          63,
+          72
+        ],
+        "sha256": "322ed0e4b15b1d1aa066796a84a93ef571fe65b0bc316f59223d9714653166e5"
+      },
+      {
+        "name": "RestlessMatchings.Planning.InformationDesign.age",
+        "file": "Statements/Planning.lean",
+        "lines": [
+          69,
+          69
+        ],
+        "sha256": "29f025dddb1f36f588d7fbe76e1f345314004f4b196428a622118d813b38e2ae"
+      },
+      {
+        "name": "RestlessMatchings.Planning.InformationDesign.ageBase",
+        "file": "Statements/Planning.lean",
+        "lines": [
+          71,
+          71
+        ],
+        "sha256": "0f5536ed4b94966a0a8cc3640ae9c4a9660c16ccca8a64cf5b8e31c96ca69915"
+      },
+      {
+        "name": "RestlessMatchings.Planning.InformationDesign.mk",
+        "file": "Statements/Planning.lean",
+        "lines": [
+          66,
+          66
+        ],
+        "sha256": "88adb263ec645965a67818eb41f4e1b28ebcbee413af9da80f272992363e274f"
+      },
+      {
+        "name": "RestlessMatchings.Planning.InformationDesign.record",
+        "file": "Statements/Planning.lean",
+        "lines": [
+          72,
+          72
+        ],
+        "sha256": "4b67ffedf77a06d08aabecfc18b4f9b1cbc87c39afcc318c93d6f2a085898988"
+      },
+      {
+        "name": "RestlessMatchings.Planning.InformationDesign.reward",
+        "file": "Statements/Planning.lean",
+        "lines": [
+          70,
+          70
+        ],
+        "sha256": "f499f937f11c361f8a7c2dd3c13226446f564231cec97af3804d4a187022406e"
+      },
+      {
+        "name": "RestlessMatchings.Planning.InformationDesign.selected",
+        "file": "Statements/Planning.lean",
+        "lines": [
+          67,
+          67
+        ],
+        "sha256": "04b279c75ce95b7bbfcbe2631d1b0d52e6b0c12bba57ebad72018feafd6d9d56"
+      },
+      {
+        "name": "RestlessMatchings.Planning.InformationDesign.start",
+        "file": "Statements/Planning.lean",
+        "lines": [
+          68,
+          68
+        ],
+        "sha256": "58d6685eba880d6a4112654cc871d6e5dae8ec4374191a3dd17a279b126f0a3b"
+      },
+      {
+        "name": "RestlessMatchings.Planning.Matching",
+        "file": "Statements/Planning.lean",
+        "lines": [
+          161,
+          162
+        ],
+        "sha256": "29afa863a23927539f7cce364b0c58888803d9f1d574b258906daf86ba6c3c97"
+      },
+      {
+        "name": "RestlessMatchings.Planning.MaximalMatching",
+        "file": "Statements/Planning.lean",
+        "lines": [
+          164,
+          168
+        ],
+        "sha256": "834271dea35b162179323e57e784e79f47a24820e130db9091394c5f45b18658"
+      },
+      {
+        "name": "RestlessMatchings.Planning.Model",
+        "file": "Statements/Planning.lean",
+        "lines": [
+          13,
+          16
+        ],
+        "sha256": "ebef9a0cbe383068c74e001f5c526c0da6f756ea67ae3b3db05b0608e023b2a6"
+      },
+      {
+        "name": "RestlessMatchings.Planning.Model.mk",
+        "file": "Statements/Planning.lean",
+        "lines": [
+          14,
+          14
+        ],
+        "sha256": "ddae744d99377b99c68e00db2fb34da7c1ff51b36e142db685ce0772def5cef4"
+      },
+      {
+        "name": "RestlessMatchings.Planning.Model.next",
+        "file": "Statements/Planning.lean",
+        "lines": [
+          16,
+          16
+        ],
+        "sha256": "a79c715eeccc867eda8ff92045d83973d4c2c1fc1520f8f8cb5cea288f158ad2"
+      },
+      {
+        "name": "RestlessMatchings.Planning.Model.reward",
+        "file": "Statements/Planning.lean",
+        "lines": [
+          15,
+          15
+        ],
+        "sha256": "c38065f6452d9e14f83ae91512c13b9ae9be9663cea9b283179e4bc50da38dfd"
+      },
+      {
+        "name": "RestlessMatchings.Planning.blockReward",
+        "file": "Statements/Planning.lean",
+        "lines": [
+          37,
+          40
+        ],
+        "sha256": "680af24462416cec0037de03f818bf300567582064922238a90fe9a70d6155bc"
+      },
+      {
+        "name": "RestlessMatchings.Planning.blockReward.match_1",
+        "file": "Statements/Planning.lean",
+        "lines": null,
+        "sha256": "b53d6cfe0e2cd35d0c73f81581069db046d9be203dcf08ad033efb80c3e0d62d"
+      },
+      {
+        "name": "RestlessMatchings.Planning.informationModel",
+        "file": "Statements/Planning.lean",
+        "lines": [
+          74,
+          80
+        ],
+        "sha256": "c0b499ff5412024c863222a9582d43f75806d17e054323da2cfa310feb447a30"
+      },
+      {
+        "name": "RestlessMatchings.Planning.residualNorm",
+        "file": "Statements/BPMFactor.lean",
+        "lines": [
+          8,
+          11
+        ],
+        "sha256": "414aba7de29cacd5c1e4e33323541a76fe077f4f31bba09ed6d6478c92a0dd96"
+      },
+      {
+        "name": "RestlessMatchings.Planning.score",
+        "file": "Statements/Planning.lean",
+        "lines": [
+          18,
+          19
+        ],
+        "sha256": "06e16385a22077d49b4009540f7d399fc311e4b865887daf1b3d1be7cd519dc8"
+      },
+      {
+        "name": "RestlessMatchings.Planning.vertexPrice",
+        "file": "Statements/Planning.lean",
+        "lines": [
+          187,
+          189
+        ],
+        "sha256": "735af68eff306bfae11f6eec8e720896d1458301e4550653ba0dd5964325e346"
+      },
+      {
+        "name": "RestlessMatchings.Prediction.Law",
+        "file": "Statements/Prediction.lean",
+        "lines": [
+          11,
+          16
+        ],
+        "sha256": "6e3342375033357595f6f42c137079e31cf1f69557ff6ab0fc983d84d6fabf70"
+      },
+      {
+        "name": "RestlessMatchings.Prediction.Law.bind",
+        "file": "Statements/Prediction.lean",
+        "lines": [
+          35,
+          40
+        ],
+        "sha256": "acf03914f488c991d56cfb848e45d0e47b88230722ffa35ced68ab1cd1d1c7bc"
+      },
+      {
+        "name": "RestlessMatchings.Prediction.Law.bind._proof_1",
+        "file": "Statements/Prediction.lean",
+        "lines": null,
+        "sha256": "1fcdf6fc3dab1a65533d0bc0a90e09c132134807d91b1fa6e0b359bfce7bfd04"
+      },
+      {
+        "name": "RestlessMatchings.Prediction.Law.bind._proof_2",
+        "file": "Statements/Prediction.lean",
+        "lines": null,
+        "sha256": "a6a64b265b3730182e970d3e5b8de1ab64a5148b68f58573c5bf2ebe07c225cb"
+      },
+      {
+        "name": "RestlessMatchings.Prediction.Law.bind._proof_3",
+        "file": "Statements/Prediction.lean",
+        "lines": null,
+        "sha256": "6a70b530a9840e04d4e9a37c4c37c626eaaaa28b20abf874fe8d77a1008acb0a"
+      },
+      {
+        "name": "RestlessMatchings.Prediction.Law.bind._proof_4",
+        "file": "Statements/Prediction.lean",
+        "lines": null,
+        "sha256": "dee2a210c929500e7417d99222d032a5998489150fc2e55716963d9411705ea7"
+      },
+      {
+        "name": "RestlessMatchings.Prediction.Law.map",
+        "file": "Statements/Prediction.lean",
+        "lines": [
+          42,
+          43
+        ],
+        "sha256": "e1f147cf6d285a444c1794ee8fa58ab08b4c2d20e7a67b18ff244c5301e5978c"
+      },
+      {
+        "name": "RestlessMatchings.Prediction.Law.mean",
+        "file": "Statements/Prediction.lean",
+        "lines": [
+          12,
+          12
+        ],
+        "sha256": "35caabd2fa81ccc5a86206316d7a55093d0a86f1b57f3367a162bdca6673f564"
+      },
+      {
+        "name": "RestlessMatchings.Prediction.Law.mk",
+        "file": "Statements/Prediction.lean",
+        "lines": [
+          11,
+          11
+        ],
+        "sha256": "61b4d5f1f43dfecfcb0f973dd9c9c0efa5002f7d38fed07e32f6e7dc1662e399"
+      },
+      {
+        "name": "RestlessMatchings.Prediction.Law.ofWeights",
+        "file": "Statements/Prediction.lean",
+        "lines": [
+          20,
+          26
+        ],
+        "sha256": "3fa5f48d43bb1e070545aceb8db6d01205a1cce1a5016e2d7b042c37cfd54b66"
+      },
+      {
+        "name": "RestlessMatchings.Prediction.Law.ofWeights._proof_1",
+        "file": "Statements/Prediction.lean",
+        "lines": null,
+        "sha256": "4bc75a0921bf6e5d2355c7134b72b8caa16da49bfcaf3a8f8363ff90ff04488f"
+      },
+      {
+        "name": "RestlessMatchings.Prediction.Law.ofWeights._proof_2",
+        "file": "Statements/Prediction.lean",
+        "lines": null,
+        "sha256": "6de081c3c02919d4b1b6b3f523ed03c66cf1d42a0aa2ec40befeb8555ac6d3c6"
+      },
+      {
+        "name": "RestlessMatchings.Prediction.Law.ofWeights._proof_3",
+        "file": "Statements/Prediction.lean",
+        "lines": null,
+        "sha256": "f22ee98da92e3c83646ba0321521cda6dd967d41c95d2ec7fed5cc58d21a197e"
+      },
+      {
+        "name": "RestlessMatchings.Prediction.Law.ofWeights._proof_4",
+        "file": "Statements/Prediction.lean",
+        "lines": null,
+        "sha256": "0272d2f7aa742de8a6c9aed5eb41d50c09d4e4edef3ad00912bcac77c44e464a"
+      },
+      {
+        "name": "RestlessMatchings.Prediction.Law.point",
+        "file": "Statements/Prediction.lean",
+        "lines": [
+          28,
+          33
+        ],
+        "sha256": "364e75ec28dd2c10b7485373eb04dbdfdd82d1d273c43bf713e78df7f1749496"
+      },
+      {
+        "name": "RestlessMatchings.Prediction.Law.point._proof_1",
+        "file": "Statements/Prediction.lean",
+        "lines": null,
+        "sha256": "cc6dad930f7354928d2436c8d9211a83e33775f1abbbbed460c59ef8232c32bc"
+      },
+      {
+        "name": "RestlessMatchings.Prediction.Law.point._proof_2",
+        "file": "Statements/Prediction.lean",
+        "lines": null,
+        "sha256": "cb25755dc86b181c87a8a72385269a3fd4a4641737cee0e5bb4c953de85e9266"
+      },
+      {
+        "name": "RestlessMatchings.Prediction.Law.point._proof_3",
+        "file": "Statements/Prediction.lean",
+        "lines": null,
+        "sha256": "f28e910ab3af002a60686a6af6f389b3e72947cd38b5840ddf9a8fd0e9707095"
+      },
+      {
+        "name": "RestlessMatchings.Prediction.Observations",
+        "file": "Statements/Prediction.lean",
+        "lines": [
+          61,
+          65
+        ],
+        "sha256": "5760ac3a6ce9b74551e5620a16f079a207a5a53e5b1faffdb5086a1071f84ae1"
+      },
+      {
+        "name": "RestlessMatchings.Prediction.Observations.match_1",
+        "file": "Statements/Prediction.lean",
+        "lines": null,
+        "sha256": "c7e7a0cbc2739e9fa6d5a503266252dc0514f5956436d5f2580f692f31d49d1e"
+      },
+      {
+        "name": "RestlessMatchings.Prediction.UnitTest",
+        "file": "Statements/Prediction.lean",
+        "lines": [
+          47,
+          47
+        ],
+        "sha256": "2aa5cf97785313d174f2c370926d92eba31c7b926aa0987104d25496131e3c06"
+      },
+      {
+        "name": "RestlessMatchings.Prediction.predict",
+        "file": "Statements/Prediction.lean",
+        "lines": [
+          57,
+          59
+        ],
+        "sha256": "77f4cebfad811bad2ba3f833ab602fb7d94169d2c0c97b30972dab1f97eddb92"
+      },
+      {
+        "name": "RestlessMatchings.Prediction.predict.match_1",
+        "file": "Statements/Prediction.lean",
+        "lines": null,
+        "sha256": "6f5d759bb94354ae9d882c98d85922a0c69bc5343f3646804a8bb2a20a503e9c"
+      },
+      {
+        "name": "RestlessMatchings.Prediction.productLaw",
+        "file": "Statements/Prediction.lean",
+        "lines": [
+          67,
+          70
+        ],
+        "sha256": "d0b2a2cd9d47d7e4b3ecbb0f92f6027c2de071a66fdefb84f3bfbb3aa1ed2912"
+      },
+      {
+        "name": "RestlessMatchings.Prediction.reward",
+        "file": "Statements/Prediction.lean",
+        "lines": [
+          72,
+          74
+        ],
+        "sha256": "271daaf1108899bc64ae1423525d581570ddffbf48d844c716933a9bd251f9e9"
+      },
+      {
+        "name": "RestlessMatchings.RedrawFit.Fit",
+        "file": "Statements/RedrawFit.lean",
+        "lines": [
+          28,
+          31
+        ],
+        "sha256": "56261fcdd06a8838f2eab8b3d225fadcfe16b1b25e6cc221de1929ed10c880df"
+      },
+      {
+        "name": "RestlessMatchings.RedrawFit.Fit.law",
+        "file": "Statements/RedrawFit.lean",
+        "lines": [
+          33,
+          40
+        ],
+        "sha256": "478a2841b15fe356d09c411a92ff7f8a54ff3031774076b97a45723805b8c7a8"
+      },
+      {
+        "name": "RestlessMatchings.RedrawFit.Fit.law._proof_1",
+        "file": "Statements/RedrawFit.lean",
+        "lines": null,
+        "sha256": "6b7d748defd472bbdfa62ed70e8cdfcc9b0bd15139cc61f9951e11093d4b03b5"
+      },
+      {
+        "name": "RestlessMatchings.RedrawFit.Fit.law._proof_2",
+        "file": "Statements/RedrawFit.lean",
+        "lines": null,
+        "sha256": "5b88e792a2e1b31562a6d62fa6935decaef26587650dbd8c3ac6584c3348ed07"
+      },
+      {
+        "name": "RestlessMatchings.RedrawFit.Fit.mk",
+        "file": "Statements/RedrawFit.lean",
+        "lines": [
+          28,
+          28
+        ],
+        "sha256": "fa846523bb2c5897e48f2bbf0b5651c0db2ec29241f5212f94a18b66dc26d1e9"
+      },
+      {
+        "name": "RestlessMatchings.RedrawFit.Fit.persistence",
+        "file": "Statements/RedrawFit.lean",
+        "lines": [
+          29,
+          29
+        ],
+        "sha256": "c77733f649e4b96c0ec1e4f8c026dafd04967195e6d7bbd5ecbb13b591deee0b"
+      },
+      {
+        "name": "RestlessMatchings.RedrawFit.Fit.weights",
+        "file": "Statements/RedrawFit.lean",
+        "lines": [
+          30,
+          30
+        ],
+        "sha256": "baf224704c04ed25fad7566b767f3ffbfebe7487088af4b3909a9b18f4092159"
+      },
+      {
+        "name": "RestlessMatchings.RedrawFit.Regular",
+        "file": "Statements/RedrawLP.lean",
+        "lines": [
+          49,
+          51
+        ],
+        "sha256": "ce845f9b59d78e000ee66617909c3a70d3e44436fcbab88768554a32a0b79aab"
+      },
+      {
+        "name": "RestlessMatchings.RedrawFit.count",
+        "file": "Statements/RedrawFit.lean",
+        "lines": [
+          19,
+          21
+        ],
+        "sha256": "5590ec71b51ac8ea875a98238c3b1e061c61f226e0e362ba13e18feba0c83918"
+      },
+      {
+        "name": "RestlessMatchings.RedrawFit.count.match_1",
+        "file": "Statements/RedrawFit.lean",
+        "lines": null,
+        "sha256": "774525b28dc890d8edf50752668a1ed092649db06d7ff4939e907c571b54efa3"
+      },
+      {
+        "name": "RestlessMatchings.RedrawFit.empiricalMatrix",
+        "file": "Statements/RedrawFit.lean",
+        "lines": [
+          23,
+          26
+        ],
+        "sha256": "b4fe273da17b4c62c762fccc30b1ca03f3f8a9ea384172b54dc9e20f319caf42"
+      },
+      {
+        "name": "RestlessMatchings.RedrawFit.entry",
+        "file": "Statements/RedrawLP.lean",
+        "lines": [
+          48,
+          48
+        ],
+        "sha256": "3d95f5977221fb1ad5d8061c9d98151a0cf8476dcf95f672d6ffe8346ccb86f2"
+      },
+      {
+        "name": "RestlessMatchings.RedrawFit.maxTV",
+        "file": "Statements/RedrawLP.lean",
+        "lines": [
+          56,
+          57
+        ],
+        "sha256": "5926f52bf4cd17de66194ed68134c3a33babf755d3ef68a1914adea21ded4621"
+      },
+      {
+        "name": "RestlessMatchings.RedrawFit.rowTV",
+        "file": "Statements/RedrawLP.lean",
+        "lines": [
+          53,
+          54
+        ],
+        "sha256": "28fe960667c7741a45fa2d2246a5ae9f0ff9ac944125b5f788932e8dc35155ae"
+      },
+      {
+        "name": "RestlessMatchings.RedrawFit.rowTV._proof_1",
+        "file": "Statements/RedrawLP.lean",
+        "lines": null,
+        "sha256": "b544ac65de6ead4362b021f8600db09b44772bb5b753f4b43f9051691a04eb18"
+      },
+      {
+        "name": "RestlessMatchings.RedrawRegret.Attempt",
+        "file": "Statements/RedrawRegret.lean",
+        "lines": [
+          9,
+          14
+        ],
+        "sha256": "002bcec773bf3ebcf6a90415831a785ef4ff66d4061756da11ac27bca376d11a"
+      },
+      {
+        "name": "RestlessMatchings.RedrawRegret.Attempt.mk",
+        "file": "Statements/RedrawRegret.lean",
+        "lines": [
+          11,
+          11
+        ],
+        "sha256": "fabc1ca28ac045ccfdf2a1111cd08e8ee0521faef3a82d63b5bf1e58f58b3a8c"
+      },
+      {
+        "name": "RestlessMatchings.RedrawRegret.Attempt.next",
+        "file": "Statements/RedrawRegret.lean",
+        "lines": [
+          12,
+          12
+        ],
+        "sha256": "5092d2c894a157914b3b4212f0962a51228f231c5e1d3fe322da0ba8b85d3b8a"
+      },
+      {
+        "name": "RestlessMatchings.RedrawRegret.Clearing",
+        "file": "Statements/RedrawRegret.lean",
+        "lines": [
+          16,
+          22
+        ],
+        "sha256": "ebef9a0cbe383068c74e001f5c526c0da6f756ea67ae3b3db05b0608e023b2a6"
+      },
+      {
+        "name": "RestlessMatchings.RedrawRegret.Clearing.attempt",
+        "file": "Statements/RedrawRegret.lean",
+        "lines": [
+          20,
+          20
+        ],
+        "sha256": "77e7716c566764bdb2c03776920931e176e230b6a4e5a628eeeae82451014454"
+      },
+      {
+        "name": "RestlessMatchings.RedrawRegret.Clearing.mk",
+        "file": "Statements/RedrawRegret.lean",
+        "lines": [
+          18,
+          18
+        ],
+        "sha256": "fe14af6e49043eed36ee7e777800b694ad8b46130d0c3ca31986fb79f1d05fa1"
+      },
+      {
+        "name": "RestlessMatchings.RedrawRegret.Clearing.ready",
+        "file": "Statements/RedrawRegret.lean",
+        "lines": [
+          22,
+          22
+        ],
+        "sha256": "4ca8cdf084cb2e09468bfe757ae90d468caac39de95f474131e4a6778b080ec9"
+      },
+      {
+        "name": "RestlessMatchings.RedrawRegret.Clearing.remaining",
+        "file": "Statements/RedrawRegret.lean",
+        "lines": [
+          19,
+          19
+        ],
+        "sha256": "e0d613b65c1b43b5d08a82079d0b2470b89eb2bd2cf4a273c63e0419383ef62f"
+      },
+      {
+        "name": "RestlessMatchings.RedrawRegret.Clearing.reward",
+        "file": "Statements/RedrawRegret.lean",
+        "lines": [
+          21,
+          21
+        ],
+        "sha256": "9438467132944c522b01e1875baa95e04db76a7d09182f6a045c379aae7724f2"
+      },
+      {
+        "name": "RestlessMatchings.RedrawRegret.CorrectedRedrawLearning",
+        "file": "Statements/CorrectedRedrawReal.lean",
+        "lines": [
+          36,
+          36
+        ],
+        "sha256": "47c8d8ba32ed7abc650d206fe0eb144f4c6948abc69b3d339e0e9b625a7a2e94"
+      },
+      {
+        "name": "RestlessMatchings.RedrawRegret.CorrectedRedrawRealBounds",
+        "file": "Statements/CorrectedRedrawReal.lean",
+        "lines": [
+          10,
+          34
+        ],
+        "sha256": "94412f88faf097dc573c4271c8bdb5f62bc00a854221c432dd9dafc5df60f0db"
+      },
+      {
+        "name": "RestlessMatchings.RedrawRegret.CorrectedRedrawRealBounds._proof_1",
+        "file": "Statements/CorrectedRedrawReal.lean",
+        "lines": null,
+        "sha256": "b6e681ba76a28d6c4fb4dfbd8b24466e8fa54cf840292093071a62a9e0ffa1a7"
+      },
+      {
+        "name": "RestlessMatchings.RedrawRegret.CorrectedRedrawStatistical",
+        "file": "Statements/CorrectedRedraw.lean",
+        "lines": [
+          58,
+          84
+        ],
+        "sha256": "6133cd433c01b7071b78424b72ed1ca1244f9c96a0568d7e958ccd2420a3d302"
+      },
+      {
+        "name": "RestlessMatchings.RedrawRegret.CoverQualifies",
+        "file": "Statements/CorrectedRedraw.lean",
+        "lines": [
+          11,
+          11
+        ],
+        "sha256": "9103ff940f51b22899e8c2b3141656a88c8a194628a9269961ded96d154ff392"
+      },
+      {
+        "name": "RestlessMatchings.RedrawRegret.FitsUniformRows",
+        "file": "Statements/CorrectedRedraw.lean",
+        "lines": [
+          25,
+          30
+        ],
+        "sha256": "70fa1db2c49bb25559171d6de78eb2258a113979a0781ca896ec6c708025a7bc"
+      },
+      {
+        "name": "RestlessMatchings.RedrawRegret.FittedSchedule",
+        "file": "Statements/RedrawScheduleRegret.lean",
+        "lines": [
+          26,
+          37
+        ],
+        "sha256": "ee1229e150a38224fa764b2a55f972f7be21f3f5018047522c8454fc64ad5178"
+      },
+      {
+        "name": "RestlessMatchings.RedrawRegret.FittedSchedule.mk",
+        "file": "Statements/RedrawScheduleRegret.lean",
+        "lines": [
+          27,
+          27
+        ],
+        "sha256": "1a9c0bbbcb61aac1ad0bd1e4c842017380a661a793a0246cba1745784154aef7"
+      },
+      {
+        "name": "RestlessMatchings.RedrawRegret.FittedSchedule.price",
+        "file": "Statements/RedrawScheduleRegret.lean",
+        "lines": [
+          29,
+          29
+        ],
+        "sha256": "edbfb735cb4ee4b6008e37325dce26eac66153e6231fed582674bb70d18621b7"
+      },
+      {
+        "name": "RestlessMatchings.RedrawRegret.FittedSchedule.selector",
+        "file": "Statements/RedrawScheduleRegret.lean",
+        "lines": [
+          32,
+          32
+        ],
+        "sha256": "8bc9a1baaf79c719f44f1b0f333e893e6d01611228d57d767764dbf482afd8ef"
+      },
+      {
+        "name": "RestlessMatchings.RedrawRegret.InitState",
+        "file": "Statements/RedrawInitialization.lean",
+        "lines": [
+          7,
+          13
+        ],
+        "sha256": "e0ee77c582001a05c9e916dfaf718053089b8111a31e0e6abc2938e1169120fb"
+      },
+      {
+        "name": "RestlessMatchings.RedrawRegret.InitState.labels",
+        "file": "Statements/RedrawInitialization.lean",
+        "lines": [
+          10,
+          10
+        ],
+        "sha256": "7a8701ecead5dae3d7dab681fd7a503ef1fc6c16d8e4df9adc21165024be25a7"
+      },
+      {
+        "name": "RestlessMatchings.RedrawRegret.InitState.mk",
+        "file": "Statements/RedrawInitialization.lean",
+        "lines": [
+          9,
+          9
+        ],
+        "sha256": "e746239d6d859e52bf2a3cca0e9b378f77264e47fbc91c2191c393bdade1046c"
+      },
+      {
+        "name": "RestlessMatchings.RedrawRegret.InitState.todo",
+        "file": "Statements/RedrawInitialization.lean",
+        "lines": [
+          11,
+          11
+        ],
+        "sha256": "0c643fee751944978fbf737bfe2b8a1d3e899a237052f8bc57f73b1f670252cc"
+      },
+      {
+        "name": "RestlessMatchings.RedrawRegret.ReadyState",
+        "file": "Statements/RedrawScheduleRegret.lean",
+        "lines": [
+          39,
+          41
+        ],
+        "sha256": "128546434a0256e771eb8a9d2e691619c3fdbafc63af5326edd89cd53d92ea6e"
+      },
+      {
+        "name": "RestlessMatchings.RedrawRegret.RealRedrawBounds",
+        "file": "Statements/CorrectedRedrawReal.lean",
+        "lines": [
+          7,
+          8
+        ],
+        "sha256": "6775991f68c035eba15f9f1b795b8bb5a8e090c097cfa175925f1d99c93bad6a"
+      },
+      {
+        "name": "RestlessMatchings.RedrawRegret.assignmentEdges",
+        "file": "Statements/RedrawScheduleRegret.lean",
+        "lines": [
+          11,
+          12
+        ],
+        "sha256": "2f4fcb54921c8cdf178923a6afe12e96df1a1edba2208a716212f04a6f410a17"
+      },
+      {
+        "name": "RestlessMatchings.RedrawRegret.clearedReady",
+        "file": "Statements/RedrawInitialization.lean",
+        "lines": [
+          54,
+          65
+        ],
+        "sha256": "60eb466a2b89e783880ad2fb7d7bebd464718e17e2dc22de9bcea1314e193777"
+      },
+      {
+        "name": "RestlessMatchings.RedrawRegret.clearedReady._proof_1",
+        "file": "Statements/RedrawInitialization.lean",
+        "lines": null,
+        "sha256": "9317e2cb66ca14300e942cd9839650714cc9dae504e488475b53106007b878cb"
+      },
+      {
+        "name": "RestlessMatchings.RedrawRegret.clearedReady._proof_2",
+        "file": "Statements/RedrawInitialization.lean",
+        "lines": null,
+        "sha256": "f4ecdcddef2d39760f119b3732569b395fed22a1e72d735fb97b020eb81f923f"
+      },
+      {
+        "name": "RestlessMatchings.RedrawRegret.correctedGrowth",
+        "file": "Statements/CorrectedRedraw.lean",
+        "lines": [
+          18,
+          18
+        ],
+        "sha256": "2c242363171d283454a0b3243be0667c8948321cd0c259abc8642ea4887aa28a"
+      },
+      {
+        "name": "RestlessMatchings.RedrawRegret.correctedGrowth._proof_1",
+        "file": "Statements/CorrectedRedraw.lean",
+        "lines": null,
+        "sha256": "b6e681ba76a28d6c4fb4dfbd8b24466e8fa54cf840292093071a62a9e0ffa1a7"
+      },
+      {
+        "name": "RestlessMatchings.RedrawRegret.correctedReward",
+        "file": "Statements/CorrectedRedraw.lean",
+        "lines": [
+          42,
+          56
+        ],
+        "sha256": "09d6c4d11b3e1fcc3333b04fe4168c1706b4d510ca470ec349510688e7f871ef"
+      },
+      {
+        "name": "RestlessMatchings.RedrawRegret.coverLog",
+        "file": "Statements/CorrectedRedraw.lean",
+        "lines": [
+          8,
+          9
+        ],
+        "sha256": "3d9afc34c75fe4dbe87a5602276e3e0a7d41ad87334dd0a464a48884e067ef2d"
+      },
+      {
+        "name": "RestlessMatchings.RedrawRegret.coverLog._proof_1",
+        "file": "Statements/CorrectedRedraw.lean",
+        "lines": null,
+        "sha256": "b544ac65de6ead4362b021f8600db09b44772bb5b753f4b43f9051691a04eb18"
+      },
+      {
+        "name": "RestlessMatchings.RedrawRegret.coveringAssignment",
+        "file": "Statements/RedrawInitialization.lean",
+        "lines": [
+          67,
+          73
+        ],
+        "sha256": "23a3f7954f7950db78ab968c6a78dba5e1b114702c1d087f487f20d01cafc225"
+      },
+      {
+        "name": "RestlessMatchings.RedrawRegret.coveringAssignment._proof_1",
+        "file": "Statements/RedrawInitialization.lean",
+        "lines": null,
+        "sha256": "2d8974d990cb5b9c4b1d0d531d8a807cf47f444a76c2b487db4b76e8a46acf4e"
+      },
+      {
+        "name": "RestlessMatchings.RedrawRegret.cubicCover",
+        "file": "Statements/CorrectedRedraw.lean",
+        "lines": [
+          13,
+          16
+        ],
+        "sha256": "96332f7d91cd1035ef6525deaa05452999664d5041acc8504c38c9e78c091e09"
+      },
+      {
+        "name": "RestlessMatchings.RedrawRegret.edgeList",
+        "file": "Statements/RedrawScheduleRegret.lean",
+        "lines": [
+          8,
+          9
+        ],
+        "sha256": "07f90dd5c24a065b77d158df071391fdbc90e8fb352201b38b811019b58edb9f"
+      },
+      {
+        "name": "RestlessMatchings.RedrawRegret.firstRemaining",
+        "file": "Statements/RedrawInitialization.lean",
+        "lines": [
+          22,
+          24
+        ],
+        "sha256": "192df6f669e7a576c62451c00d57d5ddfae55eecae79ee14a2431f096f188f60"
+      },
+      {
+        "name": "RestlessMatchings.RedrawRegret.fittedChannels",
+        "file": "Statements/RedrawScheduleRegret.lean",
+        "lines": [
+          20,
+          24
+        ],
+        "sha256": "46f9f3316ab9e85068d87ab938cabee19a0ed086db3128218d3b5dd4fbfc243e"
+      },
+      {
+        "name": "RestlessMatchings.RedrawRegret.initSlots._proof_1",
+        "file": "Statements/RedrawRegret.lean",
+        "lines": null,
+        "sha256": "857189b1226d30c4bd0cad2ec91fa6d06c4ad1e022b9ab1cd060814c6b628b2f"
+      },
+      {
+        "name": "RestlessMatchings.RedrawRegret.initSlots.match_1",
+        "file": "Statements/RedrawRegret.lean",
+        "lines": null,
+        "sha256": "b53d6cfe0e2cd35d0c73f81581069db046d9be203dcf08ad033efb80c3e0d62d"
+      },
+      {
+        "name": "RestlessMatchings.RedrawRegret.initState",
+        "file": "Statements/RedrawInitialization.lean",
+        "lines": [
+          15,
+          20
+        ],
+        "sha256": "4ec89e8867ac5481f014d10c01d6c288680147bd3f7a87cc0446abbd9e54d6c4"
+      },
+      {
+        "name": "RestlessMatchings.RedrawRegret.initState._proof_1",
+        "file": "Statements/RedrawInitialization.lean",
+        "lines": null,
+        "sha256": "81cadddc2a4f7cd10c809a3f29dfcd001deb34e7d5fec78a672dffeab6e14137"
+      },
+      {
+        "name": "RestlessMatchings.RedrawRegret.initState._proof_2",
+        "file": "Statements/RedrawInitialization.lean",
+        "lines": null,
+        "sha256": "eb951528fb7a2cb1a372b6ffc4739dbd931a28c91bd8e7bdce4acd8f3124aee4"
+      },
+      {
+        "name": "RestlessMatchings.RedrawRegret.newInitLabels",
+        "file": "Statements/RedrawInitialization.lean",
+        "lines": [
+          26,
+          27
+        ],
+        "sha256": "307157bf28a203f4a4f7d3256ada007f6987ae8d6aa30c875ec24045b5bc44c5"
+      },
+      {
+        "name": "RestlessMatchings.RedrawRegret.prefixPaid",
+        "file": "Statements/CorrectedRedraw.lean",
+        "lines": [
+          32,
+          36
+        ],
+        "sha256": "2537ccea87ba8bda1c4f15d4a0201ca0f069051c0f39535c68d0acd70a0b1f9b"
+      },
+      {
+        "name": "RestlessMatchings.RedrawRegret.prefixPaid.match_1",
+        "file": "Statements/CorrectedRedraw.lean",
+        "lines": null,
+        "sha256": "774525b28dc890d8edf50752668a1ed092649db06d7ff4939e907c571b54efa3"
+      },
+      {
+        "name": "RestlessMatchings.RedrawRegret.queueClearing",
+        "file": "Statements/RedrawInitialization.lean",
+        "lines": [
+          75,
+          93
+        ],
+        "sha256": "18bfe1703e40353573bea31eefca8c4b715afeaefdfe63c596f9b99046b82e92"
+      },
+      {
+        "name": "RestlessMatchings.RedrawRegret.queueClearing._proof_1",
+        "file": "Statements/RedrawInitialization.lean",
+        "lines": null,
+        "sha256": "8de4fd051c6c74f310161124cca7bdd6f7fa472cf4f9eb4a79734ee51a0823c6"
+      },
+      {
+        "name": "RestlessMatchings.RedrawRegret.queueClearing._proof_2",
+        "file": "Statements/RedrawInitialization.lean",
+        "lines": null,
+        "sha256": "4c4272f704abcb57550238d657b663709e8c4d009b2939d68dc0a1226be37cde"
+      },
+      {
+        "name": "RestlessMatchings.RedrawRegret.stepInit",
+        "file": "Statements/RedrawInitialization.lean",
+        "lines": [
+          29,
+          47
+        ],
+        "sha256": "a4e46d1b62ada81e595060c34e36d370803471355ce0540862a785e8f904dc3f"
+      },
+      {
+        "name": "RestlessMatchings.RedrawRegret.stepInit._proof_1",
+        "file": "Statements/RedrawInitialization.lean",
+        "lines": null,
+        "sha256": "54616298270b53e7153a4b4640fc316bcdddda7849d3577e06b9effcdff89d7f"
+      },
+      {
+        "name": "RestlessMatchings.RedrawRegret.stepInit._proof_2",
+        "file": "Statements/RedrawInitialization.lean",
+        "lines": null,
+        "sha256": "e1e50a6d00c41efe66830a1060988477c674f6a44db30b0025cc89b1440ff26c"
+      },
+      {
+        "name": "RestlessMatchings.RedrawRegret.totalEarned",
+        "file": "Statements/RedrawRegret.lean",
+        "lines": [
+          48,
+          53
+        ],
+        "sha256": "f24f0eea1c2ad3b5e78ef10a0c8e0291fccee350af62ae669f7a507db94b46fa"
+      },
+      {
+        "name": "RestlessMatchings.RedrawRegret.trueChannels",
+        "file": "Statements/RedrawScheduleRegret.lean",
+        "lines": [
+          14,
+          18
+        ],
+        "sha256": "522d9c1f882d6f63d8ce3200d1913a66ae25fa95453cc3dcc44922cff25afe19"
+      },
+      {
+        "name": "RestlessMatchings.RedrawRegret.truncatedCoverReward",
+        "file": "Statements/CorrectedRedraw.lean",
+        "lines": [
+          38,
+          40
+        ],
+        "sha256": "44593605301fe8d30a449958de9d4fd9adaa062906633e12ff2f7a8a2c86095a"
+      },
+      {
+        "name": "RestlessMatchings.RedrawRegret.uniformEmpirical",
+        "file": "Statements/CorrectedRedraw.lean",
+        "lines": [
+          20,
+          23
+        ],
+        "sha256": "62fd9a4a8911178da92c8d3160820178423bab43055ce9471062d74bc7d45745"
+      },
+      {
+        "name": "RestlessMatchings.Regret.channel",
+        "file": "Statements/Regret.lean",
+        "lines": [
+          6,
+          7
+        ],
+        "sha256": "71c37cd2a17341087f376cfb5ca37c3a16f873dbba322a2a3fbca4be829ed590"
+      }
+    ]
+  },
+  "defaults": [
+    {
+      "constant": "RestlessMatchings.RedrawFit.empiricalMatrix",
+      "file": "Statements/RedrawFit.lean",
+      "lines": [
+        23,
+        26
+      ],
+      "construct": "HDiv.hDiv",
+      "type": "\u211a"
+    },
+    {
+      "constant": "RestlessMatchings.RedrawRegret.CorrectedRedrawRealBounds",
+      "file": "Statements/CorrectedRedrawReal.lean",
+      "lines": [
+        10,
+        34
+      ],
+      "construct": "Inv.inv",
+      "type": "\u211d"
+    },
+    {
+      "constant": "RestlessMatchings.RedrawRegret.CorrectedRedrawStatistical",
+      "file": "Statements/CorrectedRedraw.lean",
+      "lines": [
+        58,
+        84
+      ],
+      "construct": "Inv.inv",
+      "type": "\u211d"
+    },
+    {
+      "constant": "RestlessMatchings.RedrawRegret.CorrectedRedrawStatistical",
+      "file": "Statements/CorrectedRedraw.lean",
+      "lines": [
+        58,
+        84
+      ],
+      "construct": "Real.log"
+    },
+    {
+      "constant": "RestlessMatchings.RedrawRegret.FittedSchedule.mk",
+      "file": "Statements/RedrawScheduleRegret.lean",
+      "lines": [
+        27,
+        27
+      ],
+      "construct": "HDiv.hDiv",
+      "type": "\u211d"
+    },
+    {
+      "constant": "RestlessMatchings.RedrawRegret.correctedGrowth",
+      "file": "Statements/CorrectedRedraw.lean",
+      "lines": [
+        18,
+        18
+      ],
+      "construct": "Real.log"
+    },
+    {
+      "constant": "RestlessMatchings.RedrawRegret.correctedReward",
+      "file": "Statements/CorrectedRedraw.lean",
+      "lines": [
+        42,
+        56
+      ],
+      "construct": "HSub.hSub",
+      "type": "\u2115"
+    },
+    {
+      "constant": "RestlessMatchings.RedrawRegret.correctedReward",
+      "file": "Statements/CorrectedRedraw.lean",
+      "lines": [
+        42,
+        56
+      ],
+      "construct": "Inv.inv",
+      "type": "\u211d"
+    },
+    {
+      "constant": "RestlessMatchings.RedrawRegret.coverLog",
+      "file": "Statements/CorrectedRedraw.lean",
+      "lines": [
+        8,
+        9
+      ],
+      "construct": "HDiv.hDiv",
+      "type": "\u211d"
+    },
+    {
+      "constant": "RestlessMatchings.RedrawRegret.coverLog",
+      "file": "Statements/CorrectedRedraw.lean",
+      "lines": [
+        8,
+        9
+      ],
+      "construct": "Real.log"
+    },
+    {
+      "constant": "RestlessMatchings.RedrawRegret.initState",
+      "file": "Statements/RedrawInitialization.lean",
+      "lines": [
+        15,
+        20
+      ],
+      "construct": "HSub.hSub",
+      "type": "\u2115"
+    },
+    {
+      "constant": "RestlessMatchings.RedrawRegret.initState._proof_2",
+      "file": "Statements/RedrawInitialization.lean",
+      "lines": null,
+      "construct": "HSub.hSub",
+      "type": "\u2115"
+    },
+    {
+      "constant": "RestlessMatchings.RedrawRegret.prefixPaid",
+      "file": "Statements/CorrectedRedraw.lean",
+      "lines": [
+        32,
+        36
+      ],
+      "construct": "HSub.hSub",
+      "type": "\u2115"
+    },
+    {
+      "constant": "RestlessMatchings.RedrawRegret.truncatedCoverReward",
+      "file": "Statements/CorrectedRedraw.lean",
+      "lines": [
+        38,
+        40
+      ],
+      "construct": "HSub.hSub",
+      "type": "\u2115"
+    },
+    {
+      "constant": "RestlessMatchings.RedrawRegret.uniformEmpirical",
+      "file": "Statements/CorrectedRedraw.lean",
+      "lines": [
+        20,
+        23
+      ],
+      "construct": "Inv.inv",
+      "type": "\u211a"
+    }
+  ]
+}

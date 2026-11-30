@@ -1,0 +1,135 @@
+{
+  "declaration": "RestlessMatchings.CorrectedPricing.rationalPriceRun",
+  "contract": "Contracts/RationalPriceRun.lean",
+  "expected": "RestlessMatchings.CorrectedPricing.RationalPriceRun",
+  "toolchain": "leanprover/lean4:v4.27.0",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "targets": [
+    "Proofs.RationalPriceRun"
+  ],
+  "input_scope": "module-closure",
+  "checked_inputs": {
+    "Contracts/RationalPriceRun.lean": "7663ae6c14eed40395a979e95adeeccfc991efed892b3da4aec659b26fb26bce",
+    "Proofs/Balance.lean": "8f9dec772695d23b838ab0ee674e2ee1f18d17581a52f2ead34a1a4108498659",
+    "Proofs/BalanceExistence.lean": "d1cdecd8b960ba791ad1fba6472900d96eae167b015c531fb53eb40461b5a806",
+    "Proofs/DyadicPrices.lean": "8e716ff46460c11c9dc7865cf4679d5172f4589e9d0984b5a99da761fe4cf893",
+    "Proofs/RationalPriceRun.lean": "9547863bd86b464991f560df3b018b21242d586e5ba1a44a9881ca36aabf30fb",
+    "Proofs/Redraw.lean": "dd6e0c2c4995c496436837faafc1c864fcd32e33b23f5dc26f0dbeb7e16bdf3e",
+    "Proofs/RedrawApprox.lean": "debbd66fd35866bf076cbf31d6378ab2061da49f32fae7a7c2492b746c446c0d",
+    "Proofs/RedrawCutoff.lean": "69bd9455a16a86520788bf994b99c474d45a051cfc05ffb08d156adcf0f391a4",
+    "Proofs/RoundedPrices.lean": "b5d950a2ab3bddf973f392c64f248b9dd2cacc780d637a78b4b49cf67e3c66a0",
+    "Statements/Balance.lean": "c16a47be96cc023f746053d586c4edaf1f3a47a790c469b5550dfbfbf87dcb54",
+    "Statements/DyadicPrices.lean": "5b1947636a4364ea1c2bf36ef1af91567b5a8797a33db40b796f076a2c6bdcfb",
+    "Statements/RationalPriceRun.lean": "c33b0e3ee9dc0e15576ad95e6d713b804bf4d8497cecfc8de556fd3bb70c7626",
+    "Statements/Redraw.lean": "4ab40b1871070cb07ef8efe597ea1d00cc1fcbef167ddb3ab8a297b77fbaee67",
+    "Statements/RedrawApprox.lean": "cb1703ce6c03fc9117526a3acc898b4d53510388e3507277e78dbcb49def8d66",
+    "Statements/RedrawCutoff.lean": "631f5e5dd10327314fbe598df44ce11523ecf73bce087dc680ce030c3f26c630",
+    "Statements/RoundedPrices.lean": "2278f5ac8d732d682a68ca9de767dccab682f3df0b3df3139becbdfffaff1316",
+    "lake-manifest.json": "0a160c5b861bfb9b89740d158320d6cd4b4f69b9354e4e1b6f83d82fd9cf0da8",
+    "lakefile.toml": "9b69cd5ee84d9b9a864d377382b505bc37d7da62ec18989871d5050e8d60b806",
+    "lean-toolchain": "d55ca0039a5479db5b38919d005b2c427b89b3be4f0184a20f2f4eae931f5bdb"
+  },
+  "statements": [
+    "Statements"
+  ],
+  "lean_output": "'RestlessMatchings.CorrectedPricing.rationalPriceRun' depends on axioms: [propext, Classical.choice, Quot.sound]",
+  "statement": {
+    "expected": "RestlessMatchings.CorrectedPricing.RationalPriceRun",
+    "sha256": "bab78a618239dae6c1950df666bd5ee088e33d09ace495a318a0167b7c7a92a5",
+    "constants": [
+      {
+        "name": "RestlessMatchings.CorrectedPricing.RationalPriceRun",
+        "file": "Statements/RationalPriceRun.lean",
+        "lines": [
+          38,
+          50
+        ],
+        "sha256": "5bcb9dbc4c214e176cb706e9ef2539f760877d2142aeef2d545f7ed67491d92c"
+      },
+      {
+        "name": "RestlessMatchings.CorrectedPricing.priceBudgets",
+        "file": "Statements/RationalPriceRun.lean",
+        "lines": [
+          7,
+          12
+        ],
+        "sha256": "66ec5fe8ae5afdd91bc6591575d561f52ddba76dd8771523ed43d6f2c124046f"
+      },
+      {
+        "name": "RestlessMatchings.CorrectedPricing.priceBudgets._proof_2",
+        "file": "Statements/RationalPriceRun.lean",
+        "lines": null,
+        "sha256": "d26b8bc0a1c57a6c69562770a4fc3372396757841d552a56361db38d0848c4bf"
+      },
+      {
+        "name": "RestlessMatchings.CorrectedPricing.priceRound",
+        "file": "Statements/RationalPriceRun.lean",
+        "lines": [
+          14,
+          17
+        ],
+        "sha256": "2019635dc0eb7df7cc315f4d2b08f952285f3b147177fc3f3a22bbb585e3366f"
+      },
+      {
+        "name": "RestlessMatchings.CorrectedPricing.priceRun",
+        "file": "Statements/RationalPriceRun.lean",
+        "lines": [
+          31,
+          36
+        ],
+        "sha256": "f0f244e990019154ff5881b7f950c47f85b245f098c6e9ecae56f1a8dc900e15"
+      },
+      {
+        "name": "RestlessMatchings.CorrectedPricing.runPriceLoop",
+        "file": "Statements/RationalPriceRun.lean",
+        "lines": [
+          19,
+          29
+        ],
+        "sha256": "532a1efd96e1a9d705bf143710a2612c2d8278b6ac95634b58a4d690ee4f29a8"
+      },
+      {
+        "name": "RestlessMatchings.CorrectedPricing.runPriceLoop.match_1",
+        "file": "Statements/RationalPriceRun.lean",
+        "lines": null,
+        "sha256": "ad436cb93b852bc50d005c6ddbde4b04d322f448d5b6886eea14c15a93e9faed"
+      }
+    ]
+  },
+  "defaults": [
+    {
+      "constant": "RestlessMatchings.CorrectedPricing.RationalPriceRun",
+      "file": "Statements/RationalPriceRun.lean",
+      "lines": [
+        38,
+        50
+      ],
+      "construct": "HDiv.hDiv",
+      "type": "\u211a"
+    },
+    {
+      "constant": "RestlessMatchings.CorrectedPricing.priceRound",
+      "file": "Statements/RationalPriceRun.lean",
+      "lines": [
+        14,
+        17
+      ],
+      "construct": "HDiv.hDiv",
+      "type": "\u211a"
+    },
+    {
+      "constant": "RestlessMatchings.CorrectedPricing.runPriceLoop",
+      "file": "Statements/RationalPriceRun.lean",
+      "lines": [
+        19,
+        29
+      ],
+      "construct": "HDiv.hDiv",
+      "type": "\u211a"
+    }
+  ]
+}
