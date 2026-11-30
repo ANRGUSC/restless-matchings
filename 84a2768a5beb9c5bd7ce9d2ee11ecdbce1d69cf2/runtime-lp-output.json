@@ -1,0 +1,306 @@
+{
+  "declaration": "RestlessMatchings.CostedLP.pricingAndFittingSolverOutputs",
+  "contract": "Contracts/CostedLPBridge.lean",
+  "expected": "RestlessMatchings.CostedLP.PricingAndFittingSolverOutputs",
+  "toolchain": "leanprover/lean4:v4.27.0",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "targets": [
+    "Proofs.CostedLPBridge"
+  ],
+  "input_scope": "module-closure",
+  "checked_inputs": {
+    "Contracts/CostedLPBridge.lean": "dcde2f6544dc284a55546d82d3a2f4ac9a3e740bae36811cbf84eac430bda892",
+    "Proofs/CostedLPBridge.lean": "4043604698577d0f8207398b2015f27255a4af9ea77e38ced03837f76a327ac0",
+    "Statements/BiasPerturbation.lean": "c480e7827ce691eeeb88198f58f97aa25b8a6dad6c589a922d858e560f804358",
+    "Statements/CostedLPBridge.lean": "21ec2858bd2ab24e3cedea66d09de1e8be41ee1098f8f2f79091ced95695d86b",
+    "Statements/LocalPriceLP.lean": "dd2c1486d1ba081d500446ade5ac083f3abf8fc807da1d20feb1a4680f3f0300",
+    "Statements/Planning.lean": "8b32143fb11214ded0a9a0f8e309ad306ff5eed23adad7dd9f9a99b615fba2a9",
+    "Statements/Prediction.lean": "b3acf0333670082cd0d3147ac92d65cd0e61041535a87255ecc6d8ee5b154db0",
+    "Statements/Redraw.lean": "4ab40b1871070cb07ef8efe597ea1d00cc1fcbef167ddb3ab8a297b77fbaee67",
+    "Statements/RedrawApprox.lean": "cb1703ce6c03fc9117526a3acc898b4d53510388e3507277e78dbcb49def8d66",
+    "Statements/RedrawLP.lean": "d6790b513d1607d19462d5cb1b100bb4c09a868342524acf24938d2586b2e0d3",
+    "Statements/Thresholds.lean": "3dd405ea0746b83d35cd43cdcf577f27521213e122df38069ef696f26958bfe1",
+    "lake-manifest.json": "0a160c5b861bfb9b89740d158320d6cd4b4f69b9354e4e1b6f83d82fd9cf0da8",
+    "lakefile.toml": "9b69cd5ee84d9b9a864d377382b505bc37d7da62ec18989871d5050e8d60b806",
+    "lean-toolchain": "d55ca0039a5479db5b38919d005b2c427b89b3be4f0184a20f2f4eae931f5bdb"
+  },
+  "statements": [
+    "Statements"
+  ],
+  "lean_output": "'RestlessMatchings.CostedLP.pricingAndFittingSolverOutputs' depends on axioms: [propext, Classical.choice, Quot.sound]",
+  "statement": {
+    "expected": "RestlessMatchings.CostedLP.PricingAndFittingSolverOutputs",
+    "sha256": "a46abf2aeaebe39d0c8dd44f706b90cd8660a880786993bcfe4425b9fa202fde",
+    "constants": [
+      {
+        "name": "RestlessMatchings.CostedLP.OptimalOutput",
+        "file": "Statements/CostedLPBridge.lean",
+        "lines": [
+          11,
+          18
+        ],
+        "sha256": "b4621008db7877da0507a91066772a1b09772321915fc576314b05c56f9bf132"
+      },
+      {
+        "name": "RestlessMatchings.CostedLP.OptimalOutput.mk",
+        "file": "Statements/CostedLPBridge.lean",
+        "lines": [
+          13,
+          13
+        ],
+        "sha256": "5cb7aada989dece04cd08359203faf6bc573a739405c6653be17c3698df6abe7"
+      },
+      {
+        "name": "RestlessMatchings.CostedLP.PricingAndFittingSolverOutputs",
+        "file": "Statements/CostedLPBridge.lean",
+        "lines": [
+          40,
+          52
+        ],
+        "sha256": "8d1b484b62a5ab2d14d282010db197e8d8bcb54ed2afdd8cb03f3c4d01c643c9"
+      },
+      {
+        "name": "RestlessMatchings.CostedLP.fitMatrix",
+        "file": "Statements/CostedLPBridge.lean",
+        "lines": [
+          34,
+          35
+        ],
+        "sha256": "2af02efb432d3154e0324012a2c8197295c064ad38eb7e049d7956874a80ebd1"
+      },
+      {
+        "name": "RestlessMatchings.CostedLP.fitRhs",
+        "file": "Statements/CostedLPBridge.lean",
+        "lines": [
+          37,
+          38
+        ],
+        "sha256": "0bd97c067ca9f0b40162295e297562b001dcbde32f7a9f5683026b2fd6d5a8e6"
+      },
+      {
+        "name": "RestlessMatchings.CostedLP.minimize",
+        "file": "Statements/CostedLPBridge.lean",
+        "lines": [
+          20,
+          22
+        ],
+        "sha256": "27776c19acf1c9eb2277c2e7572380949f8f863f21a9dba327c1c1b574493aac"
+      },
+      {
+        "name": "RestlessMatchings.CostedLP.priceMatrix",
+        "file": "Statements/CostedLPBridge.lean",
+        "lines": [
+          26,
+          29
+        ],
+        "sha256": "86eccafceb8222e5e85ef1c089a00ec02d58ef389884d35b9fbfb5ca29e31a03"
+      },
+      {
+        "name": "RestlessMatchings.CostedLP.priceRhs",
+        "file": "Statements/CostedLPBridge.lean",
+        "lines": [
+          31,
+          32
+        ],
+        "sha256": "c6b64a939eb0b707c68122758fb98b8d2bdabf3823064556e0453be49efd9a0a"
+      },
+      {
+        "name": "RestlessMatchings.Planning.LocalLP.Input",
+        "file": "Statements/LocalPriceLP.lean",
+        "lines": [
+          9,
+          13
+        ],
+        "sha256": "ebef9a0cbe383068c74e001f5c526c0da6f756ea67ae3b3db05b0608e023b2a6"
+      },
+      {
+        "name": "RestlessMatchings.Planning.LocalLP.Input.age",
+        "file": "Statements/LocalPriceLP.lean",
+        "lines": [
+          10,
+          10
+        ],
+        "sha256": "17d6039e836b14b9e53754afa4bc63ee1bedb769b671cc9b00e8f512539021b8"
+      },
+      {
+        "name": "RestlessMatchings.Planning.LocalLP.Input.mk",
+        "file": "Statements/LocalPriceLP.lean",
+        "lines": [
+          9,
+          9
+        ],
+        "sha256": "422e7f841643dbb948760a0aeaff1020238ab4fe7ec7246cff62dabcd72af725"
+      },
+      {
+        "name": "RestlessMatchings.Planning.LocalLP.Input.reward",
+        "file": "Statements/LocalPriceLP.lean",
+        "lines": [
+          11,
+          11
+        ],
+        "sha256": "9d2383b034671b3f03fc1f10fe60bf6b747b075ce3d2b93759c504c128b96fe4"
+      },
+      {
+        "name": "RestlessMatchings.Planning.LocalLP.Input.switch",
+        "file": "Statements/LocalPriceLP.lean",
+        "lines": [
+          12,
+          12
+        ],
+        "sha256": "d90fd1696cae0b51a552557b2df73050087415eab87466253023e17df1559749"
+      },
+      {
+        "name": "RestlessMatchings.Planning.LocalLP.Input.weight",
+        "file": "Statements/LocalPriceLP.lean",
+        "lines": [
+          13,
+          13
+        ],
+        "sha256": "2c9ee78ffe04fe96b44689ea0c1da7e5e76708382b721e7ae2cf00a0d855e57f"
+      },
+      {
+        "name": "RestlessMatchings.Planning.LocalLP.LPFeasible",
+        "file": "Statements/LocalPriceLP.lean",
+        "lines": [
+          24,
+          27
+        ],
+        "sha256": "c8df3193db4655d74c669c7617c881ebe05198564e89a5b438aed0511a3bcd8d"
+      },
+      {
+        "name": "RestlessMatchings.Planning.LocalLP.row",
+        "file": "Statements/LocalPriceLP.lean",
+        "lines": [
+          15,
+          22
+        ],
+        "sha256": "82e548f7b73bc85205b945444f1da5d8d56513c007e710d5b6446f8aea86e120"
+      },
+      {
+        "name": "RestlessMatchings.Planning.LocalLP.row.match_1",
+        "file": "Statements/LocalPriceLP.lean",
+        "lines": null,
+        "sha256": "7bbbbc7d3108c53c009041cec7cd228522dde4e51f12fc606919552857dcf41e"
+      },
+      {
+        "name": "RestlessMatchings.RedrawFit.Feasible",
+        "file": "Statements/RedrawLP.lean",
+        "lines": [
+          45,
+          46
+        ],
+        "sha256": "9e9dad578eb8f7231b31e13207f3904ae18435428b553e007705204132e6946c"
+      },
+      {
+        "name": "RestlessMatchings.RedrawFit.Optimal",
+        "file": "Statements/RedrawLP.lean",
+        "lines": [
+          65,
+          66
+        ],
+        "sha256": "b6beed5d94c526d6b76b3ee59ff56b3271d0f4568bf9c50fb88bdd35d5f55a09"
+      },
+      {
+        "name": "RestlessMatchings.RedrawFit.Row",
+        "file": "Statements/RedrawLP.lean",
+        "lines": [
+          13,
+          14
+        ],
+        "sha256": "fd6fe19cb1543c00d4369c55cc882828d0f10fb1bf9a2c22297103f28e353ee3"
+      },
+      {
+        "name": "RestlessMatchings.RedrawFit.Var",
+        "file": "Statements/RedrawLP.lean",
+        "lines": [
+          11,
+          12
+        ],
+        "sha256": "98f6ec7ae1e997ffdece3b0574dea4df1ae1387462b5385408f33580c29f5953"
+      },
+      {
+        "name": "RestlessMatchings.RedrawFit.basis",
+        "file": "Statements/RedrawLP.lean",
+        "lines": [
+          23,
+          23
+        ],
+        "sha256": "93e648dc77d07750a693f78c3fc3b481fc51ddb407dda14bb249666c1b9eff3c"
+      },
+      {
+        "name": "RestlessMatchings.RedrawFit.cell",
+        "file": "Statements/RedrawLP.lean",
+        "lines": [
+          24,
+          25
+        ],
+        "sha256": "127f343bdbe0a0b3c7e501fbfd813de6ef5f4678f0af384d81dd01778fd5009c"
+      },
+      {
+        "name": "RestlessMatchings.RedrawFit.error",
+        "file": "Statements/RedrawLP.lean",
+        "lines": [
+          19,
+          19
+        ],
+        "sha256": "47121880fa354606cbd4c3670ee3d9649f9623bc400d05fb6eb6b91eb75fa27b"
+      },
+      {
+        "name": "RestlessMatchings.RedrawFit.evaluate",
+        "file": "Statements/RedrawLP.lean",
+        "lines": [
+          43,
+          43
+        ],
+        "sha256": "f56695ad78172d073ff56dcd28a08e6299434939ab5fba8c8173be3dd8f3e626"
+      },
+      {
+        "name": "RestlessMatchings.RedrawFit.radius",
+        "file": "Statements/RedrawLP.lean",
+        "lines": [
+          17,
+          17
+        ],
+        "sha256": "e33cbfc1683d6b02338ff45886b6e92e86014d384bfa7cd94c30de6ec44c0c07"
+      },
+      {
+        "name": "RestlessMatchings.RedrawFit.row",
+        "file": "Statements/RedrawLP.lean",
+        "lines": [
+          27,
+          38
+        ],
+        "sha256": "796af6a399b8982b42c0ca832ea7370905a97a211775e68a361f08e90ac7286b"
+      },
+      {
+        "name": "RestlessMatchings.RedrawFit.row.match_1",
+        "file": "Statements/RedrawLP.lean",
+        "lines": null,
+        "sha256": "3b1e284a63456ae22aac6ed3ad7e04ed8d3f95ce24d6e4b70c217ad5088827af"
+      },
+      {
+        "name": "RestlessMatchings.RedrawFit.theta",
+        "file": "Statements/RedrawLP.lean",
+        "lines": [
+          16,
+          16
+        ],
+        "sha256": "4ba07b96dff2b6d624a4161d6646c2e9a7a1a0a4f6c427f21a2a0e059fe19e93"
+      },
+      {
+        "name": "RestlessMatchings.RedrawFit.weight",
+        "file": "Statements/RedrawLP.lean",
+        "lines": [
+          18,
+          18
+        ],
+        "sha256": "9f76e7899567a0651bee8bc7d9dff43e90914f285fff2f92a72518eb81af21ee"
+      }
+    ]
+  },
+  "defaults": []
+}
