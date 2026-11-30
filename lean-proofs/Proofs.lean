@@ -1,6 +1,12 @@
+import Proofs.BalanceExistence
 import Proofs.BiasPerturbation
+import Proofs.Certificate
+import Proofs.Discount
 import Proofs.Estimation
 import Proofs.Horizon
 import Proofs.Planning
 import Proofs.RedrawApprox
 import Proofs.RedrawCutoff
+import Proofs.Regret
+import Proofs.Thresholds
+import Proofs.UniformEstimation

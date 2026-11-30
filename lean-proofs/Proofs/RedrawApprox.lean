@@ -82,7 +82,7 @@ theorem redrawRoundingBound : RedrawRoundingBound := by
     induction k with
     | zero => simpa using hx.trans (le_add_of_nonneg_right (mul_nonneg hL'.le he))
     | succ k ih =>
-      have hi := add_le_add_right (mul_le_mul_of_nonneg_left ih hr) e
+      have hi := add_le_add (mul_le_mul_of_nonneg_left ih hr) (le_refl e)
       calc
         _ ≤ _ := (hstep k).trans hi
         _ = (1 - 1/L) * ((1 - 1/L)^k * Real.sqrt N * Δ) +

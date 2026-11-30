@@ -34,8 +34,8 @@ private theorem exp_quadratic {t : ℝ} (ht : t ≤ 1 / 2) :
   have hp := mul_le_mul_of_nonneg_left (Real.add_one_le_exp (-t)) (Real.exp_pos t).le
   rw [← Real.exp_add, add_neg_cancel, Real.exp_zero] at hp
   calc
-    _ ≤ 1 / (1 - t) := (le_div_iff₀ hden).mpr (by linarith)
-    _ ≤ _ := (div_le_iff₀ hden).mpr (by
+    Real.exp t ≤ 1 / (1 - t) := (le_div_iff₀ hden).mpr (by linarith)
+    _ ≤ 1+t+2*t^2 := (div_le_iff₀ hden).mpr (by
       have h := mul_nonneg (sq_nonneg t) (show 0 ≤ 1 - 2 * t by linarith)
       nlinarith)
 
@@ -64,7 +64,7 @@ theorem bernoulli_mgf {S : Type} (μ : Law S) (F : S → Prop) {t : ℝ}
   calc
     _ ≤ μ.mean (fun y => t * (indicator F y-p) + (1 + 2*t^2)) := μ.mono _ _ hquad
     _ = 1 + 2*t^2 := by rw [μ.add, μ.scale, hc, μ.constant]; ring
-    _ ≤ _ := by linarith [Real.add_one_le_exp (2*t^2)]
+    _ ≤ Real.exp (2*t^2) := by linarith [Real.add_one_le_exp (2*t^2)]
 
 private theorem selected_mgf {S : Type} (P : S → Law S) (a s : S) (F : S → Prop) {t : ℝ}
     (ht : 0 ≤ t) (ht' : t ≤ 1 / 2) :
@@ -77,7 +77,8 @@ private theorem selected_mgf {S : Type} (P : S → Law S) (a s : S) (F : S → P
     change (P a).mean (fun y => Real.exp (t * (indicator F y - probability (P a) F) - 2*t^2)) ≤ 1
     have h := bernoulli_mgf (P a) F ht ht'
     calc
-      _ = (P a).mean (fun y => Real.exp (-(2*t^2)) *
+      (P a).mean (fun y => Real.exp (t * (indicator F y - probability (P a) F) - 2*t^2)) =
+          (P a).mean (fun y => Real.exp (-(2*t^2)) *
         Real.exp (t*(indicator F y-probability (P a) F))) := by
           congr 1; funext y; rw [← Real.exp_add]; congr 1 <;> ring
       _ = _ := (P a).scale _ _
@@ -145,13 +146,14 @@ private theorem visit_one_step {S : Type} (μ : Law S) (a : S) (p₀ : ℝ)
   have hpoint : (fun y => Real.exp (-indicator (· = a) y)) =
       fun y => 1 + (Real.exp (-1) - 1) * indicator (· = a) y := by
     funext y
-    by_cases h : y = a <;> simp [indicator, h]
+    by_cases h : y = a <;> simp [indicator, h] <;> ring
   calc
-    _ = 1 + (Real.exp (-1) - 1) * p := by rw [hpoint, μ.add, μ.constant, μ.scale]; rfl
-    _ ≤ 1 + (-5/8)*p := add_le_add_right
-      (mul_le_mul_of_nonneg_right (by linarith) hn) _
+    μ.mean (fun y => Real.exp (-indicator (· = a) y)) =
+      1 + (Real.exp (-1) - 1) * p := by rw [hpoint, μ.add, μ.constant, μ.scale]
+    _ ≤ 1 + (-5/8)*p := add_le_add (le_refl 1)
+      (mul_le_mul_of_nonneg_right (by linarith) hn)
     _ ≤ 1 + (-5*p₀/8) := by change p₀ ≤ p at hp; linarith
-    _ ≤ _ := by linarith [Real.add_one_le_exp (-5*p₀/8)]
+    _ ≤ Real.exp (-5*p₀/8) := by linarith [Real.add_one_le_exp (-5*p₀/8)]
 
 /-- With n+1 origins, the last n have conditional visit probability at least p₀. -/
 theorem departure_mgf {S : Type} (P : S → Law S) (a : S) (p₀ : ℝ)
@@ -168,19 +170,20 @@ theorem departure_mgf {S : Type} (P : S → Law S) (a : S) (p₀ : ℝ)
         (paths P y (n+1)).mean (fun ys => Real.exp (-departures a s (n+1+1) (y,ys))) ≤
           c * Real.exp (-indicator (· = a) y) := by
       calc
-        _ = Real.exp (-indicator (· = a) s) *
+        (paths P y (n+1)).mean (fun ys => Real.exp (-departures a s (n+1+1) (y,ys))) =
+            Real.exp (-indicator (· = a) s) *
             (paths P y (n+1)).mean (fun ys => Real.exp (-departures a y (n+1) ys)) := by
               simp_rw [departures, neg_add, Real.exp_add]
               rw [(paths P y (n+1)).scale]
         _ ≤ Real.exp (-indicator (· = a) s) *
             (Real.exp (-indicator (· = a) y) * Real.exp (-5*p₀*n/8)) :=
               mul_le_mul_of_nonneg_left (ih y) (Real.exp_pos _).le
-        _ = _ := by dsimp [c]; ring
+        _ = c * Real.exp (-indicator (· = a) y) := by dsimp [c]; ring
     calc
       _ ≤ (P s).mean (fun y => c * Real.exp (-indicator (· = a) y)) := (P s).mono _ _ hstep
       _ = _ := (P s).scale _ _
       _ ≤ c * Real.exp (-5*p₀/8) := mul_le_mul_of_nonneg_left (visit_one_step _ a p₀ (hp s)) hc
-      _ = _ := by
+      _ = Real.exp (-indicator (· = a) s) * Real.exp (-5*p₀*(n+1 : ℕ)/8) := by
         dsimp only [c]
         rw [mul_assoc, ← Real.exp_add]
         congr 2
@@ -204,7 +207,7 @@ theorem departure_tail {S : Type} (P : S → Law S) (a : S) (p₀ : ℝ)
     simp only [one_mul] at h
     calc
       _ ≤ Real.exp c * Real.exp (-5*p₀*n/8) := mul_le_mul_of_nonneg_left h (Real.exp_pos _).le
-      _ = _ := by rw [← Real.exp_add]; convert Real.exp_zero using 2; dsimp [c]; ring
+      _ = 1 := by rw [← Real.exp_add]; convert Real.exp_zero using 2; dsimp [c]; ring
   have h := exponential_tail μ (fun ys => N ys < p₀*n/2) (fun ys => c - N ys)
     (p₀*n/8) (fun ys hy => by dsimp only [c]; linarith) hm
   convert h using 2 <;> ring

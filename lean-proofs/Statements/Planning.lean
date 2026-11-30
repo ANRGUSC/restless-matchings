@@ -141,6 +141,12 @@ def LocalThresholdsFromOptima : Prop :=
 def ResidualFactorStatement : Prop :=
   ∀ ε η : ℝ, 0 ≤ ε → η ≤ ε / (4 + ε) → (3 + η) / (1 - η) ≤ 3 + ε
 
+/-- Normalizing the total absolute price residual xi by the total edge
+price B is sufficient for the stated multiplicative approximation. -/
+def ApproximationFromResidual : Prop :=
+  ∀ B ξ η ε gOpt gBPM : ℝ, 0 ≤ B → 0 ≤ ε → η ≤ ε / (4 + ε) →
+    ξ ≤ η * B → gOpt ≤ 3 * B + ξ → B - ξ ≤ gBPM → gOpt ≤ (3 + ε) * gBPM
+
 /-- The upper bound from summing the balanced prices over both sides of a bipartite graph.
 The maps give the two endpoints of each edge, including on an incomplete graph. -/
 def EndpointAccountingStatement : Prop :=

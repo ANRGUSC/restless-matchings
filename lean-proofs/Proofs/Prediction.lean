@@ -49,9 +49,7 @@ theorem tv_test_span {α : Type} [Fintype α] [Nonempty α] (μ ν : Law α)
   · have hg : g = fun _ => g m := by
       funext x
       exact le_antisymm (by have := hhi x; linarith) (hlo x)
-    calc
-      _ = 0 := by rw [hg, μ.constant, ν.constant, sub_self, abs_zero]
-      _ ≤ _ := by rw [← hzero, zero_mul]
+    rw [hg, μ.constant, ν.constant, sub_self, abs_zero, ← hzero, zero_mul]
   · let t := fun x => (g x - g m) / ρ
     have ht : UnitTest t := by
       intro x

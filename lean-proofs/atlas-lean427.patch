@@ -1,0 +1,12 @@
+diff --git a/build-proof-atlas/scripts/audit_lean.py b/build-proof-atlas/scripts/audit_lean.py
+--- a/build-proof-atlas/scripts/audit_lean.py
++++ b/build-proof-atlas/scripts/audit_lean.py
+@@ -197,7 +197,7 @@
+     let some ci := env.find? n | throwError "unknown constant {n}"
+     let mod := (env.getModuleIdxFor? n).map (env.allImportedModuleNames[·]!)
+     unless mod.all local_.contains do continue
+-    let value := if ci.isTheorem then none else ci.value? (allowOpaque := true)
++    let value : Option Lean.Expr := match ci with | .thmInfo _ => none | _ => ci.value? (allowOpaque := true)
+     let (kind, next) : String × Array Lean.Name := match ci with
+       | .inductInfo v => ("inductive", v.ctors.toArray)
+       | .ctorInfo v => ("constructor", #[v.induct])

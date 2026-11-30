@@ -18,6 +18,8 @@ jobs:
           repository: ANRGUSC/proof-atlas
           ref: ed1f562a7e90e03683f0df5b0d28914e7e4ac72f
           path: tmp/proof-atlas
+      - name: Use Lean 4.27's theorem constructor in the source inspector
+        run: git -C tmp/proof-atlas apply "$GITHUB_WORKSPACE/lean-proofs/atlas-lean427.patch"
       - name: Install the pinned Lean toolchain
         run: |
           curl --fail --silent --show-error --location https://elan.lean-lang.org/elan-init.sh -o "$RUNNER_TEMP/elan-init.sh"

@@ -269,6 +269,18 @@ theorem residual_factor : ResidualFactorStatement := by
   apply (div_le_iff₀ (by linarith : 0 < 1 - η)).2
   linarith
 
+theorem approximation_from_residual : ApproximationFromResidual := by
+  intro B ξ η ε gOpt gBPM hB hε hη hres hopt hpolicy
+  have hη' : η < 1 := lt_of_le_of_lt hη
+    ((div_lt_one (show 0 < 4 + ε by linarith)).2 (by linarith))
+  have hrat := (div_le_iff₀ (sub_pos.mpr hη')).mp (residual_factor ε η hε hη)
+  have hlow : (1 - η) * B ≤ gBPM := by linarith
+  calc
+    gOpt ≤ (3 + η) * B := by linarith
+    _ ≤ ((3 + ε) * (1 - η)) * B := mul_le_mul_of_nonneg_right hrat hB
+    _ = (3 + ε) * ((1 - η) * B) := mul_assoc _ _ _
+    _ ≤ (3 + ε) * gBPM := mul_le_mul_of_nonneg_left hlow (by linarith)
+
 theorem endpoint_accounting : EndpointAccountingStatement := by
   intro U V E _ _ _ _ _ left right w
   have side {X : Type} [Fintype X] [DecidableEq X] (endpoint : E → X) :
