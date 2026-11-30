@@ -1,4 +1,4 @@
-import Statements.BPMCertificate
+import Statements.DesignatedCertificate
 import Proofs.Certificate
 
 namespace RestlessMatchings.Planning
@@ -97,15 +97,16 @@ theorem minimum_potential_span {S D : Type} [Fintype S] [DecidableEq S]
   exact reset_span_from_feasible_dual (plannerEntry K m 1) v p₀ c w (K.reward m) hp
     (rowpos m) hv hw hcomp (hr m).1 hrow x y
 
-theorem bpm_certificate : BPMCertificateStatement := by
-  intro E A _ S T D _ _ _ _ design P Q H Λ p₀ u α κ hΛ hp₀ hu hα htv hr hH
+theorem designated_certificate : DesignatedCertificate := by
+  intro E A Full _ S T D _ _ _ _ design designate P Q H Λ p₀ u α κ hΛ hp₀ hu hα htv hr hH
   dsimp only
   intro sp B hb hosc z a offset K c w v last hreward _ hrow hselected hcert
   let cost := (H : ℝ) * (1 + Λ) * u
   let q := observationModel design Q
+  let selector := fun y => designate (sp.select y)
   have hstep (y : (e : E) → T e) : sp.gain - cost + sp.bias y ≤
-      score q sp.bias y (sp.select y) := by
-    let M := design.selected (sp.select y)
+      score q sp.bias y (selector y) := by
+    let M := design.selected (selector y)
     let f := fun obs => sp.bias (nextLabel (design.ageBase y) design.record M obs)
     have hsum := matching_score_difference (P y) (Q y) u hu (htv y)
       (design.ageBase y) design.record sp.bias Λ hΛ hosc design.reward hr M H (hH _)
@@ -131,9 +132,9 @@ theorem bpm_certificate : BPMCertificateStatement := by
         linarith
     exact (bound _).trans (Nat.cast_le.mpr (hH act))
   have hg : sp.gain - cost ≤ optimalAverage q z := by
-    apply floor_le_optimal_average q sp.select z _ B H ceiling
+    apply floor_le_optimal_average q selector z _ B H ceiling
     intro n
-    have h := block_lower q sp.select sp.bias (sp.gain - cost) (sp.bias z + B)
+    have h := block_lower q selector sp.bias (sp.gain - cost) (sp.bias z + B)
       (fun y => by linarith [hb y z]) hstep n z
     linarith
   have hdiv := div_le_div_of_nonneg_right hg (show 0 ≤ α by linarith)
@@ -162,6 +163,11 @@ theorem bpm_certificate : BPMCertificateStatement := by
   simp only [div_eq_mul_inv] at hdiv hcert hbudget hsum ⊢
   linarith only [hdiv, hcert, hbudget, hsum]
 
+theorem bpm_certificate : BPMCertificateStatement := by
+  intro E A _ S T D _ _ _ _ design P Q H Λ p₀ u α κ
+  exact designated_certificate design (id : A → A) P Q H Λ p₀ u α κ
+
+#print axioms designated_certificate
 #print axioms floor_le_optimal_average
 #print axioms minimum_potential_span
 #print axioms bpm_certificate

@@ -1,7 +1,7 @@
 {
-  "declaration": "RestlessMatchings.Planning.bpm_certificate",
-  "contract": "Contracts/BPMCertificate.lean",
-  "expected": "RestlessMatchings.Planning.BPMCertificateStatement",
+  "declaration": "RestlessMatchings.Planning.designated_certificate",
+  "contract": "Contracts/DesignatedCertificate.lean",
+  "expected": "RestlessMatchings.Planning.DesignatedCertificate",
   "toolchain": "leanprover/lean4:v4.27.0",
   "axioms": [
     "propext",
@@ -13,8 +13,8 @@
   ],
   "input_scope": "module-closure",
   "checked_inputs": {
-    "Contracts/BPMCertificate.lean": "0f9a5f5d2d7832741d4c3ebe0f7dd2d4b7dc21acb18db605044fec36f1949034",
-    "Proofs/BPMCertificate.lean": "0d54150f398a9dc342917c54584ec49b684e1ff7a8ae42ea19b7a898c54cef93",
+    "Contracts/DesignatedCertificate.lean": "0f9a5f5d2d7832741d4c3ebe0f7dd2d4b7dc21acb18db605044fec36f1949034",
+    "Proofs/BPMCertificate.lean": "2eb6e6c3c532312b9976fca62500a2cdb32b111e75caf57738ee0dbbc1a3b021",
     "Proofs/BiasPerturbation.lean": "986085dcbd5aaca4317f9475fbfceef74abcac4339cfe3ec4a19568733a00df4",
     "Proofs/Certificate.lean": "e05b65e3a9539be8444056825ca10a0ef3c2c2d1318397459e9f7017b2694c53",
     "Proofs/Planning.lean": "83e0a187bd82e31e1ed3175e33565c4a611c13c1b3a10e9e182224bd083f8318",
@@ -22,6 +22,7 @@
     "Statements/BPMCertificate.lean": "45b6e34b28397e615dbb690d9c8f861cfa6f61f7b7329f77e3d2fea55c209a0d",
     "Statements/BiasPerturbation.lean": "c480e7827ce691eeeb88198f58f97aa25b8a6dad6c589a922d858e560f804358",
     "Statements/Certificate.lean": "7e11e2f82dc0d5b12c2b40e76c09b41aeaaab7bb76bd83f33e80047937ea55d7",
+    "Statements/DesignatedCertificate.lean": "a12080b99d3f0960e4ef31a85e07d9e16f34f515b5215505ececcbac7b3248e5",
     "Statements/Planning.lean": "8b32143fb11214ded0a9a0f8e309ad306ff5eed23adad7dd9f9a99b615fba2a9",
     "Statements/Prediction.lean": "b3acf0333670082cd0d3147ac92d65cd0e61041535a87255ecc6d8ee5b154db0",
     "Statements/Thresholds.lean": "3dd405ea0746b83d35cd43cdcf577f27521213e122df38069ef696f26958bfe1",
@@ -32,10 +33,10 @@
   "statements": [
     "Statements"
   ],
-  "lean_output": "'RestlessMatchings.Planning.bpm_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]",
+  "lean_output": "'RestlessMatchings.Planning.designated_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]",
   "statement": {
-    "expected": "RestlessMatchings.Planning.BPMCertificateStatement",
-    "sha256": "15808fa73bce6769170e6c8f602548fc25ecf1e8b8a8a1d80652ef07a5aed745",
+    "expected": "RestlessMatchings.Planning.DesignatedCertificate",
+    "sha256": "50b5ca11fe0a93eaf78f3b5ec78406ee4645bfcfca680d2125b42aaa0c8eb075",
     "constants": [
       {
         "name": "RestlessMatchings.BiasPerturbation.LabelOscillation",
@@ -62,13 +63,13 @@
         "sha256": "d84c39260fb8968584a54f0d69ecb17485b3b20c0b46a4140bcdce6bbd65ff3b"
       },
       {
-        "name": "RestlessMatchings.Planning.BPMCertificateStatement",
-        "file": "Statements/BPMCertificate.lean",
+        "name": "RestlessMatchings.Planning.DesignatedCertificate",
+        "file": "Statements/DesignatedCertificate.lean",
         "lines": [
-          37,
-          63
+          13,
+          38
         ],
-        "sha256": "2724c4d429b58b666655f15b168de02be6afc78466e652f6623b863eb5357a2f"
+        "sha256": "52c62e0c0cd78ef63a480608174172f5e216460a33063f0c35da22aefd8488e4"
       },
       {
         "name": "RestlessMatchings.Planning.HistoryPolicy",
@@ -365,6 +366,15 @@
         "sha256": "ff2443932fb3b4795830c1574902e6bcdb3f9740718cddb2f3b317e7e161dd28"
       },
       {
+        "name": "RestlessMatchings.Planning.restrictActions",
+        "file": "Statements/DesignatedCertificate.lean",
+        "lines": [
+          7,
+          11
+        ],
+        "sha256": "c536e1ad02747070b7b74cbb3dea2265c573cceea946fc791c015b07ea836af0"
+      },
+      {
         "name": "RestlessMatchings.Planning.score",
         "file": "Statements/Planning.lean",
         "lines": [
@@ -524,11 +534,11 @@
   },
   "defaults": [
     {
-      "constant": "RestlessMatchings.Planning.BPMCertificateStatement",
-      "file": "Statements/BPMCertificate.lean",
+      "constant": "RestlessMatchings.Planning.DesignatedCertificate",
+      "file": "Statements/DesignatedCertificate.lean",
       "lines": [
-        37,
-        63
+        13,
+        38
       ],
       "construct": "HDiv.hDiv",
       "type": "\u211d"

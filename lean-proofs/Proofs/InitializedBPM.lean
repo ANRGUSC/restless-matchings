@@ -48,7 +48,7 @@ private theorem post_step {ch : Channels E S} {p : Prices S} {l : E → U} {r : 
       (fun e _ _ => (mean_bounds ch y.val e).1)) le_rfl
   exact (add_le_add low le_rfl).trans (hraw.le.trans padded)
 
-private theorem post_bounds {ch : Channels E S} {p : Prices S} {l : E → U} {r : E → V}
+theorem post_bounds {ch : Channels E S} {p : Prices S} {l : E → U} {r : E → V}
     {pL : U → ℝ} {pR : V → ℝ} (R : LocalRules ch p l r pL pR) (s : Schedule p l r) :
     ∃ D : ℝ, 0 ≤ D ∧ ∀ n z, p.Valid l r z →
       n*((∑ e, p.w e)-residualNorm l r p.w pL pR)-D ≤ runAfter s ch n z := by

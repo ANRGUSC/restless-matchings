@@ -53,3 +53,12 @@ import Proofs.UniformRedraw
 import Proofs.RedrawAsymptotics
 import Proofs.PhysicalPadding
 import Proofs.PhysicalSchedule
+import Proofs.CorrectedBPM
+import Proofs.CorrectedPricingCertificate
+import Proofs.MatchingCost
+import Proofs.CorrectedRedrawReal
+import Proofs.CoverSearch
+import Proofs.CorrectedPricingBasis
+import Proofs.EdgeOccupationBasis
+import Proofs.OccupationPrice
+import Proofs.RepresentedPriceRecovery

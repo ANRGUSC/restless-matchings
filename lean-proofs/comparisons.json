@@ -1,7 +1,7 @@
 {
   "lem:tensor": {
     "bindings": {
-      "paper": "0d874670ebcea0143af9839aabee019fc6f1e6c5ae42c906b6ac08cfea337845",
+      "paper": "cbfda26aa0aa5e9818071d073c12d7dcaac6f1b4bc6ee3c558da183bd44447f7",
       "statement": "8205786819e7a6ee2ca6279c8f963b24aa0f16d7e84b09035c112b531f62388b",
       "expected": "RestlessMatchings.Prediction.PredictionAndMatching",
       "toolchain": "leanprover/lean4:v4.27.0",
@@ -9,7 +9,7 @@
     },
     "paper_reading": "Propagating an edge's last observation or prior under two possible transition kernels costs at most ΛΔ in total variation. Summing over at most H selected edges bounds both the reward difference and the next-label discrepancy.",
     "lean_reading": "The theorem compares Markov powers from an arbitrary initial law. Positive normalized expectation operators represent rows. It bounds a sum of edge utilities and a mapped product of observations for every finite list of selected edges.",
-    "paper_refs": "manuscript/main.tex — lem:tensor",
+    "paper_refs": "manuscript/1c20cb3/main.tex — lem:tensor",
     "lean_refs": "Statements/Prediction.lean — RestlessMatchings.Prediction.PredictionAndMatching",
     "result": "match",
     "analysis": {
@@ -35,7 +35,7 @@
   },
   "lem:estimate": {
     "bindings": {
-      "paper": "99e0f5e4f321e94ca8e4d214fc040dbe4db1a01b38f6ce5876c50b4e80216b23",
+      "paper": "b0804bf87fddc3de641f8b1546b50c00e87f47d308e5031b2b3e64bdc42a0860",
       "statement": "fe86001a928834e655eaf36b219a075a75b802e71e6155f90f14260108527a71",
       "expected": "RestlessMatchings.Estimation.UniformTransitionEstimation",
       "toolchain": "leanprover/lean4:v4.27.0",
@@ -43,7 +43,7 @@
     },
     "paper_reading": "The nearest feasible transition estimate from consecutive observations has a uniform row-TV confidence bound once the cover length exceeds the stated logarithmic threshold.",
     "lean_reading": "The tail estimate applies simultaneously to every edge, origin and subset of destinations. Its sampling assumption is the marginal Markov block law for each edge. It uses the nearest-feasible estimator's comparison with the true row collection.",
-    "paper_refs": "manuscript/main.tex — lem:estimate",
+    "paper_refs": "manuscript/1c20cb3/main.tex — lem:estimate",
     "lean_refs": "Statements/UniformEstimation.lean — RestlessMatchings.Estimation.UniformTransitionEstimation",
     "result": "match",
     "analysis": {
@@ -85,7 +85,7 @@
   },
   "lem:biaspert": {
     "bindings": {
-      "paper": "558a05ddc180e79a450db60ebfac69117993d8f911e1cb1c130ea0d620a20e02",
+      "paper": "d00c876d84871954f0488f9a2b99ba05935f7ba917a6ac30ff61e3c5d2b064a3",
       "statement": "82e2198e50103aa62374b74524fa6bb6a15a2c9e4972e5f7c3f436583ee51a83",
       "expected": "RestlessMatchings.BiasPerturbation.ComponentwiseBiasPerturbation",
       "toolchain": "leanprover/lean4:v4.27.0",
@@ -93,7 +93,7 @@
     },
     "paper_reading": "For either model's bias, model error on selected edges contributes at most Λ² times the sum of their individual errors. Including immediate reward gives the uniform H(Λ+Λ²)Δ bound.",
     "lean_reading": "The product-expectation difference is bounded for any bias with the single-coordinate oscillation supplied by the span lemma, under the true and fitted product laws and a common label update.",
-    "paper_refs": "manuscript/main.tex — lem:biaspert",
+    "paper_refs": "manuscript/1c20cb3/main.tex — lem:biaspert",
     "lean_refs": "Statements/BiasPerturbation.lean — RestlessMatchings.BiasPerturbation.ComponentwiseBiasPerturbation",
     "result": "match",
     "analysis": {
@@ -119,7 +119,7 @@
   },
   "lem:transfer": {
     "bindings": {
-      "paper": "441da41c00b879d28b7576464e63e35f96a1b5ca5da69f8344ee4c58cb4acea9",
+      "paper": "ad08ffb57e7ed049365a70d9798fb27805902a9453d8b0f1a8c878a6154cb791",
       "statement": "083dec06ceae0ee1d0fa5d4ce6c06bed05fc0847876d7f72b3b288a8a5c153d7",
       "expected": "RestlessMatchings.Planning.TransferStatement",
       "toolchain": "leanprover/lean4:v4.27.0",
@@ -127,7 +127,7 @@
     },
     "paper_reading": "Deploying a fitted maximizing selector under the true law loses at most twice the one-step model error per slot and an endpoint bias span per block.",
     "lean_reading": "Given two ACOE solutions, the theorem compares their gains and bounds the expected accumulated reward of the fitted selector under the true kernel from any initial label.",
-    "paper_refs": "manuscript/main.tex — lem:transfer",
+    "paper_refs": "manuscript/1c20cb3/main.tex — lem:transfer",
     "lean_refs": "Statements/Planning.lean — RestlessMatchings.Planning.TransferStatement",
     "result": "match",
     "analysis": {
@@ -148,7 +148,7 @@
   },
   "lem:gmsthreshold": {
     "bindings": {
-      "paper": "71d27e391257a0d5794ae35aa7106bba0f4a219425a983419f7ff317f5a0a0d0",
+      "paper": "eb80534a43afd5d3a1d2c7fc08c911d291e8a8708622bdd497e0a9ff5030fee3",
       "statement": "98d566bef909a753b0163556967f12d6444d7da43f1a62e20ac002ab64759cdc",
       "expected": "RestlessMatchings.Planning.LocalThresholdStatement",
       "toolchain": "leanprover/lean4:v4.27.0",
@@ -156,7 +156,7 @@
     },
     "paper_reading": "At a minimum-sum normalized optimal local potential each state has a least tight integer threshold. If its potential drift is negative the threshold is one.",
     "lean_reading": "Feasible endpoint values, age interpolation and a minimum-price dual potential imply statewise tightness and a least tight age. The negative-drift case forces tightness at age one.",
-    "paper_refs": "manuscript/main.tex — lem:gmsthreshold",
+    "paper_refs": "manuscript/1c20cb3/main.tex — lem:gmsthreshold",
     "lean_refs": "Statements/Thresholds.lean — RestlessMatchings.Planning.LocalThresholdStatement",
     "result": "match",
     "analysis": {
@@ -177,7 +177,7 @@
   },
   "prop:character": {
     "bindings": {
-      "paper": "92fd92a2c5d65ecaadb41cda678e30aa2f948ca5a869467299a20fef7e97e9ff",
+      "paper": "d3a2602c7ae951d9fed791cb21cf0414c7e1ec852c80ac029f30add330966dad",
       "statement": "4289e9c04e55532ba4681a570898ba465261588abfca88f5ee00c7c48886b014",
       "expected": "RestlessMatchings.PaperRedrawCharacterization",
       "toolchain": "leanprover/lean4:v4.27.0",
@@ -185,7 +185,7 @@
     },
     "paper_reading": "Strict positivity, stationarity of the transition matrix and monotone separable off-diagonal powers force a common redraw law with persistence between zero inclusive and one exclusive, and conversely.",
     "lean_reading": "For every positive row-stochastic matrix on a finite type with at least two elements, the powers at ages one and above are monotone separable exactly when the matrix is a persistent redraw.",
-    "paper_refs": "manuscript/main.tex — prop:character",
+    "paper_refs": "manuscript/1c20cb3/main.tex — prop:character",
     "lean_refs": "Statements/Redraw.lean — RestlessMatchings.PaperRedrawCharacterization",
     "result": "match",
     "analysis": {
@@ -206,7 +206,7 @@
   },
   "prop:planning": {
     "bindings": {
-      "paper": "f67cbb1b8cad9e2d49e12726c39512e1c623c56c1df1dd27bd5070d5ddadecf1",
+      "paper": "8aabbbdebefacb8e618dc3da20d1c6f0cc370687aa9a38d78bd9c85d64b3eeeb",
       "statement": "295e0e20edfd864baa061371786aef9deb3ff545b69d913557cd7c95a908a1e5",
       "expected": "RestlessMatchings.Planning.ApproximatePlanningStatement",
       "toolchain": "leanprover/lean4:v4.27.0",
@@ -214,7 +214,7 @@
     },
     "paper_reading": "A fitted approximate policy with a bounded Poisson bias incurs a true finite-block shortfall controlled by its fitted suboptimality, the model error and an endpoint span.",
     "lean_reading": "The proposition quantifies a true and a fitted model, their ACOE solutions, and the fixed policy's fitted Poisson equation. It bounds the same policy's expected reward under the true transitions for each block and start.",
-    "paper_refs": "manuscript/additional.tex — prop:planning",
+    "paper_refs": "manuscript/1c20cb3/additional.tex — prop:planning",
     "lean_refs": "Statements/Planning.lean — RestlessMatchings.Planning.ApproximatePlanningStatement",
     "result": "match",
     "analysis": {
@@ -240,7 +240,7 @@
   },
   "lem:span": {
     "bindings": {
-      "paper": "54030d9489cc516ea8d583234b6d5f546450ea0bed4a25af56b243034c400f60",
+      "paper": "fb654e4a2d476141373a6ba5a3942ffed4f43f7bf4a02f22bda14d8d561c9d93",
       "statement": "fde00b0392e034e5c9a3f27280eb0f2390b7813b63c90828f250ad65a0ba4ad6",
       "expected": "RestlessMatchings.Span.ObservationIndexedBiasSpan",
       "toolchain": "leanprover/lean4:v4.27.0",
@@ -248,7 +248,7 @@
     },
     "paper_reading": "An observation-indexed solution of the average-reward optimality equation has one-edge oscillation at most Λ and total span at most EΛ. It bounds any finite-horizon genie by Tg+B₀.",
     "lean_reading": "For finite edge, state and action sets, arbitrary priors and bounded utilities, pairwise row TV ≤ ρ yields a gain and a bias on every actual-age label. Every finite-horizon optimal value is bounded by ng+EΛ. A stationary selector has expected n-step reward within EΛ of ng from each label.",
-    "paper_refs": "manuscript/main.tex — lem:span",
+    "paper_refs": "manuscript/1c20cb3/main.tex — lem:span",
     "lean_refs": "Statements/AverageSpan.lean — RestlessMatchings.Span.ObservationIndexedBiasSpan",
     "result": "match",
     "analysis": {
@@ -274,7 +274,7 @@
   },
   "thm:main": {
     "bindings": {
-      "paper": "cf02135a723f28068d56348c231174694cfc5e5c698d56f73ce2637396d33d51",
+      "paper": "358673bb07a3374e155d6af6968ef074e9187fbaaa9e76857fdcc1ed40037f72",
       "statement": "65beba154cc0476bdad75f634568b9afdaa418398512281f9e13f0ddefb0da99",
       "expected": "RestlessMatchings.MainRegret.OracleRegretBounds",
       "toolchain": "leanprover/lean4:v4.27.0",
@@ -282,7 +282,7 @@
     },
     "paper_reading": "CCM observes the cyclic cover on the complete assignment graph, fits the transition rows, and deploys an exact fitted selector. Its expected gap from the same-information genie obeys the fixed-q inequality and, with a feasible tuned q, the displayed T^(2/3) rate.",
     "lean_reading": "On K(m,n) both oracles are constructed on the selected-edge history model. The calculation uses the independent distribution of the observed exploration blocks and the actual post-cover rollout. Both the fixed-q and tuned-q results give explicit constants and are also uniform over the supplied span-bounded maximizing selectors.",
-    "paper_refs": "manuscript/main.tex — thm:main",
+    "paper_refs": "manuscript/1c20cb3/main.tex — thm:main",
     "lean_refs": "Statements/OracleRegret.lean — RestlessMatchings.MainRegret.OracleRegretBounds",
     "result": "match",
     "analysis": {
@@ -396,7 +396,7 @@
   },
   "cor:finite": {
     "bindings": {
-      "paper": "07086a425b7a76b3824c2c342d89098cc064af519d94f10d1982421975bbc910",
+      "paper": "2e91ab240888ef7c18d90a0fc5cb830ddf9a1e54218b42ae49c9d8c5f05fc25c",
       "statement": "b1443a7126e8533b72067f736e3556656fa698d840e355970c2c7ed7df700288",
       "expected": "RestlessMatchings.CappedRegret.FinitePlannerCorollary",
       "toolchain": "leanprover/lean4:v4.27.0",
@@ -404,7 +404,7 @@
     },
     "paper_reading": "After the same exploration, use finite backward induction in the fitted model with ages capped so that ρ^D ≤ 1/T. Running its policy on the true process adds at most 2H(1+Λ) to the finite-horizon regret bound.",
     "lean_reading": "For the same fitted-row property and cyclic sample, every capped fitted optimum obeys the additive allowance under the true transition law. There exists such an optimum whose actions and values are exactly the finite backward recursion on stored labels.",
-    "paper_refs": "manuscript/main.tex — cor:finite",
+    "paper_refs": "manuscript/1c20cb3/main.tex — cor:finite",
     "lean_refs": "Statements/CappedRegret.lean — RestlessMatchings.CappedRegret.FinitePlannerCorollary",
     "result": "match",
     "analysis": {
@@ -454,40 +454,222 @@
   },
   "lem:certificate": {
     "bindings": {
-      "paper": "ea03f73aeab3bbf1b1e35306993e82169bc45009cc31ec49b5047b1f7df04f07",
-      "statement": "15808fa73bce6769170e6c8f602548fc25ecf1e8b8a8a1d80652ef07a5aed745",
-      "expected": "RestlessMatchings.Planning.BPMCertificateStatement",
+      "paper": "69464bc70138a7ffee8082d8d13067aea6e122b1fa2afd77b92c3aba800ea6bd",
+      "statement": "50b5ca11fe0a93eaf78f3b5ec78406ee4645bfcfca680d2125b42aaa0c8eb075",
+      "expected": "RestlessMatchings.Planning.DesignatedCertificate",
       "toolchain": "leanprover/lean4:v4.27.0",
       "manifest": "0a160c5b861bfb9b89740d158320d6cd4b4f69b9354e4e1b6f83d82fd9cf0da8"
     },
-    "paper_reading": "If BPM's charge plus expected drift in the finite-breakpoint planner is at least g_plan/α−κ after initialization, transfer the per-slot certificate to the true model using the fitted predictive TV error and positive age-one transitions.",
-    "lean_reading": "At an arbitrary initialized label and selected action, the charged credit is a common offset plus the selected expected reset potentials. The normalized minimizing potentials and age-one positivity supply the reset span. The planner gain is the supremum of achievable lower average expected rewards over randomized own-history policies.",
-    "paper_refs": "manuscript/main.tex — lem:certificate",
-    "lean_refs": "Statements/BPMCertificate.lean — RestlessMatchings.Planning.BPMCertificateStatement",
+    "paper_reading": "The true optimal full selector designates all its edges inside the partial planner. The planner’s certificate can then be tested at any partial matching. The lower bound is on charged reward plus conditional expected drift after clearing.",
+    "lean_reading": "A map from the full action family into a partial action family preserves the reward and observation update on its image. The tested action can be any partial action. The credit combines a common offset with expected reset potentials on the tested edges. The loss is H u ((1+Λ)/α + 1/p₀) + κ.",
+    "paper_refs": "manuscript/1c20cb3/main.tex — lem:certificate",
+    "lean_refs": "Statements/DesignatedCertificate.lean",
     "result": "match",
     "analysis": {
-      "summary": "The common offset collects already-known charges and deterministic idle aging. Only the selected reset potentials differ between the models. The gain lower bound and TV estimates yield exactly g_P/α−Hu((1+Λ)/α+1/p₀)−κ.",
-      "scope": "The planner gain is the supremum of lower long-run expected rewards over randomized policies using their own observation history. From finite-breakpoint planner rows, age-one positivity and normalized minimizing dual potentials on the selected edges, a planner slot certificate transfers to truth. The checked loss is H u ((1+Λ)/α + 1/p₀) + κ, for each post-initialization slot. The true bias uses the span lemma.",
-      "advice": "Review the stated assumptions and their interpretation for meaning of the planner gain and slot credit.",
+      "summary": "Only the designated reset distributions change. The TV bound on the gain and the positive age-one bound on the potential give the two terms.",
+      "scope": "The planner optimizes over partial actions. Every true full assignment maps to its designated partial action with the same edge list and observation update. An optimal true full selector therefore supplies a policy in the planner. The slot being tested may be any partial matching. The lower bound uses the true full-assignment gain and the stated loss in the post-clearing slot.",
+      "advice": "The audited transfer bound covers partial planner actions and full oracle actions.",
       "cases": [
         {
-          "case": "Meaning of the planner gain and slot credit",
-          "kind": "other form",
-          "paper": "If BPM's charge plus expected drift in the finite-breakpoint planner is at least g_plan/α−κ after initialization, transfer the per-slot certificate to the true model using the fitted predictive TV error and positive age-one transitions.",
-          "lean": "At an arbitrary initialized label and selected action, the charged credit is a common offset plus the selected expected reset potentials. The normalized minimizing potentials and age-one positivity supply the reset span. The planner gain is the supremum of achievable lower average expected rewards over randomized own-history policies.",
-          "why": "The common offset collects already-known charges and deterministic idle aging. Only the selected reset potentials differ between the models. The gain lower bound and TV estimates yield exactly g_P/α−Hu((1+Λ)/α+1/p₀)−κ."
+          "case": "Full oracle and partial planner",
+          "paper": "The true optimal full selector designates all its edges inside the partial planner. The planner’s certificate can then be tested at any partial matching.",
+          "lean": "A map from the full action family into a partial action family preserves the reward and observation update on its image. The tested action can be any partial action.",
+          "why": "The restriction of the true model to full actions and the unrestricted planner use the same list for each embedded oracle action. This handles different action sets in the two gain comparisons.",
+          "kind": "agrees"
+        },
+        {
+          "case": "One-slot quantity",
+          "paper": "The lower bound is on charged reward plus conditional expected drift after clearing.",
+          "lean": "The credit combines a common offset with expected reset potentials on the tested edges. The loss is H u ((1+Λ)/α + 1/p₀) + κ.",
+          "why": "Only the designated reset distributions change. The TV bound on the gain and the positive age-one bound on the potential give the two terms.",
+          "kind": "agrees"
         }
       ],
       "default_assessments": {
-        "01664b7e1850ee378c278f083fefb1535e880574b3b06a00e5c0dc3fbb28e44d": {
+        "15f72af856bcd4c5b6ca2e02c8e2c1fc0eceda33f619a20633db553b558082a4": {
           "status": "justified",
-          "explanation": "The denominators satisfy α≥1 and p₀>0."
+          "explanation": "The certificate assumes α≥1 and p₀>0, so both denominators in the bound are positive."
         },
         "cffd31e5f682302524461b56d92069c5725e2af02b1e8d7cb553e5dbb0c08952": {
           "status": "justified",
-          "explanation": "The proof constructs an attainable lower average from a stationary selector and bounds every achievable rate by H via history_ceiling. The set defining the supremum is nonempty and bounded above."
+          "explanation": "The stationary policy attaining a finite-horizon lower bound gives a nonempty attainable set; bounded slot rewards give a finite upper bound."
         }
       }
     }
+  },
+  "thm:gmsmatching": {
+    "bindings": {
+      "paper": "8e071b821aa65fb609910c1741b9cf2c4b8f7025ce72e3bdb3ed46d805c3f25b",
+      "statement": "9e0996b7a92378d561de45babdd2fd06e2b8eb84a0e0d10cb5d6dfca85094766",
+      "expected": "RestlessMatchings.Planning.BPM.CorrectedBPMReward",
+      "toolchain": "leanprover/lean4:v4.27.0",
+      "manifest": "0a160c5b861bfb9b89740d158320d6cd4b4f69b9354e4e1b6f83d82fd9cf0da8"
+    },
+    "paper_reading": "At exact prices BPM’s lower limiting expected average is at least one third of the upper limit of the individually optimized horizon averages. Partial play is admissible. A full completion must preserve the conditional designated law. For ε>0, total absolute imbalance at most ηB and η≤ε/(4+ε) give factor 3+ε. The corrected appendix gives exact rational pricing and polynomial designated-matching cost with completion charged separately.",
+    "lean_reading": "The horizon oracle takes the supremum over randomized own-history policies separately at each horizon. The proved liminf inequality includes finite-mean clearing from arbitrary initial labels. The identity completion is constructed. An arbitrary physical history process projects to designated labels and a clearing queue under the same conditional next law. Its slot reward dominates the designated reward and is bounded by the number of edges. The price hypotheses yield factor 3+ε. The reward contract proves the reward clauses. Additional checked declarations cover rational price reconstruction, coefficient sizes, iteration counts and comparison costs.",
+    "paper_refs": "manuscript/1c20cb3/main.tex — thm:gmsmatching",
+    "lean_refs": "Statements/CorrectedBPM.lean",
+    "result": "difference",
+    "analysis": {
+      "summary": "The independently audited reward contract does not bound execution of a polynomial-time rational LP subroutine or the complete pricing computation.",
+      "scope": "The liminf reward guarantee is checked for partial play and completions that preserve designated observations, including during clearing. Exact and approximate prices use the corrected total-imbalance condition. The polynomial execution cost of the rational planner remains open.",
+      "advice": "Retain the checked reward result and keep the bit-operation obligation open until the solver and implementation are audited.",
+      "cases": [
+        {
+          "case": "Time average and comparator",
+          "paper": "At exact prices BPM’s lower limiting expected average is at least one third of the upper limit of the individually optimized horizon averages.",
+          "lean": "The horizon oracle takes the supremum over randomized own-history policies separately at each horizon. The proved liminf inequality includes finite-mean clearing from arbitrary initial labels.",
+          "why": "The two limits and order of optimizing policies agree. The oracle may use every allowed matching and its own observations.",
+          "kind": "agrees"
+        },
+        {
+          "case": "Completion and approximate balance",
+          "paper": "Partial play is admissible. A full completion must preserve the conditional designated law. For ε>0, total absolute imbalance at most ηB and η≤ε/(4+ε) give factor 3+ε.",
+          "lean": "The identity completion is constructed. An arbitrary physical history process projects to designated labels and a clearing queue under the same conditional next law. Its slot reward dominates the designated reward and is bounded by the number of edges. The price hypotheses yield factor 3+ε.",
+          "why": "These reward inequalities follow from nonnegative bounded rewards on distinct physical edges. The earlier counterexample violates the new conditional-law requirement.",
+          "kind": "agrees"
+        },
+        {
+          "case": "Bit operations",
+          "paper": "The corrected appendix gives exact rational pricing and polynomial designated-matching cost with completion charged separately.",
+          "lean": "The reward contract proves the reward clauses. Additional checked declarations cover rational price reconstruction, coefficient sizes, iteration counts and comparison costs.",
+          "why": "The independently audited reward contract does not bound execution of a polynomial-time rational LP subroutine or the complete pricing computation.",
+          "kind": "restriction"
+        }
+      ],
+      "default_assessments": {
+        "78b367aa1a820d99962f6739762c627ee116aa79545806a5a224b921caee410b": {
+          "status": "justified",
+          "explanation": "The residual tolerance denominator 4+ε is positive."
+        },
+        "7a2ac66f7eee0525ed629af8fdd133a11d26a47964a5c12cf72e3b37ee1016a6": {
+          "status": "justified",
+          "explanation": "Only eventual positive horizons affect either limit; the totalized quotient at n=0 drops out. The proved factors are 3 and 3+ε with ε positive."
+        },
+        "7f390c842dfab987dd99d50fb09603310f82bc3e834d4a5f27218f4ebb960ed6": {
+          "status": "justified",
+          "explanation": "A point-mass policy exists because the action type is nonempty. All finite-horizon policy rewards lie between zero and the horizon times the number of edges."
+        }
+      },
+      "suggested_feedback": "The reward proof matches the corrected statement. Please keep the complete theorem open until its executable rational algorithm has a checked bit bound."
+    },
+    "actor": "Proof agent",
+    "issue": "The independently audited reward contract does not bound execution of a polynomial-time rational LP subroutine or the complete pricing computation.",
+    "next": "Verify the rational LP solver and compose its bit costs with the paper’s pricing and policy routines."
+  },
+  "thm:redraw": {
+    "bindings": {
+      "paper": "ef83eca75c3a88c5d4cd2fdfcf3784e332da62d3cdadb07e64079312316cb830",
+      "statement": "cad4336edbbd51b8b00adeed6f1d1b779733bb36136cc0639586ab429f2a3db3",
+      "expected": "RestlessMatchings.RedrawRegret.CorrectedRedrawLearning",
+      "toolchain": "leanprover/lean4:v4.27.0",
+      "manifest": "0a160c5b861bfb9b89740d158320d6cd4b4f69b9354e4e1b6f83d82fd9cf0da8"
+    },
+    "paper_reading": "For each fixed graph and state-size and regularity bounds, one CCM–BPM learner has an all-horizon expected shortfall from one third of the original full-assignment optimum bounded by C₀ T^(2/3)(log(2T))^(1/3). The statistical bound covers the stipulated regularity class. Rational input is required for the computation claim. Use observed transition frequencies on visited origins and the uniform row on unvisited origins. Fit the nearest regular redraw kernel in maximum row total variation. The corrected appendix bounds fitting from counts, preprocessing, and each decision, polynomially in graph and state sizes, input bits, numerical Λ and log(2T).",
+    "lean_reading": "The constant precedes the choice of true laws, rewards and priors. The learner depends on the known inputs, horizon and exploration observations. Its cubic cover is truncated when necessary. The comparator optimizes full assignments in the uncapped true information model. The exact rational-bounds version uses the prescribed cap; a second statistical theorem selects conservative rational envelopes for real supplied bounds. On every observation trace and each edge, the same data-only rational fit minimizes this objective against every feasible real parameter. The policy uses the greedy designated matching and completes every user assignment. The statistical theorem supplies fits and planners. Supplemental proofs bound LP sizes, precision for dyadic prices, age-dependent coefficients and matching comparisons.",
+    "paper_refs": "manuscript/1c20cb3/main.tex — thm:redraw",
+    "lean_refs": "Statements/CorrectedRedrawReal.lean",
+    "result": "difference",
+    "analysis": {
+      "summary": "The Lean development still needs an implementation and composed bit bounds for solving the rational LPs and constructing schedules.",
+      "scope": "A single data-only learner with uniform empirical rows at unvisited origins attains the stated C₀ T^(2/3)(log(2T))^(1/3) bound against one third of the original full-assignment optimum for every positive horizon. A proof of the full bit-operation cost for fitting, preprocessing and each decision remains open.",
+      "advice": "Retain the checked reward result and keep the bit-operation obligation open until the solver and implementation are audited.",
+      "cases": [
+        {
+          "case": "Uniform learner and benchmark",
+          "paper": "For each fixed graph and state-size and regularity bounds, one CCM–BPM learner has an all-horizon expected shortfall from one third of the original full-assignment optimum bounded by C₀ T^(2/3)(log(2T))^(1/3).",
+          "lean": "The constant precedes the choice of true laws, rewards and priors. The learner depends on the known inputs, horizon and exploration observations. Its cubic cover is truncated when necessary. The comparator optimizes full assignments in the uncapped true information model.",
+          "why": "Both statements cover positive horizons, including the exploration prefix when the cover does not fit. The true independent redraw channels are autonomous; completion discards filler observations.",
+          "kind": "agrees"
+        },
+        {
+          "case": "Supplied bounds",
+          "paper": "The statistical bound covers the stipulated regularity class. Rational input is required for the computation claim.",
+          "lean": "The exact rational-bounds version uses the prescribed cap; a second statistical theorem selects conservative rational envelopes for real supplied bounds.",
+          "why": "Enlarging the regularity class preserves each true kernel and changes only the fixed-parameter constant.",
+          "kind": "other form"
+        },
+        {
+          "case": "Fitting from counts",
+          "paper": "Use observed transition frequencies on visited origins and the uniform row on unvisited origins. Fit the nearest regular redraw kernel in maximum row total variation.",
+          "lean": "On every observation trace and each edge, the same data-only rational fit minimizes this objective against every feasible real parameter. The policy uses the greedy designated matching and completes every user assignment.",
+          "why": "Both versions use the departure count at the origin. The uniform fallback is applied before fitting; the fitted rows satisfy the joint redraw constraints.",
+          "kind": "agrees"
+        },
+        {
+          "case": "Bit operations",
+          "paper": "The corrected appendix bounds fitting from counts, preprocessing, and each decision, polynomially in graph and state sizes, input bits, numerical Λ and log(2T).",
+          "lean": "The statistical theorem supplies fits and planners. Supplemental proofs bound LP sizes, precision for dyadic prices, age-dependent coefficients and matching comparisons.",
+          "why": "The Lean development still needs an implementation and composed bit bounds for solving the rational LPs and constructing schedules.",
+          "kind": "restriction"
+        }
+      ],
+      "default_assessments": {
+        "46d16adfa0ce1c648ac8da730826a1dc4a4a40d66884545418e57032fb4b0755": {
+          "status": "justified",
+          "explanation": "Positive-count rows divide by an observed nonzero total. The corrected learner calls this branch only when an origin was visited."
+        },
+        "ee014c380d380fe8f1cae027b437ce6cc437363ba64e5cb6148b0d50f14dd899": {
+          "status": "justified",
+          "explanation": "The mixing gap and positive regularity bound protect the rate denominators, and the deployment horizon is positive. Empirical frequencies are formed only on the positive-count branch."
+        },
+        "5c68f7012efdaec276987ec989c68118c8dd463a1201a966dfe38c980a8396c4": {
+          "status": "justified",
+          "explanation": "The mixing gap and positive regularity bound protect the rate denominators, and the deployment horizon is positive. Empirical frequencies are formed only on the positive-count branch."
+        },
+        "06f60c4192d588628a8279cc03cc3498099a3140760991e7b9f5c62585cecfee": {
+          "status": "justified",
+          "explanation": "The horizons are positive, 2T≥2, and log 2>0. All logarithms in the corrected rate and cover therefore have their intended values."
+        },
+        "d53998aeb65e1130e6ea3fca80972e585d5ea32825dcc830bc960e663420bb30": {
+          "status": "justified",
+          "explanation": "The mixing gap and positive regularity bound protect the rate denominators, and the deployment horizon is positive. Empirical frequencies are formed only on the positive-count branch."
+        },
+        "aae38995f508feddce23372f8eb83d11fe5f91c0ea077f33b98ad34e934e0011": {
+          "status": "justified",
+          "explanation": "The horizons are positive, 2T≥2, and log 2>0. All logarithms in the corrected rate and cover therefore have their intended values."
+        },
+        "a4e764244ed8b3ffd0e3a3ffecb6bb2dfd7d3e0808f2e2937ed1f7afea4a57be": {
+          "status": "justified",
+          "explanation": "The unplayed suffix of a block has zero paid slots. Natural subtraction in the truncated prefix clips at zero. The exploitation branch requires the full cover to fit."
+        },
+        "91de10fd52e0e2ed133577f6d506e67080921ebb70a5d8961ee41e1c230fa51d": {
+          "status": "justified",
+          "explanation": "The mixing gap and positive regularity bound protect the rate denominators, and the deployment horizon is positive. Empirical frequencies are formed only on the positive-count branch."
+        },
+        "33c582dad3b416f4b131903279001740ce21bb9616fc37ecb63d2dede3728afa": {
+          "status": "justified",
+          "explanation": "The mixing gap and positive regularity bound protect the rate denominators, and the deployment horizon is positive. Empirical frequencies are formed only on the positive-count branch."
+        },
+        "15ab51e6b408adc62ec31bb285fc144f6445e3b6bcb691c79abf47b2917a3f23": {
+          "status": "justified",
+          "explanation": "The horizons are positive, 2T≥2, and log 2>0. All logarithms in the corrected rate and cover therefore have their intended values."
+        },
+        "969b0bdcf9120b62d71cb369920c2f55e72befe3f5565f8a8b68ae7de604e7f9": {
+          "status": "justified",
+          "explanation": "The unplayed suffix of a block has zero paid slots. Natural subtraction in the truncated prefix clips at zero. The exploitation branch requires the full cover to fit."
+        },
+        "8e21323a27415b6f35604384c004b829cc4c561a1ab988bb903144fa35ac4b23": {
+          "status": "justified",
+          "explanation": "The unplayed suffix of a block has zero paid slots. Natural subtraction in the truncated prefix clips at zero. The exploitation branch requires the full cover to fit."
+        },
+        "a90d1d2575b60e6b2e042cba9174809818ab9679f04a605542e7f2515ef8d00b": {
+          "status": "justified",
+          "explanation": "The unplayed suffix of a block has zero paid slots. Natural subtraction in the truncated prefix clips at zero. The exploitation branch requires the full cover to fit."
+        },
+        "3d5f0f94a288ae2d165539a384c22dee005453d9d4b60ab49551c17320775990": {
+          "status": "justified",
+          "explanation": "The unplayed suffix of a block has zero paid slots. Natural subtraction in the truncated prefix clips at zero. The exploitation branch requires the full cover to fit."
+        },
+        "59c6ccf28e43548b6fde82e7ceceff21e4c25d4a09b9f97b4df57d5e35ff96c7": {
+          "status": "justified",
+          "explanation": "The uniform row divides by the size of a finite nonempty state space; the observed-frequency branch has a positive departure count."
+        }
+      },
+      "suggested_feedback": "The reward proof matches the corrected statement. Please keep the complete theorem open until its executable rational algorithm has a checked bit bound."
+    },
+    "actor": "Proof agent",
+    "issue": "The Lean development still needs an implementation and composed bit bounds for solving the rational LPs and constructing schedules.",
+    "next": "Verify the rational LP solver and compose its bit costs with the paper’s pricing and policy routines."
   }
 }

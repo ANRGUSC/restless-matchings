@@ -6,9 +6,9 @@ The [reader](https://anrgusc.github.io/restless-matchings/) maps the 13 numbered
 
 For Theorem 2, the author specified that total vertex imbalance is measured relative to total edge price. Writing the vertex residuals as `rᵥ` and total edge price as `B`, the proof uses `∑ᵥ |rᵥ| ≤ η B`. At zero total price this requires every vertex residual to vanish.
 
-The factor guarantee also depends on how real-edge padding acts on general age-dependent observation kernels. The [two-edge example](padding.md) gives the exact rewards under an actual-play reset and links the checked Markov composition identity.
+The corrected edition requires a full completion to preserve the conditional law of the designated observations. The [two-edge example](padding.md) explains why this hypothesis matters and links the proof for autonomous Markov channels.
 
-The [computational proof status](complexity.md) records the two rational LP reductions, problem sizes, dyadic precision, iteration count and outstanding bit-complexity argument.
+The [computational proof status](complexity.md) records the corrected paper’s rational LP reductions, basic solutions, exact price recovery, cubic cover search, and which bit-operation costs remain to be verified.
 
 Run these commands from this directory with Elan installed. The toolchain file selects Lean 4.27.0 and the Lake manifest pins Mathlib and its dependencies.
 
@@ -30,4 +30,4 @@ python lean-proofs/build_site.py tmp/proof-atlas
 python -m http.server --bind 127.0.0.1 --directory lean-proofs/dist
 ```
 
-The manuscript files in this directory bind the atlas to the November 29, 2026 edition. The renderer checks the source hashes in `project.json`. For a new edition, review the claim inventory, page numbers and affected proofs before updating those hashes. CI applies `atlas-lean427.patch` to the pinned renderer's metadata inspector to recognize theorem declarations using Lean 4.27's constructor.
+The atlas is bound to the [corrected manuscript](manuscript/1c20cb3/) at source commit `1c20cb3`. The renderer checks the source hashes in `project.json`. For a new edition, review the claim inventory, page numbers and affected proofs before updating those hashes. CI applies `atlas-lean427.patch` to the pinned renderer's metadata inspector to recognize theorem declarations using Lean 4.27's constructor.

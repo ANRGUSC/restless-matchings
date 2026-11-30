@@ -44,7 +44,7 @@ theorem residual_budgets : ResidualBudgetsStatement := by
         add_le_add lhs rhs
     linarith
 
-private theorem dual_history_bound {Z A : Type} (q : Model Z A) (π : HistoryPolicy Z A)
+theorem dual_history_bound {Z A : Type} (q : Model Z A) (π : HistoryPolicy Z A)
     (g lo : ℝ) (ψ : Z → ℝ) (hlo : ∀ z, lo ≤ ψ z)
     (hdual : ∀ z a, score q ψ z a ≤ g + ψ z) (n : ℕ) :
     ∀ hist z, historyReward q π n hist z ≤ n * g + ψ z - lo := by
