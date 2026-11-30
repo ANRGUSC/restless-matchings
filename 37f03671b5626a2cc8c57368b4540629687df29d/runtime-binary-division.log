@@ -1,0 +1,151 @@
+$ /home/runner/.elan/bin/elan run leanprover/lean4:v4.27.0 lake --no-cache build Proofs.BinaryDivision
+⚠ [976/1021] Replayed Proofs.BPMRuntimeRows
+warning: Proofs/BPMRuntimeRows.lean:17:52: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Proofs/BPMRuntimeRows.lean:17:52: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Proofs/BPMRuntimeRows.lean:23:52: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Proofs/BPMRuntimeRows.lean:23:52: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+info: Proofs/BPMRuntimeRows.lean:115:0: 'RestlessMatchings.Planning.BPMRuntime.integerThresholdRows' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [1019/1021] Replayed Proofs.BPMRuntimeBinary
+warning: Proofs/BPMRuntimeBinary.lean:23:23: This simp argument is unused:
+  Prod.fst
+
+Hint: Omit it from the simp argument list.
+  simp only [hh, P̵r̵o̵d̵.̵f̵s̵t̵,̵ ̵Prod.snd] at sum count
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Proofs/BPMRuntimeBinary.lean:23:33: This simp argument is unused:
+  Prod.snd
+
+Hint: Omit it from the simp argument list.
+  simp only [hh, Prod.fst,̵ ̵P̵r̵o̵d̵.̵s̵n̵d̵] at sum count
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Proofs/BPMRuntimeBinary.lean:25:31: This simp argument is unused:
+  Prod.fst
+
+Hint: Omit it from the simp argument list.
+  simp only [ripple, hh, P̵r̵o̵d̵.̵f̵s̵t̵,̵ ̵Prod.snd, value, pow_succ]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Proofs/BPMRuntimeBinary.lean:25:41: This simp argument is unused:
+  Prod.snd
+
+Hint: Omit it from the simp argument list.
+  simp only [ripple, hh, Prod.fst, P̵r̵o̵d̵.̵s̵n̵d̵,̵ ̵value, pow_succ]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Proofs/BPMRuntimeBinary.lean:56:23: This simp argument is unused:
+  Prod.fst
+
+Hint: Omit it from the simp argument list.
+  simp only [̵h̵p̵r̵e̵v̵,̵P̵r̵o̵d̵.̵f̵s̵t̵,̵P̵r̵o̵d̵.̵s̵n̵d̵]̵[̲h̲p̲r̲e̲v̲,̲ ̲P̲r̲o̲d̲.̲s̲n̲d̲]̲ at ha cost
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Proofs/BPMRuntimeBinary.lean:56:32: This simp argument is unused:
+  Prod.snd
+
+Hint: Omit it from the simp argument list.
+  simp only [̵h̵p̵r̵e̵v̵,̵P̵r̵o̵d̵.̵f̵s̵t̵,̵P̵r̵o̵d̵.̵s̵n̵d̵]̵[̲h̲p̲r̲e̲v̲,̲ ̲P̲r̲o̲d̲.̲f̲s̲t̲]̲ at ha cost
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Proofs/BPMRuntimeBinary.lean:62:22: This simp argument is unused:
+  Prod.fst
+
+Hint: Omit it from the simp argument list.
+  simp only [h₂, ̲Prod.f̵st̵,̵P̵r̵o̵d̵.̵s̵nd, ̲Bool.toNat_false, ̲Nat.cast_zero, ̲add_zero] at hc cc
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Proofs/BPMRuntimeBinary.lean:62:31: This simp argument is unused:
+  Prod.snd
+
+Hint: Omit it from the simp argument list.
+  simp only [h₂, ̲Prod.fst,P̵r̵o̵d̵.̵s̵n̵d̵,̵ ̲Bool.toNat_false, ̲Nat.cast_zero, ̲add_zero] at hc cc
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Proofs/BPMRuntimeBinary.lean:65:66: This simp argument is unused:
+  Prod.fst
+
+Hint: Omit it from the simp argument list.
+  simp only [times, ̲hprev, ̲h₂, ̲Bool.false_eq_true, ̲↓reduceIte, ̲Prod.f̵st̵,̵P̵r̵o̵d̵.̵s̵nd, ̲value,
+              Bool.toNat_false, ̲zero_add, ̲Nat.cast_mul, ̲Nat.cast_ofNat, ̲Nat.add_mul, ̲Nat.one_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Proofs/BPMRuntimeBinary.lean:65:75: This simp argument is unused:
+  Prod.snd
+
+Hint: Omit it from the simp argument list.
+  simp only [times, ̲hprev, ̲h₂, ̲Bool.false_eq_true, ̲↓reduceIte, ̲Prod.fst,P̵r̵o̵d̵.̵s̵n̵d̵,̵ ̲value,
+              Bool.toNat_false, ̲zero_add, ̲Nat.cast_mul, ̲Nat.cast_ofNat, ̲Nat.add_mul, ̲Nat.one_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Proofs/BPMRuntimeBinary.lean:74:26: This simp argument is unused:
+  Prod.fst
+
+Hint: Omit it from the simp argument list.
+  simp only [h₃, ̲Prod.f̵st̵,̵P̵r̵o̵d̵.̵s̵nd, ̲Bool.toNat_false, ̲Nat.cast_zero, ̲add_zero] at he ce
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Proofs/BPMRuntimeBinary.lean:74:35: This simp argument is unused:
+  Prod.snd
+
+Hint: Omit it from the simp argument list.
+  simp only [h₃, ̲Prod.fst,P̵r̵o̵d̵.̵s̵n̵d̵,̵ ̲Bool.toNat_false, ̲Nat.cast_zero, ̲add_zero] at he ce
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Proofs/BPMRuntimeBinary.lean:75:52: This simp argument is unused:
+  Prod.fst
+
+Hint: Omit it from the simp argument list.
+  simp only [̵t̵i̵m̵e̵s̵,̵h̵p̵r̵e̵v̵,̵h̵₂̵,̵h̵₃̵,̵↓̵r̵e̵d̵u̵c̵e̵I̵t̵e̵,̵P̵r̵o̵d̵.̵f̵s̵t̵,̵P̵r̵o̵d̵.̵s̵n̵d̵,̵v̵a̵l̵u̵e̵,̵
+  ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵B̵o̵o̵l̵.̵t̵o̵N̵a̵t̵_̵t̵r̵u̵e̵,̵N̵a̵t̵.̵c̵a̵s̵t̵_̵a̵d̵d̵,̵N̵a̵t̵.̵c̵a̵s̵t̵_̵o̵n̵e̵,̵N̵a̵t̵.̵c̵a̵s̵t̵_̵m̵u̵l̵,̵N̵a̵t̵.̵c̵a̵s̵t̵_̵o̵f̵N̵a̵t̵,̵N̵a̵t̵.̵a̵d̵d̵_̵m̵u̵l̵,̵N̵a̵t̵.̵o̵n̵e̵_̵m̵u̵l̵]̵[̲t̲i̲m̲e̲s̲,̲ ̲h̲p̲r̲e̲v̲,̲ ̲h̲₂̲,̲ ̲h̲₃̲,̲ ̲↓̲r̲e̲d̲u̲c̲e̲I̲t̲e̲,̲ ̲P̲r̲o̲d̲.̲s̲n̲d̲,̲ ̲v̲a̲l̲u̲e̲,̲ ̲B̲o̲o̲l̲.̲t̲o̲N̲a̲t̲_̲t̲r̲u̲e̲,̲
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲ ̲ ̲ ̲ ̲ ̲ ̲ ̲ ̲N̲a̲t̲.̲c̲a̲s̲t̲_̲a̲d̲d̲,̲ ̲N̲a̲t̲.̲c̲a̲s̲t̲_̲o̲n̲e̲,̲ ̲N̲a̲t̲.̲c̲a̲s̲t̲_̲m̲u̲l̲,̲ ̲N̲a̲t̲.̲c̲a̲s̲t̲_̲o̲f̲N̲a̲t̲,̲ ̲N̲a̲t̲.̲a̲d̲d̲_̲m̲u̲l̲,̲ ̲N̲a̲t̲.̲o̲n̲e̲_̲m̲u̲l̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Proofs/BPMRuntimeBinary.lean:75:61: This simp argument is unused:
+  Prod.snd
+
+Hint: Omit it from the simp argument list.
+  simp only [̵t̵i̵m̵e̵s̵,̵h̵p̵r̵e̵v̵,̵h̵₂̵,̵h̵₃̵,̵↓̵r̵e̵d̵u̵c̵e̵I̵t̵e̵,̵P̵r̵o̵d̵.̵f̵s̵t̵,̵P̵r̵o̵d̵.̵s̵n̵d̵,̵v̵a̵l̵u̵e̵,̵
+  ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵B̵o̵o̵l̵.̵t̵o̵N̵a̵t̵_̵t̵r̵u̵e̵,̵N̵a̵t̵.̵c̵a̵s̵t̵_̵a̵d̵d̵,̵N̵a̵t̵.̵c̵a̵s̵t̵_̵o̵n̵e̵,̵N̵a̵t̵.̵c̵a̵s̵t̵_̵m̵u̵l̵,̵N̵a̵t̵.̵c̵a̵s̵t̵_̵o̵f̵N̵a̵t̵,̵N̵a̵t̵.̵a̵d̵d̵_̵m̵u̵l̵,̵N̵a̵t̵.̵o̵n̵e̵_̵m̵u̵l̵]̵[̲t̲i̲m̲e̲s̲,̲ ̲h̲p̲r̲e̲v̲,̲ ̲h̲₂̲,̲ ̲h̲₃̲,̲ ̲↓̲r̲e̲d̲u̲c̲e̲I̲t̲e̲,̲ ̲P̲r̲o̲d̲.̲f̲s̲t̲,̲ ̲v̲a̲l̲u̲e̲,̲ ̲B̲o̲o̲l̲.̲t̲o̲N̲a̲t̲_̲t̲r̲u̲e̲,̲
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲ ̲ ̲ ̲ ̲ ̲ ̲ ̲ ̲N̲a̲t̲.̲c̲a̲s̲t̲_̲a̲d̲d̲,̲ ̲N̲a̲t̲.̲c̲a̲s̲t̲_̲o̲n̲e̲,̲ ̲N̲a̲t̲.̲c̲a̲s̲t̲_̲m̲u̲l̲,̲ ̲N̲a̲t̲.̲c̲a̲s̲t̲_̲o̲f̲N̲a̲t̲,̲ ̲N̲a̲t̲.̲a̲d̲d̲_̲m̲u̲l̲,̲ ̲N̲a̲t̲.̲o̲n̲e̲_̲m̲u̲l̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Proofs/BPMRuntimeBinary.lean:86:19: This simp argument is unused:
+  Prod.fst
+
+Hint: Omit it from the simp argument list.
+  simp only [̵h̵,̵P̵r̵o̵d̵.̵f̵s̵t̵,̵P̵r̵o̵d̵.̵s̵n̵d̵]̵[̲h̲,̲ ̲P̲r̲o̲d̲.̲s̲n̲d̲]̲ at ih
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Proofs/BPMRuntimeBinary.lean:86:28: This simp argument is unused:
+  Prod.snd
+
+Hint: Omit it from the simp argument list.
+  simp only [̵h̵,̵P̵r̵o̵d̵.̵f̵s̵t̵,̵P̵r̵o̵d̵.̵s̵n̵d̵]̵[̲h̲,̲ ̲P̲r̲o̲d̲.̲f̲s̲t̲]̲ at ih
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Proofs/BPMRuntimeBinary.lean:100:21: This simp argument is unused:
+  Prod.fst
+
+Hint: Omit it from the simp argument list.
+  simp only [̵m̵i̵n̵u̵s̵,̵P̵r̵o̵d̵.̵f̵s̵t̵,̵B̵o̵o̵l̵.̵t̵o̵N̵a̵t̵_̵t̵r̵u̵e̵,̵N̵a̵t̵.̵c̵a̵s̵t̵_̵o̵n̵e̵]̵[̲m̲i̲n̲u̲s̲,̲ ̲B̲o̲o̲l̲.̲t̲o̲N̲a̲t̲_̲t̲r̲u̲e̲,̲ ̲N̲a̲t̲.̲c̲a̲s̲t̲_̲o̲n̲e̲]̲ at *
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+info: Proofs/BPMRuntimeBinary.lean:105:0: 'RestlessMatchings.Planning.BPMRuntime.Word.binaryArithmetic' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [1020/1021] Replayed Proofs.BPMRuntimeSlack
+warning: Proofs/BPMRuntimeSlack.lean:152:2: Try this: intro s d b m c q v i hc hq hr hweight hv ht w z localV C Q R rows endpoints hz hl hC hQ hR hrows hend
+info: Proofs/BPMRuntimeSlack.lean:168:0: 'RestlessMatchings.Planning.BPMRuntime.bitCostedThresholdTests' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [1021/1021] Replayed Proofs.BinaryDivision
+info: Proofs/BinaryDivision.lean:56:0: 'RestlessMatchings.Planning.BPMRuntime.Word.binaryDivision' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (1021 jobs).
+Warning: no --witness was given, so nothing shows that the hypotheses of the expected proposition can hold. See 'Show the hypotheses can hold' in SKILL.md.

@@ -1,0 +1,128 @@
+{
+  "declaration": "RestlessMatchings.CorrectedPricing.priceDecoderCorrect",
+  "contract": "Contracts/PriceDecoder.lean",
+  "expected": "RestlessMatchings.CorrectedPricing.PriceDecoderCorrect",
+  "toolchain": "leanprover/lean4:v4.27.0",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "targets": [
+    "Proofs.PriceDecoder"
+  ],
+  "input_scope": "module-closure",
+  "checked_inputs": {
+    "Contracts/PriceDecoder.lean": "d7ed89d31d90be9bd8e6b1aba51afaa07d3d4070203a73bc3e3d7c7e0ed56d41",
+    "Proofs/CorrectedPricing.lean": "1bf459b1483e35526e04154e10bfd346b8331d29fac174f1badd6397112b459d",
+    "Proofs/PriceDecoder.lean": "f1c9d5e71181e3399ab64f539141e8956a81b3786db96b515bd404dfdd3c2bc3",
+    "Statements/CorrectedPricing.lean": "ed245b88b16fe39f2442a13cb3dc2b62d8c4f02e1f77de53cd81bce1273c3e21",
+    "Statements/PriceDecoder.lean": "0e5852b34353cfbe5681be9d5b2ee1f0f3f6d342fbe2e5bdfc97131b2858778e",
+    "lake-manifest.json": "0a160c5b861bfb9b89740d158320d6cd4b4f69b9354e4e1b6f83d82fd9cf0da8",
+    "lakefile.toml": "9b69cd5ee84d9b9a864d377382b505bc37d7da62ec18989871d5050e8d60b806",
+    "lean-toolchain": "d55ca0039a5479db5b38919d005b2c427b89b3be4f0184a20f2f4eae931f5bdb"
+  },
+  "statements": [
+    "Statements"
+  ],
+  "lean_output": "'RestlessMatchings.CorrectedPricing.priceDecoderCorrect' depends on axioms: [propext, Classical.choice, Quot.sound]",
+  "statement": {
+    "expected": "RestlessMatchings.CorrectedPricing.PriceDecoderCorrect",
+    "sha256": "d1accc4e4b781f5e0e23f99587f485942fc1a4f6e8238f1811bf445b85d5d332",
+    "constants": [
+      {
+        "name": "RestlessMatchings.CorrectedPricing.PriceDecoderCorrect",
+        "file": "Statements/PriceDecoder.lean",
+        "lines": [
+          24,
+          29
+        ],
+        "sha256": "5fc19fb1a7cd81fd38292e1564ac15919f12fa2737f99722a9ba1a8f96ac240e"
+      },
+      {
+        "name": "RestlessMatchings.CorrectedPricing.decodePrice",
+        "file": "Statements/PriceDecoder.lean",
+        "lines": [
+          18,
+          22
+        ],
+        "sha256": "45ee50fa4720777380aeb4965aa5f5565bab7e15903b71a168d21c010f100944"
+      },
+      {
+        "name": "RestlessMatchings.CorrectedPricing.prefixValue",
+        "file": "Statements/PriceDecoder.lean",
+        "lines": [
+          16,
+          16
+        ],
+        "sha256": "0441b3b768014c48531bfa87a5506fb2d1263024b39dda37d9a96efdbe4fc4f0"
+      },
+      {
+        "name": "RestlessMatchings.CorrectedPricing.pricePrefixes",
+        "file": "Statements/PriceDecoder.lean",
+        "lines": [
+          6,
+          14
+        ],
+        "sha256": "0026976756e28aa524129ff6d41edce0ee913ef721076b5edd4605dc3f81facf"
+      },
+      {
+        "name": "RestlessMatchings.CorrectedPricing.pricePrefixes._unary",
+        "file": "Statements/PriceDecoder.lean",
+        "lines": null,
+        "sha256": "c2d75b329d2e1a104380b9c3f07e2e416683e9d6e1bfa4666bbcb03685047068"
+      },
+      {
+        "name": "RestlessMatchings.CorrectedPricing.pricePrefixes._unary._proof_1",
+        "file": "Statements/PriceDecoder.lean",
+        "lines": null,
+        "sha256": "a6b3277c3201e565f2a8f1840109c5f2fc86b85d4282b5da306b72eb953ebccd"
+      },
+      {
+        "name": "RestlessMatchings.CorrectedPricing.pricePrefixes.match_1",
+        "file": "Statements/PriceDecoder.lean",
+        "lines": null,
+        "sha256": "80b7a1f00c5b6bff0ac84ef6fb71864a54747e9e5fe6b5615032b4606ab9bf89"
+      }
+    ]
+  },
+  "defaults": [
+    {
+      "constant": "RestlessMatchings.CorrectedPricing.PriceDecoderCorrect",
+      "file": "Statements/PriceDecoder.lean",
+      "lines": [
+        24,
+        29
+      ],
+      "construct": "HDiv.hDiv",
+      "type": "\u211a"
+    },
+    {
+      "constant": "RestlessMatchings.CorrectedPricing.decodePrice",
+      "file": "Statements/PriceDecoder.lean",
+      "lines": [
+        18,
+        22
+      ],
+      "construct": "HDiv.hDiv",
+      "type": "\u211a"
+    },
+    {
+      "constant": "RestlessMatchings.CorrectedPricing.prefixValue",
+      "file": "Statements/PriceDecoder.lean",
+      "lines": [
+        16,
+        16
+      ],
+      "construct": "HDiv.hDiv",
+      "type": "\u211a"
+    },
+    {
+      "constant": "RestlessMatchings.CorrectedPricing.pricePrefixes._unary",
+      "file": "Statements/PriceDecoder.lean",
+      "lines": null,
+      "construct": "HDiv.hDiv",
+      "type": "\u2115"
+    }
+  ]
+}
