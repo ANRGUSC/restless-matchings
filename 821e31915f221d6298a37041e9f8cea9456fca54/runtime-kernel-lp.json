@@ -1,0 +1,503 @@
+{
+  "declaration": "RestlessMatchings.RedrawRuntime.kernelToPriceLP",
+  "contract": "Contracts/RedrawRuntimePrice.lean",
+  "expected": "RestlessMatchings.RedrawRuntime.KernelToPriceLP",
+  "toolchain": "leanprover/lean4:v4.27.0",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "targets": [
+    "Proofs.RedrawRuntimePrice"
+  ],
+  "input_scope": "module-closure",
+  "checked_inputs": {
+    "Contracts/RedrawRuntimePrice.lean": "bbdbf8adae5748cda1a23f66b956a488ddbb7e44f137d800aad337a8574befb6",
+    "Proofs/Prediction.lean": "3c74e1715ce42a25a610d4671c29407bce9a3b0072637174fb3030846bc7a263",
+    "Proofs/RedrawCutoff.lean": "69bd9455a16a86520788bf994b99c474d45a051cfc05ffb08d156adcf0f391a4",
+    "Proofs/RedrawFit.lean": "5d29067364d6b2174a9fee36c9da1ab099aa07f617ef7f42b608bc3c971abfaf",
+    "Proofs/RedrawLP.lean": "f3467173e26602754330d3f56015fecca5fbc172fc963ca90ed549e555f7056a",
+    "Proofs/RedrawRuntime.lean": "e22b7e3367d35f3cbfca9f795c28d2243e39ff0b776f31c5a9cc364a7bb91373",
+    "Proofs/RedrawRuntimeBits.lean": "76f3269fa1d4f70501da2a1bac72f6e4fe34ac211b3e1c66f81b7523f1232c7e",
+    "Proofs/RedrawRuntimeKernel.lean": "c57ddf5eeeb842d9f1983ae0dcde4b6a1e264e1559503649c31cc2cb996dda58",
+    "Proofs/RedrawRuntimePrice.lean": "3074339ec39c8d7e6c0bb2f77d23808a0ab4a815a3065ce365d3178f0ed15d82",
+    "Statements/BPMCertificate.lean": "94f1b73323980304e64e18528fce103a6ec979de076d35b582157e56359a832d",
+    "Statements/BPMFactor.lean": "1940f1f573cc574b4130ece1e4d6feb72f83048c4f040fd4953c533e9ff0d398",
+    "Statements/BPMGreedy.lean": "7e2ef43661c5fe1bc362083804fbb6a88a0cf37d6b3f4fe6374548905a757165",
+    "Statements/BPMModel.lean": "edf1ea274396938bd5ec2f4a6bfc675f6bbad7fdc2d8746fb13db3be11ab233e",
+    "Statements/BPMScheduler.lean": "4e6e1323798d008512a69e4eafb9b76662756d0fb1d533ce4f4696f8676ba0fa",
+    "Statements/BPMTrueSlot.lean": "2ee5342e9cdd05a3da1f0d8f8118c57650713c6c9dff90991830b0d63811a083",
+    "Statements/BiasPerturbation.lean": "c480e7827ce691eeeb88198f58f97aa25b8a6dad6c589a922d858e560f804358",
+    "Statements/CCM.lean": "5b6acf7e08c1968509c3999419f207c6f8e27988bf94631a609da4e677228f95",
+    "Statements/Capping.lean": "a7117aefe3e3c6e45b219ec9c63f0a09e14edb41b44890bea98b823937093f08",
+    "Statements/Certificate.lean": "7e11e2f82dc0d5b12c2b40e76c09b41aeaaab7bb76bd83f33e80047937ea55d7",
+    "Statements/CorrectedRedraw.lean": "77581d683fff08596958e3b99828032077d8cc18186d512d93d41ccd4e38cef7",
+    "Statements/Estimation.lean": "e0ee5e4c1041521b709fabc464b38e0f62a6b4a41702228d458987619f9fb35c",
+    "Statements/GreedyFactor.lean": "ed4c9de64f8f1cdd92345f79fcc01dccefe04cf46e7f0a29740616465042cd6d",
+    "Statements/Horizon.lean": "73ecfc605ed5d334cd398bb2b4ca59865a711741c196c51836a096f543c99ce1",
+    "Statements/LocalOptimum.lean": "8a51360013d5ac36f99dccc8f149f6e6d2df805d1902b892622cf84725968db9",
+    "Statements/LocalPriceLP.lean": "dd2c1486d1ba081d500446ade5ac083f3abf8fc807da1d20feb1a4680f3f0300",
+    "Statements/MainRegret.lean": "13c456ed368b46c88bcffe87bd350fdba5528b78c774733c255cb520e3d0a69b",
+    "Statements/PlannerConstruction.lean": "a53683e8375c086ba97d5e6b44f16f14e2d5c3fa0c6944aa9dca5280e876428c",
+    "Statements/Planning.lean": "8b32143fb11214ded0a9a0f8e309ad306ff5eed23adad7dd9f9a99b615fba2a9",
+    "Statements/Prediction.lean": "b3acf0333670082cd0d3147ac92d65cd0e61041535a87255ecc6d8ee5b154db0",
+    "Statements/Redraw.lean": "4ab40b1871070cb07ef8efe597ea1d00cc1fcbef167ddb3ab8a297b77fbaee67",
+    "Statements/RedrawApprox.lean": "cb1703ce6c03fc9117526a3acc898b4d53510388e3507277e78dbcb49def8d66",
+    "Statements/RedrawAsymptotics.lean": "77d36f4f03221a466cfba32dfc73cbc91ff801945b708985648c80a547c728ee",
+    "Statements/RedrawCutoff.lean": "631f5e5dd10327314fbe598df44ce11523ecf73bce087dc680ce030c3f26c630",
+    "Statements/RedrawFit.lean": "d7dff437b72675ad2734e474f1dfedcd064cf6556fa7633deb81b323d189564b",
+    "Statements/RedrawInitialization.lean": "17708cf0a7ea8f88a359035308102222be4976a99f48250a87855069d93632fb",
+    "Statements/RedrawLP.lean": "d6790b513d1607d19462d5cb1b100bb4c09a868342524acf24938d2586b2e0d3",
+    "Statements/RedrawLearning.lean": "cd92ebcd20b1c121fe0a1fdf134d5c9ebcbe6e81962d1b92c784715a28e519b3",
+    "Statements/RedrawRegret.lean": "08ea3f44c86a572cb7ed8230d6ee700389d7928f1870bda1b346e7f84619c1d1",
+    "Statements/RedrawRuntime.lean": "a95525954c3de3fb50872b4d66ecaa060b7202c250d4d928aa7f718d3a0cc4e5",
+    "Statements/RedrawRuntimeBits.lean": "2289ff711bd20d82d51fedf1f497a02f0d27ce569a82daa45f4845ddcedfb77a",
+    "Statements/RedrawRuntimeGraph.lean": "a872f5ff44eb6340c5b20091529434c03f17ee988e8fa897c49b5b83f9cfe251",
+    "Statements/RedrawRuntimeKernel.lean": "711b309122931cdac7cdcd478972d32fce3fab34c0e2abffafdd3f8b5dfa4d6e",
+    "Statements/RedrawRuntimePrice.lean": "c585fb65d3a3848d7326ccfadf7680e642fd67641c18c720828dd19e9668213c",
+    "Statements/RedrawRuntimeRows.lean": "70b8d223e307f2dcd7cb5f65d92e9a09131ff651a6ef4c6e984f7e09ac648eb4",
+    "Statements/RedrawScheduleRegret.lean": "ad79a2dee6b90f1ffd66329c1a1c35f19ee77fcef21db894fd2cc1550b8edc32",
+    "Statements/Regret.lean": "2c58720776f89d694e00a4f96e15d1c9cb98d3740b499e3cba5b853cfd9c02b9",
+    "Statements/Thresholds.lean": "3dd405ea0746b83d35cd43cdcf577f27521213e122df38069ef696f26958bfe1",
+    "Statements/UniformEstimation.lean": "20a31c5238cd14d5bac525a053c018f7a07960d712b38f9164544b7618d3c83b",
+    "Statements/UniformRedraw.lean": "f3792af9070eae4ef45dd7a672c5c357215ec7af025b3054f2916dd732e3145a",
+    "lake-manifest.json": "0a160c5b861bfb9b89740d158320d6cd4b4f69b9354e4e1b6f83d82fd9cf0da8",
+    "lakefile.toml": "9b69cd5ee84d9b9a864d377382b505bc37d7da62ec18989871d5050e8d60b806",
+    "lean-toolchain": "d55ca0039a5479db5b38919d005b2c427b89b3be4f0184a20f2f4eae931f5bdb"
+  },
+  "statements": [
+    "Statements"
+  ],
+  "lean_output": "'RestlessMatchings.RedrawRuntime.kernelToPriceLP' depends on axioms: [propext, Classical.choice, Quot.sound]",
+  "statement": {
+    "expected": "RestlessMatchings.RedrawRuntime.KernelToPriceLP",
+    "sha256": "b62402df3195533fbde7318fbadd4ec1b8503ca5fc3019cc493ddf0080e6f0de",
+    "constants": [
+      {
+        "name": "RestlessMatchings.Planning.LocalLP.Input",
+        "file": "Statements/LocalPriceLP.lean",
+        "lines": [
+          9,
+          13
+        ],
+        "sha256": "ebef9a0cbe383068c74e001f5c526c0da6f756ea67ae3b3db05b0608e023b2a6"
+      },
+      {
+        "name": "RestlessMatchings.Planning.LocalLP.Input.age",
+        "file": "Statements/LocalPriceLP.lean",
+        "lines": [
+          10,
+          10
+        ],
+        "sha256": "17d6039e836b14b9e53754afa4bc63ee1bedb769b671cc9b00e8f512539021b8"
+      },
+      {
+        "name": "RestlessMatchings.Planning.LocalLP.Input.mk",
+        "file": "Statements/LocalPriceLP.lean",
+        "lines": [
+          9,
+          9
+        ],
+        "sha256": "422e7f841643dbb948760a0aeaff1020238ab4fe7ec7246cff62dabcd72af725"
+      },
+      {
+        "name": "RestlessMatchings.Planning.LocalLP.Input.reward",
+        "file": "Statements/LocalPriceLP.lean",
+        "lines": [
+          11,
+          11
+        ],
+        "sha256": "9d2383b034671b3f03fc1f10fe60bf6b747b075ce3d2b93759c504c128b96fe4"
+      },
+      {
+        "name": "RestlessMatchings.Planning.LocalLP.Input.switch",
+        "file": "Statements/LocalPriceLP.lean",
+        "lines": [
+          12,
+          12
+        ],
+        "sha256": "d90fd1696cae0b51a552557b2df73050087415eab87466253023e17df1559749"
+      },
+      {
+        "name": "RestlessMatchings.Planning.LocalLP.Input.weight",
+        "file": "Statements/LocalPriceLP.lean",
+        "lines": [
+          13,
+          13
+        ],
+        "sha256": "2c9ee78ffe04fe96b44689ea0c1da7e5e76708382b721e7ae2cf00a0d855e57f"
+      },
+      {
+        "name": "RestlessMatchings.Planning.LocalLP.row",
+        "file": "Statements/LocalPriceLP.lean",
+        "lines": [
+          15,
+          22
+        ],
+        "sha256": "82e548f7b73bc85205b945444f1da5d8d56513c007e710d5b6446f8aea86e120"
+      },
+      {
+        "name": "RestlessMatchings.Planning.LocalLP.row.match_1",
+        "file": "Statements/LocalPriceLP.lean",
+        "lines": null,
+        "sha256": "7bbbbc7d3108c53c009041cec7cd228522dde4e51f12fc606919552857dcf41e"
+      },
+      {
+        "name": "RestlessMatchings.RedrawFit.Fit",
+        "file": "Statements/RedrawFit.lean",
+        "lines": [
+          28,
+          31
+        ],
+        "sha256": "56261fcdd06a8838f2eab8b3d225fadcfe16b1b25e6cc221de1929ed10c880df"
+      },
+      {
+        "name": "RestlessMatchings.RedrawFit.Fit.mk",
+        "file": "Statements/RedrawFit.lean",
+        "lines": [
+          28,
+          28
+        ],
+        "sha256": "fa846523bb2c5897e48f2bbf0b5651c0db2ec29241f5212f94a18b66dc26d1e9"
+      },
+      {
+        "name": "RestlessMatchings.RedrawFit.Fit.persistence",
+        "file": "Statements/RedrawFit.lean",
+        "lines": [
+          29,
+          29
+        ],
+        "sha256": "c77733f649e4b96c0ec1e4f8c026dafd04967195e6d7bbd5ecbb13b591deee0b"
+      },
+      {
+        "name": "RestlessMatchings.RedrawFit.Fit.weights",
+        "file": "Statements/RedrawFit.lean",
+        "lines": [
+          30,
+          30
+        ],
+        "sha256": "baf224704c04ed25fad7566b767f3ffbfebe7487088af4b3909a9b18f4092159"
+      },
+      {
+        "name": "RestlessMatchings.RedrawFit.Regular",
+        "file": "Statements/RedrawLP.lean",
+        "lines": [
+          49,
+          51
+        ],
+        "sha256": "ce845f9b59d78e000ee66617909c3a70d3e44436fcbab88768554a32a0b79aab"
+      },
+      {
+        "name": "RestlessMatchings.RedrawFit.entry",
+        "file": "Statements/RedrawLP.lean",
+        "lines": [
+          48,
+          48
+        ],
+        "sha256": "3d95f5977221fb1ad5d8061c9d98151a0cf8476dcf95f672d6ffe8346ccb86f2"
+      },
+      {
+        "name": "RestlessMatchings.RedrawRuntime.Binary.FitWords",
+        "file": "Statements/RedrawRuntimeGraph.lean",
+        "lines": [
+          7,
+          15
+        ],
+        "sha256": "2336e6152da31a1b55e0e8c3a7eae1d9462b457a9bc6f750310a0daa36074ed6"
+      },
+      {
+        "name": "RestlessMatchings.RedrawRuntime.Binary.FitWords.mk",
+        "file": "Statements/RedrawRuntimeGraph.lean",
+        "lines": [
+          9,
+          9
+        ],
+        "sha256": "a82400ab255db236e2ecf2aaa6a23203b894fa080fa957e8dd97fd3fda24b995"
+      },
+      {
+        "name": "RestlessMatchings.RedrawRuntime.Binary.FitWords.persistence",
+        "file": "Statements/RedrawRuntimeGraph.lean",
+        "lines": [
+          10,
+          10
+        ],
+        "sha256": "f19a66bb345ef1b22c4b9c743a8425d55bf9e32603924351ff93fd1cdf3b533d"
+      },
+      {
+        "name": "RestlessMatchings.RedrawRuntime.Binary.FitWords.weights",
+        "file": "Statements/RedrawRuntimeGraph.lean",
+        "lines": [
+          11,
+          11
+        ],
+        "sha256": "fb9912c4d93f7049e1aca104468221aceaa650e9d042ba7ab6e0530b6751d375"
+      },
+      {
+        "name": "RestlessMatchings.RedrawRuntime.Binary.Fraction",
+        "file": "Statements/RedrawRuntimeKernel.lean",
+        "lines": [
+          5,
+          7
+        ],
+        "sha256": "687db703d8245ef0b98577b38c60fd819dc3e86a1274a8ce9c09cffb4c5d7e42"
+      },
+      {
+        "name": "RestlessMatchings.RedrawRuntime.Binary.Fraction.denominator",
+        "file": "Statements/RedrawRuntimeKernel.lean",
+        "lines": [
+          7,
+          7
+        ],
+        "sha256": "41227bb3b0e980682d113256eb221b5c7a4b94ca5f7b6c2d0716426d35226a6b"
+      },
+      {
+        "name": "RestlessMatchings.RedrawRuntime.Binary.Fraction.mk",
+        "file": "Statements/RedrawRuntimeKernel.lean",
+        "lines": [
+          5,
+          5
+        ],
+        "sha256": "46cb217b6ab9f3746005f32d88961b3a4de93334412600ae35b0f9da4198e183"
+      },
+      {
+        "name": "RestlessMatchings.RedrawRuntime.Binary.Fraction.numerator",
+        "file": "Statements/RedrawRuntimeKernel.lean",
+        "lines": [
+          6,
+          6
+        ],
+        "sha256": "f6612da7401309abff60f0fd26820e0b76c70d7619d5eb0b499409045954f0f8"
+      },
+      {
+        "name": "RestlessMatchings.RedrawRuntime.Binary.Fraction.ratio",
+        "file": "Statements/RedrawRuntimeKernel.lean",
+        "lines": [
+          9,
+          9
+        ],
+        "sha256": "5fdcf9f52d314fb19ad40c722029488922641d8d1e4cf5c37b90a00d3032d138"
+      },
+      {
+        "name": "RestlessMatchings.RedrawRuntime.Binary.KernelTable",
+        "file": "Statements/RedrawRuntimeKernel.lean",
+        "lines": [
+          20,
+          23
+        ],
+        "sha256": "687db703d8245ef0b98577b38c60fd819dc3e86a1274a8ce9c09cffb4c5d7e42"
+      },
+      {
+        "name": "RestlessMatchings.RedrawRuntime.Binary.KernelTable.cost",
+        "file": "Statements/RedrawRuntimeKernel.lean",
+        "lines": [
+          23,
+          23
+        ],
+        "sha256": "e0cf63f096ead9a31a05baabcd51bfe6832eec950871e5aeb1c09cf6f5a49d65"
+      },
+      {
+        "name": "RestlessMatchings.RedrawRuntime.Binary.KernelTable.current",
+        "file": "Statements/RedrawRuntimeKernel.lean",
+        "lines": [
+          21,
+          21
+        ],
+        "sha256": "0f03ae708b0495de89730149867e0f9460409e24113ed7093cd05082f92fc5b4"
+      },
+      {
+        "name": "RestlessMatchings.RedrawRuntime.Binary.KernelTable.mk",
+        "file": "Statements/RedrawRuntimeKernel.lean",
+        "lines": [
+          20,
+          20
+        ],
+        "sha256": "566764a2cd59d298fb5147817eb20b9c3d422a87d09b7c859a9a558095c99064"
+      },
+      {
+        "name": "RestlessMatchings.RedrawRuntime.Binary.KernelTable.previous",
+        "file": "Statements/RedrawRuntimeKernel.lean",
+        "lines": [
+          22,
+          22
+        ],
+        "sha256": "a696c93976ce7915a75a026d1d69ede78c166fc7b8a2fd06e266f5f5844a6d3f"
+      },
+      {
+        "name": "RestlessMatchings.RedrawRuntime.Binary.Word",
+        "file": "Statements/RedrawRuntimeBits.lean",
+        "lines": [
+          5,
+          5
+        ],
+        "sha256": "a4082757e20b6ff12ab0ce86077aa77f5b3757db2d9459411c09738fdd76693c"
+      },
+      {
+        "name": "RestlessMatchings.RedrawRuntime.Binary.add",
+        "file": "Statements/RedrawRuntimeBits.lean",
+        "lines": [
+          15,
+          30
+        ],
+        "sha256": "a96dde06ac98fad319326e19c3703a13d65ae653b4ed1d87fad0145452e40f48"
+      },
+      {
+        "name": "RestlessMatchings.RedrawRuntime.Binary.add._unary",
+        "file": "Statements/RedrawRuntimeBits.lean",
+        "lines": null,
+        "sha256": "abb9fafdef2245e21c3c371fa99f190e1c6eb144bb75b34c4a7b6afec5094467"
+      },
+      {
+        "name": "RestlessMatchings.RedrawRuntime.Binary.add._unary._proof_1",
+        "file": "Statements/RedrawRuntimeBits.lean",
+        "lines": null,
+        "sha256": "49ec0163cca7649fe71e27abd72622cbf29fe83276d2a4ea4b037493ee34b6c5"
+      },
+      {
+        "name": "RestlessMatchings.RedrawRuntime.Binary.add._unary._proof_2",
+        "file": "Statements/RedrawRuntimeBits.lean",
+        "lines": null,
+        "sha256": "d0eb06fa519fdf8db8b9517157657a09ddc6d68a5e5bc402a67a44334adbb64b"
+      },
+      {
+        "name": "RestlessMatchings.RedrawRuntime.Binary.add._unary._proof_3",
+        "file": "Statements/RedrawRuntimeBits.lean",
+        "lines": null,
+        "sha256": "23c59cdfcdf9e90f106180f9155df42f220742185b72a0042fa07cbb44af2e87"
+      },
+      {
+        "name": "RestlessMatchings.RedrawRuntime.Binary.add._unary._proof_4",
+        "file": "Statements/RedrawRuntimeBits.lean",
+        "lines": null,
+        "sha256": "2ba3fd954977537cdbb8944affc6480d4f15e65b861184e2bcc75738cf8451ea"
+      },
+      {
+        "name": "RestlessMatchings.RedrawRuntime.Binary.add.match_1",
+        "file": "Statements/RedrawRuntimeBits.lean",
+        "lines": null,
+        "sha256": "df2ea75f5ee9449ba43610b4d70d258b9f4929f6e11b9ccc1e7a4d083383e8f7"
+      },
+      {
+        "name": "RestlessMatchings.RedrawRuntime.Binary.addDigit",
+        "file": "Statements/RedrawRuntimeBits.lean",
+        "lines": [
+          12,
+          13
+        ],
+        "sha256": "440ac38978e170ccd668c87d687980240cf3e38f1d2548ca936ba419dc8f83e0"
+      },
+      {
+        "name": "RestlessMatchings.RedrawRuntime.Binary.fittedTable",
+        "file": "Statements/RedrawRuntimeKernel.lean",
+        "lines": [
+          34,
+          41
+        ],
+        "sha256": "e3ef4ca371d47ac055a2b0b6809145791a6a2dc9d0ffc1552ca770fcc502e2c4"
+      },
+      {
+        "name": "RestlessMatchings.RedrawRuntime.Binary.kernelStep",
+        "file": "Statements/RedrawRuntimeKernel.lean",
+        "lines": [
+          11,
+          18
+        ],
+        "sha256": "398773035dfa80364bf78531c3357ef2b49fa4bdd80fb98ad89e8484d8dc9358"
+      },
+      {
+        "name": "RestlessMatchings.RedrawRuntime.Binary.kernelTable",
+        "file": "Statements/RedrawRuntimeKernel.lean",
+        "lines": [
+          25,
+          32
+        ],
+        "sha256": "5393bac4c58b1a30b727b610601a6c67d8872f9e46e5f26312ce76d85af8e6f4"
+      },
+      {
+        "name": "RestlessMatchings.RedrawRuntime.Binary.kernelTable.match_1",
+        "file": "Statements/RedrawRuntimeKernel.lean",
+        "lines": null,
+        "sha256": "6f5d759bb94354ae9d882c98d85922a0c69bc5343f3646804a8bb2a20a503e9c"
+      },
+      {
+        "name": "RestlessMatchings.RedrawRuntime.Binary.mul",
+        "file": "Statements/RedrawRuntimeBits.lean",
+        "lines": [
+          32,
+          40
+        ],
+        "sha256": "0184f8e496952d7dcbf6abbf6edf6b5e6f1db3a4f5e86a0692212b5a232633b3"
+      },
+      {
+        "name": "RestlessMatchings.RedrawRuntime.Binary.mul.match_1",
+        "file": "Statements/RedrawRuntimeBits.lean",
+        "lines": null,
+        "sha256": "a619d5a093539167c3a31f5c4fcd02b2c8d94dd3bbb4e0355630ef954b9edef0"
+      },
+      {
+        "name": "RestlessMatchings.RedrawRuntime.Binary.tableAt",
+        "file": "Statements/RedrawRuntimeGraph.lean",
+        "lines": [
+          21,
+          23
+        ],
+        "sha256": "7a4e4c389f9398375b3a7c571cea30894beb38fab2d4cdbfceccd9cffda1b8f9"
+      },
+      {
+        "name": "RestlessMatchings.RedrawRuntime.Binary.value",
+        "file": "Statements/RedrawRuntimeBits.lean",
+        "lines": [
+          7,
+          10
+        ],
+        "sha256": "7899e9609ff75f240e89ccb46f1111ea44f6b54520577b7a037885df2be48162"
+      },
+      {
+        "name": "RestlessMatchings.RedrawRuntime.Binary.value.match_1",
+        "file": "Statements/RedrawRuntimeBits.lean",
+        "lines": null,
+        "sha256": "d2183a14659bd1a03ebba57cd31a3bf81dfb2d5e850cb98e6c9c368451164c3a"
+      },
+      {
+        "name": "RestlessMatchings.RedrawRuntime.KernelToPriceLP",
+        "file": "Statements/RedrawRuntimePrice.lean",
+        "lines": [
+          15,
+          25
+        ],
+        "sha256": "5da7429cc5cf1db99dda79f39d055138d30ffec8c932580caf28f650b85fa1b7"
+      },
+      {
+        "name": "RestlessMatchings.RedrawRuntime.fittedPriceInput",
+        "file": "Statements/RedrawRuntimePrice.lean",
+        "lines": [
+          7,
+          13
+        ],
+        "sha256": "f642adb9e843fe392d6e863e400b3da75ee720b190c7638b3116d11b69393035"
+      }
+    ]
+  },
+  "defaults": [
+    {
+      "constant": "RestlessMatchings.RedrawRuntime.Binary.Fraction.ratio",
+      "file": "Statements/RedrawRuntimeKernel.lean",
+      "lines": [
+        9,
+        9
+      ],
+      "construct": "HDiv.hDiv",
+      "type": "\u211a"
+    },
+    {
+      "constant": "RestlessMatchings.RedrawRuntime.fittedPriceInput",
+      "file": "Statements/RedrawRuntimePrice.lean",
+      "lines": [
+        7,
+        13
+      ],
+      "construct": "HDiv.hDiv",
+      "type": "\u211a"
+    }
+  ]
+}

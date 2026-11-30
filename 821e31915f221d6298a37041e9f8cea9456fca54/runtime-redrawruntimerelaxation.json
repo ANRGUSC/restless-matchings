@@ -1,0 +1,124 @@
+{
+  "declaration": "RestlessMatchings.RedrawRuntime.numericalCutoff",
+  "contract": "Contracts/RedrawRuntimeRelaxation.lean",
+  "expected": "RestlessMatchings.RedrawRuntime.NumericalCutoff",
+  "toolchain": "leanprover/lean4:v4.27.0",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "targets": [
+    "Proofs.RedrawRuntimeRelaxation"
+  ],
+  "input_scope": "module-closure",
+  "checked_inputs": {
+    "Contracts/RedrawRuntimeRelaxation.lean": "dce5f49d72566a38941f9ee0abc1c2ec9e22905d0ab1aaf53974c14588d22ea4",
+    "Proofs/RedrawCutoff.lean": "69bd9455a16a86520788bf994b99c474d45a051cfc05ffb08d156adcf0f391a4",
+    "Proofs/RedrawRuntime.lean": "e22b7e3367d35f3cbfca9f795c28d2243e39ff0b776f31c5a9cc364a7bb91373",
+    "Proofs/RedrawRuntimeRelaxation.lean": "196daff3033fb189d284300fb83182c55200472d3bfca049705592bc4add35a4",
+    "Statements/BPMCertificate.lean": "94f1b73323980304e64e18528fce103a6ec979de076d35b582157e56359a832d",
+    "Statements/BPMFactor.lean": "1940f1f573cc574b4130ece1e4d6feb72f83048c4f040fd4953c533e9ff0d398",
+    "Statements/BPMGreedy.lean": "7e2ef43661c5fe1bc362083804fbb6a88a0cf37d6b3f4fe6374548905a757165",
+    "Statements/BPMModel.lean": "edf1ea274396938bd5ec2f4a6bfc675f6bbad7fdc2d8746fb13db3be11ab233e",
+    "Statements/BPMScheduler.lean": "4e6e1323798d008512a69e4eafb9b76662756d0fb1d533ce4f4696f8676ba0fa",
+    "Statements/BPMTrueSlot.lean": "2ee5342e9cdd05a3da1f0d8f8118c57650713c6c9dff90991830b0d63811a083",
+    "Statements/BiasPerturbation.lean": "c480e7827ce691eeeb88198f58f97aa25b8a6dad6c589a922d858e560f804358",
+    "Statements/CCM.lean": "5b6acf7e08c1968509c3999419f207c6f8e27988bf94631a609da4e677228f95",
+    "Statements/Capping.lean": "a7117aefe3e3c6e45b219ec9c63f0a09e14edb41b44890bea98b823937093f08",
+    "Statements/Certificate.lean": "7e11e2f82dc0d5b12c2b40e76c09b41aeaaab7bb76bd83f33e80047937ea55d7",
+    "Statements/CorrectedRedraw.lean": "77581d683fff08596958e3b99828032077d8cc18186d512d93d41ccd4e38cef7",
+    "Statements/Estimation.lean": "e0ee5e4c1041521b709fabc464b38e0f62a6b4a41702228d458987619f9fb35c",
+    "Statements/GreedyFactor.lean": "ed4c9de64f8f1cdd92345f79fcc01dccefe04cf46e7f0a29740616465042cd6d",
+    "Statements/Horizon.lean": "73ecfc605ed5d334cd398bb2b4ca59865a711741c196c51836a096f543c99ce1",
+    "Statements/LocalOptimum.lean": "8a51360013d5ac36f99dccc8f149f6e6d2df805d1902b892622cf84725968db9",
+    "Statements/MainRegret.lean": "13c456ed368b46c88bcffe87bd350fdba5528b78c774733c255cb520e3d0a69b",
+    "Statements/PlannerConstruction.lean": "a53683e8375c086ba97d5e6b44f16f14e2d5c3fa0c6944aa9dca5280e876428c",
+    "Statements/Planning.lean": "8b32143fb11214ded0a9a0f8e309ad306ff5eed23adad7dd9f9a99b615fba2a9",
+    "Statements/Prediction.lean": "b3acf0333670082cd0d3147ac92d65cd0e61041535a87255ecc6d8ee5b154db0",
+    "Statements/Redraw.lean": "4ab40b1871070cb07ef8efe597ea1d00cc1fcbef167ddb3ab8a297b77fbaee67",
+    "Statements/RedrawApprox.lean": "cb1703ce6c03fc9117526a3acc898b4d53510388e3507277e78dbcb49def8d66",
+    "Statements/RedrawAsymptotics.lean": "77d36f4f03221a466cfba32dfc73cbc91ff801945b708985648c80a547c728ee",
+    "Statements/RedrawCutoff.lean": "631f5e5dd10327314fbe598df44ce11523ecf73bce087dc680ce030c3f26c630",
+    "Statements/RedrawFit.lean": "d7dff437b72675ad2734e474f1dfedcd064cf6556fa7633deb81b323d189564b",
+    "Statements/RedrawInitialization.lean": "17708cf0a7ea8f88a359035308102222be4976a99f48250a87855069d93632fb",
+    "Statements/RedrawLP.lean": "d6790b513d1607d19462d5cb1b100bb4c09a868342524acf24938d2586b2e0d3",
+    "Statements/RedrawLearning.lean": "cd92ebcd20b1c121fe0a1fdf134d5c9ebcbe6e81962d1b92c784715a28e519b3",
+    "Statements/RedrawRegret.lean": "08ea3f44c86a572cb7ed8230d6ee700389d7928f1870bda1b346e7f84619c1d1",
+    "Statements/RedrawRuntime.lean": "a95525954c3de3fb50872b4d66ecaa060b7202c250d4d928aa7f718d3a0cc4e5",
+    "Statements/RedrawRuntimeRelaxation.lean": "cea79aae32634fe1c1dae47d1117b96e698e9d99f241d4f8ad644c98d199adc1",
+    "Statements/RedrawScheduleRegret.lean": "ad79a2dee6b90f1ffd66329c1a1c35f19ee77fcef21db894fd2cc1550b8edc32",
+    "Statements/Regret.lean": "2c58720776f89d694e00a4f96e15d1c9cb98d3740b499e3cba5b853cfd9c02b9",
+    "Statements/Thresholds.lean": "3dd405ea0746b83d35cd43cdcf577f27521213e122df38069ef696f26958bfe1",
+    "Statements/UniformEstimation.lean": "20a31c5238cd14d5bac525a053c018f7a07960d712b38f9164544b7618d3c83b",
+    "Statements/UniformRedraw.lean": "f3792af9070eae4ef45dd7a672c5c357215ec7af025b3054f2916dd732e3145a",
+    "lake-manifest.json": "0a160c5b861bfb9b89740d158320d6cd4b4f69b9354e4e1b6f83d82fd9cf0da8",
+    "lakefile.toml": "9b69cd5ee84d9b9a864d377382b505bc37d7da62ec18989871d5050e8d60b806",
+    "lean-toolchain": "d55ca0039a5479db5b38919d005b2c427b89b3be4f0184a20f2f4eae931f5bdb"
+  },
+  "statements": [
+    "Statements"
+  ],
+  "lean_output": "'RestlessMatchings.RedrawRuntime.numericalCutoff' depends on axioms: [propext, Classical.choice, Quot.sound]",
+  "statement": {
+    "expected": "RestlessMatchings.RedrawRuntime.NumericalCutoff",
+    "sha256": "849ab975d0dde64ec1d835229424751cf0edf13ac0cf28163f9bc03caca00a1d",
+    "constants": [
+      {
+        "name": "RestlessMatchings.RedrawRuntime.NumericalCutoff",
+        "file": "Statements/RedrawRuntimeRelaxation.lean",
+        "lines": [
+          5,
+          10
+        ],
+        "sha256": "e6f82c34acd68dbbd55ee3462c4362087c579c1f8e99936bfd30ad60980a2aad"
+      },
+      {
+        "name": "RestlessMatchings.RedrawRuntime.cutoffLoop",
+        "file": "Statements/RedrawRuntime.lean",
+        "lines": [
+          6,
+          14
+        ],
+        "sha256": "fa619e2ab7dd94248a5ce9c05c40141cb620d19ebf8dd989f375a8df73b8c4d3"
+      },
+      {
+        "name": "RestlessMatchings.RedrawRuntime.cutoffLoop.match_1",
+        "file": "Statements/RedrawRuntime.lean",
+        "lines": null,
+        "sha256": "11b08730e62a3a269e402b3676fac910fa71ee4f0d5134ec7018876997f9cca1"
+      },
+      {
+        "name": "RestlessMatchings.RedrawRuntime.executableCutoff",
+        "file": "Statements/RedrawRuntime.lean",
+        "lines": [
+          16,
+          19
+        ],
+        "sha256": "47dc83d2fc7af84ee47b2f13ee373186de6c9e3167de57ee4432feb7fb32e6af"
+      }
+    ]
+  },
+  "defaults": [
+    {
+      "constant": "RestlessMatchings.RedrawRuntime.NumericalCutoff",
+      "file": "Statements/RedrawRuntimeRelaxation.lean",
+      "lines": [
+        5,
+        10
+      ],
+      "construct": "HDiv.hDiv",
+      "type": "\u211d"
+    },
+    {
+      "constant": "RestlessMatchings.RedrawRuntime.NumericalCutoff",
+      "file": "Statements/RedrawRuntimeRelaxation.lean",
+      "lines": [
+        5,
+        10
+      ],
+      "construct": "Inv.inv",
+      "type": "\u211d"
+    }
+  ]
+}

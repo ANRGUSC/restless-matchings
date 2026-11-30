@@ -1,0 +1,172 @@
+{
+  "declaration": "RestlessMatchings.LocalPlanner.edgeOccupationBasis",
+  "contract": "Contracts/EdgeOccupationBasis.lean",
+  "expected": "RestlessMatchings.LocalPlanner.EdgeOccupationBasis",
+  "toolchain": "leanprover/lean4:v4.27.0",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "targets": [
+    "Proofs.EdgeOccupationBasis"
+  ],
+  "input_scope": "module-closure",
+  "checked_inputs": {
+    "Contracts/EdgeOccupationBasis.lean": "e6f8e62eaa793864e38884cce1a10433b40fa2fcb312e3aaa3c66fbbde3780e1",
+    "Proofs/CorrectedPricing.lean": "1bf459b1483e35526e04154e10bfd346b8331d29fac174f1badd6397112b459d",
+    "Proofs/CorrectedPricingBasis.lean": "e6695080798289262d5e2e451a6181b2e01d6a8a4a20fee352499b233cef699b",
+    "Proofs/EdgeOccupationBasis.lean": "4412949ad4bcd49ab874cd7c322e1fe6cf687590156e4fbf5f3a8bbd3c3754db",
+    "Proofs/OccupationEncoding.lean": "e45dde198ce95638577f75151e6bf4c1eb43b0cad73bad288f50323c3d48137a",
+    "Statements/CorrectedPricing.lean": "ed245b88b16fe39f2442a13cb3dc2b62d8c4f02e1f77de53cd81bce1273c3e21",
+    "Statements/CorrectedPricingBasis.lean": "351adfc717c7009d1530419f50abf64b505a746e8ba6e7fd99b14ba0f1234845",
+    "Statements/EdgeOccupationBasis.lean": "0943925ae1ba8c1230fe0dbaefa188132d777d19eb501d762bfadd5911c88713",
+    "Statements/ExcessValue.lean": "30cf6cd0bb9ad631d09520779d9594ca9be203631fd9b700f464cc1fef051f57",
+    "Statements/OccupationEncoding.lean": "3a8a2b6d1911fcc2bd0c822b0a45c05eb5b007a4de0d9b511cb99886f4cc5fbb",
+    "lake-manifest.json": "0a160c5b861bfb9b89740d158320d6cd4b4f69b9354e4e1b6f83d82fd9cf0da8",
+    "lakefile.toml": "9b69cd5ee84d9b9a864d377382b505bc37d7da62ec18989871d5050e8d60b806",
+    "lean-toolchain": "d55ca0039a5479db5b38919d005b2c427b89b3be4f0184a20f2f4eae931f5bdb"
+  },
+  "statements": [
+    "Statements"
+  ],
+  "lean_output": "'RestlessMatchings.LocalPlanner.edgeOccupationBasis' depends on axioms: [propext, Classical.choice, Quot.sound]",
+  "statement": {
+    "expected": "RestlessMatchings.LocalPlanner.EdgeOccupationBasis",
+    "sha256": "335dcc963ab36106a5e3b541024137c3347d118577dfc5d28b80c2ab7bdad13b",
+    "constants": [
+      {
+        "name": "RestlessMatchings.CorrectedPricing.clearCoeff",
+        "file": "Statements/CorrectedPricingBasis.lean",
+        "lines": [
+          49,
+          49
+        ],
+        "sha256": "9321d52a34e67274ca3a4a668ace51e67cdd69532eea06af38ba04c71683f24a"
+      },
+      {
+        "name": "RestlessMatchings.LocalPlanner.EdgeOccupationBasis",
+        "file": "Statements/EdgeOccupationBasis.lean",
+        "lines": [
+          18,
+          35
+        ],
+        "sha256": "86fb78ddfe82ca917d772b2d524140b3bfc2e7d4359837b1c02dcae027c15a21"
+      },
+      {
+        "name": "RestlessMatchings.LocalPlanner.Occupation",
+        "file": "Statements/ExcessValue.lean",
+        "lines": [
+          10,
+          17
+        ],
+        "sha256": "25edcba0d03493849f7d4cccc9e41f7b972ddc5983edc124f7a8aebddf7fbb91"
+      },
+      {
+        "name": "RestlessMatchings.LocalPlanner.Occupation.mk",
+        "file": "Statements/ExcessValue.lean",
+        "lines": [
+          12,
+          12
+        ],
+        "sha256": "ac22620b39339fdd80fe776b08d20ca0ef983c966db1dc902334050ba6298ba1"
+      },
+      {
+        "name": "RestlessMatchings.LocalPlanner.Occupation.plays",
+        "file": "Statements/ExcessValue.lean",
+        "lines": [
+          14,
+          14
+        ],
+        "sha256": "ad9786cebea794dba05a7deaef632ea0dbe10e93ccdd8e2a48bdf47ca714ae6a"
+      },
+      {
+        "name": "RestlessMatchings.LocalPlanner.clearedOccupation",
+        "file": "Statements/EdgeOccupationBasis.lean",
+        "lines": [
+          9,
+          16
+        ],
+        "sha256": "eff8e2b6948b8635524e6b966a3f325129fe8776a9d635115fad9386346d461d"
+      },
+      {
+        "name": "RestlessMatchings.LocalPlanner.excessValue",
+        "file": "Statements/ExcessValue.lean",
+        "lines": [
+          26,
+          27
+        ],
+        "sha256": "86c9662c4e22e5025b42afe4050a1d21caddf47cefeb00251bfc6fa71d3f3e6e"
+      },
+      {
+        "name": "RestlessMatchings.LocalPlanner.occupationMatrix",
+        "file": "Statements/OccupationEncoding.lean",
+        "lines": [
+          11,
+          17
+        ],
+        "sha256": "d3ecb8440cab587d4a53d531ea6c50f91d505de76c4a4cfed701ec18857130da"
+      },
+      {
+        "name": "RestlessMatchings.LocalPlanner.occupationMatrix.match_1",
+        "file": "Statements/OccupationEncoding.lean",
+        "lines": null,
+        "sha256": "544406499ac37b16dfce7fdba9018e4417235e1899a1d9266a8953ba65946bd6"
+      },
+      {
+        "name": "RestlessMatchings.LocalPlanner.occupationRhs",
+        "file": "Statements/OccupationEncoding.lean",
+        "lines": [
+          19,
+          21
+        ],
+        "sha256": "588dccc77c441adc6efe33fb0a8253d3052457244bde8d98dbf4b1c1ed031a80"
+      },
+      {
+        "name": "RestlessMatchings.LocalPlanner.occupationRhs.match_1",
+        "file": "Statements/OccupationEncoding.lean",
+        "lines": null,
+        "sha256": "488c3fd118ddfb48a4d4d2d4456efbea5eaf9b99bcd11c7b3ce7cfac4de448f9"
+      },
+      {
+        "name": "RestlessMatchings.LocalPlanner.playMass",
+        "file": "Statements/ExcessValue.lean",
+        "lines": [
+          21,
+          21
+        ],
+        "sha256": "e2b7db5bdd335f19ae739a04b91e257db76a840e4a0ba2c5c1ed7378daa3f2d9"
+      },
+      {
+        "name": "RestlessMatchings.LocalPlanner.rewardRate",
+        "file": "Statements/ExcessValue.lean",
+        "lines": [
+          23,
+          24
+        ],
+        "sha256": "ea979ea930d2255a04242054aeb0952211bb312b8635455606a71a3539160af3"
+      }
+    ]
+  },
+  "defaults": [
+    {
+      "constant": "RestlessMatchings.CorrectedPricing.clearCoeff",
+      "file": "Statements/CorrectedPricingBasis.lean",
+      "lines": [
+        49,
+        49
+      ],
+      "construct": "HDiv.hDiv",
+      "type": "\u2115"
+    },
+    {
+      "constant": "RestlessMatchings.LocalPlanner.excessValue",
+      "file": "Statements/ExcessValue.lean",
+      "lines": [
+        26,
+        27
+      ],
+      "construct": "SupSet.sSup"
+    }
+  ]
+}

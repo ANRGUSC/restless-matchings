@@ -1,0 +1,729 @@
+{
+  "declaration": "RestlessMatchings.RedrawRuntime.fittedModelEncoding",
+  "contract": "Contracts/RedrawRuntimeModelBits.lean",
+  "expected": "RestlessMatchings.RedrawRuntime.FittedModelEncoding",
+  "toolchain": "leanprover/lean4:v4.27.0",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "targets": [
+    "Proofs.RedrawRuntimeModelBits"
+  ],
+  "input_scope": "module-closure",
+  "checked_inputs": {
+    "Contracts/RedrawRuntimeModelBits.lean": "d6cdc106cf05e435d0c3408b1c723fc8d5debd57b690dc11aa86516610877694",
+    "Proofs/BPMRuntimeBinary.lean": "f4a6d2a6140cbd96c552b9a954a9293febbbea5e320d49acfeea2b76f6041a97",
+    "Proofs/BPMRuntimeExtraction.lean": "b37c4935eb313d2bc909cbe65e18e69c1e8afe9749b25c0afd184ed905b8633f",
+    "Proofs/BPMRuntimeMatrix.lean": "508ffc59afa73bb0d41e5ab12726bd6ec1082a2c0e824659e9763d3a4a377d9a",
+    "Proofs/BPMRuntimePolicy.lean": "03120e714939df10720822649d0b2062b7ba59f078eed6e95638747a794636ab",
+    "Proofs/BPMRuntimeRows.lean": "8333701523d467e803e7dd86acaed7f11eac93b6864bf5a8b8fcd43f3ba0cc00",
+    "Proofs/BPMRuntimeSlack.lean": "a67ac1c401ec05900a9d62046270f4bb08e8be4dd9d441d5b823e47cd2dfc21f",
+    "Proofs/BPMRuntimeThresholds.lean": "e7c9fc7d03d9acf0261433b1be996e128e0b6ca93ffcec35160504161bb93bcb",
+    "Proofs/LocalPriceLP.lean": "d5aef1f3fa4a5115d81d3a7343c38d34f31818d8fe7f248b3f38aeed1e5e063e",
+    "Proofs/RedrawRuntimeModelBits.lean": "059b12aa801b1ca22fdb1f3a4810d52daa3dbd8bb74e3e343ed1f65fd2cd651f",
+    "Proofs/Thresholds.lean": "95d81d2fbc15b5a218d54df6cc805ec0d9501dcbcdcc2c5b6023a8c8da407755",
+    "Statements/BPMCertificate.lean": "94f1b73323980304e64e18528fce103a6ec979de076d35b582157e56359a832d",
+    "Statements/BPMFactor.lean": "1940f1f573cc574b4130ece1e4d6feb72f83048c4f040fd4953c533e9ff0d398",
+    "Statements/BPMGreedy.lean": "7e2ef43661c5fe1bc362083804fbb6a88a0cf37d6b3f4fe6374548905a757165",
+    "Statements/BPMModel.lean": "edf1ea274396938bd5ec2f4a6bfc675f6bbad7fdc2d8746fb13db3be11ab233e",
+    "Statements/BPMRuntimeBinary.lean": "bc67d331d96aba1cb956c0617b93c09845dc1699eae77bd4bb3f354f159de71b",
+    "Statements/BPMRuntimeExtraction.lean": "5d84de6c6df3e44ae9f1ae3905084dc07ac57ecc2b38d6cbc8c3b9def6153f2b",
+    "Statements/BPMRuntimeMatrix.lean": "2cc11fef50768abe5a6733134f3ad98d5a931304bd06c707b87f27212d307733",
+    "Statements/BPMRuntimeOutput.lean": "043dd4961b8f9e9241cd8c87760369bdd6c3a9baec14bc6d77724f87db10a237",
+    "Statements/BPMRuntimePolicy.lean": "c2ec4efdc399db37cf14a503b2a22183705b400ab64bc68a43ca172cece7acc1",
+    "Statements/BPMRuntimeReward.lean": "2319528975dc44a11e7e9cd4e76c319b8230c9311bad77ef075e81d6164be33a",
+    "Statements/BPMRuntimeRows.lean": "ec986837046aa72d220d83b23ac2835ef7e4083f62efb80c22567616067bbc7a",
+    "Statements/BPMRuntimeSlack.lean": "4628efd0e15f4b2dbf722c174c22cd8aa23386002db13110d0c85369f2761010",
+    "Statements/BPMRuntimeThresholds.lean": "226863c3f376e3c4d92cb6844e18f0ca57034b48981fb112e42e91bb8d1adb24",
+    "Statements/BPMScheduler.lean": "4e6e1323798d008512a69e4eafb9b76662756d0fb1d533ce4f4696f8676ba0fa",
+    "Statements/BPMTrueSlot.lean": "2ee5342e9cdd05a3da1f0d8f8118c57650713c6c9dff90991830b0d63811a083",
+    "Statements/BiasPerturbation.lean": "c480e7827ce691eeeb88198f58f97aa25b8a6dad6c589a922d858e560f804358",
+    "Statements/CCM.lean": "5b6acf7e08c1968509c3999419f207c6f8e27988bf94631a609da4e677228f95",
+    "Statements/Capping.lean": "a7117aefe3e3c6e45b219ec9c63f0a09e14edb41b44890bea98b823937093f08",
+    "Statements/Certificate.lean": "7e11e2f82dc0d5b12c2b40e76c09b41aeaaab7bb76bd83f33e80047937ea55d7",
+    "Statements/ClearedReward.lean": "ba25c4f93ae0bf184c202dac01683512647aa4a75a1a6abbcb7cb047503b81fd",
+    "Statements/Clearing.lean": "fa109d10d23dab895fac657d1c18d7b264a87a59abee3abe579d195aef15446b",
+    "Statements/CorrectedBPM.lean": "027b169f520a006ce7c9f20d9025862af67cad3e8adad15dc628bfbaf3469d86",
+    "Statements/CorrectedRedraw.lean": "77581d683fff08596958e3b99828032077d8cc18186d512d93d41ccd4e38cef7",
+    "Statements/CostedLPBridge.lean": "21ec2858bd2ab24e3cedea66d09de1e8be41ee1098f8f2f79091ced95695d86b",
+    "Statements/CoverSearch.lean": "ce866408d26344085c6fb71fd791ce839d07406c91d4aedd4001f55b982a41ec",
+    "Statements/Estimation.lean": "e0ee5e4c1041521b709fabc464b38e0f62a6b4a41702228d458987619f9fb35c",
+    "Statements/GreedyFactor.lean": "ed4c9de64f8f1cdd92345f79fcc01dccefe04cf46e7f0a29740616465042cd6d",
+    "Statements/Horizon.lean": "73ecfc605ed5d334cd398bb2b4ca59865a711741c196c51836a096f543c99ce1",
+    "Statements/InitializedBPM.lean": "83f087413971c11e2b02996bb76a93767e9f2864f6a6425c286a1cb29bda18be",
+    "Statements/LocalOptimum.lean": "8a51360013d5ac36f99dccc8f149f6e6d2df805d1902b892622cf84725968db9",
+    "Statements/LocalPriceLP.lean": "dd2c1486d1ba081d500446ade5ac083f3abf8fc807da1d20feb1a4680f3f0300",
+    "Statements/MainRegret.lean": "13c456ed368b46c88bcffe87bd350fdba5528b78c774733c255cb520e3d0a69b",
+    "Statements/PlannerConstruction.lean": "a53683e8375c086ba97d5e6b44f16f14e2d5c3fa0c6944aa9dca5280e876428c",
+    "Statements/Planning.lean": "8b32143fb11214ded0a9a0f8e309ad306ff5eed23adad7dd9f9a99b615fba2a9",
+    "Statements/Prediction.lean": "b3acf0333670082cd0d3147ac92d65cd0e61041535a87255ecc6d8ee5b154db0",
+    "Statements/QueueClearing.lean": "f482439f78be20f7ebd78a8896f60491c948ea30ca0662e400ba753271f03cda",
+    "Statements/Redraw.lean": "4ab40b1871070cb07ef8efe597ea1d00cc1fcbef167ddb3ab8a297b77fbaee67",
+    "Statements/RedrawApprox.lean": "cb1703ce6c03fc9117526a3acc898b4d53510388e3507277e78dbcb49def8d66",
+    "Statements/RedrawAsymptotics.lean": "77d36f4f03221a466cfba32dfc73cbc91ff801945b708985648c80a547c728ee",
+    "Statements/RedrawFit.lean": "d7dff437b72675ad2734e474f1dfedcd064cf6556fa7633deb81b323d189564b",
+    "Statements/RedrawInitialization.lean": "17708cf0a7ea8f88a359035308102222be4976a99f48250a87855069d93632fb",
+    "Statements/RedrawLP.lean": "d6790b513d1607d19462d5cb1b100bb4c09a868342524acf24938d2586b2e0d3",
+    "Statements/RedrawLearning.lean": "cd92ebcd20b1c121fe0a1fdf134d5c9ebcbe6e81962d1b92c784715a28e519b3",
+    "Statements/RedrawRegret.lean": "08ea3f44c86a572cb7ed8230d6ee700389d7928f1870bda1b346e7f84619c1d1",
+    "Statements/RedrawRuntime.lean": "a95525954c3de3fb50872b4d66ecaa060b7202c250d4d928aa7f718d3a0cc4e5",
+    "Statements/RedrawRuntimeBits.lean": "2289ff711bd20d82d51fedf1f497a02f0d27ce569a82daa45f4845ddcedfb77a",
+    "Statements/RedrawRuntimeFitTape.lean": "f86caa83121734dda0b61b9861d4f770ec18ddd22239587ef684dc7d6b97ad18",
+    "Statements/RedrawRuntimeGraph.lean": "a872f5ff44eb6340c5b20091529434c03f17ee988e8fa897c49b5b83f9cfe251",
+    "Statements/RedrawRuntimeKernel.lean": "711b309122931cdac7cdcd478972d32fce3fab34c0e2abffafdd3f8b5dfa4d6e",
+    "Statements/RedrawRuntimeModelBits.lean": "3c2022bb9e166a54faac204ec5b36c509703e21d6a3676e5ea11bd25381c38a2",
+    "Statements/RedrawRuntimePrice.lean": "c585fb65d3a3848d7326ccfadf7680e642fd67641c18c720828dd19e9668213c",
+    "Statements/RedrawRuntimeRows.lean": "70b8d223e307f2dcd7cb5f65d92e9a09131ff651a6ef4c6e984f7e09ac648eb4",
+    "Statements/RedrawScheduleRegret.lean": "ad79a2dee6b90f1ffd66329c1a1c35f19ee77fcef21db894fd2cc1550b8edc32",
+    "Statements/Regret.lean": "2c58720776f89d694e00a4f96e15d1c9cb98d3740b499e3cba5b853cfd9c02b9",
+    "Statements/Thresholds.lean": "3dd405ea0746b83d35cd43cdcf577f27521213e122df38069ef696f26958bfe1",
+    "Statements/UniformEstimation.lean": "20a31c5238cd14d5bac525a053c018f7a07960d712b38f9164544b7618d3c83b",
+    "Statements/UniformRedraw.lean": "f3792af9070eae4ef45dd7a672c5c357215ec7af025b3054f2916dd732e3145a",
+    "lake-manifest.json": "0a160c5b861bfb9b89740d158320d6cd4b4f69b9354e4e1b6f83d82fd9cf0da8",
+    "lakefile.toml": "9b69cd5ee84d9b9a864d377382b505bc37d7da62ec18989871d5050e8d60b806",
+    "lean-toolchain": "d55ca0039a5479db5b38919d005b2c427b89b3be4f0184a20f2f4eae931f5bdb"
+  },
+  "statements": [
+    "Statements"
+  ],
+  "lean_output": "'RestlessMatchings.RedrawRuntime.fittedModelEncoding' depends on axioms: [propext, Classical.choice, Quot.sound]",
+  "statement": {
+    "expected": "RestlessMatchings.RedrawRuntime.FittedModelEncoding",
+    "sha256": "63f8beacb0151281564c503c048c28aa145209154a7d00b991059217685b6a02",
+    "constants": [
+      {
+        "name": "RestlessMatchings.Planning.BPMRuntime.EncodedFraction",
+        "file": "Statements/BPMRuntimeSlack.lean",
+        "lines": [
+          5,
+          7
+        ],
+        "sha256": "ab3921c508cb5ac69196afe5aabca615e889146a1707f11542cdf48c8a491259"
+      },
+      {
+        "name": "RestlessMatchings.Planning.BPMRuntime.EncodedFraction.Encodes",
+        "file": "Statements/BPMRuntimeSlack.lean",
+        "lines": [
+          11,
+          13
+        ],
+        "sha256": "ec72643db93035f774690d4a6a0357c2f09f6c883806227d9af635f0f49caf89"
+      },
+      {
+        "name": "RestlessMatchings.Planning.BPMRuntime.EncodedFraction.combine",
+        "file": "Statements/BPMRuntimeSlack.lean",
+        "lines": [
+          20,
+          25
+        ],
+        "sha256": "efe583940134d34fbd4cdd86216903735bdc4c776d1c2c8d0b2fc766b8f6e488"
+      },
+      {
+        "name": "RestlessMatchings.Planning.BPMRuntime.EncodedFraction.den",
+        "file": "Statements/BPMRuntimeSlack.lean",
+        "lines": [
+          7,
+          7
+        ],
+        "sha256": "bd8d0d5ea80fe0a6435464b86ff1ce1d3924e9ec6fed7ff60cc4a6df4d82eeb5"
+      },
+      {
+        "name": "RestlessMatchings.Planning.BPMRuntime.EncodedFraction.mk",
+        "file": "Statements/BPMRuntimeSlack.lean",
+        "lines": [
+          5,
+          5
+        ],
+        "sha256": "d6915e0c7a764d215a48e5172c84addfb33fa8931bb4f5a7de561bc0c946807e"
+      },
+      {
+        "name": "RestlessMatchings.Planning.BPMRuntime.EncodedFraction.num",
+        "file": "Statements/BPMRuntimeSlack.lean",
+        "lines": [
+          6,
+          6
+        ],
+        "sha256": "2cca1830cde2ef28818c7c3a4feebbf19fb504d137cbee36ea9ea7e51ac42f95"
+      },
+      {
+        "name": "RestlessMatchings.Planning.BPMRuntime.EncodedFraction.product",
+        "file": "Statements/BPMRuntimeSlack.lean",
+        "lines": [
+          15,
+          18
+        ],
+        "sha256": "d031b2600f2ce7e1ef5efbf2fb1c2351bb0b2b33aa5eee42dc86a98f7494d343"
+      },
+      {
+        "name": "RestlessMatchings.Planning.BPMRuntime.EncodedFraction.product.match_1",
+        "file": "Statements/BPMRuntimeSlack.lean",
+        "lines": null,
+        "sha256": "9b712a9a470ee0b25b637c1c27c553385eac58d62d0b3c23115545c016074f8b"
+      },
+      {
+        "name": "RestlessMatchings.Planning.BPMRuntime.Fraction",
+        "file": "Statements/BPMRuntimeRows.lean",
+        "lines": [
+          5,
+          10
+        ],
+        "sha256": "687db703d8245ef0b98577b38c60fd819dc3e86a1274a8ce9c09cffb4c5d7e42"
+      },
+      {
+        "name": "RestlessMatchings.Planning.BPMRuntime.Fraction.Fits",
+        "file": "Statements/BPMRuntimeRows.lean",
+        "lines": [
+          27,
+          28
+        ],
+        "sha256": "ffad90f12b15cb99750c802d6a6062fe73791023241380d1b2bd36107c74d411"
+      },
+      {
+        "name": "RestlessMatchings.Planning.BPMRuntime.Fraction.denominator",
+        "file": "Statements/BPMRuntimeRows.lean",
+        "lines": [
+          9,
+          9
+        ],
+        "sha256": "94e017035d9acaf2f7b8a86e79224dc89c3890ed1ea65c62e1f6e0c868dd8a3a"
+      },
+      {
+        "name": "RestlessMatchings.Planning.BPMRuntime.Fraction.mk",
+        "file": "Statements/BPMRuntimeRows.lean",
+        "lines": [
+          7,
+          7
+        ],
+        "sha256": "22fb655a03cbfde09c964df42907ba38519685f5553a678a5349c372b3140379"
+      },
+      {
+        "name": "RestlessMatchings.Planning.BPMRuntime.Fraction.mul",
+        "file": "Statements/BPMRuntimeRows.lean",
+        "lines": [
+          24,
+          25
+        ],
+        "sha256": "a3ed3bd55e5082d5c80026ff700a4a66ed37a26ca14c70d76c553ecfe9767f18"
+      },
+      {
+        "name": "RestlessMatchings.Planning.BPMRuntime.Fraction.numerator",
+        "file": "Statements/BPMRuntimeRows.lean",
+        "lines": [
+          8,
+          8
+        ],
+        "sha256": "20eec0e21aae6ecda42a02dd053a8f69b27158137671f05c153abe1147895b49"
+      },
+      {
+        "name": "RestlessMatchings.Planning.BPMRuntime.Fraction.ofNat",
+        "file": "Statements/BPMRuntimeRows.lean",
+        "lines": [
+          15,
+          15
+        ],
+        "sha256": "88cb54bf2e79d4b43e7d5c14bbc6d5b6d3637491201be7ae2301eb2ace2bc553"
+      },
+      {
+        "name": "RestlessMatchings.Planning.BPMRuntime.Fraction.ofRat",
+        "file": "Statements/BPMRuntimeRows.lean",
+        "lines": [
+          14,
+          14
+        ],
+        "sha256": "c09dba85f15052a60c8417b024b064aba75567a1e4b70e96357259f82e72d3a9"
+      },
+      {
+        "name": "RestlessMatchings.Planning.BPMRuntime.Fraction.sub",
+        "file": "Statements/BPMRuntimeRows.lean",
+        "lines": [
+          21,
+          22
+        ],
+        "sha256": "98f83b62a81ab1cb1b92e12e7fde7d865500e3793eec7268e93af90a9098315e"
+      },
+      {
+        "name": "RestlessMatchings.Planning.BPMRuntime.Fraction.value",
+        "file": "Statements/BPMRuntimeRows.lean",
+        "lines": [
+          16,
+          16
+        ],
+        "sha256": "6c94c84a7e0f22c6bac1ac21abc3274941c965445e1b2dd1cca69433b6852cb3"
+      },
+      {
+        "name": "RestlessMatchings.Planning.BPMRuntime.Word",
+        "file": "Statements/BPMRuntimeBinary.lean",
+        "lines": [
+          5,
+          9
+        ],
+        "sha256": "ab3921c508cb5ac69196afe5aabca615e889146a1707f11542cdf48c8a491259"
+      },
+      {
+        "name": "RestlessMatchings.Planning.BPMRuntime.Word.below",
+        "file": "Statements/BPMRuntimeBinary.lean",
+        "lines": [
+          5,
+          9
+        ],
+        "sha256": "51227d99d49e0499cf6360ee072dee3e7423e2366bd351140828777f21f4d17d"
+      },
+      {
+        "name": "RestlessMatchings.Planning.BPMRuntime.Word.brecOn",
+        "file": "Statements/BPMRuntimeBinary.lean",
+        "lines": [
+          5,
+          9
+        ],
+        "sha256": "cd140819758cec8909ad553f9853c2bf1de659bce9303808441c8f41e64be466"
+      },
+      {
+        "name": "RestlessMatchings.Planning.BPMRuntime.Word.brecOn.go",
+        "file": "Statements/BPMRuntimeBinary.lean",
+        "lines": null,
+        "sha256": "73498703585cffd21f63c3ccd7f5b1775a24e29e46a4a7be2d757284802c82e3"
+      },
+      {
+        "name": "RestlessMatchings.Planning.BPMRuntime.Word.casesOn",
+        "file": "Statements/BPMRuntimeBinary.lean",
+        "lines": [
+          5,
+          9
+        ],
+        "sha256": "4edf499e00d3bdd16d4c1b12176a0ffee3eba75f425a06a8bf6e159d8321093a"
+      },
+      {
+        "name": "RestlessMatchings.Planning.BPMRuntime.Word.cons",
+        "file": "Statements/BPMRuntimeBinary.lean",
+        "lines": [
+          9,
+          9
+        ],
+        "sha256": "8ec0584c893546aa273f4bc4fcb20b5e64e25c5a41a9884b05255dc8184445ef"
+      },
+      {
+        "name": "RestlessMatchings.Planning.BPMRuntime.Word.invert",
+        "file": "Statements/BPMRuntimeBinary.lean",
+        "lines": [
+          30,
+          32
+        ],
+        "sha256": "5f6643544515539cce846e21bbf2fcac6507f19d669dfcff26ed0b00f69410cc"
+      },
+      {
+        "name": "RestlessMatchings.Planning.BPMRuntime.Word.minus",
+        "file": "Statements/BPMRuntimeBinary.lean",
+        "lines": [
+          50,
+          52
+        ],
+        "sha256": "ea8739ec970ef34f5c0c60717c1d032f9a9aec25ddaad7bbe2a2d169f18718bf"
+      },
+      {
+        "name": "RestlessMatchings.Planning.BPMRuntime.Word.nil",
+        "file": "Statements/BPMRuntimeBinary.lean",
+        "lines": [
+          8,
+          8
+        ],
+        "sha256": "f73ca4c50c5671be2fa285d292e4d0b0ba0affbcca0418bf9e110388dace1cb6"
+      },
+      {
+        "name": "RestlessMatchings.Planning.BPMRuntime.Word.ofInt",
+        "file": "Statements/BPMRuntimeExtraction.lean",
+        "lines": [
+          9,
+          10
+        ],
+        "sha256": "65e5649234a99e93ea92cf11a8a8b454489d7ad84ce73bd0577f4c9d719afd36"
+      },
+      {
+        "name": "RestlessMatchings.Planning.BPMRuntime.Word.ofNat",
+        "file": "Statements/BPMRuntimeExtraction.lean",
+        "lines": [
+          5,
+          7
+        ],
+        "sha256": "0b2122f738f698694ed40a250519c0429978aaac70b423900bcfc4e7f70d9825"
+      },
+      {
+        "name": "RestlessMatchings.Planning.BPMRuntime.Word.ofNat.match_1",
+        "file": "Statements/BPMRuntimeExtraction.lean",
+        "lines": null,
+        "sha256": "aec64cb452be3eceea58cc7a96d172c806ecbdc51ca2c3cb9b1707f603ffd3bf"
+      },
+      {
+        "name": "RestlessMatchings.Planning.BPMRuntime.Word.plus",
+        "file": "Statements/BPMRuntimeBinary.lean",
+        "lines": [
+          46,
+          48
+        ],
+        "sha256": "72ca241ae870a485e8960158124bf576cf769c99325ca548b62381584d0f54a9"
+      },
+      {
+        "name": "RestlessMatchings.Planning.BPMRuntime.Word.rec",
+        "file": "Statements/BPMRuntimeBinary.lean",
+        "lines": [
+          5,
+          9
+        ],
+        "sha256": "b643f971a34de3fc0c1e7936e455d4f2072644ed3d4e82b2a732f4efd1084e30"
+      },
+      {
+        "name": "RestlessMatchings.Planning.BPMRuntime.Word.ripple",
+        "file": "Statements/BPMRuntimeBinary.lean",
+        "lines": [
+          21,
+          28
+        ],
+        "sha256": "6538aa7f4ef34438ff375c57548bf5be35c2ba3b90d599007be2324dd26e40dd"
+      },
+      {
+        "name": "RestlessMatchings.Planning.BPMRuntime.Word.ripple.match_1",
+        "file": "Statements/BPMRuntimeBinary.lean",
+        "lines": null,
+        "sha256": "10e8fc2eeca138541caff0a3c98a6b4fadd7267be972d44cf429b2328a257434"
+      },
+      {
+        "name": "RestlessMatchings.Planning.BPMRuntime.Word.ripple.match_3",
+        "file": "Statements/BPMRuntimeBinary.lean",
+        "lines": null,
+        "sha256": "79ead42ae30c6929dc6bdac8d44c975668ab21700d210059dffcf6d39c5aa764"
+      },
+      {
+        "name": "RestlessMatchings.Planning.BPMRuntime.Word.times",
+        "file": "Statements/BPMRuntimeBinary.lean",
+        "lines": [
+          34,
+          44
+        ],
+        "sha256": "0dfc31d8fed98255c7dc94c20149f6043b113d4aa0247504a03553a260dd308e"
+      },
+      {
+        "name": "RestlessMatchings.Planning.BPMRuntime.Word.times.match_1",
+        "file": "Statements/BPMRuntimeBinary.lean",
+        "lines": null,
+        "sha256": "fe05e080ba836b5c224260bc0e6d48e6c8ffc678709177e946bdef3a7002d224"
+      },
+      {
+        "name": "RestlessMatchings.Planning.BPMRuntime.Word.times.match_3",
+        "file": "Statements/BPMRuntimeBinary.lean",
+        "lines": null,
+        "sha256": "0f3b817a4317186264d68804b29de1cb97e24b6b55d1c8035f6362498e212680"
+      },
+      {
+        "name": "RestlessMatchings.Planning.BPMRuntime.Word.value",
+        "file": "Statements/BPMRuntimeBinary.lean",
+        "lines": [
+          13,
+          15
+        ],
+        "sha256": "ebd9e0ad483d8e988a2b472d6152ab8691d54bf7ac470a4895bfa209e08b8fb1"
+      },
+      {
+        "name": "RestlessMatchings.Planning.BPMRuntime.Word.value.match_1",
+        "file": "Statements/BPMRuntimeBinary.lean",
+        "lines": null,
+        "sha256": "7a3229f4fa0e03b092b5e726736bdca53d20f4cad892a6f05cda7db5c9b02802"
+      },
+      {
+        "name": "RestlessMatchings.Planning.BPMRuntime.Word.zero",
+        "file": "Statements/BPMRuntimeBinary.lean",
+        "lines": [
+          17,
+          19
+        ],
+        "sha256": "573e6662e568b27b12c862d256f9f06770b06ec4fc6b5a1555aaeae8ce822037"
+      },
+      {
+        "name": "RestlessMatchings.Planning.BPMRuntime.Word.zero.match_1",
+        "file": "Statements/BPMRuntimeBinary.lean",
+        "lines": null,
+        "sha256": "6f5d759bb94354ae9d882c98d85922a0c69bc5343f3646804a8bb2a20a503e9c"
+      },
+      {
+        "name": "RestlessMatchings.Planning.BPMRuntime.encodeFraction",
+        "file": "Statements/BPMRuntimeExtraction.lean",
+        "lines": [
+          12,
+          13
+        ],
+        "sha256": "8618996ab5a17d4b0b6664695c53f5ab17bb52ae0c207f5c417e7fcb46eced1b"
+      },
+      {
+        "name": "RestlessMatchings.Planning.BPMRuntime.wordPrimitiveBudget",
+        "file": "Statements/BPMRuntimeSlack.lean",
+        "lines": [
+          66,
+          66
+        ],
+        "sha256": "acc01bbe8b1b82e7e4776a4ef2cac91ef330f081fb8a7cd4cd2e1475ad128580"
+      },
+      {
+        "name": "RestlessMatchings.Planning.LocalLP.Input",
+        "file": "Statements/LocalPriceLP.lean",
+        "lines": [
+          9,
+          13
+        ],
+        "sha256": "ebef9a0cbe383068c74e001f5c526c0da6f756ea67ae3b3db05b0608e023b2a6"
+      },
+      {
+        "name": "RestlessMatchings.Planning.LocalLP.Input.age",
+        "file": "Statements/LocalPriceLP.lean",
+        "lines": [
+          10,
+          10
+        ],
+        "sha256": "17d6039e836b14b9e53754afa4bc63ee1bedb769b671cc9b00e8f512539021b8"
+      },
+      {
+        "name": "RestlessMatchings.Planning.LocalLP.Input.mk",
+        "file": "Statements/LocalPriceLP.lean",
+        "lines": [
+          9,
+          9
+        ],
+        "sha256": "422e7f841643dbb948760a0aeaff1020238ab4fe7ec7246cff62dabcd72af725"
+      },
+      {
+        "name": "RestlessMatchings.Planning.LocalLP.Input.switch",
+        "file": "Statements/LocalPriceLP.lean",
+        "lines": [
+          12,
+          12
+        ],
+        "sha256": "d90fd1696cae0b51a552557b2df73050087415eab87466253023e17df1559749"
+      },
+      {
+        "name": "RestlessMatchings.Planning.LocalLP.Input.weight",
+        "file": "Statements/LocalPriceLP.lean",
+        "lines": [
+          13,
+          13
+        ],
+        "sha256": "2c9ee78ffe04fe96b44689ea0c1da7e5e76708382b721e7ae2cf00a0d855e57f"
+      },
+      {
+        "name": "RestlessMatchings.RedrawFit.Fit",
+        "file": "Statements/RedrawFit.lean",
+        "lines": [
+          28,
+          31
+        ],
+        "sha256": "56261fcdd06a8838f2eab8b3d225fadcfe16b1b25e6cc221de1929ed10c880df"
+      },
+      {
+        "name": "RestlessMatchings.RedrawFit.Fit.mk",
+        "file": "Statements/RedrawFit.lean",
+        "lines": [
+          28,
+          28
+        ],
+        "sha256": "fa846523bb2c5897e48f2bbf0b5651c0db2ec29241f5212f94a18b66dc26d1e9"
+      },
+      {
+        "name": "RestlessMatchings.RedrawFit.Fit.persistence",
+        "file": "Statements/RedrawFit.lean",
+        "lines": [
+          29,
+          29
+        ],
+        "sha256": "c77733f649e4b96c0ec1e4f8c026dafd04967195e6d7bbd5ecbb13b591deee0b"
+      },
+      {
+        "name": "RestlessMatchings.RedrawFit.Fit.weights",
+        "file": "Statements/RedrawFit.lean",
+        "lines": [
+          30,
+          30
+        ],
+        "sha256": "baf224704c04ed25fad7566b767f3ffbfebe7487088af4b3909a9b18f4092159"
+      },
+      {
+        "name": "RestlessMatchings.RedrawFit.Regular",
+        "file": "Statements/RedrawLP.lean",
+        "lines": [
+          49,
+          51
+        ],
+        "sha256": "ce845f9b59d78e000ee66617909c3a70d3e44436fcbab88768554a32a0b79aab"
+      },
+      {
+        "name": "RestlessMatchings.RedrawFit.entry",
+        "file": "Statements/RedrawLP.lean",
+        "lines": [
+          48,
+          48
+        ],
+        "sha256": "3d95f5977221fb1ad5d8061c9d98151a0cf8476dcf95f672d6ffe8346ccb86f2"
+      },
+      {
+        "name": "RestlessMatchings.RedrawRuntime.FittedModelEncoding",
+        "file": "Statements/RedrawRuntimeModelBits.lean",
+        "lines": [
+          43,
+          63
+        ],
+        "sha256": "6df51622edf8a21a09256c5a9eaf0ef2fce3150f025923de6824dbcce0980b4b"
+      },
+      {
+        "name": "RestlessMatchings.RedrawRuntime.ModelFieldWords",
+        "file": "Statements/RedrawRuntimeModelBits.lean",
+        "lines": [
+          27,
+          30
+        ],
+        "sha256": "ab3921c508cb5ac69196afe5aabca615e889146a1707f11542cdf48c8a491259"
+      },
+      {
+        "name": "RestlessMatchings.RedrawRuntime.ModelFieldWords.cost",
+        "file": "Statements/RedrawRuntimeModelBits.lean",
+        "lines": [
+          30,
+          30
+        ],
+        "sha256": "68513edfa4306da16dc398e813714e52caba91d7bb9be8a80dcdf4595c5b5a3a"
+      },
+      {
+        "name": "RestlessMatchings.RedrawRuntime.ModelFieldWords.mk",
+        "file": "Statements/RedrawRuntimeModelBits.lean",
+        "lines": [
+          27,
+          27
+        ],
+        "sha256": "431ac0d31ab5c3aa5c87298899e7ab32e0300a27dd261d872d82eed449d29d6f"
+      },
+      {
+        "name": "RestlessMatchings.RedrawRuntime.ModelFieldWords.switch",
+        "file": "Statements/RedrawRuntimeModelBits.lean",
+        "lines": [
+          28,
+          28
+        ],
+        "sha256": "0c85bb71e7b5e01544f3625f04e6e3dc58152fd77627ad56a2255662d427f069"
+      },
+      {
+        "name": "RestlessMatchings.RedrawRuntime.ModelFieldWords.weight",
+        "file": "Statements/RedrawRuntimeModelBits.lean",
+        "lines": [
+          29,
+          29
+        ],
+        "sha256": "b0b4228bd58e5f333610fb7cd07d2dd02f92a494be97dcbb59118666691de133"
+      },
+      {
+        "name": "RestlessMatchings.RedrawRuntime.fittedPriceInput",
+        "file": "Statements/RedrawRuntimePrice.lean",
+        "lines": [
+          7,
+          13
+        ],
+        "sha256": "f642adb9e843fe392d6e863e400b3da75ee720b190c7638b3116d11b69393035"
+      },
+      {
+        "name": "RestlessMatchings.RedrawRuntime.modelFieldWidth",
+        "file": "Statements/RedrawRuntimeModelBits.lean",
+        "lines": [
+          41,
+          41
+        ],
+        "sha256": "d35cdb879091e674448b99afdbb05c9bde05f7ec78eb9f051ec5b6a38bd1c5f8"
+      },
+      {
+        "name": "RestlessMatchings.RedrawRuntime.modelFieldWords",
+        "file": "Statements/RedrawRuntimeModelBits.lean",
+        "lines": [
+          32,
+          39
+        ],
+        "sha256": "3502ea354a62520e3386672bf52f1a4811ba0d16395fd0d3cfa1add5f3ae2cef"
+      },
+      {
+        "name": "RestlessMatchings.RedrawRuntime.rawInverse",
+        "file": "Statements/RedrawRuntimeModelBits.lean",
+        "lines": [
+          22,
+          23
+        ],
+        "sha256": "2b28a736235da346bda6d1b7023763e7cf498fa7d0823fdae70d5263e1ca6e44"
+      },
+      {
+        "name": "RestlessMatchings.RedrawRuntime.rawPower",
+        "file": "Statements/RedrawRuntimeModelBits.lean",
+        "lines": [
+          9,
+          11
+        ],
+        "sha256": "b88edd8d0c16cdc7e8fde2f03c61a57f9ca9a020ce6e3bd9c63bb18bab5e3b76"
+      },
+      {
+        "name": "RestlessMatchings.RedrawRuntime.rawPower.match_1",
+        "file": "Statements/RedrawRuntimeModelBits.lean",
+        "lines": null,
+        "sha256": "6f5d759bb94354ae9d882c98d85922a0c69bc5343f3646804a8bb2a20a503e9c"
+      },
+      {
+        "name": "RestlessMatchings.RedrawRuntime.rawSwitch",
+        "file": "Statements/RedrawRuntimeModelBits.lean",
+        "lines": [
+          20,
+          20
+        ],
+        "sha256": "3e97f250beadc32aaf669d311ff9f01378dae79503beea3f9886953be650a520"
+      },
+      {
+        "name": "RestlessMatchings.RedrawRuntime.rawWeight",
+        "file": "Statements/RedrawRuntimeModelBits.lean",
+        "lines": [
+          25,
+          25
+        ],
+        "sha256": "9e4eb6f755cc8b2594afae8f6b78a583ab75695bfc8d570b067b36ca5a3b931f"
+      },
+      {
+        "name": "RestlessMatchings.RedrawRuntime.scalarDigits",
+        "file": "Statements/RedrawRuntimeFitTape.lean",
+        "lines": [
+          8,
+          9
+        ],
+        "sha256": "f14d6053f836259622947b528f722e718b27b67a41db0c1e6e8cefd2e7f7a230"
+      },
+      {
+        "name": "RestlessMatchings.RedrawRuntime.wordPower",
+        "file": "Statements/RedrawRuntimeModelBits.lean",
+        "lines": [
+          13,
+          18
+        ],
+        "sha256": "732cb67e8a6f9418f4ca880e2fa916ff9a03c629a6eeb8c081cc4a3a585ea061"
+      }
+    ]
+  },
+  "defaults": [
+    {
+      "constant": "RestlessMatchings.Planning.BPMRuntime.Fraction.value",
+      "file": "Statements/BPMRuntimeRows.lean",
+      "lines": [
+        16,
+        16
+      ],
+      "construct": "HDiv.hDiv",
+      "type": "\u211a"
+    },
+    {
+      "constant": "RestlessMatchings.RedrawRuntime.fittedPriceInput",
+      "file": "Statements/RedrawRuntimePrice.lean",
+      "lines": [
+        7,
+        13
+      ],
+      "construct": "HDiv.hDiv",
+      "type": "\u211a"
+    }
+  ]
+}
