@@ -1,0 +1,461 @@
+{
+  "declaration": "RestlessMatchings.CostedLP.pricingAndFittingSolverOutputs",
+  "contract": "Contracts/CostedLPBridge.lean",
+  "expected": "RestlessMatchings.CostedLP.PricingAndFittingSolverOutputs",
+  "toolchain": "leanprover/lean4:v4.27.0",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "axiom_profile": "Standard classical axioms (Classical.choice, Quot.sound, propext)",
+  "external_packages": [
+    {
+      "name": "aesop",
+      "rev": "cb837cc26236ada03c81837bebe0acd9c70ced7d",
+      "direct": false,
+      "third_party": false,
+      "url": "https://github.com/leanprover-community/aesop"
+    },
+    {
+      "name": "batteries",
+      "rev": "b25b36a7caf8e237e7d1e6121543078a06777c8a",
+      "direct": false,
+      "third_party": false,
+      "url": "https://github.com/leanprover-community/batteries"
+    },
+    {
+      "name": "Cli",
+      "rev": "55c37290ff6186e2e965d68cf853a57c0702db82",
+      "direct": false,
+      "third_party": false,
+      "url": "https://github.com/leanprover/lean4-cli"
+    },
+    {
+      "name": "importGraph",
+      "rev": "8f497d55985a189cea8020d9dc51260af1e41ad2",
+      "direct": false,
+      "third_party": false,
+      "url": "https://github.com/leanprover-community/import-graph"
+    },
+    {
+      "name": "LeanSearchClient",
+      "rev": "5ce7f0a355f522a952a3d678d696bd563bb4fd28",
+      "direct": false,
+      "third_party": false,
+      "url": "https://github.com/leanprover-community/LeanSearchClient"
+    },
+    {
+      "name": "mathlib",
+      "rev": "a3a10db0e9d66acbebf76c5e6a135066525ac900",
+      "direct": true,
+      "third_party": false,
+      "url": "https://github.com/leanprover-community/mathlib4.git"
+    },
+    {
+      "name": "plausible",
+      "rev": "009dc1e6f2feb2c96c081537d80a0905b2c6498f",
+      "direct": false,
+      "third_party": false,
+      "url": "https://github.com/leanprover-community/plausible"
+    },
+    {
+      "name": "proofwidgets",
+      "rev": "c04225ee7c0585effbd933662b3151f01b600e40",
+      "direct": false,
+      "third_party": false,
+      "url": "https://github.com/leanprover-community/ProofWidgets4"
+    },
+    {
+      "name": "Qq",
+      "rev": "bd58c9efe2086d56ca361807014141a860ddbf8c",
+      "direct": false,
+      "third_party": false,
+      "url": "https://github.com/leanprover-community/quote4"
+    }
+  ],
+  "theorem_info": true,
+  "targets": [
+    "Proofs.CostedLPBridge"
+  ],
+  "input_scope": "module-closure",
+  "checked_inputs": {
+    "Contracts/CostedLPBridge.lean": "dcde2f6544dc284a55546d82d3a2f4ac9a3e740bae36811cbf84eac430bda892",
+    "Proofs/CostedLPBridge.lean": "1ec45b8f2e3e4c44ea7339e71c7694658bf7ac62c37e1a3de89cb80ea6f46e51",
+    "Statements/BiasPerturbation.lean": "c480e7827ce691eeeb88198f58f97aa25b8a6dad6c589a922d858e560f804358",
+    "Statements/CostedLPBridge.lean": "21ec2858bd2ab24e3cedea66d09de1e8be41ee1098f8f2f79091ced95695d86b",
+    "Statements/Implementation/CostedLPBridge.lean": "9762e9cfabc8e711bba1ed5168f3f76f07d58e07b7fd57435aa17b0650f6a4c7",
+    "Statements/LocalPriceLP.lean": "dd2c1486d1ba081d500446ade5ac083f3abf8fc807da1d20feb1a4680f3f0300",
+    "Statements/Planning.lean": "8b32143fb11214ded0a9a0f8e309ad306ff5eed23adad7dd9f9a99b615fba2a9",
+    "Statements/Prediction.lean": "b3acf0333670082cd0d3147ac92d65cd0e61041535a87255ecc6d8ee5b154db0",
+    "Statements/Redraw.lean": "4ab40b1871070cb07ef8efe597ea1d00cc1fcbef167ddb3ab8a297b77fbaee67",
+    "Statements/RedrawApprox.lean": "cb1703ce6c03fc9117526a3acc898b4d53510388e3507277e78dbcb49def8d66",
+    "Statements/RedrawLP.lean": "d6790b513d1607d19462d5cb1b100bb4c09a868342524acf24938d2586b2e0d3",
+    "Statements/Thresholds.lean": "3dd405ea0746b83d35cd43cdcf577f27521213e122df38069ef696f26958bfe1",
+    "lake-manifest.json": "0a160c5b861bfb9b89740d158320d6cd4b4f69b9354e4e1b6f83d82fd9cf0da8",
+    "lakefile.toml": "9b69cd5ee84d9b9a864d377382b505bc37d7da62ec18989871d5050e8d60b806",
+    "lean-toolchain": "d55ca0039a5479db5b38919d005b2c427b89b3be4f0184a20f2f4eae931f5bdb"
+  },
+  "checked_lean_loc": 272,
+  "statements": [
+    "Statements"
+  ],
+  "hygiene": {
+    "checked": true,
+    "statements_checked": true
+  },
+  "lean_output": "'RestlessMatchings.CostedLP.pricingAndFittingSolverOutputs' depends on axioms: [propext, Classical.choice, Quot.sound]\nPROOF-ATLAS-DECL-KIND theorem",
+  "used_local_theorems": [
+    "RestlessMatchings.CostedLP.OptimalOutput.dual",
+    "RestlessMatchings.CostedLP.OptimalOutput.equality",
+    "RestlessMatchings.CostedLP.OptimalOutput.feasible",
+    "RestlessMatchings.CostedLP.OptimalOutput.nonnegative",
+    "RestlessMatchings.CostedLP.OptimalOutput.realOptimal",
+    "RestlessMatchings.CostedLP.OptimalOutput.realOptimal._simp_1_1",
+    "RestlessMatchings.CostedLP.cast_dot",
+    "RestlessMatchings.CostedLP.fitOutput",
+    "RestlessMatchings.CostedLP.fitOutput._simp_1_3",
+    "RestlessMatchings.CostedLP.minimize_value",
+    "RestlessMatchings.CostedLP.priceOutput",
+    "RestlessMatchings.CostedLP.priceOutput._simp_1_5"
+  ],
+  "used_local_statements": [
+    "RestlessMatchings.CostedLP.OptimalOutput",
+    "RestlessMatchings.Planning.LocalLP.LPFeasible",
+    "RestlessMatchings.RedrawFit.Feasible",
+    "RestlessMatchings.RedrawFit.Optimal"
+  ],
+  "reachable_local_defs": 28,
+  "reachable_local_theorems": 12,
+  "statement": {
+    "expected": "RestlessMatchings.CostedLP.PricingAndFittingSolverOutputs",
+    "sha256": "a46abf2aeaebe39d0c8dd44f706b90cd8660a880786993bcfe4425b9fa202fde",
+    "constants": [
+      {
+        "name": "RestlessMatchings.CostedLP.OptimalOutput",
+        "file": "Statements/CostedLPBridge.lean",
+        "lines": [
+          11,
+          18
+        ],
+        "sha256": "b4621008db7877da0507a91066772a1b09772321915fc576314b05c56f9bf132",
+        "noncomputable": false,
+        "pp_no_notation": "{I V : Type} \u2192 [Fintype I] \u2192 [Fintype V] \u2192 Matrix I V Rat \u2192 (I \u2192 Rat) \u2192 (V \u2192 Rat) \u2192 (V \u2192 Rat) \u2192 (I \u2192 Rat) \u2192 Prop"
+      },
+      {
+        "name": "RestlessMatchings.CostedLP.OptimalOutput.mk",
+        "file": "Statements/CostedLPBridge.lean",
+        "lines": [
+          13,
+          13
+        ],
+        "sha256": "5cb7aada989dece04cd08359203faf6bc573a739405c6653be17c3698df6abe7",
+        "noncomputable": false,
+        "pp_no_notation": "\u2200 {I V : Type} [inst : Fintype I] [inst_1 : Fintype V] {A : Matrix I V Rat} {b : I \u2192 Rat} {c x : V \u2192 Rat} {y : I \u2192 Rat},\n  LE.le (A.mulVec x) b \u2192\n    LE.le 0 y \u2192\n      Eq (A.transpose.mulVec y) c \u2192\n        Eq (dotProduct c x) (dotProduct b y) \u2192 RestlessMatchings.CostedLP.OptimalOutput A b c x y"
+      },
+      {
+        "name": "RestlessMatchings.CostedLP.PricingAndFittingSolverOutputs",
+        "file": "Statements/CostedLPBridge.lean",
+        "lines": [
+          40,
+          52
+        ],
+        "sha256": "8d1b484b62a5ab2d14d282010db197e8d8bcb54ed2afdd8cb03f3c4d01c643c9",
+        "noncomputable": false,
+        "pp_no_notation": "Prop := And\n  (\u2200 (S D : Type) [inst : Fintype S] [inst_1 : Fintype D] [inst_2 : DecidableEq S]\n    (m : RestlessMatchings.Planning.LocalLP.Input S D) (c : Rat) (x : Option S \u2192 Rat) (y : Option (Prod S D) \u2192 Rat),\n    RestlessMatchings.CostedLP.OptimalOutput (RestlessMatchings.CostedLP.priceMatrix m c)\n        (RestlessMatchings.CostedLP.priceRhs m c) (RestlessMatchings.CostedLP.minimize none) x y \u2192\n      And (RestlessMatchings.Planning.LocalLP.LPFeasible m c \u2191(x none) fun j => \u2191(x (some j)))\n        (\u2200 (w : Real) (v : S \u2192 Real), RestlessMatchings.Planning.LocalLP.LPFeasible m c w v \u2192 LE.le (\u2191(x none)) w))\n  (\u2200 (S : Type) [inst : Fintype S] [inst_1 : DecidableEq S] (data : S \u2192 S \u2192 Rat) (\u03c1 p\u2080 : Rat)\n    (x : RestlessMatchings.RedrawFit.Var S \u2192 Rat) (y : RestlessMatchings.RedrawFit.Row S \u2192 Rat),\n    RestlessMatchings.CostedLP.OptimalOutput (RestlessMatchings.CostedLP.fitMatrix data \u03c1 p\u2080)\n        (RestlessMatchings.CostedLP.fitRhs data \u03c1 p\u2080)\n        (RestlessMatchings.CostedLP.minimize RestlessMatchings.RedrawFit.radius) x y \u2192\n      RestlessMatchings.RedrawFit.Optimal data \u03c1 p\u2080 fun j => \u2191(x j))"
+      },
+      {
+        "name": "RestlessMatchings.CostedLP.fitMatrix",
+        "file": "Statements/CostedLPBridge.lean",
+        "lines": [
+          34,
+          35
+        ],
+        "sha256": "2af02efb432d3154e0324012a2c8197295c064ad38eb7e049d7956874a80ebd1",
+        "noncomputable": false,
+        "pp_no_notation": "{S : Type} \u2192\n  [Fintype S] \u2192\n    [DecidableEq S] \u2192\n      (S \u2192 S \u2192 Rat) \u2192 Rat \u2192 Rat \u2192 Matrix (RestlessMatchings.RedrawFit.Row S) (RestlessMatchings.RedrawFit.Var S) Rat := fun {S} [Fintype S] [DecidableEq S] data \u03c1 p\u2080 i => (RestlessMatchings.RedrawFit.row data \u03c1 p\u2080 i).1"
+      },
+      {
+        "name": "RestlessMatchings.CostedLP.fitRhs",
+        "file": "Statements/CostedLPBridge.lean",
+        "lines": [
+          37,
+          38
+        ],
+        "sha256": "0bd97c067ca9f0b40162295e297562b001dcbde32f7a9f5683026b2fd6d5a8e6",
+        "noncomputable": false,
+        "pp_no_notation": "{S : Type} \u2192 [Fintype S] \u2192 [DecidableEq S] \u2192 (S \u2192 S \u2192 Rat) \u2192 Rat \u2192 Rat \u2192 RestlessMatchings.RedrawFit.Row S \u2192 Rat := fun {S} [Fintype S] [DecidableEq S] data \u03c1 p\u2080 i => (RestlessMatchings.RedrawFit.row data \u03c1 p\u2080 i).2"
+      },
+      {
+        "name": "RestlessMatchings.CostedLP.minimize",
+        "file": "Statements/CostedLPBridge.lean",
+        "lines": [
+          20,
+          22
+        ],
+        "sha256": "27776c19acf1c9eb2277c2e7572380949f8f863f21a9dba327c1c1b574493aac",
+        "noncomputable": false,
+        "pp_no_notation": "{V : Type} \u2192 [DecidableEq V] \u2192 V \u2192 V \u2192 Rat := fun {V} [DecidableEq V] v j => ite (Eq v j) (-1) 0"
+      },
+      {
+        "name": "RestlessMatchings.CostedLP.priceMatrix",
+        "file": "Statements/CostedLPBridge.lean",
+        "lines": [
+          26,
+          29
+        ],
+        "sha256": "86eccafceb8222e5e85ef1c089a00ec02d58ef389884d35b9fbfb5ca29e31a03",
+        "noncomputable": false,
+        "pp_no_notation": "{S D : Type} \u2192\n  [Fintype S] \u2192\n    [DecidableEq S] \u2192 RestlessMatchings.Planning.LocalLP.Input S D \u2192 Rat \u2192 Matrix (Option (Prod S D)) (Option S) Rat := fun {S D} [Fintype S] [DecidableEq S] m c i =>\n  have r := RestlessMatchings.Planning.LocalLP.row m c i;\n  fun j => j.elim r.1 r.2.1"
+      },
+      {
+        "name": "RestlessMatchings.CostedLP.priceRhs",
+        "file": "Statements/CostedLPBridge.lean",
+        "lines": [
+          31,
+          32
+        ],
+        "sha256": "c6b64a939eb0b707c68122758fb98b8d2bdabf3823064556e0453be49efd9a0a",
+        "noncomputable": false,
+        "pp_no_notation": "{S D : Type} \u2192\n  [Fintype S] \u2192 [DecidableEq S] \u2192 RestlessMatchings.Planning.LocalLP.Input S D \u2192 Rat \u2192 Option (Prod S D) \u2192 Rat := fun {S D} [Fintype S] [DecidableEq S] m c i => (RestlessMatchings.Planning.LocalLP.row m c i).2.2"
+      },
+      {
+        "name": "RestlessMatchings.Planning.LocalLP.Input",
+        "file": "Statements/LocalPriceLP.lean",
+        "lines": [
+          9,
+          13
+        ],
+        "sha256": "ebef9a0cbe383068c74e001f5c526c0da6f756ea67ae3b3db05b0608e023b2a6",
+        "noncomputable": false,
+        "pp_no_notation": "Type \u2192 Type \u2192 Type"
+      },
+      {
+        "name": "RestlessMatchings.Planning.LocalLP.Input.age",
+        "file": "Statements/LocalPriceLP.lean",
+        "lines": [
+          10,
+          10
+        ],
+        "sha256": "17d6039e836b14b9e53754afa4bc63ee1bedb769b671cc9b00e8f512539021b8",
+        "noncomputable": false,
+        "pp_no_notation": "{S D : Type} \u2192 RestlessMatchings.Planning.LocalLP.Input S D \u2192 D \u2192 Nat := fun S D self => self.1"
+      },
+      {
+        "name": "RestlessMatchings.Planning.LocalLP.Input.mk",
+        "file": "Statements/LocalPriceLP.lean",
+        "lines": [
+          9,
+          9
+        ],
+        "sha256": "422e7f841643dbb948760a0aeaff1020238ab4fe7ec7246cff62dabcd72af725",
+        "noncomputable": false,
+        "pp_no_notation": "{S D : Type} \u2192 (D \u2192 Nat) \u2192 (S \u2192 Rat) \u2192 (S \u2192 D \u2192 Rat) \u2192 (S \u2192 S \u2192 Rat) \u2192 RestlessMatchings.Planning.LocalLP.Input S D"
+      },
+      {
+        "name": "RestlessMatchings.Planning.LocalLP.Input.reward",
+        "file": "Statements/LocalPriceLP.lean",
+        "lines": [
+          11,
+          11
+        ],
+        "sha256": "9d2383b034671b3f03fc1f10fe60bf6b747b075ce3d2b93759c504c128b96fe4",
+        "noncomputable": false,
+        "pp_no_notation": "{S D : Type} \u2192 RestlessMatchings.Planning.LocalLP.Input S D \u2192 S \u2192 Rat := fun S D self => self.2"
+      },
+      {
+        "name": "RestlessMatchings.Planning.LocalLP.Input.switch",
+        "file": "Statements/LocalPriceLP.lean",
+        "lines": [
+          12,
+          12
+        ],
+        "sha256": "d90fd1696cae0b51a552557b2df73050087415eab87466253023e17df1559749",
+        "noncomputable": false,
+        "pp_no_notation": "{S D : Type} \u2192 RestlessMatchings.Planning.LocalLP.Input S D \u2192 S \u2192 D \u2192 Rat := fun S D self => self.3"
+      },
+      {
+        "name": "RestlessMatchings.Planning.LocalLP.Input.weight",
+        "file": "Statements/LocalPriceLP.lean",
+        "lines": [
+          13,
+          13
+        ],
+        "sha256": "2c9ee78ffe04fe96b44689ea0c1da7e5e76708382b721e7ae2cf00a0d855e57f",
+        "noncomputable": false,
+        "pp_no_notation": "{S D : Type} \u2192 RestlessMatchings.Planning.LocalLP.Input S D \u2192 S \u2192 S \u2192 Rat := fun S D self => self.4"
+      },
+      {
+        "name": "RestlessMatchings.Planning.LocalLP.LPFeasible",
+        "file": "Statements/LocalPriceLP.lean",
+        "lines": [
+          24,
+          27
+        ],
+        "sha256": "c8df3193db4655d74c669c7617c881ebe05198564e89a5b438aed0511a3bcd8d",
+        "noncomputable": false,
+        "pp_no_notation": "{S D : Type} \u2192\n  [Fintype S] \u2192 [DecidableEq S] \u2192 RestlessMatchings.Planning.LocalLP.Input S D \u2192 Rat \u2192 Real \u2192 (S \u2192 Real) \u2192 Prop := fun {S D} [Fintype S] [DecidableEq S] m c w v =>\n  \u2200 (k : Option (Prod S D)),\n    have a := RestlessMatchings.Planning.LocalLP.row m c k;\n    LE.le (HAdd.hAdd (HMul.hMul (\u2191a.1) w) (Finset.univ.sum fun j => HMul.hMul (\u2191(a.2.1 j)) (v j))) \u2191a.2.2"
+      },
+      {
+        "name": "RestlessMatchings.Planning.LocalLP.row",
+        "file": "Statements/LocalPriceLP.lean",
+        "lines": [
+          15,
+          22
+        ],
+        "sha256": "82e548f7b73bc85205b945444f1da5d8d56513c007e710d5b6446f8aea86e120",
+        "noncomputable": false,
+        "pp_no_notation": "{S D : Type} \u2192\n  [Fintype S] \u2192\n    [DecidableEq S] \u2192\n      RestlessMatchings.Planning.LocalLP.Input S D \u2192 Rat \u2192 Option (Prod S D) \u2192 Prod Rat (Prod (S \u2192 Rat) Rat) := fun {S D} [Fintype S] [DecidableEq S] m c x =>\n  RestlessMatchings.Planning.LocalLP.row.match_1 (fun x => Prod Rat (Prod (S \u2192 Rat) Rat)) x\n    (fun _ => Prod.mk (-1) (Prod.mk (fun x => 0) 0)) fun i d =>\n    Prod.mk (Neg.neg \u2191(m.age d))\n      (Prod.mk\n        (fun j =>\n          HMul.hMul (m.switch i d) (HSub.hSub (m.weight i j) (ite (Eq j i) (Finset.univ.sum fun k => m.weight i k) 0)))\n        (HSub.hSub c (m.reward i)))"
+      },
+      {
+        "name": "RestlessMatchings.Planning.LocalLP.row.match_1",
+        "file": "Statements/LocalPriceLP.lean",
+        "lines": null,
+        "sha256": "7bbbbc7d3108c53c009041cec7cd228522dde4e51f12fc606919552857dcf41e",
+        "noncomputable": false,
+        "pp_no_notation": "{S D : Type} \u2192\n  (motive : Option (Prod S D) \u2192 Sort u_1) \u2192\n    (x : Option (Prod S D)) \u2192 (Unit \u2192 motive none) \u2192 ((i : S) \u2192 (d : D) \u2192 motive (some (Prod.mk i d))) \u2192 motive x := fun {S D} motive x h_1 h_2 => Option.casesOn x (h_1 Unit.unit) fun val => Prod.casesOn val fun fst snd => h_2 fst snd"
+      },
+      {
+        "name": "RestlessMatchings.RedrawFit.Feasible",
+        "file": "Statements/RedrawLP.lean",
+        "lines": [
+          45,
+          46
+        ],
+        "sha256": "9e9dad578eb8f7231b31e13207f3904ae18435428b553e007705204132e6946c",
+        "noncomputable": false,
+        "pp_no_notation": "{S : Type} \u2192\n  [Fintype S] \u2192\n    [DecidableEq S] \u2192\n      {K : Type} \u2192\n        [Field K] \u2192 [LinearOrder K] \u2192 (S \u2192 S \u2192 Rat) \u2192 Rat \u2192 Rat \u2192 (RestlessMatchings.RedrawFit.Var S \u2192 K) \u2192 Prop := fun {S} [Fintype S] [DecidableEq S] {K} [Field K] [LinearOrder K] data \u03c1 p\u2080 x =>\n  \u2200 (r : RestlessMatchings.RedrawFit.Row S),\n    LE.le (RestlessMatchings.RedrawFit.evaluate (RestlessMatchings.RedrawFit.row data \u03c1 p\u2080 r).1 x)\n      \u2191(RestlessMatchings.RedrawFit.row data \u03c1 p\u2080 r).2"
+      },
+      {
+        "name": "RestlessMatchings.RedrawFit.Optimal",
+        "file": "Statements/RedrawLP.lean",
+        "lines": [
+          65,
+          66
+        ],
+        "sha256": "b6beed5d94c526d6b76b3ee59ff56b3271d0f4568bf9c50fb88bdd35d5f55a09",
+        "noncomputable": false,
+        "pp_no_notation": "{S : Type} \u2192\n  [Fintype S] \u2192\n    [DecidableEq S] \u2192\n      {K : Type} \u2192\n        [Field K] \u2192 [LinearOrder K] \u2192 (S \u2192 S \u2192 Rat) \u2192 Rat \u2192 Rat \u2192 (RestlessMatchings.RedrawFit.Var S \u2192 K) \u2192 Prop := fun {S} [Fintype S] [DecidableEq S] {K} [Field K] [LinearOrder K] data \u03c1 p\u2080 x =>\n  And (RestlessMatchings.RedrawFit.Feasible data \u03c1 p\u2080 x)\n    (\u2200 (y : RestlessMatchings.RedrawFit.Var S \u2192 K),\n      RestlessMatchings.RedrawFit.Feasible data \u03c1 p\u2080 y \u2192\n        LE.le (x RestlessMatchings.RedrawFit.radius) (y RestlessMatchings.RedrawFit.radius))"
+      },
+      {
+        "name": "RestlessMatchings.RedrawFit.Row",
+        "file": "Statements/RedrawLP.lean",
+        "lines": [
+          13,
+          14
+        ],
+        "sha256": "fd6fe19cb1543c00d4369c55cc882828d0f10fb1bf9a2c22297103f28e353ee3",
+        "noncomputable": false,
+        "pp_no_notation": "Type \u2192 Type := fun S => Sum (Fin 4) (Sum (Prod Bool S) (Prod (Fin 3) (Prod S S)))"
+      },
+      {
+        "name": "RestlessMatchings.RedrawFit.Var",
+        "file": "Statements/RedrawLP.lean",
+        "lines": [
+          11,
+          12
+        ],
+        "sha256": "98f6ec7ae1e997ffdece3b0574dea4df1ae1387462b5385408f33580c29f5953",
+        "noncomputable": false,
+        "pp_no_notation": "Type \u2192 Type := fun S => Sum Bool (Sum S (Prod S S))"
+      },
+      {
+        "name": "RestlessMatchings.RedrawFit.basis",
+        "file": "Statements/RedrawLP.lean",
+        "lines": [
+          23,
+          23
+        ],
+        "sha256": "93e648dc77d07750a693f78c3fc3b481fc51ddb407dda14bb249666c1b9eff3c",
+        "noncomputable": false,
+        "pp_no_notation": "{S : Type} \u2192 [DecidableEq S] \u2192 RestlessMatchings.RedrawFit.Var S \u2192 RestlessMatchings.RedrawFit.Var S \u2192 Rat := fun {S} [DecidableEq S] i j => ite (Eq j i) 1 0"
+      },
+      {
+        "name": "RestlessMatchings.RedrawFit.cell",
+        "file": "Statements/RedrawLP.lean",
+        "lines": [
+          24,
+          25
+        ],
+        "sha256": "127f343bdbe0a0b3c7e501fbfd813de6ef5f4678f0af384d81dd01778fd5009c",
+        "noncomputable": false,
+        "pp_no_notation": "{S : Type} \u2192 [DecidableEq S] \u2192 S \u2192 S \u2192 RestlessMatchings.RedrawFit.Var S \u2192 Rat := fun {S} [DecidableEq S] i j =>\n  HAdd.hAdd (ite (Eq i j) (RestlessMatchings.RedrawFit.basis RestlessMatchings.RedrawFit.theta) 0)\n    (RestlessMatchings.RedrawFit.basis (RestlessMatchings.RedrawFit.weight j))"
+      },
+      {
+        "name": "RestlessMatchings.RedrawFit.error",
+        "file": "Statements/RedrawLP.lean",
+        "lines": [
+          19,
+          19
+        ],
+        "sha256": "47121880fa354606cbd4c3670ee3d9649f9623bc400d05fb6eb6b91eb75fa27b",
+        "noncomputable": false,
+        "pp_no_notation": "{S : Type} \u2192 S \u2192 S \u2192 RestlessMatchings.RedrawFit.Var S := fun {S} i j => Sum.inr (Sum.inr (Prod.mk i j))"
+      },
+      {
+        "name": "RestlessMatchings.RedrawFit.evaluate",
+        "file": "Statements/RedrawLP.lean",
+        "lines": [
+          43,
+          43
+        ],
+        "sha256": "f56695ad78172d073ff56dcd28a08e6299434939ab5fba8c8173be3dd8f3e626",
+        "noncomputable": false,
+        "pp_no_notation": "{S : Type} \u2192\n  [Fintype S] \u2192\n    {K : Type} \u2192 [Field K] \u2192 (RestlessMatchings.RedrawFit.Var S \u2192 Rat) \u2192 (RestlessMatchings.RedrawFit.Var S \u2192 K) \u2192 K := fun {S} [Fintype S] {K} [Field K] a x => Finset.univ.sum fun j => HMul.hMul (\u2191(a j)) (x j)"
+      },
+      {
+        "name": "RestlessMatchings.RedrawFit.radius",
+        "file": "Statements/RedrawLP.lean",
+        "lines": [
+          17,
+          17
+        ],
+        "sha256": "e33cbfc1683d6b02338ff45886b6e92e86014d384bfa7cd94c30de6ec44c0c07",
+        "noncomputable": false,
+        "pp_no_notation": "{S : Type} \u2192 RestlessMatchings.RedrawFit.Var S := fun {S} => Sum.inl true"
+      },
+      {
+        "name": "RestlessMatchings.RedrawFit.row",
+        "file": "Statements/RedrawLP.lean",
+        "lines": [
+          27,
+          38
+        ],
+        "sha256": "796af6a399b8982b42c0ca832ea7370905a97a211775e68a361f08e90ac7286b",
+        "noncomputable": false,
+        "pp_no_notation": "{S : Type} \u2192\n  [Fintype S] \u2192\n    [DecidableEq S] \u2192\n      (S \u2192 S \u2192 Rat) \u2192 Rat \u2192 Rat \u2192 RestlessMatchings.RedrawFit.Row S \u2192 Prod (RestlessMatchings.RedrawFit.Var S \u2192 Rat) Rat := fun {S} [Fintype S] [DecidableEq S] data \u03c1 p\u2080 x =>\n  RestlessMatchings.RedrawFit.row.match_1 (fun x => Prod (RestlessMatchings.RedrawFit.Var S \u2192 Rat) Rat) x\n    (fun _ => Prod.mk (Neg.neg (RestlessMatchings.RedrawFit.basis RestlessMatchings.RedrawFit.theta)) 0)\n    (fun _ => Prod.mk (RestlessMatchings.RedrawFit.basis RestlessMatchings.RedrawFit.theta) \u03c1)\n    (fun _ =>\n      Prod.mk\n        (HAdd.hAdd (RestlessMatchings.RedrawFit.basis RestlessMatchings.RedrawFit.theta)\n          (Finset.univ.sum fun j => RestlessMatchings.RedrawFit.basis (RestlessMatchings.RedrawFit.weight j)))\n        1)\n    (fun _ =>\n      Prod.mk\n        (Neg.neg\n          (HAdd.hAdd (RestlessMatchings.RedrawFit.basis RestlessMatchings.RedrawFit.theta)\n            (Finset.univ.sum fun j => RestlessMatchings.RedrawFit.basis (RestlessMatchings.RedrawFit.weight j))))\n        (-1))\n    (fun j => Prod.mk (Neg.neg (RestlessMatchings.RedrawFit.basis (RestlessMatchings.RedrawFit.weight j))) 0)\n    (fun i =>\n      Prod.mk\n        (HSub.hSub\n          (HSub.hSub\n            (Finset.univ.sum fun j => RestlessMatchings.RedrawFit.basis (RestlessMatchings.RedrawFit.error i j))\n            (RestlessMatchings.RedrawFit.basis RestlessMatchings.RedrawFit.radius))\n          (RestlessMatchings.RedrawFit.basis RestlessMatchings.RedrawFit.radius))\n        0)\n    (fun i j => Prod.mk (Neg.neg (RestlessMatchings.RedrawFit.cell i j)) (Neg.neg p\u2080))\n    (fun i j =>\n      Prod.mk\n        (HSub.hSub (RestlessMatchings.RedrawFit.cell i j)\n          (RestlessMatchings.RedrawFit.basis (RestlessMatchings.RedrawFit.error i j)))\n        (data i j))\n    fun i j =>\n    Prod.mk\n      (HSub.hSub (Neg.neg (RestlessMatchings.RedrawFit.cell i j))\n        (RestlessMatchings.RedrawFit.basis (RestlessMatchings.RedrawFit.error i j)))\n      (Neg.neg (data i j))"
+      },
+      {
+        "name": "RestlessMatchings.RedrawFit.row.match_1",
+        "file": "Statements/RedrawLP.lean",
+        "lines": null,
+        "sha256": "3b1e284a63456ae22aac6ed3ad7e04ed8d3f95ce24d6e4b70c217ad5088827af",
+        "noncomputable": false,
+        "pp_no_notation": "{S : Type} \u2192\n  (motive : RestlessMatchings.RedrawFit.Row S \u2192 Sort u_1) \u2192\n    (x : RestlessMatchings.RedrawFit.Row S) \u2192\n      (Unit \u2192 motive (Sum.inl 0)) \u2192\n        (Unit \u2192 motive (Sum.inl 1)) \u2192\n          (Unit \u2192 motive (Sum.inl 2)) \u2192\n            (Unit \u2192 motive (Sum.inl 3)) \u2192\n              ((j : S) \u2192 motive (Sum.inr (Sum.inl (Prod.mk false j)))) \u2192\n                ((i : S) \u2192 motive (Sum.inr (Sum.inl (Prod.mk true i)))) \u2192\n                  ((i j : S) \u2192 motive (Sum.inr (Sum.inr (Prod.mk 0 (Prod.mk i j))))) \u2192\n                    ((i j : S) \u2192 motive (Sum.inr (Sum.inr (Prod.mk 1 (Prod.mk i j))))) \u2192\n                      ((i j : S) \u2192 motive (Sum.inr (Sum.inr (Prod.mk 2 (Prod.mk i j))))) \u2192 motive x := fun {S} motive x h_1 h_2 h_3 h_4 h_5 h_6 h_7 h_8 h_9 =>\n  Sum.casesOn x\n    (fun val =>\n      Fin.casesOn val fun val isLt =>\n        Nat.casesOn (motive := fun x => (isLt : LT.lt x 4) \u2192 motive (Sum.inl \u27e8x, isLt\u27e9)) val (fun isLt => h_1 Unit.unit)\n          (fun n isLt =>\n            Nat.casesOn (motive := fun x => (isLt : LT.lt x.succ 4) \u2192 motive (Sum.inl \u27e8x.succ, isLt\u27e9)) n\n              (fun isLt => h_2 Unit.unit)\n              (fun n isLt =>\n                Nat.casesOn (motive := fun x => (isLt : LT.lt x.succ.succ 4) \u2192 motive (Sum.inl \u27e8x.succ.succ, isLt\u27e9)) n\n                  (fun isLt => h_3 Unit.unit)\n                  (fun n isLt =>\n                    Nat.casesOn (motive := fun x =>\n                      (isLt : LT.lt x.succ.succ.succ 4) \u2192 motive (Sum.inl \u27e8x.succ.succ.succ, isLt\u27e9)) n\n                      (fun isLt => h_4 Unit.unit) (fun n isLt => \u22ef.elim) isLt)\n                  isLt)\n              isLt)\n          isLt)\n    fun val =>\n    Sum.casesOn val (fun val => Prod.casesOn val fun fst snd => Bool.casesOn fst (h_5 snd) (h_6 snd)) fun val =>\n      Prod.casesOn val fun fst snd =>\n        Fin.casesOn fst fun val isLt =>\n          Nat.casesOn (motive := fun x => (isLt : LT.lt x 3) \u2192 motive (Sum.inr (Sum.inr (Prod.mk \u27e8x, isLt\u27e9 snd)))) val\n            (fun isLt => Prod.casesOn snd fun fst snd => h_7 fst snd)\n            (fun n isLt =>\n              Nat.casesOn (motive := fun x =>\n                (isLt : LT.lt x.succ 3) \u2192 motive (Sum.inr (Sum.inr (Prod.mk \u27e8x.succ, isLt\u27e9 snd)))) n\n                (fun isLt => Prod.casesOn snd fun fst snd => h_8 fst snd)\n                (fun n isLt =>\n                  Nat.casesOn (motive := fun x =>\n                    (isLt : LT.lt x.succ.succ 3) \u2192 motive (Sum.inr (Sum.inr (Prod.mk \u27e8x.succ.succ, isLt\u27e9 snd)))) n\n                    (fun isLt => Prod.casesOn snd fun fst snd => h_9 fst snd) (fun n isLt => \u22ef.elim) isLt)\n                isLt)\n            isLt"
+      },
+      {
+        "name": "RestlessMatchings.RedrawFit.theta",
+        "file": "Statements/RedrawLP.lean",
+        "lines": [
+          16,
+          16
+        ],
+        "sha256": "4ba07b96dff2b6d624a4161d6646c2e9a7a1a0a4f6c427f21a2a0e059fe19e93",
+        "noncomputable": false,
+        "pp_no_notation": "{S : Type} \u2192 RestlessMatchings.RedrawFit.Var S := fun {S} => Sum.inl false"
+      },
+      {
+        "name": "RestlessMatchings.RedrawFit.weight",
+        "file": "Statements/RedrawLP.lean",
+        "lines": [
+          18,
+          18
+        ],
+        "sha256": "9f76e7899567a0651bee8bc7d9dff43e90914f285fff2f92a72518eb81af21ee",
+        "noncomputable": false,
+        "pp_no_notation": "{S : Type} \u2192 S \u2192 RestlessMatchings.RedrawFit.Var S := fun {S} j => Sum.inr (Sum.inl j)"
+      }
+    ]
+  },
+  "defaults": []
+}
