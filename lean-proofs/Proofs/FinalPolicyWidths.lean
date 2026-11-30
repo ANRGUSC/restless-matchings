@@ -73,8 +73,13 @@ theorem outputWidthBound {s d h b B : ℕ} (m : LocalLP.Input (Fin (s+1)) (Fin d
   have known := Nat.add_le_add (Nat.add_le_add (Nat.add_le_add (Nat.add_le_add
     (Nat.add_le_add (rationalWidthOfFits price) xo) rr) ww) ff) aa
   apply known.trans
+  have sc : s+1 ≤ h+1 := by omega
+  have vc : s+1+1 ≤ h+2 := by omega
   unfold edgeWidths
-  gcongr
+  exact Nat.add_le_add (Nat.add_le_add (Nat.add_le_add (Nat.add_le_add
+    (Nat.add_le_add_left (Nat.mul_le_mul_right _ vc) _)
+    (Nat.mul_le_mul_right _ sc)) (Nat.mul_le_mul sc (Nat.mul_le_mul_right _ sc)))
+    (Nat.mul_le_mul sc (Nat.mul_le_mul_right _ hd))) (Nat.mul_le_mul_right _ hd)
 
 #print axioms exactEdgeFits
 #print axioms outputWidthBound

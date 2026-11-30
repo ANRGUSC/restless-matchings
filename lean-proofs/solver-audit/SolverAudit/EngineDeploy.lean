@@ -14,7 +14,7 @@ private theorem fitDigits {x : ℚ} {b : ℕ} (bound : ratBits x ≤ b) : (Fract
       simpa only [Nat.log2_eq_log_two] using (Nat.lt_pow_succ_log_self (b:=2) (by decide) k).le).trans
     exact Nat.pow_le_pow_right Nat.zero_lt_two h
   unfold ratBits at bound
-  exact ⟨x.den_pos,cap _ (by omega),cap _ (by omega)⟩
+  exact ⟨x.den_pos,cap x.num.natAbs (by omega),cap x.den (by omega)⟩
 
 private theorem moreBits {x : Fraction} {b B : ℕ} (h : x.Fits b) (le : b ≤ B) : x.Fits B :=
   ⟨h.1,h.2.1.trans (Nat.pow_le_pow_right Nat.zero_lt_two le),
@@ -141,7 +141,7 @@ theorem finalPass_spec {s d h b B} (a : PriceLayout s d) (g : Engine) (calls : g
       apply (show w ≤ stateWidth h (b+B) by dsimp [w,stateWidth]; gcongr).trans
       dsimp [finalWidth]; omega
     have work : assemblyBudget s b ≤ assemblyBudget h b := by
-      unfold assemblyBudget matrixEntryBudget wordPrimitiveBudget
+      dsimp [assemblyBudget,matrixEntryBudget,wordPrimitiveBudget,matrixFieldWidth]
       gcongr
     have copy := Finset.sum_le_sum (s:=Finset.univ) (fun (i : Fin (colCount s)) _ =>
       (copiedRegister w (readTable 0 sol.1 i)).2)
@@ -153,8 +153,9 @@ theorem finalPass_spec {s d h b B} (a : PriceLayout s d) (g : Engine) (calls : g
     · apply Procedure.eval_nat_mono
       change (rows.map Prod.fst).length=cells s d at len
       simp only [encodingSize,len,Nat.add_zero]
-      gcongr
-    · gcongr
+      exact Nat.add_le_add_right (Nat.add_le_add (Nat.add_le_add (Nat.add_le_add nw nr) nv)
+        (Nat.mul_le_mul nc (by omega))) 1
+    · exact Nat.mul_le_mul nv (by omega)
   · intro i
     rw [same]
     change (signedBank (w,colCount s,sol))[(a.cols i).val]? = _
@@ -206,11 +207,11 @@ theorem deployFinalPrices {U V A : Type} [Fintype U] [Fintype V] [DecidableEq U]
         out.1.toFinset=(sched.choose z).image (fun j => (input j).edge) ∧
           out.2 ≤ PriceLayout.slotBudget h b B := by
   intro q rows p W tables
-  have bill (j) := ((a j).finalPass_spec g calls (q j) (add_nonneg (hl _) (hr _)) (hs j) (hd j)
+  have bill (j) := ((a j).finalPass_spec (B:=B) g calls (q j) (add_nonneg (hl _) (hr _)) (hs j) (hd j)
     (fits j) (bounds j)).1
   have wide (j) : stateWidth (s j) (rows j).bits ≤ W := by
     change stateWidth (s j) (b+B) ≤ PriceLayout.finalWidth h b B
-    apply (show stateWidth (s j) (b+B) ≤ stateWidth h (b+B) by dsimp [stateWidth]; gcongr).trans
+    apply (show stateWidth (s j) (b+B) ≤ stateWidth h (b+B) by dsimp [stateWidth]; gcongr; exact hs j).trans
     dsimp [PriceLayout.finalWidth]; omega
   obtain ⟨sched,ord,reward,impl⟩ := deploymentWithPriority true e s d K ch left right acts rows
     (fun i => (pL i:ℝ)) (fun i => (pR i:ℝ)) rep mat (fun j => by
@@ -225,7 +226,7 @@ theorem deployFinalPrices {U V A : Type} [Fintype U] [Fintype V] [DecidableEq U]
     simpa using Nat.mul_le_mul_right n he
   have single (j) : 1+(s j+1)*(stateRowBudget (s j) (d j) (stateWidth (s j) (rows j).bits)+4*W+7)+3 ≤
       PriceLayout.tableBudget h b B := by
-    unfold PriceLayout.tableBudget stateRowBudget wordPrimitiveBudget
+    dsimp only [PriceLayout.tableBudget,stateRowBudget,wordPrimitiveBudget]
     gcongr <;> first | exact wide j | exact hs j | exact hd j
   refine ⟨?_,fun j => ⟨rfl,fun _ => rfl⟩,sched,ord,?_,reward,?_⟩
   · have qcost := sumBound _ _ (fun j => Nat.add_le_add (PriceLayout.endpointTicks_spec _ _
@@ -242,8 +243,8 @@ theorem deployFinalPrices {U V A : Type} [Fintype U] [Fintype V] [DecidableEq U]
     refine ⟨same,work.trans ?_⟩
     have sums := sumBound (fun j => 5*W+16+(s j+2)*(20*W+12)) (5*W+16+(h+2)*(20*W+12))
       (fun j => by gcongr; exact hs j)
-    unfold PriceLayout.slotBudget
-    gcongr
+    dsimp only [PriceLayout.slotBudget]
+    exact Nat.add_le_add (Nat.add_le_add_left sums 4) (by gcongr)
 
 #print axioms deployFinalPrices
 end RestlessMatchings.NativeSolver.Binary

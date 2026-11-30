@@ -19,7 +19,7 @@ ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
 def main(build):
     subprocess.run(
         ["lake", "build", "OAI.Optimization.LinearProgramming.Optimization",
-         "SolverAudit.MatrixTape", "SolverAudit.NativeRedraw", 'SolverAudit.GraphWords', 'SolverAudit.EngineGraphLoop', 'SolverAudit.NativeBPM', 'SolverAudit.LearnerGraph', 'SolverAudit.SharedRedraw', 'SolverAudit.RedrawCallCost'],
+         "SolverAudit.MatrixTape", "SolverAudit.NativeRedraw", 'SolverAudit.GraphWords', 'SolverAudit.EngineGraphLoop', 'SolverAudit.NativeBPM', 'SolverAudit.LearnerGuarantee', 'SolverAudit.SharedRedraw', 'SolverAudit.RedrawCallCost'],
         cwd=build, check=True,
     )
     result = subprocess.run(
@@ -27,7 +27,7 @@ def main(build):
         capture_output=True, text=True,
     )
     print(result.stdout, end="")
-    for name in [SOLVER, APPLICATION, BINARY, ENGINE, WORDS, TAPE, LEARNER, 'RestlessMatchings.NativeSolver.Binary.nativeWordSolver', 'RestlessMatchings.NativeSolver.Binary.envelopeLayout', 'RestlessMatchings.NativeSolver.Binary.engineGraphLoop', 'RestlessMatchings.NativeSolver.nativeBPM', 'RestlessMatchings.NativeSolver.learnerGraphExecution', 'RestlessMatchings.NativeSolver.policyFromFixedEngine', 'RestlessMatchings.NativeSolver.fittedCallTicks']:
+    for name in [SOLVER, APPLICATION, BINARY, ENGINE, WORDS, TAPE, LEARNER, 'RestlessMatchings.NativeSolver.Binary.nativeWordSolver', 'RestlessMatchings.NativeSolver.Binary.envelopeLayout', 'RestlessMatchings.NativeSolver.Binary.engineGraphLoop', 'RestlessMatchings.NativeSolver.nativeBPM', 'RestlessMatchings.NativeSolver.policyFromFixedEngine', 'RestlessMatchings.NativeSolver.fittedCallTicks']:
         pattern = rf"'{re.escape(name)}' depends on axioms:\s*\[([^\]]*)\]"
         match = re.search(pattern, result.stdout)
         if not match:

@@ -21,7 +21,7 @@ private theorem lists_spec {w : ℕ} {E : Type} (record : E → SlotRow w)
     obtain ⟨_,bc⟩ := word_compare (record e).age (record e).threshold
     have e₁ := he e (by simp)
     have g₁ := hg e (by simp)
-    dsimp only [List.map_cons,slotLists,List.length_cons]
+    simp only [List.map_cons,slotLists,List.length_cons]
     rw [e₁,g₁,ee,gg,List.filter_cons,List.filter_cons]
     constructor
     · cases eligible e <;> simp

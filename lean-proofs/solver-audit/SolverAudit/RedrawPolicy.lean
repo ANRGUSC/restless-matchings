@@ -2,6 +2,7 @@ import SolverAudit.Applications
 import SolverAudit.Simulation
 import SolverAudit.FitInput
 import SolverAudit.FitLayout
+import SolverAudit.PriceCoordinates
 import Proofs.RedrawRuntimeEndToEnd
 
 namespace RestlessMatchings.NativeSolver
@@ -63,13 +64,6 @@ private theorem frame_values {p C e B E} {I V : Type} [Fintype I] [Fintype V] {m
     change ratBits ((solverFrame p C e m d input).data (cols j).val) ≤ _
     rw [read _ (by have := (cols j).isLt; dsimp [cap]; omega)]
     exact space _ _
-
-def priceCols (s : ℕ) : Option (Fin s) ≃ Fin (Fintype.card (Option (Fin s))) :=
-  (finSuccEquiv s).symm.trans (finCongr (by simp))
-
-def priceRows (s D : ℕ) : Option (Fin s × Fin D) ≃ Fin (Fintype.card (Option (Fin s × Fin D))) :=
-  (finProdFinEquiv.optionCongr.trans (finSuccEquiv (s*D)).symm).trans
-    (finCongr (by simp [Fintype.card_prod]))
 
 def priceFrame (p : Program) (C e : ℕ) {s D : ℕ} (model : LocalLP.Input (Fin s) (Fin D)) (z : ℚ) :=
   let rows := priceRows s D

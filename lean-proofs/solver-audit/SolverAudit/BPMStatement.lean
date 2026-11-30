@@ -1,5 +1,5 @@
 import SolverAudit.EngineExactPrices
-import SolverAudit.EngineDeploy
+import SolverAudit.BPMSlotRegisters
 import Proofs.GraphInputTape
 import Statements.CorrectedBPM
 
@@ -15,6 +15,10 @@ def labelInput {u v e} {s : Fin e → ℕ} (W : ℕ) (left : Fin e → Fin u) (r
     (z : Labels (fun j => Fin (s j+1))) (j : Fin e) : SlotInput W :=
   ⟨Word.ofNat W (z j).1.val, Word.ofNat W (min (age z j) (2^W-1)),
     vertexName W (left j),vertexName W (right j)⟩
+
+noncomputable def feedbackClock (b B : Polynomial ℕ) : Polynomial ℕ :=
+  let W := (X+1)*(3*(b+B)+2)+5*(b+B)+4+X+2
+  1+X*(28*W+19)
 
 /-- Uniform polynomial bit costs for exactly the scheduler appearing in the
 reward inequality. Input length is measured on the explicit graph tables.
@@ -56,7 +60,12 @@ def ExecutableBPM (g : Engine) (calls : g.Calls) (setupTime slotTime : Polynomia
             let inputs := labelInput W left right z.val
             let out := deploySlot (Word.ofNat W 1) (List.ofFn inputs) tables.1
             out.1.toFinset=(sched.choose z).image (fun j => (inputs j).edge) ∧
-              out.2 ≤ slotTime.eval h
+              ∀ obs : Prediction.Observations _ (sched.choose z).toList,
+                let fb := slotFeedback W (sched.choose z).toList obs
+                let next := refreshInputs (Word.ofNat W 1) (Word.ofNat W (2^W-1))
+                  (List.ofFn fun j => (inputs j,fb j))
+                next.1=List.ofFn (labelInput W left right (after z.val (sched.choose z) obs)) ∧
+                  out.2+next.2 ≤ slotTime.eval h
 
 def NativeBPMStatement : Prop :=
   CorrectedBPMReward ∧ ∃ (g : Engine) (calls : g.Calls) (pre slot : Polynomial ℕ), ExecutableBPM g calls pre slot

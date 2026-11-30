@@ -1,5 +1,7 @@
 import SolverAudit.GraphWords
-import SolverAudit.RedrawPolicy
+import SolverAudit.FitLayout
+import SolverAudit.FitInput
+import SolverAudit.PriceCoordinates
 import Proofs.RedrawRuntimeEnvelope
 import Proofs.RedrawRuntimeModelBits
 

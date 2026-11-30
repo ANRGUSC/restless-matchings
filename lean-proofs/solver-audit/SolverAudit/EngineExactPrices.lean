@@ -21,7 +21,7 @@ noncomputable def exactPreprocessingClock (g : Engine) : Polynomial ℕ :=
   let P : Polynomial ℕ := (X+4)^9
   let E := engineEnvelope g exactPrecisionPolynomial
   100*(P+1)+300*(2*X+(2*P+3)+3)^2+E.loopWork+decodingPolynomial E.lane+
-    20*(X+1)^2*(E.residualLane+E.lane+1)^2+10
+    20*(X+1)^2*(E.residualLane+E.lane+1)^2+laneSizeClock E.outputWidth+10
 
 /-- The source supplies the local endpoint tables. A single encoding-size
 bound covers the graph and all fields. This computation pays for writing
@@ -41,8 +41,9 @@ noncomputable def exactBinaryTable {u v e} {s d : Fin e → ℕ}
   if n=0 then ([],init.2.2+1) else
     let run := engineGraphRunSetup g calls exactPrecisionPolynomial h setup init.2.1 left right (exactMask left right) a
     let decoded := stoppedTable P J grid run.1
-    (decoded.1,init.2.2+setup.cost+run.2+decoded.2+1)
+    (decoded.1,init.2.2+setup.cost+run.2+decoded.2+laneSizeTicks (engineEnvelope g exactPrecisionPolynomial).outputWidth h e n+1)
 
+set_option maxHeartbeats 1800000 in
 theorem exactNativePrices {u v e} (s d : Fin e → ℕ)
     (K : ∀ j, ThresholdData (Fin (s j+1)) (Fin (d j)))
     (ch : Channels (Fin e) (fun j => Fin (s j+1))) (rep : Represents K ch)
@@ -133,36 +134,38 @@ theorem exactNativePrices {u v e} (s d : Fin e → ℕ)
     simpa only [edges,List.length_replicate] using fac
   have clock : (exactPreprocessingClock g).eval h = 100*(P+1)+300*(2*h+(2*P+3)+3)^2+
       E.loopWork.eval h+(decodingPolynomial E.lane).eval h+
-      20*(h+1)^2*(E.residualLane.eval h+E.lane.eval h+1)^2+10 := by
+      20*(h+1)^2*(E.residualLane.eval h+E.lane.eval h+1)^2+(laneSizeClock E.outputWidth).eval h+10 := by
     simp [exactPreprocessingClock,P,E]
-  refine ⟨p,?_,?_,old,pos,fun j => (fits j).mono bound,fun i => (individual i).mono (by omega),res⟩
+  have indBound : h+P ≤ E.queryWidth.eval h := (show h+P ≤ 2*(h+P)+1 by omega).trans bound
+  refine ⟨p,?_,?_,old,pos,fun j => (fits j).mono bound,fun i => (individual i).mono indBound,res⟩
   · by_cases zero : n=0
     · simpa only [result,exactBinaryTable,n,if_pos zero,stoppedTable] using keys
     · obtain ⟨r,g₁⟩ := initFacts (Nat.pos_of_ne_zero zero)
-      change (if n=0 then _ else _).1.map _ = _
+      dsimp only [result,exactBinaryTable]
       rw [if_neg zero]
       change (stoppedTable P J (loadLane w setup.grid).1 physical.1).1.map _ = _
       rwa [r,g₁]
   · rw [clock]
     by_cases zero : n=0
-    · change (if n=0 then _ else _).2 ≤ _
+    · dsimp only [result,exactBinaryTable]
       rw [if_pos zero]
       omega
-    · have setup := priceLoopSetup (List.replicate n false) (List.replicate e false) init.2.1
-      simp only [List.length_replicate] at setup
-      obtain ⟨_,_,_,sc⟩ := setup (Nat.pos_of_ne_zero zero) et
+    · have setupSpec := priceLoopSetup (List.replicate n false) (List.replicate e false) init.2.1
+      simp only [List.length_replicate] at setupSpec
+      obtain ⟨_,_,_,sc⟩ := setupSpec (Nat.pos_of_ne_zero zero) et
       have len : init.2.1.length = 2*P+3 := (precisionTapeLengths tape).2
       rw [len] at sc
       have sBound : 300*(n+e+(2*P+3)+3)^2 ≤ 300*(2*h+(2*P+3)+3)^2 := by
         have : n+e ≤ 2*h := by change u+v ≤ h at hn; dsimp only [n]; omega
         gcongr
       have dBound := dec.trans (decoderBound E.lane hn lane)
-      change (if n=0 then _ else _).2 ≤ _
+      dsimp only [result,exactBinaryTable]
       rw [if_neg zero]
-      change init.2.2+setup.cost+physical.2+(stoppedTable P J (loadLane w setup.grid).1 physical.1).2+1 ≤ _
+      change init.2.2+setup.cost+physical.2+(stoppedTable P J (loadLane w setup.grid).1 physical.1).2+laneSizeTicks E.outputWidth h e n+1 ≤ _
       obtain ⟨r,g₁⟩ := initFacts (Nat.pos_of_ne_zero zero)
       rw [r,g₁]
       have steps := setupLaneCost_le n w W h (E.lane.eval h) (E.residualLane.eval h) hn lane resLane
+      have laneTicks := (laneSizeTicks_spec E.outputWidth h e n he hn).1
       have ss : setup.cost ≤ 300*(2*h+(2*P+3)+3)^2 := sc.trans sBound
       dsimp only
       omega
