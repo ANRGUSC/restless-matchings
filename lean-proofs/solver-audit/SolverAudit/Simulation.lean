@@ -1,21 +1,8 @@
 import SolverAudit.Machine
+import SolverAudit.Statements.Simulation
 
 namespace RestlessMatchings.NativeSolver.Binary
 open OAI.Optimization.LinearProgramming.RAM
-
-/-- One fixed number dominates all literal registers, targets, and tags in
-    the source instruction. -/
-def instructionSize : Instr → ℕ
-  | .const d _ => d
-  | .copy d a | .load d a | .store d a | .addrConst d a | .addrCopy d a
-  | .incr d a | .decr d a | .addrLoad d a | .addrStore d a => d+a
-  | .add d a b | .sub d a b | .mul d a b | .div d a b => d+a+b
-  | .branchLT a b y n | .branchAddrLT a b y n => a+b+y+n
-  | .jump n | .halt n => n
-
-def programLiterals : Program → ℕ
-  | [] => 0
-  | i::p => max (instructionSize i) (programLiterals p)
 
 private theorem instruction_le {p : Program} {i : Instr} (h : i ∈ p) :
     instructionSize i ≤ programLiterals p := by
@@ -25,9 +12,6 @@ private theorem instruction_le {p : Program} {i : Instr} (h : i ∈ p) :
     rcases List.mem_cons.mp h with rfl | h
     · exact le_max_left _ _
     · exact (ih h).trans (le_max_right _ _)
-
-def snapshot (n : ℕ) (s : State ℚ) : Frame :=
-  (n,s.pc,s.output.elim 0 (fun t => t+1),(List.range n).map s.data,(List.range n).map s.index)
 
 private theorem read_snapshot {A : Type} {n j : ℕ} (zero : A) (f : ℕ → A) (hj : j<n) :
     readTable zero ((List.range n).map f) j = f j := by

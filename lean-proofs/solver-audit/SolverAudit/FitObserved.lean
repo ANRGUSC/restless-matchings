@@ -1,12 +1,12 @@
 import SolverAudit.FitMarshal
 import Proofs.RedrawRuntimeFitWords
 import Mathlib.Data.List.OfFn
+import SolverAudit.Statements.FitObserved
 
 namespace RestlessMatchings.NativeSolver.Binary.FitMachine
 open OAI.ExactQuantumFactoring.BitStackProgram
 open RedrawRuntime RedrawFit RedrawRegret Estimation
 
-def ratWords (q : ℚ) : SignedPair := (decide (q.num < 0),q.num.natAbs.bits,q.den.bits)
 theorem normalizedRat (q : ℚ) : normalizedValue (ratWords q)=q := by
   simp only [normalizedValue,ratWords,binaryValue_bits]
   change mkRat (intOfSign (intData q.num)) q.den=q
@@ -62,9 +62,6 @@ private theorem paramSize (q : ℚ) : (signedPairCode (ratWords q)).length ≤ 8
   simp [signedPairCode,ratWords,prodCode,pairBits_length,Procedure.boolCode,scalarDigits]
   omega
 
-noncomputable def sourceBudget : Polynomial ℕ := Polynomial.C 200*(Polynomial.X+1)^3
-noncomputable def fitWork (g : Engine) : Polynomial ℕ := (execute g).bound.comp sourceBudget
-
 theorem sourceSize {s w h : ℕ} (ρ p₀ : ℚ) (xs : List PairWords)
     (hr : scalarDigits ρ ≤ h) (hp : scalarDigits p₀ ≤ h) (hs : s ≤ h) (hw : w ≤ h)
     (hn : xs.length=s*s) (hb : ∀ p ∈ xs, p.1.length ≤ w+s+1 ∧ p.2.length ≤ w+s+1) :
@@ -78,9 +75,6 @@ theorem sourceSize {s w h : ℕ} (ρ p₀ : ℚ) (xs : List PairWords)
     Polynomial.eval_C,Polynomial.eval_X,Polynomial.eval_one]
   have t := Nat.mul_le_mul (Nat.mul_le_mul hs hs) (show 8*(w+s+1)+16 ≤ 8*(2*h+1)+16 by omega)
   nlinarith [t,table]
-
-def observedWords {s : ℕ} (x : Fin s) {q : ℕ} (ys : Steps (Fin s) q) :=
-  RedrawRuntime.Binary.emitMatrix s.bits (List.ofFn fun i => List.ofFn fun j => (count i j x q ys).bits)
 
 theorem observedSourceSize (s n T : ℕ) [NeZero s] (hn : 0 < n)
     (ρ p₀ : ℚ) (x : Fin s) (ys : Steps (Fin s) (executableCover n T).1)

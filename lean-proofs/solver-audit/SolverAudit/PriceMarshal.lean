@@ -1,6 +1,7 @@
 import SolverAudit.SignedWords
 import SolverAudit.PolicyWords
 import Proofs.BPMRuntimeMarshal
+import SolverAudit.Statements.PriceMarshal
 
 namespace RestlessMatchings.NativeSolver.Binary
 open OAI.ExactQuantumFactoring.BitStackProgram
@@ -11,14 +12,6 @@ theorem wordCells_spec {w} (x : Word w) :
   induction x with
   | nil => exact ⟨rfl,rfl⟩
   | cons b bs ih => simp [wordCells,Word.value,binaryValue,ih.1,ih.2]
-
-def matrixSignedInput {s d} (b : ℕ) (m : LocalLP.Input (Fin (s+1)) (Fin d)) (c : ℚ)
-    (r : Option (Fin (s+1) × Fin d)) (j : LPColumn s) : SignedPair × ℕ :=
-  let B := matrixFieldWidth s b
-  let w := B+2
-  let (frac,math) := matrixWord b m c r j
-  let (sign,convert) := signedParts (Word.ofNat w (2^(B+1))) frac
-  ((sign.1,wordCells sign.2.1,wordCells sign.2.2),math+convert+4*w+5)
 
 /-- Compute the coefficient on fixed-width words, then execute the signed
 binary gcd routine on the bits actually returned by that word computation.

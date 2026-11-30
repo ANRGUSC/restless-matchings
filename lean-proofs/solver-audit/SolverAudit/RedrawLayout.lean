@@ -4,20 +4,11 @@ import SolverAudit.FitInput
 import SolverAudit.PriceCoordinates
 import Proofs.RedrawRuntimeEnvelope
 import Proofs.RedrawRuntimeModelBits
+import SolverAudit.Statements.RedrawLayout
 
 namespace RestlessMatchings.NativeSolver
 open OAI.Optimization.LinearProgramming.RAM
 open RedrawRegret RedrawFit RedrawRuntime MainRegret Prediction Planning
-
-/-- The observed fit is marshalled using the same row and column numbers
-as the registers read by the statistical policy. -/
-def learnerLayout {s : ℕ} {ρ p₀ : ℚ} (fit : Fit (Fin (s+1)) ρ p₀) (r : Fin (s+1) → ℚ)
-    (hr : UnitTest (fun i => (r i:ℝ))) (D : ℕ) : Binary.PriceLayout s D where
-  model := fittedPriceInput fit r D
-  rows := priceRows (s+1) D
-  cols := priceCols (s+1)
-  age d := Nat.le_add_left 1 d.val
-  reward i := by change r i ≤ 1; exact_mod_cast (show (r i : ℝ) ≤ 1 from (hr i).2)
 
 theorem layoutForObservedFit (m n S reward T : ℕ) (g : Binary.Engine) (ρ p₀ : ℚ)
     (h0 : 0 ≤ ρ) (h1 : ρ < 1) (hT : 0 < T) {I : Type} [Fintype I]

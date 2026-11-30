@@ -2,6 +2,7 @@ import OAI.Optimization.LinearProgramming.Specification
 import SolverAudit.Addresses
 import Proofs.CostedLPBridge
 import Proofs.RedrawLP
+import SolverAudit.Statements.Applications
 
 namespace RestlessMatchings.NativeSolver
 open Matrix OAI.Optimization.LinearProgramming
@@ -85,21 +86,6 @@ private theorem finiteRealOutput {m d : ℕ} (A : Matrix (Fin m) (Fin d) ℚ) (b
       rw [← cast_dot]
       exact_mod_cast (show (∑ j, c j * v j) = 1 from gain)
     exact False.elim (finite_excludes_ray (A := ar) (b := br) (c := cr) hu xf vf vg)
-
-/-- Exact input tape, run, complexity bounds and decoded registers for one
-    call. The conversion from instruction counts to binary running time is
-    a separate obligation. -/
-def returns {m d : ℕ} (p : Program) (C e B E : ℕ) (rows : I ≃ Fin m) (cols : V ≃ Fin d)
-    (A : Matrix I V ℚ) (b : I → ℚ) (c : V → ℚ) (good : (V → ℚ) → Prop) : Prop :=
-  let input := lpInput (A.submatrix rows.symm cols.symm) (b ∘ rows.symm) ++ List.ofFn (c ∘ cols.symm)
-  ∃ (k : ℕ) (t : Fin (k+1) → State ℚ),
-    Trace p (start [m,d] input) k t ∧ k ≤ polyBound C e (m+d) ∧
-    (∀ i, scalarBound (polyBound B E (totalBits input)) (t i)) ∧
-    (∀ i j, (t i).index j ≤ programAddressBound p + m + d + i.val) ∧
-    (t (Fin.last k)).output = some 1 ∧
-    OptimalOutput A b c (readVector (t (Fin.last k)) 0 d ∘ cols)
-      (readVector (t (Fin.last k)) d m ∘ rows) ∧
-    good (readVector (t (Fin.last k)) 0 d ∘ cols)
 
 private theorem useRun {p : Program} {C e B E : ℕ}
     (solve : ∀ m d, 0 < m → 0 < d → ∀ (A : Matrix (Fin m) (Fin d) ℚ) b obj,

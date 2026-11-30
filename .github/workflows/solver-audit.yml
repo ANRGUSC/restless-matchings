@@ -2,6 +2,11 @@ name: Verify rational LP solver
 
 on:
   workflow_dispatch:
+    inputs:
+      atlas_receipts:
+        description: Generate isolated Proof Atlas receipts for Theorems 2 and 3
+        type: boolean
+        default: false
   push:
     paths:
       - '.github/workflows/solver-audit.yml'
@@ -71,3 +76,21 @@ jobs:
           name: solver-audit-${{ github.sha }}
           path: ${{ runner.temp }}/solver-audit.log
           if-no-files-found: ignore
+      - name: Check out the pinned Proof Atlas for the native receipts
+        if: inputs.atlas_receipts
+        uses: actions/checkout@v4
+        with:
+          repository: ANRGUSC/proof-atlas
+          ref: 48ab4a8f1ba60d70d38ab2da83595c20667c278e
+          path: tmp/proof-atlas
+      - name: Verify both native propositions with statement isolation
+        if: inputs.atlas_receipts
+        run: |
+          python3 lean-proofs/solver-audit/audit_claims.py "$RUNNER_TEMP/lp-audit" tmp/proof-atlas \
+            "$RUNNER_TEMP/native-receipts" thm-gmsmatching thm-redraw
+      - name: Upload the native audit receipts and diagnostics
+        if: always() && inputs.atlas_receipts
+        uses: actions/upload-artifact@v4
+        with:
+          name: native-receipts-${{ github.sha }}
+          path: ${{ runner.temp }}/native-receipts/

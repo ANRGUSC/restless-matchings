@@ -29,12 +29,19 @@ def main():
     for label in args.claims:
         contract, expected, decl, target = TARGETS[label]
         prefix = "RestlessMatchings.NativeSolver."
+        statement_args = []
+        if label in ("thm-gmsmatching", "thm-redraw"):
+            # The pinned OAI sources live in this Lake package. Audit the imported
+            # interfaces alongside the paper's specification modules.
+            vendor = Path(__file__).with_name("statement-vendor-modules.txt")
+            for path in ["Statements", "SolverAudit/Statements", *vendor.read_text().splitlines()]:
+                statement_args.extend(["--statements", path])
         print(f"Checking {prefix + decl}", flush=True)
         with (output / f"{label}.log").open("w", encoding="utf-8") as log:
             result = subprocess.run([
                 sys.executable, str(auditor), str(package), f"Contracts/{contract}.lean",
                 prefix + expected, prefix + decl, "--target", "SolverAudit." + target,
-                "--output", str(output / f"{label}.json"),
+                *statement_args, "--output", str(output / f"{label}.json"),
             ], stdout=log, stderr=subprocess.STDOUT)
         if result.returncode:
             failed.append(label)

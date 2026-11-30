@@ -1,18 +1,12 @@
 import Proofs.CorrectedRedraw
 import Proofs.CostedLPBridge
 import Statements.RedrawRuntimeSolver
+import Statements.Implementation.RedrawRuntimePolicy
 
 namespace RestlessMatchings.RedrawRegret
 open MainRegret Prediction Planning BPM Estimation RedrawFit CostedLP
 
 variable {S : Type} [Fintype S] [Nonempty S] [DecidableEq S] {data : S → S → ℚ} {ρ p₀ : ℚ}
-
-/-- Read theta and weight coordinates from the actual optimizer. No
-selection from a nonempty set of nearest fits is involved. -/
-def CertifiedFitVector.fit (out : CertifiedFitVector data ρ p₀) : Fit S ρ p₀ where
-  persistence := out.point theta
-  weights := fun j => out.point (weight j)
-  regular := (decodeOptimal data ρ p₀ _ (fitOutput data ρ p₀ out.optimal)).1
 
 theorem CertifiedFitVector.nearest (out : CertifiedFitVector data ρ p₀) :
     ∀ t w, Regular ρ p₀ t (w : S → ℝ) →

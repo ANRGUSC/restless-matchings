@@ -1,4 +1,5 @@
 import SolverAudit.EngineDeploy
+import SolverAudit.Statements.BPMSlotRegisters
 
 namespace RestlessMatchings.NativeSolver.Binary
 open Planning Planning.BPMRuntime Planning.BPM Prediction BiasPerturbation
@@ -18,25 +19,6 @@ theorem slotInput_eq {W} {x y : SlotInput W} (id : x.id=y.id) (age : x.age.value
   obtain ⟨_,_,_⟩ := x
   obtain ⟨_,_,_⟩ := y
   congr 1 <;> first | exact id | exact edge | exact word_value_injective age
-
-/-- The channel's observation word at each edge, with an empty field at
-an idle edge. Every observed state is encoded at the fixed register width. -/
-noncomputable def slotFeedback {e} {s : Fin e → ℕ} (W : ℕ) (es : List (Fin e))
-    (obs : Observations (fun j => Fin (s j+1)) es) : Fin e → Option (Word W) :=
-  nextLabel (fun _ => none) (fun _ x => some (Word.ofNat W x.val)) es obs
-
-def refreshInput {W} (one cap : Word W) (old : SlotInput W) (feedback : Option (Word W)) :
-    SlotInput W × ℕ :=
-  let fresh := advanceCappedAge one cap old.age feedback.isSome
-  (⟨feedback.getD old.id,fresh.1,old.edge⟩,fresh.2+4*W+6)
-
-def refreshInputs {W} (one cap : Word W) :
-    List (SlotInput W × Option (Word W)) → List (SlotInput W) × ℕ
-  | [] => ([],1)
-  | (old,feedback)::xs =>
-    let word := refreshInput one cap old feedback
-    let rest := refreshInputs one cap xs
-    (word.1::rest.1,word.2+rest.2+3)
 
 private theorem semantics {e W} {s : Fin e → ℕ} (z : Labels (fun j => Fin (s j+1)))
     (es : List (Fin e)) (obs : Observations (fun j => Fin (s j+1)) es) (j : Fin e) :
@@ -93,14 +75,6 @@ theorem refreshSlot {e W} {s : Fin e → ℕ} (one cap : Word W) (ho : one.value
   refine ⟨?_,(step j).1.trans (congrArg (fun n => min n cap.value) rule.2),rfl⟩
   change (fb j).getD (old j).id = _
   rw [ids]; exact rule.1
-
-/-- A clearing queue cell holds the designated edge and its stored state
-table. After that edge is observed, the bad-state flag advances the queue.
-The table is the same one used in regular matching slots. -/
-def clearHead {W} (one : Word W) (edge : MatchingCost.Edge)
-    (table : List (StoredState W)) (observed : Word W) : MatchingCost.Edge × Bool × ℕ :=
-  let row := resolvedSlotRow one observed one edge table
-  (edge,!row.1.negative,row.2+2*W+5)
 
 theorem clearHead_spec {e W} {s d : Fin e → ℕ} {K : ∀ j, ThresholdData (Fin (s j+1)) (Fin (d j))}
     (rows : ∀ j, SolvedEdge (K j)) (one : Word W) (ho : one.value=1)

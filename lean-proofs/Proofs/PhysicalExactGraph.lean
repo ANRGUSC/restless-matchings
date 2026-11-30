@@ -2,18 +2,11 @@ import Proofs.DecodeGraphRun
 import Proofs.BPMRuntimeExactPlan
 import Proofs.FinalPolicyWidths
 import Proofs.InitializedGraphPrice
+import Statements.Implementation.PhysicalExactGraph
 
 namespace RestlessMatchings.Planning.BPMRuntime
 open BPM CorrectedPricing Matrix
 open scoped BigOperators
-
-/-- Empty vertex lists have an empty price table. Otherwise run the decoder
-on the word vector that the fixed-point search actually returned. -/
-def stoppedTable {n w} (P J : ℕ) (grid : Word w) (out : Option (Vector (Word w) n)) :=
-  if n=0 then ([],1) else
-    match out with
-    | none => ([],1)
-    | some xs => decodeGraphWords P J grid xs
 
 set_option maxHeartbeats 1600000 in
 theorem physicalExactGraph {u v e w : ℕ} (s d : Fin e → ℕ)

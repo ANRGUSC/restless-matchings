@@ -42,7 +42,7 @@ run the auditor on the complete balanced-price and persistent-redraw theorems.
 
 ```sh
 git clone https://github.com/ANRGUSC/proof-atlas.git tmp/proof-atlas
-git -C tmp/proof-atlas checkout ed1f562a7e90e03683f0df5b0d28914e7e4ac72f
+git -C tmp/proof-atlas checkout 48ab4a8f1ba60d70d38ab2da83595c20667c278e
 python3 lean-proofs/solver-audit/audit_claims.py "$build_dir" tmp/proof-atlas \
     /tmp/restless-proof-receipts thm-gmsmatching thm-redraw
 ```

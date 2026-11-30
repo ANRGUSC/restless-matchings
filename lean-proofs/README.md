@@ -27,7 +27,7 @@ From the repository root, use the renderer revision pinned in the Pages workflow
 
 ```sh
 git clone https://github.com/ANRGUSC/proof-atlas.git tmp/proof-atlas
-git -C tmp/proof-atlas checkout ed1f562a7e90e03683f0df5b0d28914e7e4ac72f
+git -C tmp/proof-atlas checkout 48ab4a8f1ba60d70d38ab2da83595c20667c278e
 python lean-proofs/build_site.py tmp/proof-atlas
 python -m http.server --bind 127.0.0.1 --directory lean-proofs/dist
 ```

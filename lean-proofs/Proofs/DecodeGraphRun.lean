@@ -2,16 +2,10 @@ import Proofs.DecodeReturnedPrices
 import Proofs.BPMRuntimeExtraction
 import Proofs.BPMRuntimePass
 import Statements.BPMRuntimeLoop
+import Statements.Implementation.DecodeGraphRun
 
 namespace RestlessMatchings.CorrectedPricing
 open Planning.BPMRuntime
-
-private def widenWords {w} (W : ℕ) : List (Word w) → List (Word W) × ℕ
-  | [] => ([],1)
-  | a::xs =>
-    let (b,c) := resizeWord W a
-    let (ys,d) := widenWords W xs
-    (b::ys,c+d+2)
 
 private theorem widenSpec {w} (W : ℕ) (xs : List (Word w)) (fits : w ≤ W) :
     (widenWords W xs).1 = xs.map (fun x => (resizeWord W x).1) ∧
@@ -22,16 +16,6 @@ private theorem widenSpec {w} (W : ℕ) (xs : List (Word w)) (fits : w ≤ W) :
     have copy := (resizeWord_correct W a fits).2
     simp only [widenWords,List.map_cons,List.length_cons,ih.1,Nat.succ_mul]
     exact ⟨trivial,by linarith only [copy,ih.2]⟩
-
-/-- Widen the actual stopped graph state into the continued-fraction decoder.
-The output is a list of encoded rational pairs, one for each vertex. -/
-def decodeGraphWords {n w} (P : ℕ) (J : ℕ) (grid : Word w) (xs : Vector (Word w) n) :=
-  let B := w+P
-  let W := 4*B+4
-  let (d,c₁) := resizeWord W grid
-  let (as,c₂) := widenWords W xs.toList
-  let (out,c₃) := decodeVertices (Word.ofNat W 1) (Word.ofNat W 4) d (Word.ofNat W J) as
-  (out,c₁+c₂+c₃+3*W+4)
 
 def graphDecodeBudget (n w P : ℕ) :=
   let W := 4*(w+P)+4
