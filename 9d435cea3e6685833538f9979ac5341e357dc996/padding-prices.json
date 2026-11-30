@@ -1,0 +1,321 @@
+{
+  "declaration": "RestlessMatchings.Padding.counterexamplePrices",
+  "contract": "Contracts/PaddingPrices.lean",
+  "expected": "RestlessMatchings.Padding.CounterexamplePrices",
+  "toolchain": "leanprover/lean4:v4.27.0",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "targets": [
+    "Proofs.PaddingPrices"
+  ],
+  "input_scope": "module-closure",
+  "checked_inputs": {
+    "Contracts/PaddingPrices.lean": "7403a0782c204e6ca122cfb1dec78627dc83609aa0ad441ecd35f704acad2301",
+    "Proofs/PaddingPrices.lean": "6fa2ed8e3ba59c901565ce6abe6ac0f244834691bcfd5c3ad49b662b621dab9b",
+    "Statements/BiasPerturbation.lean": "c480e7827ce691eeeb88198f58f97aa25b8a6dad6c589a922d858e560f804358",
+    "Statements/Padding.lean": "238e823bc66e2ef7a8c14268a1122de476dc2d720918122e55d949c21a9000e4",
+    "Statements/PaddingPrices.lean": "3e212adb9217d8028a9ba7432be331ac3501753efd753976ccdb6a6aa106ace5",
+    "Statements/Planning.lean": "8b32143fb11214ded0a9a0f8e309ad306ff5eed23adad7dd9f9a99b615fba2a9",
+    "Statements/Prediction.lean": "b3acf0333670082cd0d3147ac92d65cd0e61041535a87255ecc6d8ee5b154db0",
+    "Statements/Thresholds.lean": "3dd405ea0746b83d35cd43cdcf577f27521213e122df38069ef696f26958bfe1",
+    "lake-manifest.json": "0a160c5b861bfb9b89740d158320d6cd4b4f69b9354e4e1b6f83d82fd9cf0da8",
+    "lakefile.toml": "9b69cd5ee84d9b9a864d377382b505bc37d7da62ec18989871d5050e8d60b806",
+    "lean-toolchain": "d55ca0039a5479db5b38919d005b2c427b89b3be4f0184a20f2f4eae931f5bdb"
+  },
+  "statements": [
+    "Statements"
+  ],
+  "lean_output": "'RestlessMatchings.Padding.counterexamplePrices' depends on axioms: [propext, Classical.choice, Quot.sound]",
+  "statement": {
+    "expected": "RestlessMatchings.Padding.CounterexamplePrices",
+    "sha256": "f60af93393aa18edbd5834ecc302981eaaa6741f826f6b5bbfd0012ee9b78dbf",
+    "constants": [
+      {
+        "name": "RestlessMatchings.Padding.CounterexamplePrices",
+        "file": "Statements/PaddingPrices.lean",
+        "lines": [
+          38,
+          47
+        ],
+        "sha256": "daea8c2496c69495688efb0b94b5d612f6ae097634057c7b7473ae7e93a8acf2"
+      },
+      {
+        "name": "RestlessMatchings.Padding.CounterexamplePrices._proof_1",
+        "file": "Statements/PaddingPrices.lean",
+        "lines": null,
+        "sha256": "e946873dfcabca3495d250c8f174795ad55901a9fadffdf6eba0d31641fead14"
+      },
+      {
+        "name": "RestlessMatchings.Padding.CounterexamplePrices._proof_2",
+        "file": "Statements/PaddingPrices.lean",
+        "lines": null,
+        "sha256": "d94732954a2aa8271fcb119ad561cb26e945d1b6c4c2df984ecedc2e4d2fc887"
+      },
+      {
+        "name": "RestlessMatchings.Padding.CounterexamplePrices._proof_3",
+        "file": "Statements/PaddingPrices.lean",
+        "lines": null,
+        "sha256": "b544ac65de6ead4362b021f8600db09b44772bb5b753f4b43f9051691a04eb18"
+      },
+      {
+        "name": "RestlessMatchings.Padding.CounterexamplePrices._proof_4",
+        "file": "Statements/PaddingPrices.lean",
+        "lines": null,
+        "sha256": "cb7b34a8c340161ff47ca4418ac48b862e2b4f1d9f5576070d0095cf8086ee2d"
+      },
+      {
+        "name": "RestlessMatchings.Padding.filler",
+        "file": "Statements/PaddingPrices.lean",
+        "lines": [
+          36,
+          36
+        ],
+        "sha256": "59248a828e701e801ab6244f91392fae94f8f87793008c8b9f5257e4fa791dc1"
+      },
+      {
+        "name": "RestlessMatchings.Padding.switch",
+        "file": "Statements/Padding.lean",
+        "lines": [
+          7,
+          10
+        ],
+        "sha256": "e13460b1ed7b11b2a6f86aa72b35dc1dfb459d9c7680be89b69912f620655b4b"
+      },
+      {
+        "name": "RestlessMatchings.Padding.switch._proof_1",
+        "file": "Statements/Padding.lean",
+        "lines": null,
+        "sha256": "b6e681ba76a28d6c4fb4dfbd8b24466e8fa54cf840292093071a62a9e0ffa1a7"
+      },
+      {
+        "name": "RestlessMatchings.Padding.switch._proof_2",
+        "file": "Statements/Padding.lean",
+        "lines": null,
+        "sha256": "ede2361f56bbefb8336307b08f8f3248a1abe104ec0c5be6cd0f52471cf86ab6"
+      },
+      {
+        "name": "RestlessMatchings.Padding.switch._proof_3",
+        "file": "Statements/Padding.lean",
+        "lines": null,
+        "sha256": "e946873dfcabca3495d250c8f174795ad55901a9fadffdf6eba0d31641fead14"
+      },
+      {
+        "name": "RestlessMatchings.Padding.valuable",
+        "file": "Statements/PaddingPrices.lean",
+        "lines": [
+          9,
+          34
+        ],
+        "sha256": "15ea80cd3ae1b7c080fd16a054ce782af22e76df4867f8592ecb2220bf7f2f14"
+      },
+      {
+        "name": "RestlessMatchings.Padding.valuable._proof_1",
+        "file": "Statements/PaddingPrices.lean",
+        "lines": null,
+        "sha256": "646ee8fb057d0e5649be82578e72da03682ba0a97aaebbbd9d4b47a6b4635b78"
+      },
+      {
+        "name": "RestlessMatchings.Padding.valuable._proof_4",
+        "file": "Statements/PaddingPrices.lean",
+        "lines": null,
+        "sha256": "a32c4b3a697f833999bd3953fb7024b5add9247d426b27b0e720ae8a21a14eb6"
+      },
+      {
+        "name": "RestlessMatchings.Padding.valuable._proof_5",
+        "file": "Statements/PaddingPrices.lean",
+        "lines": null,
+        "sha256": "0a18ccaba5ca197b8b8cc98c8157f4f335f58d0a2ca6353dd49f274742c53bb3"
+      },
+      {
+        "name": "RestlessMatchings.Padding.valuable._proof_6",
+        "file": "Statements/PaddingPrices.lean",
+        "lines": null,
+        "sha256": "9d04180a11fb679a6f8b1b48a42802c01fe5a76183ff85b5fa5a35bc37850304"
+      },
+      {
+        "name": "RestlessMatchings.Padding.valuable._proof_7",
+        "file": "Statements/PaddingPrices.lean",
+        "lines": null,
+        "sha256": "fc7deb0933055e2d1f8faba3415078acd7209aa9498ff45d32fc080c16e2abdb"
+      },
+      {
+        "name": "RestlessMatchings.Padding.valuable._proof_8",
+        "file": "Statements/PaddingPrices.lean",
+        "lines": null,
+        "sha256": "09908a5a44e40e463fbfe44763d14d4cae5d12bd9917b2749a67ec51c8b108f5"
+      },
+      {
+        "name": "RestlessMatchings.Padding.valuable._proof_9",
+        "file": "Statements/PaddingPrices.lean",
+        "lines": null,
+        "sha256": "392814104184e650415b1d556b8d455e8ebdd9aa3403e12635f30b3f51013fdc"
+      },
+      {
+        "name": "RestlessMatchings.Planning.ThresholdData",
+        "file": "Statements/Thresholds.lean",
+        "lines": [
+          8,
+          25
+        ],
+        "sha256": "78c931975f4093ec084ebbc8d1d55fa6592a323153f94debc401d01ad9a3cc08"
+      },
+      {
+        "name": "RestlessMatchings.Planning.ThresholdData.Feasible",
+        "file": "Statements/Thresholds.lean",
+        "lines": [
+          37,
+          38
+        ],
+        "sha256": "755ba78b411ec2e9e28ae971ffae73abb47e1ad907b93ce54c2f5bbe6440b378"
+      },
+      {
+        "name": "RestlessMatchings.Planning.ThresholdData.Minimizes",
+        "file": "Statements/Thresholds.lean",
+        "lines": [
+          40,
+          42
+        ],
+        "sha256": "4ee21dd17162c31ac477cba4953693ff360c20d56233a36cbb51b3e0674fea1b"
+      },
+      {
+        "name": "RestlessMatchings.Planning.ThresholdData.age",
+        "file": "Statements/Thresholds.lean",
+        "lines": [
+          12,
+          12
+        ],
+        "sha256": "73d657d7b3beceac66c09d4c4cf184ed4ff9798a9262c6b81e62abd23d2c1445"
+      },
+      {
+        "name": "RestlessMatchings.Planning.ThresholdData.age_pos",
+        "file": "Statements/Thresholds.lean",
+        "lines": [
+          15,
+          15
+        ],
+        "sha256": "0c49c5144b5beaf9eccffa0e80f9432dc903340be106008a69be2938dfb08e60"
+      },
+      {
+        "name": "RestlessMatchings.Planning.ThresholdData.connected",
+        "file": "Statements/Thresholds.lean",
+        "lines": [
+          22,
+          22
+        ],
+        "sha256": "f0fef1de42a29b43d5f087a5d6ea1a593542c1e23dddb9093120f97577654a68"
+      },
+      {
+        "name": "RestlessMatchings.Planning.ThresholdData.drift",
+        "file": "Statements/Thresholds.lean",
+        "lines": [
+          31,
+          32
+        ],
+        "sha256": "6c5a5c03796008981a1af0905ddeab18346fb1b068485342ffd096bf8265a33d"
+      },
+      {
+        "name": "RestlessMatchings.Planning.ThresholdData.endpoints",
+        "file": "Statements/Thresholds.lean",
+        "lines": [
+          23,
+          23
+        ],
+        "sha256": "a42b62692e742fef3fa26ea2da58a36a555d33bc6b98678ea3b14bed50f11b52"
+      },
+      {
+        "name": "RestlessMatchings.Planning.ThresholdData.factor",
+        "file": "Statements/Thresholds.lean",
+        "lines": [
+          17,
+          17
+        ],
+        "sha256": "0c1ee3380dda621b1e64d1b27d33a76dc57002aecc532f0b96ac28dc1342ccf5"
+      },
+      {
+        "name": "RestlessMatchings.Planning.ThresholdData.factor_mono",
+        "file": "Statements/Thresholds.lean",
+        "lines": [
+          18,
+          18
+        ],
+        "sha256": "54dcfe8b194efaee637b8141bb801300046b1384f9fb77def8a5f67a7acbf0d5"
+      },
+      {
+        "name": "RestlessMatchings.Planning.ThresholdData.factor_pos",
+        "file": "Statements/Thresholds.lean",
+        "lines": [
+          19,
+          19
+        ],
+        "sha256": "aecb041bdc31043dd8f885de405138ad7d22bda8a1c913d99444ec147d3ca1b8"
+      },
+      {
+        "name": "RestlessMatchings.Planning.ThresholdData.first",
+        "file": "Statements/Thresholds.lean",
+        "lines": [
+          13,
+          13
+        ],
+        "sha256": "983a618eb4b4964894864d9a325a2f484b7f2c845fd7475a43a1c2b259ac800a"
+      },
+      {
+        "name": "RestlessMatchings.Planning.ThresholdData.first_age",
+        "file": "Statements/Thresholds.lean",
+        "lines": [
+          14,
+          14
+        ],
+        "sha256": "52c37016d19ea90793fe6ef6f153b99b22b0f8a78363a94e36374256172fb9ed"
+      },
+      {
+        "name": "RestlessMatchings.Planning.ThresholdData.mk",
+        "file": "Statements/Thresholds.lean",
+        "lines": [
+          11,
+          11
+        ],
+        "sha256": "ae124612c0551e0867bfdf1fb2757670070f31668349b046786e4bdd898e313f"
+      },
+      {
+        "name": "RestlessMatchings.Planning.ThresholdData.reward",
+        "file": "Statements/Thresholds.lean",
+        "lines": [
+          16,
+          16
+        ],
+        "sha256": "bfc22c0ead9863f88cec1c9d391de9e09f89a5ba1f597b94e244634de7037da6"
+      },
+      {
+        "name": "RestlessMatchings.Planning.ThresholdData.slack",
+        "file": "Statements/Thresholds.lean",
+        "lines": [
+          34,
+          35
+        ],
+        "sha256": "2863aad1ae6fbac2f4d786dd7142e0e76b41cfa15404ec073f0a6b9c85ac4cbd"
+      },
+      {
+        "name": "RestlessMatchings.Planning.ThresholdData.weight",
+        "file": "Statements/Thresholds.lean",
+        "lines": [
+          20,
+          20
+        ],
+        "sha256": "234d56793738fc6eb85efbfade352bec9be4258c1d72437f27c52854e5eaacb4"
+      },
+      {
+        "name": "RestlessMatchings.Planning.ThresholdData.weight_nonneg",
+        "file": "Statements/Thresholds.lean",
+        "lines": [
+          21,
+          21
+        ],
+        "sha256": "106f0a3accc9d51cf8f63d84385835d2c09f2345dc6c40f4016cbb2e0fe4d4dc"
+      }
+    ]
+  },
+  "defaults": []
+}

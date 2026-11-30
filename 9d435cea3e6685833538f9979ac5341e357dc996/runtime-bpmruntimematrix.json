@@ -1,0 +1,395 @@
+{
+  "declaration": "RestlessMatchings.Planning.BPMRuntime.localMatrixEncoding",
+  "contract": "Contracts/BPMRuntimeMatrix.lean",
+  "expected": "RestlessMatchings.Planning.BPMRuntime.LocalMatrixEncoding",
+  "toolchain": "leanprover/lean4:v4.27.0",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "targets": [
+    "Proofs.BPMRuntimeMatrix"
+  ],
+  "input_scope": "module-closure",
+  "checked_inputs": {
+    "Contracts/BPMRuntimeMatrix.lean": "cd56dd399c458ac559850741d3fa9193285135181c974013f345615c598be1ec",
+    "Proofs/BPMRuntimeMatrix.lean": "508ffc59afa73bb0d41e5ab12726bd6ec1082a2c0e824659e9763d3a4a377d9a",
+    "Proofs/BPMRuntimeRows.lean": "8333701523d467e803e7dd86acaed7f11eac93b6864bf5a8b8fcd43f3ba0cc00",
+    "Statements/BPMCertificate.lean": "94f1b73323980304e64e18528fce103a6ec979de076d35b582157e56359a832d",
+    "Statements/BPMFactor.lean": "1940f1f573cc574b4130ece1e4d6feb72f83048c4f040fd4953c533e9ff0d398",
+    "Statements/BPMGreedy.lean": "7e2ef43661c5fe1bc362083804fbb6a88a0cf37d6b3f4fe6374548905a757165",
+    "Statements/BPMModel.lean": "edf1ea274396938bd5ec2f4a6bfc675f6bbad7fdc2d8746fb13db3be11ab233e",
+    "Statements/BPMRuntimeBinary.lean": "bc67d331d96aba1cb956c0617b93c09845dc1699eae77bd4bb3f354f159de71b",
+    "Statements/BPMRuntimeExtraction.lean": "5d84de6c6df3e44ae9f1ae3905084dc07ac57ecc2b38d6cbc8c3b9def6153f2b",
+    "Statements/BPMRuntimeMatrix.lean": "2cc11fef50768abe5a6733134f3ad98d5a931304bd06c707b87f27212d307733",
+    "Statements/BPMRuntimeOutput.lean": "043dd4961b8f9e9241cd8c87760369bdd6c3a9baec14bc6d77724f87db10a237",
+    "Statements/BPMRuntimePolicy.lean": "c2ec4efdc399db37cf14a503b2a22183705b400ab64bc68a43ca172cece7acc1",
+    "Statements/BPMRuntimeReward.lean": "2319528975dc44a11e7e9cd4e76c319b8230c9311bad77ef075e81d6164be33a",
+    "Statements/BPMRuntimeRows.lean": "ec986837046aa72d220d83b23ac2835ef7e4083f62efb80c22567616067bbc7a",
+    "Statements/BPMRuntimeSlack.lean": "4628efd0e15f4b2dbf722c174c22cd8aa23386002db13110d0c85369f2761010",
+    "Statements/BPMRuntimeThresholds.lean": "226863c3f376e3c4d92cb6844e18f0ca57034b48981fb112e42e91bb8d1adb24",
+    "Statements/BPMScheduler.lean": "4e6e1323798d008512a69e4eafb9b76662756d0fb1d533ce4f4696f8676ba0fa",
+    "Statements/BiasPerturbation.lean": "c480e7827ce691eeeb88198f58f97aa25b8a6dad6c589a922d858e560f804358",
+    "Statements/Certificate.lean": "7e11e2f82dc0d5b12c2b40e76c09b41aeaaab7bb76bd83f33e80047937ea55d7",
+    "Statements/ClearedReward.lean": "ba25c4f93ae0bf184c202dac01683512647aa4a75a1a6abbcb7cb047503b81fd",
+    "Statements/Clearing.lean": "fa109d10d23dab895fac657d1c18d7b264a87a59abee3abe579d195aef15446b",
+    "Statements/CorrectedBPM.lean": "027b169f520a006ce7c9f20d9025862af67cad3e8adad15dc628bfbaf3469d86",
+    "Statements/CostedLPBridge.lean": "21ec2858bd2ab24e3cedea66d09de1e8be41ee1098f8f2f79091ced95695d86b",
+    "Statements/GreedyFactor.lean": "ed4c9de64f8f1cdd92345f79fcc01dccefe04cf46e7f0a29740616465042cd6d",
+    "Statements/InitializedBPM.lean": "83f087413971c11e2b02996bb76a93767e9f2864f6a6425c286a1cb29bda18be",
+    "Statements/LocalOptimum.lean": "8a51360013d5ac36f99dccc8f149f6e6d2df805d1902b892622cf84725968db9",
+    "Statements/LocalPriceLP.lean": "dd2c1486d1ba081d500446ade5ac083f3abf8fc807da1d20feb1a4680f3f0300",
+    "Statements/PlannerConstruction.lean": "a53683e8375c086ba97d5e6b44f16f14e2d5c3fa0c6944aa9dca5280e876428c",
+    "Statements/Planning.lean": "8b32143fb11214ded0a9a0f8e309ad306ff5eed23adad7dd9f9a99b615fba2a9",
+    "Statements/Prediction.lean": "b3acf0333670082cd0d3147ac92d65cd0e61041535a87255ecc6d8ee5b154db0",
+    "Statements/QueueClearing.lean": "f482439f78be20f7ebd78a8896f60491c948ea30ca0662e400ba753271f03cda",
+    "Statements/Redraw.lean": "4ab40b1871070cb07ef8efe597ea1d00cc1fcbef167ddb3ab8a297b77fbaee67",
+    "Statements/RedrawApprox.lean": "cb1703ce6c03fc9117526a3acc898b4d53510388e3507277e78dbcb49def8d66",
+    "Statements/RedrawLP.lean": "d6790b513d1607d19462d5cb1b100bb4c09a868342524acf24938d2586b2e0d3",
+    "Statements/Thresholds.lean": "3dd405ea0746b83d35cd43cdcf577f27521213e122df38069ef696f26958bfe1",
+    "lake-manifest.json": "0a160c5b861bfb9b89740d158320d6cd4b4f69b9354e4e1b6f83d82fd9cf0da8",
+    "lakefile.toml": "9b69cd5ee84d9b9a864d377382b505bc37d7da62ec18989871d5050e8d60b806",
+    "lean-toolchain": "d55ca0039a5479db5b38919d005b2c427b89b3be4f0184a20f2f4eae931f5bdb"
+  },
+  "statements": [
+    "Statements"
+  ],
+  "lean_output": "'RestlessMatchings.Planning.BPMRuntime.localMatrixEncoding' depends on axioms: [propext, Classical.choice, Quot.sound]",
+  "statement": {
+    "expected": "RestlessMatchings.Planning.BPMRuntime.LocalMatrixEncoding",
+    "sha256": "e894751ad4b70067b56c188fcd4d1c97e260982cae93a4122b5b08ffdcf87f53",
+    "constants": [
+      {
+        "name": "RestlessMatchings.CostedLP.priceMatrix",
+        "file": "Statements/CostedLPBridge.lean",
+        "lines": [
+          26,
+          29
+        ],
+        "sha256": "86eccafceb8222e5e85ef1c089a00ec02d58ef389884d35b9fbfb5ca29e31a03"
+      },
+      {
+        "name": "RestlessMatchings.CostedLP.priceRhs",
+        "file": "Statements/CostedLPBridge.lean",
+        "lines": [
+          31,
+          32
+        ],
+        "sha256": "c6b64a939eb0b707c68122758fb98b8d2bdabf3823064556e0453be49efd9a0a"
+      },
+      {
+        "name": "RestlessMatchings.Planning.BPMRuntime.Fraction",
+        "file": "Statements/BPMRuntimeRows.lean",
+        "lines": [
+          5,
+          10
+        ],
+        "sha256": "687db703d8245ef0b98577b38c60fd819dc3e86a1274a8ce9c09cffb4c5d7e42"
+      },
+      {
+        "name": "RestlessMatchings.Planning.BPMRuntime.Fraction.Fits",
+        "file": "Statements/BPMRuntimeRows.lean",
+        "lines": [
+          27,
+          28
+        ],
+        "sha256": "ffad90f12b15cb99750c802d6a6062fe73791023241380d1b2bd36107c74d411"
+      },
+      {
+        "name": "RestlessMatchings.Planning.BPMRuntime.Fraction.add",
+        "file": "Statements/BPMRuntimeRows.lean",
+        "lines": [
+          18,
+          19
+        ],
+        "sha256": "1c408dba90116f93eff0da20129f6e5ef1a76e1206f78dfa1d6f1bfc3308cca2"
+      },
+      {
+        "name": "RestlessMatchings.Planning.BPMRuntime.Fraction.denominator",
+        "file": "Statements/BPMRuntimeRows.lean",
+        "lines": [
+          9,
+          9
+        ],
+        "sha256": "94e017035d9acaf2f7b8a86e79224dc89c3890ed1ea65c62e1f6e0c868dd8a3a"
+      },
+      {
+        "name": "RestlessMatchings.Planning.BPMRuntime.Fraction.mk",
+        "file": "Statements/BPMRuntimeRows.lean",
+        "lines": [
+          7,
+          7
+        ],
+        "sha256": "22fb655a03cbfde09c964df42907ba38519685f5553a678a5349c372b3140379"
+      },
+      {
+        "name": "RestlessMatchings.Planning.BPMRuntime.Fraction.mul",
+        "file": "Statements/BPMRuntimeRows.lean",
+        "lines": [
+          24,
+          25
+        ],
+        "sha256": "a3ed3bd55e5082d5c80026ff700a4a66ed37a26ca14c70d76c553ecfe9767f18"
+      },
+      {
+        "name": "RestlessMatchings.Planning.BPMRuntime.Fraction.numerator",
+        "file": "Statements/BPMRuntimeRows.lean",
+        "lines": [
+          8,
+          8
+        ],
+        "sha256": "20eec0e21aae6ecda42a02dd053a8f69b27158137671f05c153abe1147895b49"
+      },
+      {
+        "name": "RestlessMatchings.Planning.BPMRuntime.Fraction.ofNat",
+        "file": "Statements/BPMRuntimeRows.lean",
+        "lines": [
+          15,
+          15
+        ],
+        "sha256": "88cb54bf2e79d4b43e7d5c14bbc6d5b6d3637491201be7ae2301eb2ace2bc553"
+      },
+      {
+        "name": "RestlessMatchings.Planning.BPMRuntime.Fraction.ofRat",
+        "file": "Statements/BPMRuntimeRows.lean",
+        "lines": [
+          14,
+          14
+        ],
+        "sha256": "c09dba85f15052a60c8417b024b064aba75567a1e4b70e96357259f82e72d3a9"
+      },
+      {
+        "name": "RestlessMatchings.Planning.BPMRuntime.Fraction.sub",
+        "file": "Statements/BPMRuntimeRows.lean",
+        "lines": [
+          21,
+          22
+        ],
+        "sha256": "98f83b62a81ab1cb1b92e12e7fde7d865500e3793eec7268e93af90a9098315e"
+      },
+      {
+        "name": "RestlessMatchings.Planning.BPMRuntime.Fraction.value",
+        "file": "Statements/BPMRuntimeRows.lean",
+        "lines": [
+          16,
+          16
+        ],
+        "sha256": "6c94c84a7e0f22c6bac1ac21abc3274941c965445e1b2dd1cca69433b6852cb3"
+      },
+      {
+        "name": "RestlessMatchings.Planning.BPMRuntime.LPColumn",
+        "file": "Statements/BPMRuntimeMatrix.lean",
+        "lines": [
+          7,
+          12
+        ],
+        "sha256": "ab3921c508cb5ac69196afe5aabca615e889146a1707f11542cdf48c8a491259"
+      },
+      {
+        "name": "RestlessMatchings.Planning.BPMRuntime.LPColumn.casesOn",
+        "file": "Statements/BPMRuntimeMatrix.lean",
+        "lines": [
+          7,
+          12
+        ],
+        "sha256": "c3fffa6a9b485d782f18eaa35bb9ba4715bc6cc89c79db18e4c8b95540c01279"
+      },
+      {
+        "name": "RestlessMatchings.Planning.BPMRuntime.LPColumn.ctorIdx",
+        "file": "Statements/BPMRuntimeMatrix.lean",
+        "lines": null,
+        "sha256": "cc22a81c855cff9d584c089e2134601439d185b1138ab1b29d4440b679d9928b"
+      },
+      {
+        "name": "RestlessMatchings.Planning.BPMRuntime.LPColumn.price",
+        "file": "Statements/BPMRuntimeMatrix.lean",
+        "lines": [
+          10,
+          10
+        ],
+        "sha256": "80400bf87f8f7ded7149dcdee13a554264611c2df84c5695d5c8525255c00a01"
+      },
+      {
+        "name": "RestlessMatchings.Planning.BPMRuntime.LPColumn.rec",
+        "file": "Statements/BPMRuntimeMatrix.lean",
+        "lines": [
+          7,
+          12
+        ],
+        "sha256": "d7384f098cdebf50cb30ee491fc8d6c9397005fa49205629ca43dfc9a4792470"
+      },
+      {
+        "name": "RestlessMatchings.Planning.BPMRuntime.LPColumn.rhs",
+        "file": "Statements/BPMRuntimeMatrix.lean",
+        "lines": [
+          12,
+          12
+        ],
+        "sha256": "80400bf87f8f7ded7149dcdee13a554264611c2df84c5695d5c8525255c00a01"
+      },
+      {
+        "name": "RestlessMatchings.Planning.BPMRuntime.LPColumn.state",
+        "file": "Statements/BPMRuntimeMatrix.lean",
+        "lines": [
+          11,
+          11
+        ],
+        "sha256": "ea9fdfba74963068e179780c20f338e8d72c99e60de5324613ea41c252b82932"
+      },
+      {
+        "name": "RestlessMatchings.Planning.BPMRuntime.LocalMatrixEncoding",
+        "file": "Statements/BPMRuntimeMatrix.lean",
+        "lines": [
+          32,
+          42
+        ],
+        "sha256": "e2d72a42277d5aa1b9436f9f5d5123d659167b0cea5f172feaebb792edf94e64"
+      },
+      {
+        "name": "RestlessMatchings.Planning.BPMRuntime.accumulate",
+        "file": "Statements/BPMRuntimeRows.lean",
+        "lines": [
+          32,
+          36
+        ],
+        "sha256": "020479d0aa7c44166160cfe75e0e957ea05dbc1fdea949c9083baf6104c8c29a"
+      },
+      {
+        "name": "RestlessMatchings.Planning.BPMRuntime.accumulate.match_1",
+        "file": "Statements/BPMRuntimeRows.lean",
+        "lines": null,
+        "sha256": "7e00e0b05f0a59cb09b76e8801ee96b9122b409feffa3de70a910e0395178873"
+      },
+      {
+        "name": "RestlessMatchings.Planning.BPMRuntime.integerEntry",
+        "file": "Statements/BPMRuntimeMatrix.lean",
+        "lines": [
+          20,
+          28
+        ],
+        "sha256": "d210ad0a3c887d722d339b28de182a7deab1f555643786862e23bcd10dfd249b"
+      },
+      {
+        "name": "RestlessMatchings.Planning.BPMRuntime.integerEntry._sparseCasesOn_1",
+        "file": "Statements/BPMRuntimeMatrix.lean",
+        "lines": [
+          20,
+          28
+        ],
+        "sha256": "30a3eec660316cc2312c5b5037d3699d08503122df6a1903a814d2fad7632040"
+      },
+      {
+        "name": "RestlessMatchings.Planning.BPMRuntime.integerEntry.match_1",
+        "file": "Statements/BPMRuntimeMatrix.lean",
+        "lines": null,
+        "sha256": "6f8be056c54a5bd75b62e5ccb9adb648a6374123b051db021549d02c01f14ca5"
+      },
+      {
+        "name": "RestlessMatchings.Planning.BPMRuntime.localEntry",
+        "file": "Statements/BPMRuntimeMatrix.lean",
+        "lines": [
+          14,
+          18
+        ],
+        "sha256": "38578bb2a0143241aa9cee654a42a9452ebafb32c91260511957eaede6249b4a"
+      },
+      {
+        "name": "RestlessMatchings.Planning.BPMRuntime.localEntry.match_1",
+        "file": "Statements/BPMRuntimeMatrix.lean",
+        "lines": null,
+        "sha256": "5c0397df33e4415101e17f83da3784f9a1e0e9bb4d542b03731e1f8101bd3c20"
+      },
+      {
+        "name": "RestlessMatchings.Planning.BPMRuntime.matrixFieldWidth",
+        "file": "Statements/BPMRuntimeMatrix.lean",
+        "lines": [
+          30,
+          30
+        ],
+        "sha256": "42a8b58941df5fb6da268fc84bcfd58d32db266cacc6b82278e7de10f2d62c6c"
+      },
+      {
+        "name": "RestlessMatchings.Planning.LocalLP.Input",
+        "file": "Statements/LocalPriceLP.lean",
+        "lines": [
+          9,
+          13
+        ],
+        "sha256": "ebef9a0cbe383068c74e001f5c526c0da6f756ea67ae3b3db05b0608e023b2a6"
+      },
+      {
+        "name": "RestlessMatchings.Planning.LocalLP.Input.age",
+        "file": "Statements/LocalPriceLP.lean",
+        "lines": [
+          10,
+          10
+        ],
+        "sha256": "17d6039e836b14b9e53754afa4bc63ee1bedb769b671cc9b00e8f512539021b8"
+      },
+      {
+        "name": "RestlessMatchings.Planning.LocalLP.Input.mk",
+        "file": "Statements/LocalPriceLP.lean",
+        "lines": [
+          9,
+          9
+        ],
+        "sha256": "422e7f841643dbb948760a0aeaff1020238ab4fe7ec7246cff62dabcd72af725"
+      },
+      {
+        "name": "RestlessMatchings.Planning.LocalLP.Input.reward",
+        "file": "Statements/LocalPriceLP.lean",
+        "lines": [
+          11,
+          11
+        ],
+        "sha256": "9d2383b034671b3f03fc1f10fe60bf6b747b075ce3d2b93759c504c128b96fe4"
+      },
+      {
+        "name": "RestlessMatchings.Planning.LocalLP.Input.switch",
+        "file": "Statements/LocalPriceLP.lean",
+        "lines": [
+          12,
+          12
+        ],
+        "sha256": "d90fd1696cae0b51a552557b2df73050087415eab87466253023e17df1559749"
+      },
+      {
+        "name": "RestlessMatchings.Planning.LocalLP.Input.weight",
+        "file": "Statements/LocalPriceLP.lean",
+        "lines": [
+          13,
+          13
+        ],
+        "sha256": "2c9ee78ffe04fe96b44689ea0c1da7e5e76708382b721e7ae2cf00a0d855e57f"
+      },
+      {
+        "name": "RestlessMatchings.Planning.LocalLP.row",
+        "file": "Statements/LocalPriceLP.lean",
+        "lines": [
+          15,
+          22
+        ],
+        "sha256": "82e548f7b73bc85205b945444f1da5d8d56513c007e710d5b6446f8aea86e120"
+      },
+      {
+        "name": "RestlessMatchings.Planning.LocalLP.row.match_1",
+        "file": "Statements/LocalPriceLP.lean",
+        "lines": null,
+        "sha256": "7bbbbc7d3108c53c009041cec7cd228522dde4e51f12fc606919552857dcf41e"
+      }
+    ]
+  },
+  "defaults": [
+    {
+      "constant": "RestlessMatchings.Planning.BPMRuntime.Fraction.value",
+      "file": "Statements/BPMRuntimeRows.lean",
+      "lines": [
+        16,
+        16
+      ],
+      "construct": "HDiv.hDiv",
+      "type": "\u211a"
+    }
+  ]
+}
