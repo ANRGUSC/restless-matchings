@@ -1,0 +1,86 @@
+$ /home/runner/.elan/bin/elan run leanprover/lean4:v4.27.0 lake --no-cache build Proofs.UniformEstimation
+⚠ [1883/2083] Replayed Statements.UniformEstimation
+warning: Statements/UniformEstimation.lean:28:38: unused variable `hD`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Statements/UniformEstimation.lean:52:15: unused variable `hD`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [1884/2083] Replayed Proofs.Prediction
+warning: Proofs/Prediction.lean:31:14: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Proofs/Prediction.lean:62:35: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Proofs/Prediction.lean:67:73: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Proofs/Prediction.lean:80:15: unused variable `hρ`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Proofs/Prediction.lean:92:33: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Proofs/Prediction.lean:121:16: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Proofs/Prediction.lean:137:16: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+info: Proofs/Prediction.lean:157:0: 'RestlessMatchings.Prediction.prediction_and_matching' depends on axioms: [propext, Classical.choice, Quot.sound]
+✖ [2082/2083] Building Proofs.Estimation (2.8s)
+trace: .> LEAN_PATH=/home/runner/work/restless-matchings/restless-matchings/lean-proofs/.lake/packages/Cli/.lake/build/lib/lean:/home/runner/work/restless-matchings/restless-matchings/lean-proofs/.lake/packages/batteries/.lake/build/lib/lean:/home/runner/work/restless-matchings/restless-matchings/lean-proofs/.lake/packages/Qq/.lake/build/lib/lean:/home/runner/work/restless-matchings/restless-matchings/lean-proofs/.lake/packages/aesop/.lake/build/lib/lean:/home/runner/work/restless-matchings/restless-matchings/lean-proofs/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/runner/work/restless-matchings/restless-matchings/lean-proofs/.lake/packages/importGraph/.lake/build/lib/lean:/home/runner/work/restless-matchings/restless-matchings/lean-proofs/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/runner/work/restless-matchings/restless-matchings/lean-proofs/.lake/packages/plausible/.lake/build/lib/lean:/home/runner/work/restless-matchings/restless-matchings/lean-proofs/.lake/packages/mathlib/.lake/build/lib/lean:/home/runner/work/restless-matchings/restless-matchings/lean-proofs/.lake/build/lib/lean /home/runner/.elan/toolchains/leanprover--lean4---v4.27.0/bin/lean /home/runner/work/restless-matchings/restless-matchings/lean-proofs/Proofs/Estimation.lean -o /home/runner/work/restless-matchings/restless-matchings/lean-proofs/.lake/build/lib/lean/Proofs/Estimation.olean -i /home/runner/work/restless-matchings/restless-matchings/lean-proofs/.lake/build/lib/lean/Proofs/Estimation.ilean -c /home/runner/work/restless-matchings/restless-matchings/lean-proofs/.lake/build/ir/Proofs/Estimation.c --setup /home/runner/work/restless-matchings/restless-matchings/lean-proofs/.lake/build/ir/Proofs/Estimation.setup.json --json
+error: Proofs/Estimation.lean:77:4: 'change' tactic failed, pattern
+  ((P a).mean fun y => Real.exp (t * (indicator F y - probability (P a) F) - 2 * t ^ 2)) ≤ 1
+is not definitionally equal to target
+  ((P a).mean fun y =>
+      Real.exp
+        (t * ((if True then 1 else 0) * ((if F y then 1 else 0) - probability (P a) F)) -
+          2 * t ^ 2 * if True then 1 else 0)) ≤
+    1
+warning: Proofs/Estimation.lean:76:26: This simp argument is unused:
+  if_pos rfl
+
+Hint: Omit it from the simp argument list.
+  simp only [indicator, i̵f̵_̵p̵o̵s̵ ̵r̵f̵l̵,̵ ̵one_mul, mul_one] at *
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Proofs/Estimation.lean:76:38: This simp argument is unused:
+  one_mul
+
+Hint: Omit it from the simp argument list.
+  simp only [indicator, if_pos rfl, o̵n̵e̵_̵mul,̵ ̵m̵u̵l̵_one] at *
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Proofs/Estimation.lean:76:47: This simp argument is unused:
+  mul_one
+
+Hint: Omit it from the simp argument list.
+  simp only [indicator, if_pos rfl, one_mul,̵ ̵m̵u̵l̵_̵o̵n̵e̵] at *
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Proofs/Estimation.lean:134:20: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+error: Proofs/Estimation.lean:152:37: unsolved goals
+S : Type
+μ : Law S
+a : S
+p₀ : ℝ
+hp : p₀ ≤ probability μ fun x => x = a
+p : ℝ := probability μ fun x => x = a
+hn : 0 ≤ p
+he : Real.exp (-1) ≤ 3 / 8
+hpoint :
+  (fun y => Real.exp (-indicator (fun x => x = a) y)) = fun y => 1 + (Real.exp (-1) - 1) * indicator (fun x => x = a) y
+⊢ 1 + (Real.exp (-1) - 1) * μ.mean (indicator fun x => x = a) = 1 + (Real.exp (-1) - 1) * p
+warning: Proofs/Estimation.lean:213:20: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+info: Proofs/Estimation.lean:219:0: 'RestlessMatchings.Estimation.row_concentration' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+error: Lean exited with code 1
+Some required targets logged failures:
+- Proofs.Estimation
+error: build failed
+Proofs.UniformEstimation exited 1; see preceding command output
