@@ -1,0 +1,1222 @@
+✔ [2370/2410] Built Statements.Balance (1.8s)
+✔ [2371/2410] Built Statements.Redraw (1.5s)
+✔ [2372/2410] Built Statements.Prediction (1.7s)
+✔ [2373/2410] Built Statements.RedrawCutoff (1.0s)
+✔ [2374/2410] Built Statements.RedrawApprox (2.1s)
+✔ [2375/2410] Built Statements.RoundedPrices (2.5s)
+⚠ [2376/2410] Built Proofs.Redraw (3.3s)
+warning: Proofs/Redraw.lean:31:17: This simp argument is unused:
+  smul_smul
+
+Hint: Omit it from the simp argument list.
+  simp only [add_mul, mul_add, smul_mul_assoc, mul_smul_comm, one_mul,
+  ̵  ̵ ̵ ̵mul_one, hJ,̵ ̵s̵m̵u̵l̵_̵s̵m̵u̵l̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Proofs/Redraw.lean:57:24: This simp argument is unused:
+  Matrix.one_apply
+
+Hint: Omit it from the simp argument list.
+  simp [redrawKernel, M̵a̵t̵r̵i̵x̵.̵o̵n̵e̵_̵a̵p̵p̵l̵y̵,̵ ̵hij]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Proofs/Redraw.lean:61:8: automatically included section variable(s) unused in theorem `_private.Proofs.Redraw.0.RestlessMatchings.weighted_constant`:
+  [DecidableEq S]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq S] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Proofs/Redraw.lean:118:12: This simp argument is unused:
+  Matrix.one_apply
+
+Hint: Omit it from the simp argument list.
+  simp [M̵a̵t̵r̵i̵x̵.̵o̵n̵e̵_̵a̵p̵p̵l̵y̵,̵ ̵hij]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Proofs/Redraw.lean:144:19: This simp argument is unused:
+  Matrix.one_apply
+
+Hint: Omit it from the simp argument list.
+  simp [A, M̵a̵t̵r̵i̵x̵.̵o̵n̵e̵_̵a̵p̵p̵l̵y̵,̵ ̵hk]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Proofs/Redraw.lean:156:15: This simp argument is unused:
+  Matrix.diagonal_apply
+
+Hint: Omit it from the simp argument list.
+  simp [D, M̵a̵t̵r̵i̵x̵.̵d̵i̵a̵g̵o̵n̵a̵l̵_̵a̵p̵p̵l̵y̵,̵ ̵Matrix.one_apply, h]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Proofs/Redraw.lean:156:38: This simp argument is unused:
+  Matrix.one_apply
+
+Hint: Omit it from the simp argument list.
+  simp [D, Matrix.diagonal_apply, M̵a̵t̵r̵i̵x̵.̵o̵n̵e̵_̵a̵p̵p̵l̵y̵,̵ ̵h]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Proofs/Redraw.lean:178:58: This simp argument is unused:
+  ← Finset.mul_sum
+
+Hint: Omit it from the simp argument list.
+  simp [ω, R, Matrix.one_apply, Finset.sum_sub_distrib, ←̵ ̵F̵i̵n̵s̵e̵t̵.̵m̵u̵l̵_̵s̵u̵m̵,̵ ̵hrow]
+
+Note: Simp arguments with `←` have the additional effect of removing the other direction from the simp set, even if the simp argument itself is unused. If the hint above does not work, try replacing `←` with `-` to only get that effect and silence this warning.
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Proofs/Redraw.lean:119:6: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Proofs/Redraw.lean:145:10: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Proofs/Redraw.lean:204:4: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+info: Proofs/Redraw.lean:217:0: 'RestlessMatchings.paperRedrawCharacterization' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [2377/2410] Built Statements.BiasPerturbation (1.6s)
+⚠ [2378/2410] Built Proofs.Prediction (2.3s)
+warning: Proofs/Prediction.lean:31:14: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Proofs/Prediction.lean:62:35: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Proofs/Prediction.lean:67:73: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Proofs/Prediction.lean:80:15: unused variable `hρ`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Proofs/Prediction.lean:92:33: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Proofs/Prediction.lean:121:16: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Proofs/Prediction.lean:137:16: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+info: Proofs/Prediction.lean:157:0: 'RestlessMatchings.Prediction.prediction_and_matching' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [2379/2410] Built Proofs.Balance (5.1s)
+warning: Proofs/Balance.lean:23:26: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+info: Proofs/Balance.lean:168:0: 'RestlessMatchings.balancedPriceContraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proofs/Balance.lean:215:0: 'RestlessMatchings.balancedPriceRegularity' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [2380/2410] Built Statements.DyadicPrices (2.2s)
+✔ [2381/2410] Built Statements.Planning (1.9s)
+ℹ [2382/2412] Built Proofs.RedrawCutoff (3.4s)
+info: Proofs/RedrawCutoff.lean:37:0: 'RestlessMatchings.redrawCutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [2383/2412] Built Proofs.BiasPerturbation (2.2s)
+warning: Proofs/BiasPerturbation.lean:51:16: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Proofs/BiasPerturbation.lean:75:28: This simp argument is unused:
+  ih
+
+Hint: Omit it from the simp argument list.
+  simp [i̵h̵,̵ ̵add_mul, add_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+info: Proofs/BiasPerturbation.lean:107:0: 'RestlessMatchings.BiasPerturbation.componentwise_bias_perturbation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [2384/2412] Built Proofs.RedrawApprox (3.5s)
+warning: Proofs/RedrawApprox.lean:101:37: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Proofs/RedrawApprox.lean:105:42: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Proofs/RedrawApprox.lean:80:69: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Proofs/RedrawApprox.lean:101:37: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Proofs/RedrawApprox.lean:105:42: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+info: Proofs/RedrawApprox.lean:122:0: 'RestlessMatchings.redrawAgeTruncation' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proofs/RedrawApprox.lean:123:0: 'RestlessMatchings.redrawPowerCoefficients' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proofs/RedrawApprox.lean:124:0: 'RestlessMatchings.redrawRoundingBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proofs/RedrawApprox.lean:125:0: 'RestlessMatchings.redrawCoordinateNorms' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [2385/2414] Built Statements.Thresholds (1.7s)
+✔ [2386/2416] Built Statements.Certificate (1.6s)
+✔ [2387/2416] Built Statements.Horizon (1.6s)
+ℹ [2388/2416] Built Proofs.BalanceExistence (4.1s)
+info: Proofs/BalanceExistence.lean:76:0: 'RestlessMatchings.balancedPriceExistence' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [2389/2416] Built Statements.LocalOptimum (1.9s)
+⚠ [2390/2418] Built Proofs.Thresholds (3.0s)
+warning: Proofs/Thresholds.lean:21:8: automatically included section variable(s) unused in theorem `_private.Proofs.Thresholds.0.RestlessMatchings.Planning.ThresholdData.extend_endpoints`:
+  [Fintype D]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype D] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Proofs/Thresholds.lean:41:8: automatically included section variable(s) unused in theorem `_private.Proofs.Thresholds.0.RestlessMatchings.Planning.ThresholdData.drift_lowered`:
+  [Fintype D]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype D] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Proofs/Thresholds.lean:52:51: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+info: Proofs/Thresholds.lean:205:0: 'RestlessMatchings.Planning.local_thresholds' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2391/2418] Built Proofs.Planning (4.6s)
+info: Proofs/Planning.lean:381:0: 'RestlessMatchings.Planning.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proofs/Planning.lean:382:0: 'RestlessMatchings.Planning.approximate_planning' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proofs/Planning.lean:383:0: 'RestlessMatchings.Planning.local_thresholds_from_optima' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proofs/Planning.lean:384:0: 'RestlessMatchings.Planning.selected_credit' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proofs/Planning.lean:385:0: 'RestlessMatchings.Planning.slot_drift' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proofs/Planning.lean:386:0: 'RestlessMatchings.Planning.approximation_from_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [2392/2421] Built Statements.BPMCertificate (1.8s)
+✔ [2393/2421] Built Statements.Estimation (2.5s)
+✔ [2394/2421] Built Statements.Regret (1.5s)
+✔ [2395/2421] Built Statements.CCM (1.5s)
+✔ [2396/2421] Built Statements.Capping (1.5s)
+ℹ [2397/2421] Built Proofs.LocalOptimum (2.8s)
+info: Proofs/LocalOptimum.lean:105:0: 'RestlessMatchings.Planning.local_optimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [2398/2421] Built Statements.BPMFactor (1.8s)
+✔ [2399/2426] Built Statements.DesignatedCertificate (1.6s)
+ℹ [2400/2428] Built Proofs.Certificate (3.6s)
+info: Proofs/Certificate.lean:127:0: 'RestlessMatchings.Planning.upper_gain_of_dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proofs/Certificate.lean:128:0: 'RestlessMatchings.Planning.reset_span_from_feasible_dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proofs/Certificate.lean:129:0: 'RestlessMatchings.Planning.certificate_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [2401/2430] Built Proofs.RoundedPrices (4.9s)
+warning: Proofs/RoundedPrices.lean:39:25: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+info: Proofs/RoundedPrices.lean:103:0: 'RestlessMatchings.roundedPriceResidual' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [2402/2432] Built Statements.BPMModel (1.6s)
+⚠ [2403/2432] Built Statements.UniformEstimation (1.0s)
+warning: Statements/UniformEstimation.lean:28:38: unused variable `hD`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Statements/UniformEstimation.lean:52:15: unused variable `hD`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [2404/2438] Built Statements.RedrawLP (2.3s)
+⚠ [2405/2440] Built Statements.BPMScheduler (2.0s)
+warning: Statements/BPMScheduler.lean:66:8: automatically included section variable(s) unused in theorem `_private.Statements.BPMScheduler.0.RestlessMatchings.Planning.BPM.Schedule.update_cases`:
+  [Fintype E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+ℹ [2406/2440] Built Proofs.BPMCertificate (3.9s)
+info: Proofs/BPMCertificate.lean:170:0: 'RestlessMatchings.Planning.designated_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proofs/BPMCertificate.lean:171:0: 'RestlessMatchings.Planning.floor_le_optimal_average' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proofs/BPMCertificate.lean:172:0: 'RestlessMatchings.Planning.minimum_potential_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proofs/BPMCertificate.lean:173:0: 'RestlessMatchings.Planning.bpm_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [2407/2440] Built Statements.MainRegret (2.8s)
+ℹ [2408/2442] Built Proofs.DyadicPrices (4.1s)
+info: Proofs/DyadicPrices.lean:51:0: 'RestlessMatchings.dyadicPrices' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [2409/2442] Built Proofs.Regret (2.7s)
+warning: Proofs/Regret.lean:17:21: This simp argument is unused:
+  add_comm
+
+Hint: Omit it from the simp argument list.
+  simp [channel,̵ ̵a̵d̵d̵_̵c̵o̵m̵m̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+info: Proofs/Regret.lean:52:0: 'RestlessMatchings.Regret.cyclicPartition' depends on axioms: [propext, Quot.sound]
+info: Proofs/Regret.lean:53:0: 'RestlessMatchings.Regret.regretDecomposition' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2410/2442] Built Proofs.Horizon (2.1s)
+info: Proofs/Horizon.lean:62:0: 'RestlessMatchings.Horizon.finitePlanningComparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proofs/Horizon.lean:63:0: 'RestlessMatchings.Horizon.biasBridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [2411/2442] Built Statements.Clearing (1.4s)
+ℹ [2412/2444] Built Proofs.Capping (1.0s)
+info: Proofs/Capping.lean:44:0: 'RestlessMatchings.Capping.predictionError' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [2413/2444] Built Statements.BPMTrueSlot (1.5s)
+✔ [2414/2444] Built Statements.BPMGreedy (1.4s)
+✔ [2415/2444] Built Statements.Span (1.5s)
+⚠ [2416/2444] Built Statements.RedrawFit (2.4s)
+warning: Statements/RedrawFit.lean:48:5: unused variable `reg`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+ℹ [2417/2444] Built Proofs.BPMFactor (3.0s)
+info: Proofs/BPMFactor.lean:128:0: 'RestlessMatchings.Planning.residual_budgets' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proofs/BPMFactor.lean:129:0: 'RestlessMatchings.Planning.certified_bpm_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [2418/2444] Built Statements.RedrawRegret (2.6s)
+ℹ [2419/2444] Built Proofs.CCM (1.9s)
+info: Proofs/CCM.lean:36:0: 'RestlessMatchings.CCM.finiteRegret' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [2420/2444] Built Statements.PlannerConstruction (1.5s)
+✔ [2421/2444] Built Statements.Discount (1.9s)
+ℹ [2422/2444] Built Proofs.BPMGreedy (2.2s)
+info: Proofs/BPMGreedy.lean:125:0: 'RestlessMatchings.Planning.BPM.greedy_completion' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proofs/BPMGreedy.lean:126:0: 'RestlessMatchings.Planning.BPM.complete_padding' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2423/2444] Built Proofs.Clearing (2.5s)
+info: Proofs/Clearing.lean:147:0: 'RestlessMatchings.Planning.BPM.clearing' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proofs/Clearing.lean:148:0: 'RestlessMatchings.Planning.BPM.clearing_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [2424/2444] Built Statements.FinitePlanner (2.4s)
+✔ [2425/2444] Built Statements.RedrawScheduleRegret (2.6s)
+⚠ [2426/2444] Built Proofs.BPMModel (2.9s)
+warning: Proofs/BPMModel.lean:30:69: This simp argument is unused:
+  Function.update_of_ne hi
+
+Hint: Omit it from the simp argument list.
+  simp [productLaw, Law.bind, Law.map, Law.point, nextLabel, hi, F̵u̵n̵c̵t̵i̵o̵n̵.̵u̵p̵d̵a̵t̵e̵_̵o̵f̵_̵n̵e̵ ̵h̵i̵,̵ih, Law.constant]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Proofs/BPMModel.lean:56:8: automatically included section variable(s) unused in theorem `_private.Proofs.BPMModel.0.RestlessMatchings.Planning.BPM.mean_upper_reset`:
+  [DecidableEq E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+info: Proofs/BPMModel.lean:108:0: 'RestlessMatchings.Planning.BPM.additive_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proofs/BPMModel.lean:109:0: 'RestlessMatchings.Planning.BPM.matching_dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [2427/2444] Built Proofs.Span (3.2s)
+warning: Proofs/Span.lean:167:46: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Proofs/Span.lean:175:0: automatically included section variable(s) unused in theorem `RestlessMatchings.Span.global_span`:
+  [(i : E) → Fintype (S i)]
+  [∀ (i : E), Nonempty (S i)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [(i : E) → Fintype (S i)] [∀ (i : E), Nonempty (S i)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+info: Proofs/Span.lean:218:0: 'RestlessMatchings.Span.finiteValueSpan' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [2428/2444] Built Statements.QueueClearing (1.6s)
+✔ [2429/2444] Built Statements.GreedyFactor (1.6s)
+⚠ [2430/2444] Built Statements.RedrawPlanner (1.9s)
+warning: Statements/RedrawPlanner.lean:11:37: unused variable `hmn`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+ℹ [2431/2444] Built Proofs.Discount (2.2s)
+info: Proofs/Discount.lean:46:0: 'RestlessMatchings.Discount.vanishingDiscount' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [2432/2444] Built Statements.ClearedReward (1.5s)
+⚠ [2433/2538] Built Proofs.FinitePlanner (3.2s)
+warning: Proofs/FinitePlanner.lean:108:42: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+info: Proofs/FinitePlanner.lean:118:0: 'RestlessMatchings.FinitePlanner.cappedBlockComparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [2525/2540] Built Proofs.BPMScheduler (2.7s)
+warning: Proofs/BPMScheduler.lean:84:29: This simp argument is unused:
+  aged
+
+Hint: Omit it from the simp argument list.
+  simp [Prices.lowerLocal, a̵g̵e̵d̵,̵ ̵hw]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Proofs/BPMScheduler.lean:86:0: automatically included section variable(s) unused in theorem `RestlessMatchings.Planning.BPM.mean_bounds`:
+  [Fintype E]
+  [DecidableEq E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype E] [DecidableEq E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+info: Proofs/BPMScheduler.lean:162:0: 'RestlessMatchings.Planning.BPM.scheduler_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2526/2540] Built Proofs.QueueClearing (2.5s)
+info: Proofs/QueueClearing.lean:99:0: 'RestlessMatchings.Planning.BPM.queue_clearing' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [2527/2540] Built Statements.InitializedBPM (1.6s)
+✔ [2528/2542] Built Statements.ExcessValue (1.5s)
+ℹ [2529/2542] Built Proofs.PlannerConstruction (2.9s)
+info: Proofs/PlannerConstruction.lean:93:0: 'RestlessMatchings.Planning.BPM.local_rules_exist' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [2530/2542] Built Statements.HistoryOracle (2.1s)
+ℹ [2531/2544] Built Proofs.BPMTrueSlot (3.5s)
+info: Proofs/BPMTrueSlot.lean:122:0: 'RestlessMatchings.Planning.BPM.true_slot' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [2532/2546] Built Proofs.Estimation (4.0s)
+warning: Proofs/Estimation.lean:85:58: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Proofs/Estimation.lean:136:20: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Proofs/Estimation.lean:151:51: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Proofs/Estimation.lean:151:51: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Proofs/Estimation.lean:215:20: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+info: Proofs/Estimation.lean:221:0: 'RestlessMatchings.Estimation.row_concentration' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2533/2546] Built Proofs.ClearedReward (1.0s)
+info: Proofs/ClearedReward.lean:61:0: 'RestlessMatchings.Planning.BPM.cleared_reward' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2534/2546] Built Proofs.ExcessValue (2.3s)
+info: Proofs/ExcessValue.lean:78:0: 'RestlessMatchings.LocalPlanner.excessValueProperties' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [2535/2552] Built Statements.LocalPriceLP (1.5s)
+ℹ [2536/2552] Built Proofs.HistoryOracle (1.8s)
+info: Proofs/HistoryOracle.lean:41:0: 'RestlessMatchings.Planning.finiteHistoryOptimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [2537/2552] Built Statements.Padding (1.5s)
+ℹ [2538/2554] Built Proofs.LocalPriceLP (2.4s)
+info: Proofs/LocalPriceLP.lean:63:0: 'RestlessMatchings.Planning.LocalLP.localPriceReduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [2539/2560] Built Statements.RedrawBits (1.4s)
+⚠ [2540/2560] Built Proofs.GreedyFactor (4.7s)
+warning: Proofs/GreedyFactor.lean:55:4: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+info: Proofs/GreedyFactor.lean:88:0: 'RestlessMatchings.Planning.BPM.balanced_planner' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proofs/GreedyFactor.lean:89:0: 'RestlessMatchings.Planning.BPM.greedy_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proofs/GreedyFactor.lean:101:0: 'RestlessMatchings.Planning.BPM.greedy_approximation' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [2541/2560] Built Statements.AverageSpan (2.2s)
+warning: Statements/AverageSpan.lean:10:62: unused variable `hn`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [2542/2562] Built Statements.PaddingPrices (2.2s)
+✔ [2543/2562] Built Statements.CappedRegret (2.7s)
+ℹ [2544/2562] Built Proofs.RedrawBits (2.4s)
+info: Proofs/RedrawBits.lean:67:0: 'RestlessMatchings.RedrawBits.localCoefficientBits' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2545/2566] Built Proofs.Padding (4.6s)
+info: Proofs/Padding.lean:45:0: 'RestlessMatchings.Padding.actualPlayPaddingWitness' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proofs/Padding.lean:55:0: 'RestlessMatchings.Padding.ignoredMarkovObservation' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [2546/2566] Built Statements.OracleRegret (3.1s)
+⚠ [2547/2566] Built Proofs.UniformEstimation (9.7s)
+warning: Proofs/UniformEstimation.lean:140:25: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Proofs/UniformEstimation.lean:140:25: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Proofs/UniformEstimation.lean:182:72: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Proofs/UniformEstimation.lean:252:23: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Proofs/UniformEstimation.lean:252:37: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+info: Proofs/UniformEstimation.lean:254:0: 'RestlessMatchings.Estimation.projected_estimation_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+warning: Proofs/UniformEstimation.lean:290:15: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Proofs/UniformEstimation.lean:304:47: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Proofs/UniformEstimation.lean:333:61: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+info: Proofs/UniformEstimation.lean:395:0: 'RestlessMatchings.Estimation.uniform_transition_estimation' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [2548/2566] Built Proofs.InitializedBPM (5.0s)
+warning: Proofs/InitializedBPM.lean:12:8: automatically included section variable(s) unused in theorem `_private.Proofs.InitializedBPM.0.RestlessMatchings.Planning.BPM.post_step`:
+  [(e : E) → Fintype (S e)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [(e : E) → Fintype (S e)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+info: Proofs/InitializedBPM.lean:153:0: 'RestlessMatchings.Planning.BPM.initialized_bpm' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proofs/InitializedBPM.lean:164:0: 'RestlessMatchings.Planning.BPM.initialized_exact_bpm' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [2549/2566] Built Proofs.AverageSpan (4.0s)
+warning: Proofs/AverageSpan.lean:15:8: automatically included section variable(s) unused in theorem `_private.Proofs.AverageSpan.0.RestlessMatchings.Span.finite_obs`:
+  [DecidableEq E]
+  [∀ (e : E), Nonempty (S e)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq E] [∀ (e : E), Nonempty (S e)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Proofs/AverageSpan.lean:20:8: automatically included section variable(s) unused in theorem `_private.Proofs.AverageSpan.0.RestlessMatchings.Span.next_cont`:
+  [Fintype A]
+  [Nonempty A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype A] [Nonempty A] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Proofs/AverageSpan.lean:45:8: automatically included section variable(s) unused in theorem `_private.Proofs.AverageSpan.0.RestlessMatchings.Span.reward_range`:
+  [(e : E) → Fintype (S e)]
+  [∀ (e : E), Nonempty (S e)]
+  [Fintype A]
+  [Nonempty A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [(e : E) → Fintype (S e)] [∀ (e : E), Nonempty (S e)] [Fintype A] [Nonempty A] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Proofs/AverageSpan.lean:56:8: automatically included section variable(s) unused in theorem `_private.Proofs.AverageSpan.0.RestlessMatchings.Span.step_mono`:
+  [(e : E) → Fintype (S e)]
+  [∀ (e : E), Nonempty (S e)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [(e : E) → Fintype (S e)] [∀ (e : E), Nonempty (S e)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Proofs/AverageSpan.lean:124:8: automatically included section variable(s) unused in theorem `_private.Proofs.AverageSpan.0.RestlessMatchings.Span.step_shift`:
+  [(e : E) → Fintype (S e)]
+  [∀ (e : E), Nonempty (S e)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [(e : E) → Fintype (S e)] [∀ (e : E), Nonempty (S e)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Proofs/AverageSpan.lean:212:8: automatically included section variable(s) unused in theorem `_private.Proofs.AverageSpan.0.RestlessMatchings.Span.stationary_bound`:
+  [(e : E) → Fintype (S e)]
+  [∀ (e : E), Nonempty (S e)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [(e : E) → Fintype (S e)] [∀ (e : E), Nonempty (S e)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+info: Proofs/AverageSpan.lean:257:0: 'RestlessMatchings.Span.observationIndexedBiasSpan' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [2550/2568] Built Proofs.DyadicSchedule (5.2s)
+warning: Proofs/DyadicSchedule.lean:45:4: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+info: Proofs/DyadicSchedule.lean:81:0: 'RestlessMatchings.RedrawRegret.dyadic_schedule' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2551/2569] Built Proofs.PaddingPrices (3.1s)
+info: Proofs/PaddingPrices.lean:40:0: 'RestlessMatchings.Padding.counterexamplePrices' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [2552/2569] Built Statements.RedrawInitialization (3.2s)
+warning: Statements/RedrawInitialization.lean:88:48: This simp argument is unused:
+  if_true
+
+Hint: Omit it from the simp argument list.
+  simp only [if_pos h̵,̵d̵e̵c̵i̵d̵e̵_̵e̵q̵_̵t̵r̵u̵e̵_̵e̵q̵,̵i̵f̵_̵t̵r̵u̵e̵]̵h̲,̲ ̲d̲e̲c̲i̲d̲e̲_̲e̲q̲_̲t̲r̲u̲e̲_̲e̲q̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [2553/2573] Built Proofs.RationalLP (4.8s)
+warning: Proofs/RationalLP.lean:37:0: automatically included section variable(s) unused in theorem `RestlessMatchings.RedrawFit.Elimination.ev_cons`:
+  [LinearOrder K]
+  [IsStrictOrderedRing K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [LinearOrder K] [IsStrictOrderedRing K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Proofs/RationalLP.lean:59:8: automatically included section variable(s) unused in theorem `_private.Proofs.RationalLP.0.RestlessMatchings.RedrawFit.Elimination.between`:
+  [IsStrictOrderedRing K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsStrictOrderedRing K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+info: Proofs/RationalLP.lean:264:0: 'RestlessMatchings.RedrawFit.rationalLPOptima' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [2554/2575] Built Proofs.RedrawLP (14s)
+warning: Proofs/RedrawLP.lean:21:16: automatically included section variable(s) unused in theorem `_private.Proofs.RedrawLP.0.RestlessMatchings.RedrawFit.eval_neg`:
+  [DecidableEq S]
+  [LinearOrder K]
+  [IsStrictOrderedRing K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq S] [LinearOrder K] [IsStrictOrderedRing K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Proofs/RedrawLP.lean:24:16: automatically included section variable(s) unused in theorem `_private.Proofs.RedrawLP.0.RestlessMatchings.RedrawFit.eval_add`:
+  [DecidableEq S]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq S] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Proofs/RedrawLP.lean:28:16: automatically included section variable(s) unused in theorem `_private.Proofs.RedrawLP.0.RestlessMatchings.RedrawFit.eval_sub`:
+  [DecidableEq S]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq S] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Proofs/RedrawLP.lean:32:16: automatically included section variable(s) unused in theorem `_private.Proofs.RedrawLP.0.RestlessMatchings.RedrawFit.eval_sum`:
+  [DecidableEq S]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq S] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Proofs/RedrawLP.lean:101:0: automatically included section variable(s) unused in theorem `RestlessMatchings.RedrawFit.coordinates`:
+  [Fintype S]
+  [DecidableEq S]
+  [Field K]
+  [LinearOrder K]
+  [IsStrictOrderedRing K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype S] [DecidableEq S] [Field K] [LinearOrder K] [IsStrictOrderedRing K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+info: Proofs/RedrawLP.lean:145:0: 'RestlessMatchings.RedrawFit.redrawLP' depends on axioms: [propext, Classical.choice, Quot.sound]
+warning: Proofs/RedrawLP.lean:147:8: automatically included section variable(s) unused in theorem `_private.Proofs.RedrawLP.0.RestlessMatchings.RedrawFit.kernelEntry`:
+  [Fintype S]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype S] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Proofs/RedrawLP.lean:149:48: This simp argument is unused:
+  Matrix.one_apply
+
+Hint: Omit it from the simp argument list.
+  simp [̵r̵e̵d̵r̵a̵w̵K̵e̵r̵n̵e̵l̵,̵e̵n̵t̵r̵y̵,̵M̵a̵t̵r̵i̵x̵.̵o̵n̵e̵_̵a̵p̵p̵l̵y̵,̵h̵]̵[̲r̲e̲d̲r̲a̲w̲K̲e̲r̲n̲e̲l̲,̲ ̲e̲n̲t̲r̲y̲,̲ ̲h̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+info: Proofs/RedrawLP.lean:175:0: 'RestlessMatchings.RedrawFit.redrawParameterization' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proofs/RedrawLP.lean:211:0: 'RestlessMatchings.RedrawFit.coefficientEncoding' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [2556/2577] Built Statements.RedrawLearning (2.4s)
+⚠ [2557/2577] Built Proofs.RedrawPlanner (4.9s)
+warning: Proofs/RedrawPlanner.lean:48:8: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: Proofs/RedrawPlanner.lean:83:18: This simp argument is unused:
+  min_eq_left age
+
+Hint: Omit it from the simp argument list.
+  simp [̵K̵,̵f̵a̵c̵,̵t̵,̵m̵i̵n̵_̵e̵q̵_̵l̵e̵f̵t̵ ̵a̵g̵e̵]̵[̲K̲,̲ ̲f̲a̲c̲,̲ ̲t̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Proofs/RedrawPlanner.lean:59:75: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+info: Proofs/RedrawPlanner.lean:94:0: 'RestlessMatchings.RedrawRegret.dyadic_fitted_schedule' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [2558/2577] Built Statements.PhysicalPadding (2.6s)
+✔ [2559/2577] Built Statements.UniformRedraw (2.5s)
+⚠ [2560/2577] Built Proofs.MainRegret (8.8s)
+warning: Proofs/MainRegret.lean:28:36: This simp argument is unused:
+  add_comm
+
+Hint: Omit it from the simp argument list.
+  simp [̵R̵e̵g̵r̵e̵t̵.̵c̵h̵a̵n̵n̵e̵l̵,̵c̵o̵v̵e̵r̵I̵n̵d̵e̵x̵,̵a̵d̵d̵_̵c̵o̵m̵m̵]̵[̲R̲e̲g̲r̲e̲t̲.̲c̲h̲a̲n̲n̲e̲l̲,̲ ̲c̲o̲v̲e̲r̲I̲n̲d̲e̲x̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+info: Proofs/MainRegret.lean:137:0: 'RestlessMatchings.MainRegret.strongRegret' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proofs/MainRegret.lean:190:0: 'RestlessMatchings.MainRegret.explorationOptimization' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proofs/MainRegret.lean:243:0: 'RestlessMatchings.MainRegret.optimizedStrongRegret' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proofs/MainRegret.lean:247:0: 'RestlessMatchings.MainRegret.strongRegretBounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [2561/2577] Built Proofs.RedrawFit (3.9s)
+warning: Proofs/RedrawFit.lean:9:8: automatically included section variable(s) unused in theorem `_private.Proofs.RedrawFit.0.RestlessMatchings.RedrawFit.count_sum`:
+  [Fintype S]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype S] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Proofs/RedrawFit.lean:52:0: automatically included section variable(s) unused in theorem `RestlessMatchings.RedrawFit.probability_subset`:
+  [Fintype S]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype S] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Proofs/RedrawFit.lean:80:40: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+info: Proofs/RedrawFit.lean:179:0: 'RestlessMatchings.RedrawFit.redrawNearestFit' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [2562/2578] Built Statements.CorrectedBPM (1.9s)
+✔ [2563/2578] Built Statements.PhysicalSchedule (2.2s)
+✔ [2564/2578] Built Statements.RedrawAsymptotics (2.3s)
+⚠ [2565/2578] Built Proofs.PhysicalPadding (4.1s)
+warning: Proofs/PhysicalPadding.lean:13:0: automatically included section variable(s) unused in theorem `RestlessMatchings.PhysicalPadding.filter_event`:
+  [(e : E) → Fintype (S e)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [(e : E) → Fintype (S e)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Proofs/PhysicalPadding.lean:35:8: automatically included section variable(s) unused in theorem `_private.Proofs.PhysicalPadding.0.RestlessMatchings.PhysicalPadding.tick_joint`:
+  [(e : E) → DecidableEq (S e)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [(e : E) → DecidableEq (S e)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Proofs/PhysicalPadding.lean:61:8: automatically included section variable(s) unused in theorem `_private.Proofs.PhysicalPadding.0.RestlessMatchings.PhysicalPadding.marginal`:
+  [(e : E) → DecidableEq (S e)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [(e : E) → DecidableEq (S e)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Proofs/PhysicalPadding.lean:87:8: automatically included section variable(s) unused in theorem `_private.Proofs.PhysicalPadding.0.RestlessMatchings.PhysicalPadding.next_mass`:
+  [Fintype E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Proofs/PhysicalPadding.lean:124:8: automatically included section variable(s) unused in theorem `_private.Proofs.PhysicalPadding.0.RestlessMatchings.PhysicalPadding.physical_reward_le`:
+  [(e : E) → DecidableEq (S e)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [(e : E) → DecidableEq (S e)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+info: Proofs/PhysicalPadding.lean:146:0: 'RestlessMatchings.PhysicalPadding.physicalPaddingEquivalence' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+warning: Proofs/PhysicalPadding.lean:150:0: automatically included section variable(s) unused in theorem `RestlessMatchings.PhysicalPadding.tick_ageBeliefs`:
+  [Fintype E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+info: Proofs/PhysicalPadding.lean:163:0: 'RestlessMatchings.PhysicalPadding.tick_ageBeliefs' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2566/2583] Built Proofs.OracleRegret (3.3s)
+info: Proofs/OracleRegret.lean:83:0: 'RestlessMatchings.MainRegret.oracleRegretBounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [2568/2589] Built Proofs.PhysicalSchedule (4.7s)
+warning: Proofs/PhysicalSchedule.lean:12:8: automatically included section variable(s) unused in theorem `_private.Proofs.PhysicalSchedule.0.RestlessMatchings.PhysicalPadding.read_agrees`:
+  [Fintype E]
+  [DecidableEq E]
+  [(e : E) → Fintype (S e)]
+  [(e : E) → DecidableEq (S e)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype E] [DecidableEq E] [(e : E) → Fintype (S e)] [(e : E) → DecidableEq (S e)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Proofs/PhysicalSchedule.lean:39:77: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: Proofs/PhysicalSchedule.lean:50:8: automatically included section variable(s) unused in theorem `_private.Proofs.PhysicalSchedule.0.RestlessMatchings.PhysicalPadding.product_atom`:
+  [Fintype E]
+  [DecidableEq E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype E] [DecidableEq E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Proofs/PhysicalSchedule.lean:98:8: automatically included section variable(s) unused in theorem `_private.Proofs.PhysicalSchedule.0.RestlessMatchings.PhysicalPadding.recorded`:
+  [Fintype E]
+  [(e : E) → Fintype (S e)]
+  [(e : E) → DecidableEq (S e)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype E] [(e : E) → Fintype (S e)] [(e : E) → DecidableEq (S e)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Proofs/PhysicalSchedule.lean:102:27: This simp argument is unused:
+  listRead
+
+Hint: Omit it from the simp argument list.
+  simp [nextLabel,̵l̵i̵s̵t̵R̵e̵a̵d̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Proofs/PhysicalSchedule.lean:106:31: This simp argument is unused:
+  Function.update_of_ne he
+
+Hint: Omit it from the simp argument list.
+  simp [̵n̵e̵x̵t̵L̵a̵b̵e̵l̵,̵l̵i̵s̵t̵R̵e̵a̵d̵,̵F̵u̵n̵c̵t̵i̵o̵n̵.̵u̵p̵d̵a̵t̵e̵_̵o̵f̵_̵n̵e̵ ̵h̵e̵,̵h̵e̵,̵i̵h̵]̵[̲n̲e̲x̲t̲L̲a̲b̲e̲l̲,̲ ̲l̲i̲s̲t̲R̲e̲a̲d̲,̲ ̲h̲e̲,̲ ̲i̲h̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+info: Proofs/PhysicalSchedule.lean:154:0: 'RestlessMatchings.PhysicalPadding.physicalScheduleReward' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [2575/2612] Built Proofs.CorrectedBPM (5.6s)
+warning: Proofs/CorrectedBPM.lean:57:8: automatically included section variable(s) unused in theorem `_private.Proofs.CorrectedBPM.0.RestlessMatchings.Planning.BPM.completion_mono`:
+  [DecidableEq E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+info: Proofs/CorrectedBPM.lean:253:0: 'RestlessMatchings.Planning.BPM.correctedBPMReward' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2588/2614] Built Proofs.CappedRegret (8.8s)
+info: Proofs/CappedRegret.lean:146:0: 'RestlessMatchings.CappedRegret.finitePlannerRegret' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proofs/CappedRegret.lean:237:0: 'RestlessMatchings.CappedRegret.finitePlannerCorollary' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [2589/2617] Built Statements.CorrectedPricing (2.2s)
+✔ [2590/2617] Built Statements.MatchingCost (1.5s)
+✔ [2591/2617] Built Statements.CorrectedPricingEncoding (1.0s)
+✔ [2592/2617] Built Statements.CorrectedRedraw (2.3s)
+✔ [2593/2620] Built Statements.CorrectedPricingIteration (2.3s)
+✔ [2594/2620] Built Statements.CorrectedPricingCell (2.2s)
+⚠ [2595/2620] Built Proofs.RedrawRegret (13s)
+warning: Proofs/RedrawRegret.lean:74:31: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+info: Proofs/RedrawRegret.lean:227:0: 'RestlessMatchings.RedrawRegret.expected_initialization' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proofs/RedrawRegret.lean:228:0: 'RestlessMatchings.RedrawRegret.learnedBlockRegret' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proofs/RedrawRegret.lean:274:0: 'RestlessMatchings.RedrawRegret.tunedRedrawBudget' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proofs/RedrawRegret.lean:275:0: 'RestlessMatchings.RedrawRegret.tested_hazard' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2596/2620] Built Proofs.CorrectedPricing (4.1s)
+info: Proofs/CorrectedPricing.lean:87:0: 'RestlessMatchings.CorrectedPricing.exactPriceReconstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proofs/CorrectedPricing.lean:88:0: 'RestlessMatchings.CorrectedPricing.integerPriceSystem' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [2597/2620] Built Statements.CoverSearch (2.3s)
+✔ [2598/2620] Built Statements.CorrectedRedrawReal (2.2s)
+✔ [2600/2620] Built Statements.RedrawRuntimePolicy (2.4s)
+⚠ [2601/2620] Built Proofs.CorrectedPricingEncoding (2.4s)
+warning: Proofs/CorrectedPricingEncoding.lean:47:60: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+info: Proofs/CorrectedPricingEncoding.lean:49:0: 'RestlessMatchings.CorrectedPricing.activeCellEncoding' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [2602/2620] Built Statements.CorrectedPricingCertificate (2.2s)
+ℹ [2603/2629] Built Proofs.MatchingCost (8.9s)
+info: Proofs/MatchingCost.lean:88:0: 'RestlessMatchings.MatchingCost.scanCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2607/2631] Built Proofs.RedrawScheduleRegret (4.2s)
+info: Proofs/RedrawScheduleRegret.lean:190:0: 'RestlessMatchings.RedrawRegret.scheduledRedrawRegret' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2609/2633] Built Proofs.CorrectedPricingIteration (3.8s)
+info: Proofs/CorrectedPricingIteration.lean:49:0: 'RestlessMatchings.CorrectedPricing.roundedExactPriceRecovery' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+✔ [2610/2633] Built Statements.OccupationEncoding (1.7s)
+ℹ [2611/2635] Built Proofs.CorrectedPricingCell (4.3s)
+info: Proofs/CorrectedPricingCell.lean:81:0: 'RestlessMatchings.CorrectedPricing.activeCellPriceRecovery' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [2612/2635] Built Statements.OccupationPrice (1.5s)
+✔ [2613/2635] Built Statements.CorrectedPricingBasis (2.2s)
+⚠ [2614/2635] Built Proofs.OccupationEncoding (3.5s)
+warning: Proofs/OccupationEncoding.lean:22:16: This simp argument is unused:
+  sub_mul
+
+Hint: Omit it from the simp argument list.
+  simp [mulVec, ̲dotProduct, ̲Fintype.sum_option, ̲Fintype.sum_prod_type, ̲occupationMatrix,
+        apply_ite,s̵u̵b̵_̵ ̲mul,̵m̵u̵l̵_sub, ̲Finset.sum_sub_distrib, ̲ite_mul, ̲mul_ite, ̲Finset.sum_ite_irrel, ̲mul_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Proofs/OccupationEncoding.lean:22:55: This simp argument is unused:
+  ite_mul
+
+Hint: Omit it from the simp argument list.
+  simp [mulVec, ̲dotProduct, ̲Fintype.sum_option, ̲Fintype.sum_prod_type, ̲occupationMatrix,
+        apply_ite, ̲sub_mul, ̲mul_sub, ̲Finset.sum_sub_distrib,i̵t̵e̵_̵ ̲mul,̵m̵u̵l̵_ite, ̲Finset.sum_ite_irrel, ̲mul_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Proofs/OccupationEncoding.lean:22:63: This simp argument is unused:
+  mul_ite
+
+Hint: Omit it from the simp argument list.
+  simp [mulVec, ̲dotProduct, ̲Fintype.sum_option, ̲Fintype.sum_prod_type, ̲occupationMatrix,
+        apply_ite, ̲sub_mul, ̲mul_sub, ̲Finset.sum_sub_distrib, ̲ite_̵m̵u̵l̵_̲m̲u̲l̲,m̵u̵l̵_̵i̵t̵e̵,̵ ̲Finset.sum_ite_irrel, ̲mul_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Proofs/OccupationEncoding.lean:22:71: This simp argument is unused:
+  Finset.sum_ite_irrel
+
+Hint: Omit it from the simp argument list.
+  simp [̵m̵u̵l̵V̵e̵c̵,̵d̵o̵t̵P̵r̵o̵d̵u̵c̵t̵,̵F̵i̵n̵t̵y̵p̵e̵.̵s̵u̵m̵_̵o̵p̵t̵i̵o̵n̵,̵F̵i̵n̵t̵y̵p̵e̵.̵s̵u̵m̵_̵p̵r̵o̵d̵_̵t̵y̵p̵e̵,̵o̵c̵c̵u̵p̵a̵t̵i̵o̵n̵M̵a̵t̵r̵i̵x̵,̵
+  ̵ ̵ ̵ ̵ ̵ ̵ ̵a̵p̵p̵l̵y̵_̵i̵t̵e̵,̵s̵u̵b̵_̵m̵u̵l̵,̵m̵u̵l̵_̵s̵u̵b̵,̵F̵i̵n̵s̵e̵t̵.̵s̵u̵m̵_̵s̵u̵b̵_̵d̵i̵s̵t̵r̵i̵b̵,̵i̵t̵e̵_̵m̵u̵l̵,̵m̵u̵l̵_̵i̵t̵e̵,̵F̵i̵n̵s̵e̵t̵.̵s̵u̵m̵_̵i̵t̵e̵_̵i̵r̵r̵e̵l̵,̵m̵u̵l̵_̵c̵o̵m̵m̵]̵[̲m̲u̲l̲V̲e̲c̲,̲ ̲d̲o̲t̲P̲r̲o̲d̲u̲c̲t̲,̲ ̲F̲i̲n̲t̲y̲p̲e̲.̲s̲u̲m̲_̲o̲p̲t̲i̲o̲n̲,̲ ̲F̲i̲n̲t̲y̲p̲e̲.̲s̲u̲m̲_̲p̲r̲o̲d̲_̲t̲y̲p̲e̲,̲ ̲o̲c̲c̲u̲p̲a̲t̲i̲o̲n̲M̲a̲t̲r̲i̲x̲,̲
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲a̲p̲p̲l̲y̲_̲i̲t̲e̲,̲ ̲s̲u̲b̲_̲m̲u̲l̲,̲ ̲m̲u̲l̲_̲s̲u̲b̲,̲ ̲F̲i̲n̲s̲e̲t̲.̲s̲u̲m̲_̲s̲u̲b̲_̲d̲i̲s̲t̲r̲i̲b̲,̲ ̲i̲t̲e̲_̲m̲u̲l̲,̲ ̲m̲u̲l̲_̲i̲t̲e̲,̲ ̲m̲u̲l̲_̲c̲o̲m̲m̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Proofs/OccupationEncoding.lean:38:0: automatically included section variable(s) unused in theorem `RestlessMatchings.LocalPlanner.occupationObjective`:
+  [DecidableEq S]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq S] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+info: Proofs/OccupationEncoding.lean:99:0: 'RestlessMatchings.LocalPlanner.occupationEncoding' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [2615/2640] Built Statements.CostedLPBridge (1.0s)
+ℹ [2616/2640] Built Proofs.RedrawInitialization (4.9s)
+info: Proofs/RedrawInitialization.lean:64:0: 'RestlessMatchings.RedrawRegret.initializedRedrawRegret' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proofs/RedrawInitialization.lean:99:0: 'RestlessMatchings.RedrawRegret.optimizedRedrawRegret' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proofs/RedrawInitialization.lean:104:0: 'RestlessMatchings.RedrawRegret.redrawLearningBounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [2617/2640] Built Statements.EdgeOccupationBasis (2.2s)
+ℹ [2618/2644] Built Proofs.CorrectedPricingCertificate (4.9s)
+info: Proofs/CorrectedPricingCertificate.lean:77:0: 'RestlessMatchings.CorrectedPricing.occupationBasisPrices' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proofs/CorrectedPricingCertificate.lean:78:0: 'RestlessMatchings.CorrectedPricing.correctedPriceAppendix' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2620/2644] Built Proofs.OccupationPrice (4.1s)
+info: Proofs/OccupationPrice.lean:149:0: 'RestlessMatchings.Planning.BPM.occupationPriceEquality' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2621/2644] Built Proofs.CostedLPBridge (2.0s)
+info: Proofs/CostedLPBridge.lean:146:0: 'RestlessMatchings.CostedLP.pricingAndFittingSolverOutputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [2622/2644] Built Statements.RepresentedPriceRecovery (2.4s)
+ℹ [2623/2647] Built Proofs.RedrawLearning (4.4s)
+info: Proofs/RedrawLearning.lean:51:0: 'RestlessMatchings.RedrawRegret.learning_from_price_constructor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Proofs/RedrawLearning.lean:56:0: 'RestlessMatchings.RedrawRegret.persistentRedrawLearning' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [2624/2647] Built Statements.PriceDecoder (2.2s)
+✔ [2625/2649] Built Statements.PricePrecision (2.1s)
+ℹ [2626/2649] Built Proofs.CorrectedPricingBasis (8.4s)
+info: Proofs/CorrectedPricingBasis.lean:105:0: 'RestlessMatchings.CorrectedPricing.minimumSupportColumns' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proofs/CorrectedPricingBasis.lean:179:0: 'RestlessMatchings.CorrectedPricing.optimalBasicMinor' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proofs/CorrectedPricingBasis.lean:238:0: 'RestlessMatchings.CorrectedPricing.boundedRationalProgram' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proofs/CorrectedPricingBasis.lean:239:0: 'RestlessMatchings.CorrectedPricing.correctedPricingBasis' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [2627/2649] Built Statements.RationalPriceRun (3.2s)
+ℹ [2628/2651] Built Proofs.StatisticalRedraw (3.0s)
+info: Proofs/StatisticalRedraw.lean:12:0: 'RestlessMatchings.RedrawRegret.statisticalRedrawRegret' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [2629/2651] Built Statements.BPMRuntimeThresholds (1.5s)
+ℹ [2630/2651] Built Proofs.PricePrecision (2.6s)
+info: Proofs/PricePrecision.lean:69:0: 'RestlessMatchings.CorrectedPricing.pricePrecision' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2631/2651] Built Proofs.PriceDecoder (2.0s)
+info: Proofs/PriceDecoder.lean:120:0: 'RestlessMatchings.CorrectedPricing.priceDecoderCorrect' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [2632/2654] Built Statements.ExactPriceRun (2.2s)
+✔ [2633/2656] Built Statements.BPMRuntimeRows (1.6s)
+ℹ [2634/2658] Built Proofs.EdgeOccupationBasis (5.5s)
+info: Proofs/EdgeOccupationBasis.lean:105:0: 'RestlessMatchings.LocalPlanner.edgeOccupationBasis' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [2635/2658] Built Proofs.BPMRuntimeThresholds (2.8s)
+warning: Proofs/BPMRuntimeThresholds.lean:42:22: This simp argument is unused:
+  Prod.fst
+
+Hint: Omit it from the simp argument list.
+  simp only [eqn, P̵r̵o̵d̵.̵f̵s̵t̵,̵ ̵Prod.snd] at spec count
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Proofs/BPMRuntimeThresholds.lean:42:32: This simp argument is unused:
+  Prod.snd
+
+Hint: Omit it from the simp argument list.
+  simp only [eqn, Prod.fst,̵ ̵P̵r̵o̵d̵.̵s̵n̵d̵] at spec count
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Proofs/BPMRuntimeThresholds.lean:44:56: This simp argument is unused:
+  Prod.fst
+
+Hint: Omit it from the simp argument list.
+  simp only [scanThresholds, eqn, List.length_cons, Prod.f̵st̵,̵ ̵P̵r̵o̵d̵.̵s̵nd, and_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Proofs/BPMRuntimeThresholds.lean:44:66: This simp argument is unused:
+  Prod.snd
+
+Hint: Omit it from the simp argument list.
+  simp only [scanThresholds, eqn, List.length_cons, Prod.fst, P̵r̵o̵d̵.̵s̵n̵d̵,̵ ̵and_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Proofs/BPMRuntimeThresholds.lean:49:21: This simp argument is unused:
+  ht
+
+Hint: Omit it from the simp argument list.
+  simp only [h̵t̵,̵ ̵Bool.false_eq_true, ↓reduceIte, ScanSpec, List.mem_cons]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Proofs/BPMRuntimeThresholds.lean:54:21: This simp argument is unused:
+  ht
+
+Hint: Omit it from the simp argument list.
+  simp only [h̵t̵,̵ ̵↓reduceIte, Option.getD_none, min_self, ScanSpec]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Proofs/BPMRuntimeThresholds.lean:64:21: This simp argument is unused:
+  ht
+
+Hint: Omit it from the simp argument list.
+  simp only [h̵t̵,̵ ̵Bool.false_eq_true, ↓reduceIte, ScanSpec]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Proofs/BPMRuntimeThresholds.lean:71:21: This simp argument is unused:
+  ht
+
+Hint: Omit it from the simp argument list.
+  simp only [h̵t̵,̵ ̵↓reduceIte, Option.getD_some, ScanSpec]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Proofs/BPMRuntimeThresholds.lean:128:20: This simp argument is unused:
+  Prod.fst
+
+Hint: Omit it from the simp argument list.
+  simp only [eqn, Prod.f̵st̵,̵ ̵P̵r̵o̵d̵.̵s̵nd, List.length_finRange] at spec count
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Proofs/BPMRuntimeThresholds.lean:128:30: This simp argument is unused:
+  Prod.snd
+
+Hint: Omit it from the simp argument list.
+  simp only [eqn, Prod.fst, P̵r̵o̵d̵.̵s̵n̵d̵,̵ ̵List.length_finRange] at spec count
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+info: Proofs/BPMRuntimeThresholds.lean:153:0: 'RestlessMatchings.Planning.BPMRuntime.extractsThresholds' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2636/2658] Built Proofs.UniformRedraw (3.9s)
+info: Proofs/UniformRedraw.lean:48:0: 'RestlessMatchings.RedrawRegret.uniformPersistentRedraw' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [2637/2662] Built Statements.BPMRuntimeBinary (2.1s)
+⚠ [2638/2662] Built Proofs.BPMRuntimeRows (2.7s)
+warning: Proofs/BPMRuntimeRows.lean:17:52: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Proofs/BPMRuntimeRows.lean:17:52: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Proofs/BPMRuntimeRows.lean:23:52: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Proofs/BPMRuntimeRows.lean:23:52: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+info: Proofs/BPMRuntimeRows.lean:115:0: 'RestlessMatchings.Planning.BPMRuntime.integerThresholdRows' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2639/2662] Built Proofs.RationalPriceRun (8.2s)
+info: Proofs/RationalPriceRun.lean:113:0: 'RestlessMatchings.CorrectedPricing.rationalPriceRun' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [2640/2662] Built Statements.BinaryDivision (1.5s)
+ℹ [2641/2662] Built Proofs.RepresentedPriceRecovery (4.3s)
+info: Proofs/RepresentedPriceRecovery.lean:110:0: 'RestlessMatchings.CorrectedPricing.representedPriceRecovery' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [2642/2666] Built Statements.BPMRuntimeSlack (1.7s)
+✔ [2643/2666] Built Statements.RedrawRuntime (2.3s)
+⚠ [2644/2670] Built Proofs.BPMRuntimeBinary (2.8s)
+warning: Proofs/BPMRuntimeBinary.lean:23:23: This simp argument is unused:
+  Prod.fst
+
+Hint: Omit it from the simp argument list.
+  simp only [hh, P̵r̵o̵d̵.̵f̵s̵t̵,̵ ̵Prod.snd] at sum count
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Proofs/BPMRuntimeBinary.lean:23:33: This simp argument is unused:
+  Prod.snd
+
+Hint: Omit it from the simp argument list.
+  simp only [hh, Prod.fst,̵ ̵P̵r̵o̵d̵.̵s̵n̵d̵] at sum count
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Proofs/BPMRuntimeBinary.lean:25:31: This simp argument is unused:
+  Prod.fst
+
+Hint: Omit it from the simp argument list.
+  simp only [ripple, hh, P̵r̵o̵d̵.̵f̵s̵t̵,̵ ̵Prod.snd, value, pow_succ]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Proofs/BPMRuntimeBinary.lean:25:41: This simp argument is unused:
+  Prod.snd
+
+Hint: Omit it from the simp argument list.
+  simp only [ripple, hh, Prod.fst, P̵r̵o̵d̵.̵s̵n̵d̵,̵ ̵value, pow_succ]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Proofs/BPMRuntimeBinary.lean:56:23: This simp argument is unused:
+  Prod.fst
+
+Hint: Omit it from the simp argument list.
+  simp only [̵h̵p̵r̵e̵v̵,̵P̵r̵o̵d̵.̵f̵s̵t̵,̵P̵r̵o̵d̵.̵s̵n̵d̵]̵[̲h̲p̲r̲e̲v̲,̲ ̲P̲r̲o̲d̲.̲s̲n̲d̲]̲ at ha cost
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Proofs/BPMRuntimeBinary.lean:56:32: This simp argument is unused:
+  Prod.snd
+
+Hint: Omit it from the simp argument list.
+  simp only [̵h̵p̵r̵e̵v̵,̵P̵r̵o̵d̵.̵f̵s̵t̵,̵P̵r̵o̵d̵.̵s̵n̵d̵]̵[̲h̲p̲r̲e̲v̲,̲ ̲P̲r̲o̲d̲.̲f̲s̲t̲]̲ at ha cost
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Proofs/BPMRuntimeBinary.lean:62:22: This simp argument is unused:
+  Prod.fst
+
+Hint: Omit it from the simp argument list.
+  simp only [h₂, ̲Prod.f̵st̵,̵P̵r̵o̵d̵.̵s̵nd, ̲Bool.toNat_false, ̲Nat.cast_zero, ̲add_zero] at hc cc
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Proofs/BPMRuntimeBinary.lean:62:31: This simp argument is unused:
+  Prod.snd
+
+Hint: Omit it from the simp argument list.
+  simp only [h₂, ̲Prod.fst,P̵r̵o̵d̵.̵s̵n̵d̵,̵ ̲Bool.toNat_false, ̲Nat.cast_zero, ̲add_zero] at hc cc
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Proofs/BPMRuntimeBinary.lean:65:66: This simp argument is unused:
+  Prod.fst
+
+Hint: Omit it from the simp argument list.
+  simp only [times, ̲hprev, ̲h₂, ̲Bool.false_eq_true, ̲↓reduceIte, ̲Prod.f̵st̵,̵P̵r̵o̵d̵.̵s̵nd, ̲value,
+              Bool.toNat_false, ̲zero_add, ̲Nat.cast_mul, ̲Nat.cast_ofNat, ̲Nat.add_mul, ̲Nat.one_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Proofs/BPMRuntimeBinary.lean:65:75: This simp argument is unused:
+  Prod.snd
+
+Hint: Omit it from the simp argument list.
+  simp only [times, ̲hprev, ̲h₂, ̲Bool.false_eq_true, ̲↓reduceIte, ̲Prod.fst,P̵r̵o̵d̵.̵s̵n̵d̵,̵ ̲value,
+              Bool.toNat_false, ̲zero_add, ̲Nat.cast_mul, ̲Nat.cast_ofNat, ̲Nat.add_mul, ̲Nat.one_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Proofs/BPMRuntimeBinary.lean:74:26: This simp argument is unused:
+  Prod.fst
+
+Hint: Omit it from the simp argument list.
+  simp only [h₃, ̲Prod.f̵st̵,̵P̵r̵o̵d̵.̵s̵nd, ̲Bool.toNat_false, ̲Nat.cast_zero, ̲add_zero] at he ce
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Proofs/BPMRuntimeBinary.lean:74:35: This simp argument is unused:
+  Prod.snd
+
+Hint: Omit it from the simp argument list.
+  simp only [h₃, ̲Prod.fst,P̵r̵o̵d̵.̵s̵n̵d̵,̵ ̲Bool.toNat_false, ̲Nat.cast_zero, ̲add_zero] at he ce
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Proofs/BPMRuntimeBinary.lean:75:52: This simp argument is unused:
+  Prod.fst
+
+Hint: Omit it from the simp argument list.
+  simp only [̵t̵i̵m̵e̵s̵,̵h̵p̵r̵e̵v̵,̵h̵₂̵,̵h̵₃̵,̵↓̵r̵e̵d̵u̵c̵e̵I̵t̵e̵,̵P̵r̵o̵d̵.̵f̵s̵t̵,̵P̵r̵o̵d̵.̵s̵n̵d̵,̵v̵a̵l̵u̵e̵,̵
+  ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵B̵o̵o̵l̵.̵t̵o̵N̵a̵t̵_̵t̵r̵u̵e̵,̵N̵a̵t̵.̵c̵a̵s̵t̵_̵a̵d̵d̵,̵N̵a̵t̵.̵c̵a̵s̵t̵_̵o̵n̵e̵,̵N̵a̵t̵.̵c̵a̵s̵t̵_̵m̵u̵l̵,̵N̵a̵t̵.̵c̵a̵s̵t̵_̵o̵f̵N̵a̵t̵,̵N̵a̵t̵.̵a̵d̵d̵_̵m̵u̵l̵,̵N̵a̵t̵.̵o̵n̵e̵_̵m̵u̵l̵]̵[̲t̲i̲m̲e̲s̲,̲ ̲h̲p̲r̲e̲v̲,̲ ̲h̲₂̲,̲ ̲h̲₃̲,̲ ̲↓̲r̲e̲d̲u̲c̲e̲I̲t̲e̲,̲ ̲P̲r̲o̲d̲.̲s̲n̲d̲,̲ ̲v̲a̲l̲u̲e̲,̲ ̲B̲o̲o̲l̲.̲t̲o̲N̲a̲t̲_̲t̲r̲u̲e̲,̲
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲ ̲ ̲ ̲ ̲ ̲ ̲ ̲ ̲N̲a̲t̲.̲c̲a̲s̲t̲_̲a̲d̲d̲,̲ ̲N̲a̲t̲.̲c̲a̲s̲t̲_̲o̲n̲e̲,̲ ̲N̲a̲t̲.̲c̲a̲s̲t̲_̲m̲u̲l̲,̲ ̲N̲a̲t̲.̲c̲a̲s̲t̲_̲o̲f̲N̲a̲t̲,̲ ̲N̲a̲t̲.̲a̲d̲d̲_̲m̲u̲l̲,̲ ̲N̲a̲t̲.̲o̲n̲e̲_̲m̲u̲l̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Proofs/BPMRuntimeBinary.lean:75:61: This simp argument is unused:
+  Prod.snd
+
+Hint: Omit it from the simp argument list.
+  simp only [̵t̵i̵m̵e̵s̵,̵h̵p̵r̵e̵v̵,̵h̵₂̵,̵h̵₃̵,̵↓̵r̵e̵d̵u̵c̵e̵I̵t̵e̵,̵P̵r̵o̵d̵.̵f̵s̵t̵,̵P̵r̵o̵d̵.̵s̵n̵d̵,̵v̵a̵l̵u̵e̵,̵
+  ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵B̵o̵o̵l̵.̵t̵o̵N̵a̵t̵_̵t̵r̵u̵e̵,̵N̵a̵t̵.̵c̵a̵s̵t̵_̵a̵d̵d̵,̵N̵a̵t̵.̵c̵a̵s̵t̵_̵o̵n̵e̵,̵N̵a̵t̵.̵c̵a̵s̵t̵_̵m̵u̵l̵,̵N̵a̵t̵.̵c̵a̵s̵t̵_̵o̵f̵N̵a̵t̵,̵N̵a̵t̵.̵a̵d̵d̵_̵m̵u̵l̵,̵N̵a̵t̵.̵o̵n̵e̵_̵m̵u̵l̵]̵[̲t̲i̲m̲e̲s̲,̲ ̲h̲p̲r̲e̲v̲,̲ ̲h̲₂̲,̲ ̲h̲₃̲,̲ ̲↓̲r̲e̲d̲u̲c̲e̲I̲t̲e̲,̲ ̲P̲r̲o̲d̲.̲f̲s̲t̲,̲ ̲v̲a̲l̲u̲e̲,̲ ̲B̲o̲o̲l̲.̲t̲o̲N̲a̲t̲_̲t̲r̲u̲e̲,̲
+  ̲ ̲ ̲ ̲ ̲ ̲ ̲ ̲ ̲ ̲ ̲ ̲ ̲ ̲ ̲N̲a̲t̲.̲c̲a̲s̲t̲_̲a̲d̲d̲,̲ ̲N̲a̲t̲.̲c̲a̲s̲t̲_̲o̲n̲e̲,̲ ̲N̲a̲t̲.̲c̲a̲s̲t̲_̲m̲u̲l̲,̲ ̲N̲a̲t̲.̲c̲a̲s̲t̲_̲o̲f̲N̲a̲t̲,̲ ̲N̲a̲t̲.̲a̲d̲d̲_̲m̲u̲l̲,̲ ̲N̲a̲t̲.̲o̲n̲e̲_̲m̲u̲l̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Proofs/BPMRuntimeBinary.lean:86:19: This simp argument is unused:
+  Prod.fst
+
+Hint: Omit it from the simp argument list.
+  simp only [̵h̵,̵P̵r̵o̵d̵.̵f̵s̵t̵,̵P̵r̵o̵d̵.̵s̵n̵d̵]̵[̲h̲,̲ ̲P̲r̲o̲d̲.̲s̲n̲d̲]̲ at ih
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Proofs/BPMRuntimeBinary.lean:86:28: This simp argument is unused:
+  Prod.snd
+
+Hint: Omit it from the simp argument list.
+  simp only [̵h̵,̵P̵r̵o̵d̵.̵f̵s̵t̵,̵P̵r̵o̵d̵.̵s̵n̵d̵]̵[̲h̲,̲ ̲P̲r̲o̲d̲.̲f̲s̲t̲]̲ at ih
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Proofs/BPMRuntimeBinary.lean:100:21: This simp argument is unused:
+  Prod.fst
+
+Hint: Omit it from the simp argument list.
+  simp only [̵m̵i̵n̵u̵s̵,̵P̵r̵o̵d̵.̵f̵s̵t̵,̵B̵o̵o̵l̵.̵t̵o̵N̵a̵t̵_̵t̵r̵u̵e̵,̵N̵a̵t̵.̵c̵a̵s̵t̵_̵o̵n̵e̵]̵[̲m̲i̲n̲u̲s̲,̲ ̲B̲o̲o̲l̲.̲t̲o̲N̲a̲t̲_̲t̲r̲u̲e̲,̲ ̲N̲a̲t̲.̲c̲a̲s̲t̲_̲o̲n̲e̲]̲ at *
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+info: Proofs/BPMRuntimeBinary.lean:105:0: 'RestlessMatchings.Planning.BPMRuntime.Word.binaryArithmetic' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [2645/2670] Built Statements.BPMRuntimePolicy (1.5s)
+✔ [2646/2670] Built Statements.RedrawRuntimeBits (3.2s)
+ℹ [2647/2670] Built Proofs.ExactPriceRun (5.3s)
+info: Proofs/ExactPriceRun.lean:64:0: 'RestlessMatchings.CorrectedPricing.exactPriceRun' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2648/2674] Built Proofs.RedrawAsymptotics (9.3s)
+info: Proofs/RedrawAsymptotics.lean:140:0: 'RestlessMatchings.RedrawRegret.persistentRedrawStatisticalTheorem' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [2649/2674] Built Proofs.RedrawRuntime (3.8s)
+info: Proofs/RedrawRuntime.lean:96:0: 'RestlessMatchings.RedrawRuntime.cutoffAndEmpiricalEncoding' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [2650/2674] Built Statements.RedrawRuntimeSolver (1.9s)
+✔ [2651/2674] Built Statements.BPMRuntimeExtraction (1.0s)
+⚠ [2652/2674] Built Proofs.BPMRuntimeSlack (4.1s)
+warning: Proofs/BPMRuntimeSlack.lean:152:2: Try this: intro s d b m c q v i hc hq hr hweight hv ht w z localV C Q R rows endpoints hz hl hC hQ hR hrows hend
+info: Proofs/BPMRuntimeSlack.lean:168:0: 'RestlessMatchings.Planning.BPMRuntime.bitCostedThresholdTests' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+✔ [2653/2678] Built Statements.RedrawRuntimeRows (2.4s)
+✔ [2654/2678] Built Statements.RedrawRuntimeKernel (2.2s)
+✔ [2655/2678] Built Statements.BinaryPricePrefixes (2.3s)
+✔ [2656/2678] Built Statements.BPMRuntimeReward (1.7s)
+⚠ [2657/2680] Built Proofs.BPMRuntimePolicy (3.4s)
+warning: Proofs/BPMRuntimePolicy.lean:15:18: This simp argument is unused:
+  Prod.fst
+
+Hint: Omit it from the simp argument list.
+  simp only [h, Prod.f̵st̵,̵ ̵P̵r̵o̵d̵.̵s̵nd, Bool.toNat_true] at sum cost bound
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Proofs/BPMRuntimePolicy.lean:15:28: This simp argument is unused:
+  Prod.snd
+
+Hint: Omit it from the simp argument list.
+  simp only [h, Prod.fst, P̵r̵o̵d̵.̵s̵n̵d̵,̵ ̵Bool.toNat_true] at sum cost bound
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Proofs/BPMRuntimePolicy.lean:16:30: This simp argument is unused:
+  Prod.fst
+
+Hint: Omit it from the simp argument list.
+  simp only [̵W̵o̵r̵d̵.̵a̵t̵L̵e̵a̵s̵t̵,̵h̵,̵P̵r̵o̵d̵.̵f̵s̵t̵,̵P̵r̵o̵d̵.̵s̵n̵d̵]̵[̲W̲o̲r̲d̲.̲a̲t̲L̲e̲a̲s̲t̲,̲ ̲h̲,̲ ̲P̲r̲o̲d̲.̲s̲n̲d̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Proofs/BPMRuntimePolicy.lean:16:39: This simp argument is unused:
+  Prod.snd
+
+Hint: Omit it from the simp argument list.
+  simp only [̵W̵o̵r̵d̵.̵a̵t̵L̵e̵a̵s̵t̵,̵h̵,̵P̵r̵o̵d̵.̵f̵s̵t̵,̵P̵r̵o̵d̵.̵s̵n̵d̵]̵[̲W̲o̲r̲d̲.̲a̲t̲L̲e̲a̲s̲t̲,̲ ̲h̲,̲ ̲P̲r̲o̲d̲.̲f̲s̲t̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Proofs/BPMRuntimePolicy.lean:42:25: This simp argument is unused:
+  Prod.fst
+
+Hint: Omit it from the simp argument list.
+  simp only [̵h̵n̵,̵h̵q̵,̵P̵r̵o̵d̵.̵f̵s̵t̵,̵P̵r̵o̵d̵.̵s̵n̵d̵]̵[̲h̲n̲,̲ ̲h̲q̲,̲ ̲P̲r̲o̲d̲.̲s̲n̲d̲]̲ at ih
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Proofs/BPMRuntimePolicy.lean:42:34: This simp argument is unused:
+  Prod.snd
+
+Hint: Omit it from the simp argument list.
+  simp only [̵h̵n̵,̵h̵q̵,̵P̵r̵o̵d̵.̵f̵s̵t̵,̵P̵r̵o̵d̵.̵s̵n̵d̵]̵[̲h̲n̲,̲ ̲h̲q̲,̲ ̲P̲r̲o̲d̲.̲f̲s̲t̲]̲ at ih
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Proofs/BPMRuntimePolicy.lean:47:25: This simp argument is unused:
+  hf
+
+Hint: Omit it from the simp argument list.
+  simp ̵[̵h̵f̵]̵
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Proofs/BPMRuntimePolicy.lean:50:26: This simp argument is unused:
+  hf
+
+Hint: Omit it from the simp argument list.
+  simp [hf̵,̵h̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Proofs/BPMRuntimePolicy.lean:59:26: This simp argument is unused:
+  h
+
+Hint: Omit it from the simp argument list.
+  simp [hskip,h̵,̵ ̲min_eq_right lo]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+info: Proofs/BPMRuntimePolicy.lean:84:0: 'RestlessMatchings.Planning.BPMRuntime.bitCostedThresholdPolicy' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+✔ [2658/2682] Built Statements.BPMRuntimeSlot (1.7s)
+ℹ [2659/2682] Built Proofs.RedrawRuntimeBits (9.1s)
+info: Proofs/RedrawRuntimeBits.lean:128:0: 'RestlessMatchings.RedrawRuntime.Binary.cutoffDigitCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proofs/RedrawRuntimeBits.lean:232:0: 'RestlessMatchings.RedrawRuntime.Binary.learnerCutoffRuntime' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [2660/2682] Built Statements.RedrawRuntimeAudit (2.0s)
+ℹ [2661/2682] Built Proofs.CorrectedRedrawCover (11s)
+info: Proofs/CorrectedRedrawCover.lean:94:0: 'RestlessMatchings.RedrawRegret.cubicCover_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proofs/CorrectedRedrawCover.lean:95:0: 'RestlessMatchings.RedrawRegret.cubicCover_estimates' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [2662/2684] Built Statements.BPMRuntimeOutput (1.8s)
+⚠ [2663/2686] Built Proofs.BPMRuntimeExtraction (2.2s)
+warning: Proofs/BPMRuntimeExtraction.lean:28:14: This simp argument is unused:
+  Int.natCast_natAbs
+
+Hint: Omit it from the simp argument list.
+  simp [̵n̵u̵m̵,̵I̵n̵t̵.̵n̵a̵t̵C̵a̵s̵t̵_̵n̵a̵t̵A̵b̵s̵,̵a̵b̵s̵_̵o̵f̵_̵n̵o̵n̵n̵e̵g̵[̲n̲u̲m̲,̲ ̲a̲b̲s̲_̲o̲f̲_̲n̲o̲n̲n̲e̲g̲ (le_of_not_gt neg)]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+info: Proofs/BPMRuntimeExtraction.lean:60:0: 'RestlessMatchings.Planning.BPMRuntime.retainedEdgeExtraction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+✔ [2664/2686] Built Statements.RedrawRuntimeGraph (2.4s)
+⚠ [2665/2686] Built Proofs.BPMRuntimeSlot (2.4s)
+warning: Proofs/BPMRuntimeSlot.lean:44:33: This simp argument is unused:
+  le_min_iff
+
+Hint: Omit it from the simp argument list.
+  simp [̵o̵k̵,̵B̵P̵M̵.̵P̵r̵i̵c̵e̵s̵.̵e̵l̵i̵g̵i̵b̵l̵e̵,̵l̵e̵_̵m̵i̵n̵_̵i̵f̵f̵,̵c̵a̵p̵'̵]̵[̲o̲k̲,̲ ̲B̲P̲M̲.̲P̲r̲i̲c̲e̲s̲.̲e̲l̲i̲g̲i̲b̲l̲e̲,̲ ̲c̲a̲p̲'̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+info: Proofs/BPMRuntimeSlot.lean:66:0: 'RestlessMatchings.Planning.BPMRuntime.designatedSlotCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2666/2686] Built Proofs.RedrawRuntimeRows (3.7s)
+info: Proofs/RedrawRuntimeRows.lean:68:0: 'RestlessMatchings.RedrawRuntime.Binary.empiricalRowRuntime' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2667/2688] Built Proofs.RedrawRuntimeKernel (4.8s)
+info: Proofs/RedrawRuntimeKernel.lean:114:0: 'RestlessMatchings.RedrawRuntime.Binary.fittedKernelRuntime' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2668/2688] Built Proofs.BinaryDivision (14s)
+info: Proofs/BinaryDivision.lean:56:0: 'RestlessMatchings.Planning.BPMRuntime.Word.binaryDivision' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2669/2688] Built Proofs.CoverSearch (3.6s)
+info: Proofs/CoverSearch.lean:66:0: 'RestlessMatchings.RedrawRegret.coverSearchCorrect' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [2670/2688] Built Statements.BinaryPriceDecoder (2.1s)
+✔ [2671/2688] Built Statements.RedrawRuntimePrice (2.1s)
+ℹ [2672/2690] Built Proofs.BPMRuntimeReward (3.1s)
+info: Proofs/BPMRuntimeReward.lean:80:0: 'RestlessMatchings.Planning.BPMRuntime.scheduleFromLocalLPs' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [2673/2692] Built Statements.RedrawRuntimeExecution (2.2s)
+✔ [2674/2692] Built Statements.BPMRuntimeDesignation (1.5s)
+ℹ [2675/2692] Built Proofs.RedrawRuntimeGraph (2.8s)
+info: Proofs/RedrawRuntimeGraph.lean:36:0: 'RestlessMatchings.RedrawRuntime.Binary.graphPreprocessing' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2676/2694] Built Proofs.BinaryPricePrefixes (3.4s)
+info: Proofs/BinaryPricePrefixes.lean:115:0: 'RestlessMatchings.CorrectedPricing.binaryPricePrefixes' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2677/2694] Built Proofs.RedrawRuntimePrice (3.4s)
+info: Proofs/RedrawRuntimePrice.lean:67:0: 'RestlessMatchings.RedrawRuntime.kernelToPriceLP' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2678/2696] Built Proofs.BPMRuntimeOutput (2.9s)
+info: Proofs/BPMRuntimeOutput.lean:65:0: 'RestlessMatchings.Planning.BPMRuntime.solverCreatesEdge' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [2679/2696] Built Statements.RedrawRuntimeSchedule (2.3s)
+warning: Statements/RedrawRuntimeSchedule.lean:41:31: unused variable `hmn`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [2680/2698] Built Statements.BPMRuntimeGraphPrice (2.6s)
+ℹ [2681/2700] Built Proofs.BPMRuntimeDesignation (2.0s)
+info: Proofs/BPMRuntimeDesignation.lean:53:0: 'RestlessMatchings.Planning.BPMRuntime.costedBPMDesignation' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2682/2700] Built Proofs.CorrectedRedrawRate (11s)
+info: Proofs/CorrectedRedrawRate.lean:131:0: 'RestlessMatchings.RedrawRegret.correctedBudget' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [2683/2700] Built Statements.RedrawRuntimePricing (3.0s)
+ℹ [2684/2702] Built Proofs.RedrawRuntimeSchedule (3.9s)
+info: Proofs/RedrawRuntimeSchedule.lean:51:0: 'RestlessMatchings.RedrawRuntime.learnerScheduleAssembly' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [2686/2706] Built Statements.BinaryPriceUpdate (2.4s)
+ℹ [2687/2706] Built Proofs.BPMRuntimeGraphPrice (5.5s)
+info: Proofs/BPMRuntimeGraphPrice.lean:98:0: 'RestlessMatchings.Planning.BPMRuntime.graphPriceFromLPs' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [2688/2706] Built Statements.RedrawRuntimeCalls (2.8s)
+✔ [2689/2706] Built Statements.RedrawRuntimeEndToEnd (3.2s)
+⚠ [2690/2706] Built Proofs.BinaryPriceDecoder (11s)
+warning: Proofs/BinaryPriceDecoder.lean:8:35: unused variable `hb`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+info: Proofs/BinaryPriceDecoder.lean:204:0: 'RestlessMatchings.CorrectedPricing.binaryPriceDecoder' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [2691/2706] Built Statements.BPMRuntimeExactPlan (2.5s)
+ℹ [2692/2706] Built Proofs.CorrectedRedrawRows (8.7s)
+info: Proofs/CorrectedRedrawRows.lean:151:0: 'RestlessMatchings.RedrawRegret.uniform_rows_on_event' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proofs/CorrectedRedrawRows.lean:152:0: 'RestlessMatchings.RedrawRegret.compareRowPolicies' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2693/2706] Built Proofs.RedrawRuntimePricing (6.9s)
+info: Proofs/RedrawRuntimePricing.lean:105:0: 'RestlessMatchings.RedrawRuntime.fittedGraphPricing' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [2694/2706] Built Statements.BPMRuntimeExactReward (2.8s)
+⚠ [2695/2706] Built Proofs.BPMRuntimeExactPlan (3.5s)
+warning: Proofs/BPMRuntimeExactPlan.lean:23:21: 'norm_num' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Proofs/BPMRuntimeExactPlan.lean:23:21: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+info: Proofs/BPMRuntimeExactPlan.lean:87:0: 'RestlessMatchings.Planning.BPMRuntime.exactBipartitePrices' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2696/2706] Built Proofs.BinaryPriceUpdate (7.1s)
+info: Proofs/BinaryPriceUpdate.lean:207:0: 'RestlessMatchings.CorrectedPricing.binaryPriceUpdate' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2697/2706] Built Proofs.BPMRuntimeExactReward (2.7s)
+info: Proofs/BPMRuntimeExactReward.lean:30:0: 'RestlessMatchings.Planning.BPMRuntime.exactGraphReward' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2698/2706] Built Proofs.CorrectedRedraw (6.2s)
+info: Proofs/CorrectedRedraw.lean:185:0: 'RestlessMatchings.RedrawRegret.correctedImplementedReward' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proofs/CorrectedRedraw.lean:186:0: 'RestlessMatchings.RedrawRegret.correctedRedrawStatistical' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2699/2706] Built Proofs.RedrawRuntimePolicy (1.9s)
+info: Proofs/RedrawRuntimePolicy.lean:39:0: 'RestlessMatchings.RedrawRegret.CertifiedFitVector.nearest' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2700/2706] Built Proofs.CorrectedRedrawReal (2.5s)
+info: Proofs/CorrectedRedrawReal.lean:30:0: 'RestlessMatchings.RedrawRegret.correctedRedrawLearning' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2701/2706] Built Proofs.RedrawRuntimeAudit (2.2s)
+info: Proofs/RedrawRuntimeAudit.lean:19:0: 'RestlessMatchings.RedrawRuntime.learnerRuntimeComponents' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2702/2706] Built Proofs.RedrawRuntimeExecution (2.5s)
+info: Proofs/RedrawRuntimeExecution.lean:119:0: 'RestlessMatchings.RedrawRuntime.countToPolicyExecution' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [2703/2706] Built Proofs.RedrawRuntimeCalls (2.0s)
+warning: Proofs/RedrawRuntimeCalls.lean:50:9: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+info: Proofs/RedrawRuntimeCalls.lean:52:0: 'RestlessMatchings.RedrawRuntime.fittingCallComposition' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2704/2706] Built Proofs.RedrawRuntimeEndToEnd (2.5s)
+info: Proofs/RedrawRuntimeEndToEnd.lean:39:0: 'RestlessMatchings.RedrawRuntime.redrawWithExactLP' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [2705/2706] Built Proofs (1.5s)
+Build completed successfully (2706 jobs).
