@@ -1,16 +1,15 @@
 import SolverAudit.NativeBPM
+import SolverAudit.NativeLearner
 import SolverAudit.LearnerGuarantee
-import SolverAudit.LearnerQueue
+import SolverAudit.LearnerPhases
+import SolverAudit.LearnerClearingSlot
 import SolverAudit.LearnerSizing
-import SolverAudit.InitialLabels
-import SolverAudit.LearnerSlot
-import SolverAudit.LearnerExplore
 import SolverAudit.FitRegisters
-import SolverAudit.FitPhase
 import OAI.Optimization.LinearProgramming.Optimization
 import SolverAudit.MatrixTape
 import SolverAudit.NativeRedraw
 import SolverAudit.NativeBPM
+import SolverAudit.NativeLearner
 
 namespace RestlessMatchings.NativeSolver
 
@@ -37,10 +36,11 @@ theorem paperEngine_calls : paperEngine.Calls := Binary.fixedEngine_calls pricin
 #print axioms Binary.wordTicks_spec
 #print axioms Binary.rawWordTicks_spec
 #print axioms nativeBPM
+#print axioms nativeLearner
 #print axioms nativeBinaryRedraw
 #print axioms Binary.nativeWordSolver
 #print axioms nativeBPM
+#print axioms nativeLearner
 #print axioms nativePriorityLearner
-#print axioms Binary.FitMachine.observedFitsForHistory
 #print axioms Binary.FitMachine.readObservedFit
 end RestlessMatchings.NativeSolver

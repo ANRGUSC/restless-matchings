@@ -81,7 +81,7 @@ jobs:
           path: tmp/proof-atlas
       - name: Audit the native policy and complete planner statements
         if: always()
-        run: python3 lean-proofs/solver-audit/audit_claims.py "$RUNNER_TEMP/lp-audit" tmp/proof-atlas "$RUNNER_TEMP/native-evidence" native-learner-policy thm-gmsmatching
+        run: python3 lean-proofs/solver-audit/audit_claims.py "$RUNNER_TEMP/lp-audit" tmp/proof-atlas "$RUNNER_TEMP/native-evidence" thm-gmsmatching thm-redraw
       - name: Archive the native theorem receipts
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02

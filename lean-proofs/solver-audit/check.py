@@ -14,13 +14,14 @@ WORDS = "RestlessMatchings.NativeSolver.Binary.wordTicks_spec"
 TAPE = "RestlessMatchings.NativeSolver.Binary.rawWordTicks_spec"
 LEARNER = "RestlessMatchings.NativeSolver.nativeBinaryRedraw"
 PLANNER = "RestlessMatchings.NativeSolver.nativeBPM"
+FULL_LEARNER = "RestlessMatchings.NativeSolver.nativeLearner"
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
 
 
 def main(build):
     subprocess.run(
         ["lake", "build", "OAI.Optimization.LinearProgramming.Optimization",
-         "SolverAudit.MatrixTape", "SolverAudit.NativeBPM", "SolverAudit.NativeRedraw", 'SolverAudit.NativeBPM', 'SolverAudit.LearnerGuarantee', 'SolverAudit.LearnerQueue', 'SolverAudit.LearnerSizing', 'SolverAudit.InitialLabels', 'SolverAudit.LearnerSlot', 'SolverAudit.LearnerExplore', 'SolverAudit.FitRegisters', 'SolverAudit.FitPhase'],
+         "SolverAudit.MatrixTape", "SolverAudit.NativeBPM", "SolverAudit.NativeLearner", "SolverAudit.NativeRedraw", 'SolverAudit.NativeBPM', 'SolverAudit.NativeLearner', 'SolverAudit.LearnerGuarantee', 'SolverAudit.LearnerPhases', 'SolverAudit.LearnerClearingSlot', 'SolverAudit.LearnerSizing', 'SolverAudit.FitRegisters'],
         cwd=build, check=True,
     )
     result = subprocess.run(
@@ -28,7 +29,7 @@ def main(build):
         capture_output=True, text=True,
     )
     print(result.stdout, end="")
-    for name in [SOLVER, APPLICATION, BINARY, ENGINE, PLANNER, WORDS, TAPE, LEARNER, 'RestlessMatchings.NativeSolver.Binary.nativeWordSolver', 'RestlessMatchings.NativeSolver.nativeBPM', 'RestlessMatchings.NativeSolver.nativePriorityLearner', 'RestlessMatchings.NativeSolver.Binary.FitMachine.observedFitsForHistory', 'RestlessMatchings.NativeSolver.Binary.FitMachine.readObservedFit']:
+    for name in [SOLVER, APPLICATION, BINARY, ENGINE, PLANNER, FULL_LEARNER, WORDS, TAPE, LEARNER, 'RestlessMatchings.NativeSolver.Binary.nativeWordSolver', 'RestlessMatchings.NativeSolver.nativeBPM', 'RestlessMatchings.NativeSolver.nativeLearner', 'RestlessMatchings.NativeSolver.nativePriorityLearner', 'RestlessMatchings.NativeSolver.Binary.FitMachine.readObservedFit']:
         pattern = rf"'{re.escape(name)}' depends on axioms:\s*\[([^\]]*)\]"
         match = re.search(pattern, result.stdout)
         if not match:

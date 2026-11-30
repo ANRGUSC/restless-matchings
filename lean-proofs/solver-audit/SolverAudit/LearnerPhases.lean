@@ -1,4 +1,5 @@
 import SolverAudit.LearnerWidths
+import SolverAudit.LearnerClearingSlot
 import SolverAudit.LearnerModelTable
 import SolverAudit.FitRegisters
 import Proofs.RedrawRuntimePhaseBounds
@@ -46,7 +47,8 @@ noncomputable def HistoryExecution {m n S R T : ℕ} [NeZero m] [NeZero n] (hmn 
         out.2.1=(fittedPriceInput (fit e) (r e) D).weight i j) ∧
     PlanExecutionWithCost g calls s fit r hr plan x charge ((learnerPreprocessing g).eval x)
       (fun i => labelBootTicks x g hist+queueBootTicks x i+widthCost g m n S R T ρ p₀)
-      (fun i => WidthsWritten g m n S R T ρ p₀ ∧ StartMemory hmn x hist i)
+      (fun i => WidthsWritten g m n S R T ρ p₀ ∧ StartMemory hmn x hist i ∧
+        ClearingStepImplementation hmn S R i ((clearingStepPolynomial g).eval x))
 
 theorem historyExecution {m n S R T : ℕ} [NeZero m] [NeZero n] (hmn : m≤n) (g : Binary.Engine) (calls : g.Calls)
     (s : Edge m n → ℕ) (hs : ∀ e, s e+1 ≤ S) {ρ p₀ : ℚ} (h0 : 0 ≤ ρ) (h1 : ρ < 1) (ht : 0 < T)
@@ -69,8 +71,9 @@ theorem historyExecution {m n S R T : ℕ} [NeZero m] [NeZero n] (hmn : m≤n) (
   obtain ⟨fields,identity⟩ := fittedFieldsBound (R:=R) g s hs ρ p₀ h0 h1 ht fit width
   obtain ⟨price,installed,cost,slot,feedback,_⟩ := base
   obtain ⟨sized,sizeCost⟩ := widthsWritten g m n S R T ρ p₀ ht h0 h1
+  have clearing := clearingStepImplementation hmn S R h0 h1 ht hs installed
   obtain ⟨start,startCost⟩ := startMemory hmn S R h0 h1 ht hs hist installed
-  refine ⟨proper,live,cover,cut,written,?_,fun e => identity e (r e),price,installed,?_,slot,feedback,sized,start⟩
+  refine ⟨proper,live,cover,cut,written,?_,fun e => identity e (r e),price,installed,?_,slot,feedback,sized,start,clearing⟩
   · intro e state
     cases state with
     | none => exact (registers e none).2

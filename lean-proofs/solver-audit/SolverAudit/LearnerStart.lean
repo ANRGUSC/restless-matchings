@@ -1,7 +1,7 @@
 import SolverAudit.LearnerRuntime
 import SolverAudit.LearnerQueue
 import SolverAudit.InitialLabels
-import SolverAudit.LearnerRecorder
+import SolverAudit.LearnerReplay
 
 namespace RestlessMatchings.NativeSolver
 open MainRegret RedrawRegret RedrawFit RedrawRuntime Prediction Planning BPM BPMRuntime Polynomial
@@ -51,14 +51,20 @@ def StartMemory [NeZero n] (hmn : m ≤ n) (x : ℕ)
   let init := initState hmn plan.policy.price q hist
   let stored := installedQueueTables ((queueOrder m n).map edgeKey) (i.tables (deploymentHeight g x)).1
   (installedQueueStart stored).1=queueFlags edgeKey init ∧ Labels.Represents edgeKey init.labels rows ∧
-    (∀ e, RedrawRuntime.Binary.observePath (RedrawRuntime.Binary.countTable (fun _ _ : Fin (s e+1) => 0)) (hist e).1 q (hist e).2=
-      (RedrawRuntime.Binary.keys (s e+1)).map fun k =>
-        RedrawRuntime.Binary.CounterCell.mk k.1.val.bits k.2.val.bits (observedCounts hist e k.1 k.2)) ∧
-    ∀ e, let machine := Binary.InitialLabels.labelMachine
+    (∀ e : MainRegret.Edge m n, let b := coverIndex hmn e
+      let tape := RedrawRuntime.Binary.countTable (fun _ _ : Fin (s e+1) => 0)
+      replayPackets (edgeKey e) (none,tape) (firstPacket hmn b s hist::laterPackets hmn b s q hist)=
+        (some (finalState (hist e).1 q (hist e).2).val.bits,
+          (RedrawRuntime.Binary.keys (s e+1)).map fun k =>
+            RedrawRuntime.Binary.CounterCell.mk k.1.val.bits k.2.val.bits (observedCounts hist e k.1 k.2))) ∧
+    (∀ e, let machine := Binary.InitialLabels.labelMachine
       Runs machine.program (singletonStore machine.input (Binary.InitialLabels.code (src e)))
         (singletonStore machine.output (prodCode id id
           (Binary.wordCells (rows e).id,Binary.wordCells (rows e).age)))
-        (Binary.InitialLabels.ticks (src e))
+        (Binary.InitialLabels.ticks (src e))) ∧
+    ∀ y : InitState plan.policy.price,
+      (y.todo.card=0 → (queueHead (queueFlags edgeKey y)).1=none) ∧
+      (queueHead (queueFlags edgeKey y)).2≤(queueStartPolynomial g).eval x
 
 theorem sourceShape (m n S R T : ℕ) (g : Binary.Engine) (ρ p₀ : ℚ) (h0 : 0≤ρ) (h1 : ρ<1) (ht : 0<T) :
     let x := learnerInputSize m n S R T ρ p₀
@@ -102,14 +108,15 @@ theorem startMemory [NeZero m] [NeZero n] (hmn : m ≤ n) (S R : ℕ) (h0 : 0≤
     edgeKey width (slotWidthPolynomial g) word.le
   have queue := i.queueExecution H hmn edges (fun e => (Nat.le_succ _).trans ((hs e).trans states))
     edgeKey edgeKey_injective width
-  refine ⟨⟨queue.2.1 _ hist,registers.1,recordedHistory s hist,registers.2.1⟩,?_⟩
-  rw [Polynomial.eval_add]
-  apply Nat.add_le_add registers.2.2
-  apply queue.1.trans_eq
-  simp only [queueStartPolynomial,learnerQueueBudget,Polynomial.eval_mul,Polynomial.eval_add,Polynomial.eval_pow,
-    Polynomial.eval_ofNat,Polynomial.eval_one]
-  change 200*(H+1)^2*(W+1)=_
-  rw [word,level]
+  have queueBound : learnerQueueBudget H W=(queueStartPolynomial g).eval x := by
+    simp only [queueStartPolynomial,learnerQueueBudget,Polynomial.eval_mul,Polynomial.eval_add,Polynomial.eval_pow,
+      Polynomial.eval_ofNat,Polynomial.eval_one]
+    rw [word,level]
+  refine ⟨⟨queue.2.1 _ hist,registers.1,replayObservedBlock hmn s hist,registers.2.1,?_⟩,?_⟩
+  · intro y
+    exact ⟨(queue.2.2 y).2.1,(queue.2.2 y).1.trans_eq queueBound⟩
+  · rw [Polynomial.eval_add]
+    exact Nat.add_le_add registers.2.2 (queue.1.trans_eq queueBound)
 
 #print axioms startMemory
 end RestlessMatchings.NativeSolver

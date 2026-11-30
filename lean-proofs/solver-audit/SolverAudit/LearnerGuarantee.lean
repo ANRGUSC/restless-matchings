@@ -4,9 +4,22 @@ import SolverAudit.LearnerExplorationControl
 namespace RestlessMatchings.NativeSolver
 open MainRegret RedrawRegret RedrawFit RedrawRuntime Prediction Estimation Planning BPM
 
+noncomputable def learnerDecisionPolynomial (g : Binary.Engine) : Polynomial ℕ :=
+  explorationDecisionCost+queueStartPolynomial g+clearingStepPolynomial g+feedbackPolynomial g
+
+def DecisionBounds (g : Binary.Engine) : Prop :=
+  ∀ x, let cap := (learnerDecisionPolynomial g).eval x
+    explorationDecisionCost.eval x ≤ cap ∧ (queueStartPolynomial g).eval x ≤ cap ∧
+      (clearingStepPolynomial g).eval x ≤ cap ∧ (feedbackPolynomial g).eval x ≤ cap
+
+theorem decisionBounds (g : Binary.Engine) : DecisionBounds g := by
+  intro x cap
+  simp only [cap,learnerDecisionPolynomial,Polynomial.eval_add]
+  omega
+
 /-- Uniform regret and counted computation of the same policy, for the
 same fixed native engine at each possible observed history. -/
-def NativePriorityLearner (g : Binary.Engine) (calls : g.Calls) : Prop :=
+def NativePriorityLearner (g : Binary.Engine) (calls : g.Calls) : Prop := DecisionBounds g ∧
   ∀ (m n : ℕ) [NeZero m] [NeZero n] (hmn : m ≤ n) (S : ℕ) (p₀ ρ : ℚ),
     0 < S → 0 < p₀ → 0 ≤ ρ → ρ < 1 →
     ∃ C : ℝ, 0 < C ∧ ∀ s : Edge m n → ℕ, (∀ e, s e+1 ≤ S) →
@@ -28,6 +41,7 @@ def NativePriorityLearner (g : Binary.Engine) (calls : g.Calls) : Prop :=
         T q D fitted (fun hist => (make (fitted hist)).policy) ≤ C*correctedGrowth T
 
 theorem nativePriorityLearner (g : Binary.Engine) (calls : g.Calls) : NativePriorityLearner g calls := by
+  refine ⟨decisionBounds g,?_⟩
   intro m n _ _ hmn S p₀ ρ hS hp h0 h1
   obtain ⟨C,pos,regret⟩ := priorityLearnerReward m n hmn S p₀ ρ hS hp h0 h1
   refine ⟨C,pos,?_⟩
