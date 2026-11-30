@@ -500,20 +500,20 @@
   "thm:gmsmatching": {
     "bindings": {
       "paper": "8e071b821aa65fb609910c1741b9cf2c4b8f7025ce72e3bdb3ed46d805c3f25b",
-      "statement": "9e0996b7a92378d561de45babdd2fd06e2b8eb84a0e0d10cb5d6dfca85094766",
-      "expected": "RestlessMatchings.Planning.BPM.CorrectedBPMReward",
-      "toolchain": "leanprover/lean4:v4.27.0",
-      "manifest": "0a160c5b861bfb9b89740d158320d6cd4b4f69b9354e4e1b6f83d82fd9cf0da8"
+      "statement": "ccdcdbf8c839c3f11160a08fa556378103426c6467da8abfac0ebf849852a015",
+      "expected": "RestlessMatchings.NativeSolver.Binary.NativeBPMStatement",
+      "toolchain": "leanprover/lean4:v4.34.1",
+      "manifest": "928ef079a875f0343803e67bf5962f40365b661353758610dea371b272f0738e"
     },
     "paper_reading": "At exact prices BPM’s lower limiting expected average is at least one third of the upper limit of the individually optimized horizon averages. Partial play is admissible. A full completion must preserve the conditional designated law. For ε>0, total absolute imbalance at most ηB and η≤ε/(4+ε) give factor 3+ε. The corrected appendix gives exact rational pricing and polynomial designated-matching cost with completion charged separately.",
-    "lean_reading": "The horizon oracle takes the supremum over randomized own-history policies separately at each horizon. The proved liminf inequality includes finite-mean clearing from arbitrary initial labels. The identity completion is constructed. An arbitrary physical history process projects to designated labels and a clearing queue under the same conditional next law. Its slot reward dominates the designated reward and is bounded by the number of edges. The price hypotheses yield factor 3+ε. The reward contract proves the reward clauses. Additional checked declarations cover rational price reconstruction, coefficient sizes, iteration counts and comparison costs.",
+    "lean_reading": "The reward contract compares the lower limiting expected average with the horizon-by-horizon oracle. It includes finite-mean clearing, partial play, admissible full completions and the stated total-imbalance relaxation. The execution contract uses a fixed rational LP engine. From explicit rational graph tables it returns exact balanced prices, builds the clearing queue and thresholds, and bounds both clearing and designated decisions for the schedule in the reward inequality.",
     "paper_refs": "manuscript/1c20cb3/main.tex — thm:gmsmatching",
-    "lean_refs": "Statements/CorrectedBPM.lean",
-    "result": "difference",
+    "lean_refs": "solver-audit/SolverAudit/BPMStatement.lean, solver-audit/SolverAudit/BPMComplete.lean, solver-audit/SolverAudit/NativeBPM.lean",
+    "result": "match",
     "analysis": {
-      "summary": "The independently audited reward contract does not bound execution of a polynomial-time rational LP subroutine or the complete pricing computation.",
-      "scope": "The liminf reward guarantee is checked for partial play and completions that preserve designated observations, including during clearing. Exact and approximate prices use the corrected total-imbalance condition. The polynomial execution cost of the rational planner remains open.",
-      "advice": "Connect execution of the rational LP solver to the pricing loop and prove a composed binary cost bound for the same BPM policy.",
+      "summary": "The native theorem combines the reward clauses with the exact pricing and designated scheduling costs stated in Theorem 2.",
+      "scope": "The reward theorem covers partial play and full assignments whose completion preserves the conditional law of the designated observations, including during clearing. For a relative total absolute vertex imbalance of at most η, with η ≤ ε/(4+ε), it gives factor 3+ε. At exact balance it gives factor 3. The computational theorem uses explicit rational reward, switching and breakpoint tables for represented stochastic channels on a finite bipartite graph. It provides one fixed rational LP engine and polynomial preprocessing and per-slot bounds for the designated policy. Any additional computation for a full-assignment completion is charged separately, as in the manuscript.",
+      "advice": "The paper's cost claim uses polynomial bit complexity. The formal implementation uses a sequential scan of endpoint identifiers.",
       "cases": [
         {
           "case": "Time average and comparator",
@@ -532,9 +532,9 @@
         {
           "case": "Bit operations",
           "paper": "The corrected appendix gives exact rational pricing and polynomial designated-matching cost with completion charged separately.",
-          "lean": "The executable rational loop and decoder recover every balanced price with a correct edge evaluator. Lean also checks optimal LP output certificates, input-derived precision, and the binary threshold and matching routines.",
-          "why": "Connect execution of the rational LP solver to the pricing loop and prove a composed binary cost bound for the same BPM policy.",
-          "kind": "restriction"
+          "lean": "The fixed optimizer supplies actual local values and potentials. The graph routine reconstructs exact prices, stores the matching tables and initializes the clearing queue. Source-size polynomials bound setup, clearing and regular slot work.",
+          "why": "The binary table decodes to the same balanced vector used by the reward proof. Clearing and feedback updates act on the same stored state. Full-assignment completion has its own cost under the manuscript's convention.",
+          "kind": "agrees"
         }
       ],
       "default_assessments": {
@@ -550,12 +550,8 @@
           "status": "justified",
           "explanation": "A point-mass policy exists because the action type is nonempty. All finite-horizon policy rewards lie between zero and the horizon times the number of edges."
         }
-      },
-      "suggested_feedback": "The reward proof matches the corrected statement. Please keep the complete theorem open until its executable rational algorithm has a checked bit bound."
-    },
-    "actor": "Proof agent",
-    "issue": "The independently audited reward contract does not bound execution of a polynomial-time rational LP subroutine or the complete pricing computation.",
-    "next": "Verify the rational LP solver and compose its bit costs with the paper’s pricing and policy routines."
+      }
+    }
   },
   "thm:redraw": {
     "bindings": {

@@ -20,7 +20,7 @@ theorem greedy_image {U V E : Type} [DecidableEq U] [DecidableEq V] [DecidableEq
   induction order generalizing seed with
   | nil => rfl
   | cons e es ih =>
-    dsimp only [List.map_cons,greedy]
+    simp only [List.map_cons,greedy]
     simp only [Finset.image_image,Function.comp_def,vertex_image left l hl,vertex_image right r hr]
     split
     · apply ih

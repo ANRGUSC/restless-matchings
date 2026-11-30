@@ -1,4 +1,5 @@
 import Statements.RedrawScheduleRegret
+import Statements.RedrawRuntimeQueueScan
 
 namespace RestlessMatchings.RedrawRegret
 open MainRegret Prediction Planning BPM Estimation
@@ -21,7 +22,7 @@ def initState {m n : ℕ} [NeZero n] {S : Edge m n → Type} (hmn : m ≤ n)
 
 def firstRemaining {m n : ℕ} [NeZero m] [NeZero n] {S : Edge m n → Type} {p : Prices S}
     (y : InitState p) : Edge m n :=
-  if h : y.todo.Nonempty then h.choose else (0,0)
+  (firstFlag (fun e => decide (e ∈ y.todo)) (queueOrder m n)).getD (0,0)
 
 def newInitLabels {m n : ℕ} {S : Edge m n → Type} (z : Labels S) (e : Edge m n)
     (x : S e) : Labels S := Function.update (aged z) e (x,0)
@@ -48,8 +49,10 @@ def stepInit {m n : ℕ} {S : Edge m n → Type} {p : Prices S} (y : InitState p
 
 theorem first_mem {m n : ℕ} [NeZero m] [NeZero n] {S : Edge m n → Type} {p : Prices S}
     (y : InitState p) (hy : 0 < y.todo.card) : firstRemaining y ∈ y.todo := by
-  have h := Finset.card_pos.mp hy
-  simpa only [firstRemaining,dif_pos h] using h.choose_spec
+  obtain ⟨e,he⟩ := Finset.card_pos.mp hy
+  obtain ⟨j,eqn,ok⟩ := firstFlag_hit (fun k => decide (k ∈ y.todo)) (queueOrder m n)
+    ⟨e,queueOrder_mem e,by simpa using he⟩
+  simpa only [firstRemaining,eqn,Option.getD_some] using of_decide_eq_true ok
 
 def clearedReady {m n : ℕ} {S : Edge m n → Type} {ch : Channels (Edge m n) S}
     {p₀ ξ : ℝ} (f : FittedSchedule ch p₀ ξ) (y : InitState f.price) (hy : y.todo.card = 0) :

@@ -49,7 +49,9 @@ theorem graphPriceWithBound : GraphPriceWithBound := by
   have oracle (j : Fin e) (c : ℚ) : ((priceAnswerValue solve j c):ℝ) = F j c := by
     have good := GraphAnswer_min (data j) (max c 0) (solve j _ (le_max_right _ _))
     apply good.unique
-    simpa only [Rat.cast_max,Rat.cast_zero] using IF j (c:ℝ)
+    change (K j).Minimizes ((max c 0 : ℚ):ℝ) (F j (c:ℝ))
+    rw [Rat.cast_max,Rat.cast_zero]
+    exact IF j (c:ℝ)
   let m := M.map (Int.cast : ℤ → ℝ)
   have degree (i : Fin n) : ∑ j, M i j ≤ (e : ℤ) := by
     simpa using Finset.sum_le_sum (s:=Finset.univ) (fun j _ => (entries i j).2)

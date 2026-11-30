@@ -130,7 +130,7 @@ theorem onlineCountUpdates : OnlineCountUpdates := by
     have fact := observe_keys x y c (keys s) w widths
     refine ⟨fact.1,?_⟩
     have len : (keys s).length = s^2 := by simp [keys,List.length_flatten,List.map_ofFn,Function.comp_def,pow_two]
-    simpa only [countTable,record,len] using fact.2
+    exact fact.2.trans_eq (by rw [len])
 
 #print axioms onlineCountUpdates
 end RestlessMatchings.RedrawRuntime.Binary

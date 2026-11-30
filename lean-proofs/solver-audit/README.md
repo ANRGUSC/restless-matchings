@@ -33,3 +33,27 @@ corresponding Mathlib revision, Hex dependencies and HexBareiss compatibility
 patch. The final check builds the implementation and checks the transitive
 axiom reports for the optimizer, its applications to the paper and the
 binary machine. [Pinned optimizer](https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/Optimization/LinearProgramming/Optimization.lean) · [Paper application theorems](Audit.lean)
+
+## Reproduce a Proof Atlas receipt
+
+Prepare the Linux build directory using the commands above and check out
+the Proof Atlas revision used by GitHub Pages. From the repository root,
+run the auditor on the complete balanced-price theorem.
+
+```sh
+git clone https://github.com/ANRGUSC/proof-atlas.git tmp/proof-atlas
+git -C tmp/proof-atlas checkout ed1f562a7e90e03683f0df5b0d28914e7e4ac72f
+python3 lean-proofs/solver-audit/audit_claims.py "$build_dir" tmp/proof-atlas \
+    /tmp/restless-proof-receipts thm-gmsmatching
+```
+
+The receipt records the exact proposition, declaration, transitive axioms
+and hashes of the imported source files. The native propositions refer to
+the programs whose running time they bound. Their definitions and code can
+be inspected together in the statement review. The independent paper
+contracts and their verification records use the manuscript's Lean 4.27
+package.
+
+The native audit reconstructs the upstream HexBareiss compatibility patch
+as a reproducible Git commit in its own package. Pages reconstructs the
+same dependency lock and source files before it renders the receipt.

@@ -14,7 +14,7 @@
   "input_scope": "module-closure",
   "checked_inputs": {
     "Contracts/RedrawStatisticalStatement.lean": "c49ae9340f9fd0123af74a02343c44c1d214f11b39caff52885fadf42910f921",
-    "Statements/BPMCertificate.lean": "45b6e34b28397e615dbb690d9c8f861cfa6f61f7b7329f77e3d2fea55c209a0d",
+    "Statements/BPMCertificate.lean": "94f1b73323980304e64e18528fce103a6ec979de076d35b582157e56359a832d",
     "Statements/BPMFactor.lean": "1940f1f573cc574b4130ece1e4d6feb72f83048c4f040fd4953c533e9ff0d398",
     "Statements/BPMGreedy.lean": "7e2ef43661c5fe1bc362083804fbb6a88a0cf37d6b3f4fe6374548905a757165",
     "Statements/BPMModel.lean": "edf1ea274396938bd5ec2f4a6bfc675f6bbad7fdc2d8746fb13db3be11ab233e",
@@ -38,10 +38,11 @@
     "Statements/RedrawApprox.lean": "cb1703ce6c03fc9117526a3acc898b4d53510388e3507277e78dbcb49def8d66",
     "Statements/RedrawAsymptotics.lean": "77d36f4f03221a466cfba32dfc73cbc91ff801945b708985648c80a547c728ee",
     "Statements/RedrawFit.lean": "d7dff437b72675ad2734e474f1dfedcd064cf6556fa7633deb81b323d189564b",
-    "Statements/RedrawInitialization.lean": "17708cf0a7ea8f88a359035308102222be4976a99f48250a87855069d93632fb",
+    "Statements/RedrawInitialization.lean": "ed962327077a13517f4e8ed4327321c586ce7b346178dd51210bc5a9fd432766",
     "Statements/RedrawLP.lean": "d6790b513d1607d19462d5cb1b100bb4c09a868342524acf24938d2586b2e0d3",
     "Statements/RedrawLearning.lean": "cd92ebcd20b1c121fe0a1fdf134d5c9ebcbe6e81962d1b92c784715a28e519b3",
     "Statements/RedrawRegret.lean": "08ea3f44c86a572cb7ed8230d6ee700389d7928f1870bda1b346e7f84619c1d1",
+    "Statements/RedrawRuntimeQueueScan.lean": "9e77efc15637bad0436c75b9784f5da8c675418d4be58ab77760ffa5c0e9cb36",
     "Statements/RedrawScheduleRegret.lean": "ad79a2dee6b90f1ffd66329c1a1c35f19ee77fcef21db894fd2cc1550b8edc32",
     "Statements/Regret.lean": "2c58720776f89d694e00a4f96e15d1c9cb98d3740b499e3cba5b853cfd9c02b9",
     "Statements/Thresholds.lean": "3dd405ea0746b83d35cd43cdcf577f27521213e122df38069ef696f26958bfe1",
@@ -57,7 +58,7 @@
   "lean_output": "'RestlessMatchings.RedrawRegret.CorrectedRedrawLearning' depends on axioms: [propext, Classical.choice, Quot.sound]",
   "statement": {
     "expected": "RestlessMatchings.RedrawRegret.CorrectedRedrawLearning",
-    "sha256": "cad4336edbbd51b8b00adeed6f1d1b779733bb36136cc0639586ab429f2a3db3",
+    "sha256": "8e2ef61b5e4006592c72ba5776766285fb7fa387211bd3b342153a11b50c0856",
     "constants": [
       {
         "name": "RestlessMatchings.BiasPerturbation.nextLabel",
@@ -1350,8 +1351,8 @@
         "name": "RestlessMatchings.RedrawRegret.InitState",
         "file": "Statements/RedrawInitialization.lean",
         "lines": [
-          7,
-          13
+          8,
+          14
         ],
         "sha256": "e0ee77c582001a05c9e916dfaf718053089b8111a31e0e6abc2938e1169120fb"
       },
@@ -1359,8 +1360,8 @@
         "name": "RestlessMatchings.RedrawRegret.InitState.labels",
         "file": "Statements/RedrawInitialization.lean",
         "lines": [
-          10,
-          10
+          11,
+          11
         ],
         "sha256": "7a8701ecead5dae3d7dab681fd7a503ef1fc6c16d8e4df9adc21165024be25a7"
       },
@@ -1368,8 +1369,8 @@
         "name": "RestlessMatchings.RedrawRegret.InitState.mk",
         "file": "Statements/RedrawInitialization.lean",
         "lines": [
-          9,
-          9
+          10,
+          10
         ],
         "sha256": "e746239d6d859e52bf2a3cca0e9b378f77264e47fbc91c2191c393bdade1046c"
       },
@@ -1377,8 +1378,8 @@
         "name": "RestlessMatchings.RedrawRegret.InitState.todo",
         "file": "Statements/RedrawInitialization.lean",
         "lines": [
-          11,
-          11
+          12,
+          12
         ],
         "sha256": "0c643fee751944978fbf737bfe2b8a1d3e899a237052f8bc57f73b1f670252cc"
       },
@@ -1413,8 +1414,8 @@
         "name": "RestlessMatchings.RedrawRegret.clearedReady",
         "file": "Statements/RedrawInitialization.lean",
         "lines": [
-          54,
-          65
+          57,
+          68
         ],
         "sha256": "60eb466a2b89e783880ad2fb7d7bebd464718e17e2dc22de9bcea1314e193777"
       },
@@ -1473,8 +1474,8 @@
         "name": "RestlessMatchings.RedrawRegret.coveringAssignment",
         "file": "Statements/RedrawInitialization.lean",
         "lines": [
-          67,
-          73
+          70,
+          76
         ],
         "sha256": "23a3f7954f7950db78ab968c6a78dba5e1b114702c1d087f487f20d01cafc225"
       },
@@ -1503,13 +1504,28 @@
         "sha256": "07f90dd5c24a065b77d158df071391fdbc90e8fb352201b38b811019b58edb9f"
       },
       {
+        "name": "RestlessMatchings.RedrawRegret.firstFlag",
+        "file": "Statements/RedrawRuntimeQueueScan.lean",
+        "lines": [
+          13,
+          15
+        ],
+        "sha256": "03a14391c4814211347ce3dee75cb9fb977f637a7e2ff29201cf9d87290411fc"
+      },
+      {
+        "name": "RestlessMatchings.RedrawRegret.firstFlag.match_1",
+        "file": "Statements/RedrawRuntimeQueueScan.lean",
+        "lines": null,
+        "sha256": "c7e7a0cbc2739e9fa6d5a503266252dc0514f5956436d5f2580f692f31d49d1e"
+      },
+      {
         "name": "RestlessMatchings.RedrawRegret.firstRemaining",
         "file": "Statements/RedrawInitialization.lean",
         "lines": [
-          22,
-          24
+          23,
+          25
         ],
-        "sha256": "192df6f669e7a576c62451c00d57d5ddfae55eecae79ee14a2431f096f188f60"
+        "sha256": "ef3a18579a5f3ea59792bb743319911574b2f46e8b65efe4f7b9705684caa296"
       },
       {
         "name": "RestlessMatchings.RedrawRegret.fittedChannels",
@@ -1536,8 +1552,8 @@
         "name": "RestlessMatchings.RedrawRegret.initState",
         "file": "Statements/RedrawInitialization.lean",
         "lines": [
-          15,
-          20
+          16,
+          21
         ],
         "sha256": "4ec89e8867ac5481f014d10c01d6c288680147bd3f7a87cc0446abbd9e54d6c4"
       },
@@ -1557,8 +1573,8 @@
         "name": "RestlessMatchings.RedrawRegret.newInitLabels",
         "file": "Statements/RedrawInitialization.lean",
         "lines": [
-          26,
-          27
+          27,
+          28
         ],
         "sha256": "307157bf28a203f4a4f7d3256ada007f6987ae8d6aa30c875ec24045b5bc44c5"
       },
@@ -1581,8 +1597,8 @@
         "name": "RestlessMatchings.RedrawRegret.queueClearing",
         "file": "Statements/RedrawInitialization.lean",
         "lines": [
-          75,
-          93
+          78,
+          96
         ],
         "sha256": "18bfe1703e40353573bea31eefca8c4b715afeaefdfe63c596f9b99046b82e92"
       },
@@ -1599,11 +1615,20 @@
         "sha256": "4c4272f704abcb57550238d657b663709e8c4d009b2939d68dc0a1226be37cde"
       },
       {
+        "name": "RestlessMatchings.RedrawRegret.queueOrder",
+        "file": "Statements/RedrawRuntimeQueueScan.lean",
+        "lines": [
+          6,
+          8
+        ],
+        "sha256": "e1d0a0e6ce9b1c0ddd4d5e80fc2c32040e28bf395606bba307f540eab7cbe8de"
+      },
+      {
         "name": "RestlessMatchings.RedrawRegret.stepInit",
         "file": "Statements/RedrawInitialization.lean",
         "lines": [
-          29,
-          47
+          30,
+          48
         ],
         "sha256": "a4e46d1b62ada81e595060c34e36d370803471355ce0540862a785e8f904dc3f"
       },
@@ -1768,8 +1793,8 @@
       "constant": "RestlessMatchings.RedrawRegret.initState",
       "file": "Statements/RedrawInitialization.lean",
       "lines": [
-        15,
-        20
+        16,
+        21
       ],
       "construct": "HSub.hSub",
       "type": "\u2115"

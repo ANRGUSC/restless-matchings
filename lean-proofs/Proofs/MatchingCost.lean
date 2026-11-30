@@ -3,7 +3,7 @@ import Mathlib.Tactic.Linarith
 
 namespace RestlessMatchings.MatchingCost
 
-private theorem bits (x y : List Bool) :
+theorem equalBits_spec (x y : List Bool) :
     ((equalBits x y).1 = true ↔ x = y) ∧ (equalBits x y).2 ≤ x.length+1 := by
   induction x generalizing y with
   | nil => cases y <;> simp [equalBits]
@@ -23,8 +23,8 @@ private theorem test (e : Edge) (seed : List Edge) (w : ℕ)
   induction seed with
   | nil => simp [occupied]
   | cons j js ih =>
-    obtain ⟨leftEq,leftCost⟩ := bits e.1 j.1
-    obtain ⟨rightEq,rightCost⟩ := bits e.2 j.2
+    obtain ⟨leftEq,leftCost⟩ := equalBits_spec e.1 j.1
+    obtain ⟨rightEq,rightCost⟩ := equalBits_spec e.2 j.2
     obtain ⟨restEq,restCost⟩ := ih
     have headEq : ((equalBits e.1 j.1).1 || (equalBits e.2 j.2).1) = true ↔
         e.1=j.1 ∨ e.2=j.2 := by simp only [Bool.or_eq_true,leftEq,rightEq]

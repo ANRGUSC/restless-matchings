@@ -25,7 +25,7 @@ theorem gatheredSlotLength {w} (one : Word w) (input : List (SlotInput w))
     | cons t ts =>
       simp [gatherSlotRows,ih,Nat.succ_min_succ]
 
-private theorem save {w} {I : Type} (table : I → List (StoredState w) × ℕ) (B : I → ℕ)
+theorem saveGraphTablesOn {w} {I : Type} (table : I → List (StoredState w) × ℕ) (B : I → ℕ)
     (bounds : ∀ i, (table i).2 ≤ B i) (is : List I) :
     (storeGraphTables (is.map table)).1 = is.map (fun i => (table i).1) ∧
     (storeGraphTables (is.map table)).2 ≤ 1+(is.map (fun i => B i+3)).sum := by
@@ -33,7 +33,7 @@ private theorem save {w} {I : Type} (table : I → List (StoredState w) × ℕ) 
   | nil => simp [storeGraphTables]
   | cons i is ih => simp only [List.map_cons,storeGraphTables,List.sum_cons,ih.1]; exact ⟨trivial,by linarith only [ih.2,bounds i]⟩
 
-private theorem gather {w} {I : Type} (one : Word w) (input : I → SlotInput w)
+theorem gatherSlotRowsOn {w} {I : Type} (one : Word w) (input : I → SlotInput w)
     (table : I → List (StoredState w)) (B : I → ℕ)
     (bounds : ∀ i, (resolvedSlotRow one (input i).id (input i).age (input i).edge (table i)).2 ≤ B i)
     (is : List I) :
@@ -52,14 +52,14 @@ theorem deploymentWithPriority (showOrder : Bool) : DeploymentWithPriority showO
   intro W one ho wide tables
   let t := fun j => savedEdgeTable W (rows j)
   have read (j) := readSolvedPlan (s j) (d j) (K j) (rows j) W (wide j)
-  have init := save t _ (fun j => (read j).1) (List.finRange e)
+  have init := saveGraphTablesOn t _ (fun j => (read j).1) (List.finRange e)
   simp only [List.finRange,List.map_ofFn,List.sum_ofFn,Function.comp_def] at init
   change tables.1 = List.ofFn (fun j => (t j).1) ∧ tables.2 ≤ _ at init
   refine ⟨init.2,?_⟩
   intro z l r il ir input labels
   let record := fun j => resolvedSlotRow one (input j).id (input j).age (input j).edge (t j).1
   have correct (j) := (read j).2 (z.val j).1 one (input j).id (input j).age (input j).edge ho (labels j).1
-  have lookup := gather one input (fun j => (t j).1) _ (fun j => (correct j).2.2.2.2.2) (List.finRange e)
+  have lookup := gatherSlotRowsOn one input (fun j => (t j).1) _ (fun j => (correct j).2.2.2.2.2) (List.finRange e)
   simp only [List.finRange,List.map_ofFn,List.sum_ofFn,Function.comp_def] at lookup
   have keys (j) : (record j).1.edge = (l (left j),r (right j)) := (correct j).1.trans (labels j).2.2.1
   have actual := slot z W (2^W-1) (fun j => (record j).1) l r il ir keys

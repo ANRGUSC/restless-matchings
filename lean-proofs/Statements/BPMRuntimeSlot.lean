@@ -14,10 +14,10 @@ structure SlotRow (w : ℕ) where
 def slotLists {w : ℕ} : List (SlotRow w) → List MatchingCost.Edge × List MatchingCost.Edge × ℕ
   | [] => ([],[],1)
   | row::rs =>
-    let (eligible,good,cost) := slotLists rs
-    let (ready,cmp) := row.age.atLeast row.threshold
-    (if row.retained && (row.negative || ready) then row.edge::eligible else eligible,
-      if row.retained && row.negative then row.edge::good else good, cost+cmp+8)
+    let tail := slotLists rs
+    let compare := row.age.atLeast row.threshold
+    (if row.retained && (row.negative || compare.1) then row.edge::tail.1 else tail.1,
+      if row.retained && row.negative then row.edge::tail.2.1 else tail.2.1, tail.2.2+compare.2+8)
 
 def slotPlan {w : ℕ} (rows : List (SlotRow w)) : List MatchingCost.Edge × ℕ :=
   let (eligible,good,classification) := slotLists rows

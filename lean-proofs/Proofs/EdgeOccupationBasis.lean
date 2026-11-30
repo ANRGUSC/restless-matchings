@@ -30,14 +30,18 @@ theorem edgeOccupationBasis : EdgeOccupationBasis := by
   have rowEq (x : Fin n → ℝ) (i : Option S) :
       (M.map (Rat.cast : ℚ → ℝ) *ᵥ (fun j => x (ec j))) i =
       (A.map (Rat.cast : ℚ → ℝ) *ᵥ x) (er i) := by
-    simpa [A,M,Matrix.mulVec,dotProduct] using
+    change (∑ j, (M i j:ℝ)*x (ec j)) = ∑ j, (M (er.symm (er i)) (ec.symm j):ℝ)*x j
+    rw [Equiv.symm_apply_apply]
+    simpa only [Equiv.symm_apply_apply] using
       ec.sum_comp (fun j => (M i (ec.symm j):ℝ)*x j)
   have valid (x : Fin n → ℝ) : feasible (fun j => x (ec j)) ↔
       0 ≤ x ∧ A.map (Rat.cast : ℚ → ℝ) *ᵥ x = fun i => (b i:ℝ) := by
     constructor
     · rintro ⟨hpos,eq⟩
       refine ⟨fun j => ?_,funext fun i => ?_⟩
-      · simpa only [Equiv.apply_symm_apply] using hpos (ec.symm j)
+      · have hj : (0:ℝ) ≤ x (ec (ec.symm j)) := hpos (ec.symm j)
+        change (0:ℝ) ≤ x j
+        simpa only [Equiv.apply_symm_apply] using hj
       · have h := congrFun eq (er.symm i)
         rw [rowEq,Equiv.apply_symm_apply] at h
         exact h

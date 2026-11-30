@@ -94,9 +94,12 @@ private theorem gather_spec {A : Type} {w W} (z o grid : Word w) (edges : List (
   induction xs with
   | nil => simp [gatherResidualInputs]
   | cons a xs ih =>
-    dsimp only [List.map_cons,gatherResidualInputs,List.length_cons]
-    refine ⟨by rw [ih.1],?_⟩
-    rw [Nat.add_mul,Nat.one_mul]; linarith only [ih.2,h a]
+    obtain ⟨price,flags,hrow⟩ : ∃ p m, input a=(p,m) := ⟨(input a).1,(input a).2,rfl⟩
+    have head := h a
+    simp only [hrow] at head
+    simp only [List.map_cons,hrow,gatherResidualInputs,List.length_cons,ih.1,true_and]
+    rw [Nat.add_mul,Nat.one_mul]
+    omega
 
 private theorem listVector {X Y : Type} {n : ℕ} (x : X) (f : X → Y)
     (xs : List X) (v : Vector Y n) (h : xs.map f = v.toList) :

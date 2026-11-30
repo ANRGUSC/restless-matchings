@@ -1,5 +1,6 @@
 /restless-matchings-wiopt2027-source.zip
 /tmp/
+/lean-proofs/.native-atlas/
 /wiopt2027/*.aux
 /wiopt2027/*.blg
 /wiopt2027/*.fdb_latexmk

@@ -13,8 +13,10 @@ parser.add_argument("renderer", type=Path)
 parser.add_argument("--published-pdfs", type=Path)
 options, atlas_args = parser.parse_known_args()
 atlas = options.renderer.resolve() / "build-proof-atlas" / "scripts" / "atlas.py"
-subprocess.run([sys.executable, str(atlas), "build", str(root), *atlas_args], check=True)
 project = json.loads((root / "project.json").read_bytes())
+if any(w.get("closure", {}).get("package") == ".native-atlas" for w in project["work"].values()):
+    subprocess.run([sys.executable, str(root / "solver-audit/atlas_package.py")], check=True)
+subprocess.run([sys.executable, str(atlas), "build", str(root), *atlas_args], check=True)
 short = project["short_pdf"]
 source = root / short["path"]
 if sha256(source.read_bytes()).hexdigest() != short["sha256"]:
