@@ -1,5 +1,6 @@
 import OAI.Optimization.LinearProgramming.Optimization
 import SolverAudit.BinarySolver
+import SolverAudit.NativeRedraw
 
 namespace RestlessMatchings.NativeSolver
 
@@ -17,4 +18,5 @@ theorem binaryPricingAndFittingSolver : Binary.BinaryPricingAndFitting :=
 #print axioms OAI.Optimization.LinearProgramming.strongly_polynomial_optimization
 #print axioms pricingAndFittingSolver
 #print axioms binaryPricingAndFittingSolver
+#print axioms nativeBinaryRedraw
 end RestlessMatchings.NativeSolver

@@ -1,7 +1,7 @@
 import Statements.Planning
 import Proofs.BiasPerturbation
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Data.Real.Archimedean
+import Mathlib.Data.Real.CompleteField
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Tauto
