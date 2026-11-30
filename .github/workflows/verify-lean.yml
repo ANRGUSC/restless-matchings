@@ -13,19 +13,25 @@ jobs:
       MATHLIB_NO_CACHE_ON_UPDATE: '1'
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: ANRGUSC/proof-atlas
+          ref: ed1f562a7e90e03683f0df5b0d28914e7e4ac72f
+          path: tmp/proof-atlas
       - name: Install the pinned Lean toolchain
         run: |
           curl --fail --silent --show-error --location https://elan.lean-lang.org/elan-init.sh -o "$RUNNER_TEMP/elan-init.sh"
           sh "$RUNNER_TEMP/elan-init.sh" -y --no-modify-path --default-toolchain none
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
       - name: Restore Lean and dependency caches
-        uses: actions/cache@v4
+        id: dependencies
+        uses: actions/cache/restore@v4
         with:
           path: |
-            ~/.elan/toolchains
             lean-proofs/.lake/packages
           key: lean-linux-${{ hashFiles('lean-proofs/lean-toolchain','lean-proofs/lakefile.toml') }}-v1
-      - name: Build and inspect theorem axioms
+      - name: Prepare pinned dependencies
+        id: prepare
         working-directory: lean-proofs
         run: |
           mkdir -p "$RUNNER_TEMP/evidence"
@@ -35,8 +41,21 @@ jobs:
             lake update
             mapfile -t modules < <(awk '/^import Mathlib/ {print $2}' Statements/*.lean Proofs/*.lean | sort -u)
             lake exe cache get "${modules[@]}"
-            lake build
-          } 2>&1 | tee "$RUNNER_TEMP/evidence/build.log"
+            cp lake-manifest.json "$RUNNER_TEMP/evidence/"
+          } 2>&1 | tee "$RUNNER_TEMP/evidence/setup.log"
+      - if: steps.dependencies.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: lean-proofs/.lake/packages
+          key: ${{ steps.dependencies.outputs.cache-primary-key }}
+      - name: Check the assembled Lean package
+        working-directory: lean-proofs
+        run: |
+          set -o pipefail
+          lake build 2>&1 | tee "$RUNNER_TEMP/evidence/build.log"
+      - name: Audit each independent paper contract
+        if: ${{ !cancelled() && steps.prepare.outcome == 'success' }}
+        run: python3 lean-proofs/audit_targets.py tmp/proof-atlas "$RUNNER_TEMP/evidence"
       - if: always()
         uses: actions/upload-artifact@v4
         with:
@@ -66,7 +85,7 @@ jobs:
             git switch --orphan lean-checks
           fi
           mkdir -p "$GITHUB_SHA"
-          cp "$RUNNER_TEMP/receipt/build.log" "$GITHUB_SHA/build.log"
+          cp -r "$RUNNER_TEMP/receipt/." "$GITHUB_SHA/"
           printf '%s\n%s/actions/runs/%s/attempts/%s\n' "$RESULT" "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" > "$GITHUB_SHA/result.txt"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

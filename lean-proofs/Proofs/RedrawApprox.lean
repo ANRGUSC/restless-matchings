@@ -77,7 +77,7 @@ theorem redrawRoundingBound : RedrawRoundingBound := by
   intro N L Δ ξ e x hN hL he hx hstep
   have hL' : 0 < L := by linarith
   have hr : 0 ≤ 1 - 1/L := sub_nonneg.mpr ((div_le_one hL').mpr hL)
-  have herr : (1 - 1/L) * (L*e) + e = L*e := by field_simp; ring
+  have herr : (1 - 1/L) * (L*e) + e = L*e := by field_simp [hL'.ne'] <;> ring
   have hall (k : ℕ) : x k ≤ (1 - 1/L)^k * Real.sqrt N * Δ + L*e := by
     induction k with
     | zero => simpa using hx.trans (le_add_of_nonneg_right (mul_nonneg hL'.le he))
@@ -85,7 +85,9 @@ theorem redrawRoundingBound : RedrawRoundingBound := by
       have hi := add_le_add_right (mul_le_mul_of_nonneg_left ih hr) e
       calc
         _ ≤ _ := (hstep k).trans hi
-        _ = _ := by rw [mul_add, ← add_assoc, pow_succ]; linarith [herr]
+        _ = (1 - 1/L) * ((1 - 1/L)^k * Real.sqrt N * Δ) +
+            ((1 - 1/L) * (L*e) + e) := by ring
+        _ = _ := by rw [herr, pow_succ]; ring
   refine ⟨hall, ?_⟩
   intro k hk hround
   have hN' : (0 : ℝ) < N := by exact_mod_cast hN
@@ -95,11 +97,31 @@ theorem redrawRoundingBound : RedrawRoundingBound := by
   have hmul := mul_le_mul_of_nonneg_left h (mul_nonneg hL'.le hs.le)
   apply hmul.trans
   apply le_of_eq
-  field_simp [hL'.ne', hs.ne', hN'.ne']
-  nlinarith only [hsq, congrArg (fun z : ℝ => L ^ 2 * ξ * z) hsq]
+  have first : L * Real.sqrt N * (ξ / (2 * L * Real.sqrt N)) = ξ/2 := by
+    field_simp [hL'.ne', hs.ne'] <;> ring
+  have second : L * Real.sqrt N * (L * (Real.sqrt N * (ξ / (2 * L^2 * N)))) = ξ/2 := by
+    calc
+      _ = ((Real.sqrt N)^2 / N) * (ξ/2) := by
+        field_simp [hL'.ne', hN'.ne'] <;> ring
+      _ = _ := by rw [hsq, div_self hN'.ne', one_mul]
+  rw [mul_add, first, second]
+  ring
+
+theorem redrawCoordinateNorms : RedrawCoordinateNorms := by
+  intro N r δ hδ hr
+  constructor
+  · have h : (∑ i, r i ^ 2) ≤ ∑ _ : Fin N, δ ^ 2 := by
+      exact Finset.sum_le_sum fun i _ => sq_le_sq' (abs_le.mp (hr i)).1 (abs_le.mp (hr i)).2
+    have h' : (∑ i, r i ^ 2) ≤ (N : ℝ) * δ^2 := by simpa [nsmul_eq_mul] using h
+    calc
+      _ ≤ _ := Real.sqrt_le_sqrt h'
+      _ = _ := by rw [Real.sqrt_mul (Nat.cast_nonneg N), Real.sqrt_sq hδ]
+  · simpa [sq_abs, nsmul_eq_mul] using
+      Real.sum_mul_le_sqrt_mul_sqrt Finset.univ (fun _ : Fin N => (1 : ℝ)) (fun i => |r i|)
 
 #print axioms redrawAgeTruncation
 #print axioms redrawPowerCoefficients
 #print axioms redrawRoundingBound
+#print axioms redrawCoordinateNorms
 
 end RestlessMatchings

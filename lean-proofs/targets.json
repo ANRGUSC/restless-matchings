@@ -1,0 +1,7 @@
+{
+  "lem:tensor": ["Prediction", "Prediction.PredictionAndMatching", "Prediction.prediction_and_matching"],
+  "lem:biaspert": ["BiasPerturbation", "BiasPerturbation.ComponentwiseBiasPerturbation", "BiasPerturbation.componentwise_bias_perturbation"],
+  "lem:transfer": ["Planning", "Planning.TransferStatement", "Planning.transfer"],
+  "prop:planning": ["Planning", "Planning.ApproximatePlanningStatement", "Planning.approximate_planning"],
+  "prop:character": ["Redraw", "PaperRedrawCharacterization", "paperRedrawCharacterization"]
+}

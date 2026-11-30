@@ -118,6 +118,25 @@ def TightStateStatement : Prop :=
     0 < (∑ k, ∑ t, (r k - c) * x k t) → (∑ k, ∑ t, x k t * slack k t) = 0 →
     ∀ k, ∃ t, 0 < x k t ∧ slack k t = 0
 
+/-- The local threshold conclusion for any attaining primal/dual pair.
+Here `D` indexes the candidate integer endpoints of the planner's finite LP. -/
+def LocalThresholdsFromOptima : Prop :=
+  ∀ {S D : Type} [Fintype S] [Fintype D] (age : D → ℕ) (first : D)
+    (r v drift : S → ℝ) (f : S → ℕ → ℝ) (K : S → D → S → ℝ)
+    (x : S → D → ℝ) (c w : ℝ),
+    age first = 1 → (∀ t, 1 ≤ age t) → (∀ k, Monotone (f k)) →
+    (∀ k t, 0 ≤ x k t) → (∀ k t j, 0 ≤ K k t j) →
+    (∀ i j, Relation.ReflTransGen (fun k l => ∀ t, 0 < K k t l) i j) →
+    (∀ j, (∑ t, x j t) = ∑ i, ∑ t, x i t * K i t j) →
+    (∑ k, ∑ t, (age t : ℝ) * x k t) ≤ 1 →
+    (∀ k t, (∑ j, K k t j * v j) - v k = f k (age t) * drift k) →
+    (∀ k t, r k + f k (age t) * drift k ≤ c + (age t : ℝ) * w) →
+    (∑ k, ∑ t, (r k - c) * x k t) = w → 0 < w →
+    ∀ k, ∃ t,
+      c + (age t : ℝ) * w = r k + f k (age t) * drift k ∧
+      (∀ s, c + (age s : ℝ) * w = r k + f k (age s) * drift k → age t ≤ age s) ∧
+      (drift k < 0 → age t = 1)
+
 /-- The maximum allowed relative balance residual in the known-model theorem. -/
 def ResidualFactorStatement : Prop :=
   ∀ ε η : ℝ, 0 ≤ ε → η ≤ ε / (4 + ε) → (3 + η) / (1 - η) ≤ 3 + ε
@@ -150,6 +169,29 @@ def CoveredPriceStatement : Prop :=
     (∑ e ∈ eligible, w e) ≤
       (∑ u ∈ M.image left, ∑ e : E, if left e = u then w e else 0) +
       (∑ v ∈ M.image right, ∑ e : E, if right e = v then w e else 0)
+
+/-- The expected reward and potential drift of a selected edge. For a good
+state, consecutive service after initialization also gives actual age one. -/
+def SelectedCreditStatement : Prop :=
+  ∀ (f : ℕ → ℝ) (c w r d : ℝ) (t y : ℕ), Monotone f → 1 ≤ t →
+    c + (t : ℝ) * w = r + f t * d →
+    ((d < 0 ∧ t = 1 ∧ y = 1) ∨ (0 ≤ d ∧ t ≤ y)) →
+    c + w ≤ r + f y * d - w * ((min y t : ℕ) - (1 : ℝ))
+
+def vertexPrice {E X : Type} [Fintype E] [DecidableEq X]
+    (f : E → X) (w : E → ℝ) (v : X) : ℝ :=
+  ∑ e : E, if f e = v then w e else 0
+
+/-- Inequality (gmsdrift3), after charging selected and nonready edges.
+`credit e` is the charged reward plus expected potential drift of edge e. -/
+def SlotDriftStatement : Prop :=
+  ∀ {U V E : Type} [Fintype E] [DecidableEq U] [DecidableEq V] [DecidableEq E]
+    (left : E → U) (right : E → V) (w credit : E → ℝ) (eligible M : Finset E),
+    (∀ e, 0 ≤ w e) → MaximalMatching left right eligible M →
+    (∀ e ∈ M, vertexPrice left w (left e) + vertexPrice right w (right e) + w e ≤ credit e) →
+    (∀ e ∈ eligible, e ∉ M → 0 ≤ credit e) →
+    (∀ e, e ∉ eligible → w e ≤ credit e) →
+    (∑ e, w e) ≤ ∑ e, credit e
 
 end
 end RestlessMatchings.Planning

@@ -1,5 +1,5 @@
 import Statements.Redraw
-import Mathlib.Analysis.Real.Sqrt
+import Mathlib.Data.Real.Sqrt
 
 namespace RestlessMatchings
 
@@ -37,5 +37,12 @@ def RedrawRoundingBound : Prop :=
     ∀ k, (1 - 1/L) ^ k * Real.sqrt N * Δ ≤ ξ / (2 * L * Real.sqrt N) →
       e ≤ Real.sqrt N * (ξ / (2 * L^2 * N)) →
       L * Real.sqrt N * x k ≤ ξ
+
+/-- The two finite-dimensional norm estimates used for dyadic rounding
+    and for converting the gradient residual to its total absolute value. -/
+def RedrawCoordinateNorms : Prop :=
+  ∀ (N : ℕ) (r : Fin N → ℝ) (δ : ℝ), 0 ≤ δ → (∀ i, |r i| ≤ δ) →
+    Real.sqrt (∑ i, r i ^ 2) ≤ Real.sqrt N * δ ∧
+    (∑ i, |r i|) ≤ Real.sqrt N * Real.sqrt (∑ i, r i ^ 2)
 
 end RestlessMatchings

@@ -6,7 +6,7 @@ import Mathlib.Tactic.Ring
 
 namespace RestlessMatchings.Prediction
 
-private theorem mean_unit {α : Type} (μ : Law α) {f : α → ℝ} (hf : UnitTest f) :
+theorem mean_unit {α : Type} (μ : Law α) {f : α → ℝ} (hf : UnitTest f) :
     0 ≤ μ.mean f ∧ μ.mean f ≤ 1 := by
   constructor
   · simpa only [μ.constant] using μ.mono (fun _ => 0) f (fun x => (hf x).1)

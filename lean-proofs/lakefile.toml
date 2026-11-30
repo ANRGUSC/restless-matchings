@@ -12,4 +12,3 @@ name = "Statements"
 
 [[lean_lib]]
 name = "Proofs"
-globs = ["Proofs.+"]

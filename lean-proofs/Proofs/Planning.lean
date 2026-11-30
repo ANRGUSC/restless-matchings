@@ -71,7 +71,6 @@ theorem gain_comparison (p q : Model Z A) (sp : Solution p) (sq : Solution q)
   apply no_positive_drift (fun z => q.next z (π z)) (fun z => sp.bias z - sq.bias z)
     _ (sp.bias z₀ - sq.bias z₀ + 2 * B) z₀
   · intro z
-    dsimp
     linarith [hp z z₀, hq z₀ z]
   · intro z
     rw [expect_sub]
@@ -209,6 +208,59 @@ theorem tight_state : TightStateStatement := by
       (Finset.mem_univ t)
   exact ⟨t, ht, (mul_eq_zero.mp entryzero).resolve_left ht.ne'⟩
 
+theorem local_thresholds_from_optima : LocalThresholdsFromOptima := by
+  intro S D _ _ age first r v drift f K x c w h1 hage hf hx hK hconn hflow
+    htime hpred hdual hobj hw
+  classical
+  let slack := fun k t => c + (age t : ℝ) * w - (r k + f k (age t) * drift k)
+  let ev := fun k t => ∑ j, K k t j * v j
+  have hstationary : (∑ k, ∑ t, x k t * ev k t) = ∑ k, ∑ t, x k t * v k := by
+    calc
+      _ = ∑ k, ∑ t, ∑ j, (x k t * K k t j) * v j := by
+        simp only [ev, Finset.mul_sum, mul_assoc]
+      _ = ∑ k, ∑ j, ∑ t, (x k t * K k t j) * v j := by
+        apply Finset.sum_congr rfl
+        intro k _
+        exact Finset.sum_comm
+      _ = ∑ j, ∑ k, ∑ t, (x k t * K k t j) * v j := Finset.sum_comm
+      _ = ∑ j, (∑ t, x j t) * v j := by simp only [hflow, Finset.sum_mul]
+      _ = _ := by simp only [Finset.sum_mul]
+  have hs (k : S) (t : D) : 0 ≤ slack k t := sub_nonneg.mpr (hdual k t)
+  have hzero : (∑ k, ∑ t, x k t * slack k t) = 0 := by
+    apply le_antisymm _ (Finset.sum_nonneg fun k _ =>
+      Finset.sum_nonneg fun t _ => mul_nonneg (hx k t) (hs k t))
+    calc
+      _ = ∑ k, ∑ t, (((age t : ℝ) * x k t) * w - (r k - c) * x k t -
+          x k t * ev k t + x k t * v k) := by
+        apply Finset.sum_congr rfl
+        intro k _
+        apply Finset.sum_congr rfl
+        intro t _
+        dsimp only [slack, ev]
+        rw [← hpred k t]
+        ring
+      _ = (∑ k, ∑ t, (age t : ℝ) * x k t) * w -
+          (∑ k, ∑ t, (r k - c) * x k t) - (∑ k, ∑ t, x k t * ev k t) +
+          ∑ k, ∑ t, x k t * v k := by
+        simp only [Finset.sum_mul, Finset.sum_sub_distrib, Finset.sum_add_distrib]
+      _ ≤ 0 := by
+        rw [hstationary, hobj]
+        linarith [mul_le_mul_of_nonneg_right htime hw.le]
+  have hall := tight_state x slack K r c hx hK hs hflow hconn (hobj.symm ▸ hw) hzero
+  intro k
+  obtain ⟨t₀, _, ht₀⟩ := hall k
+  let tight := fun t => c + (age t : ℝ) * w = r k + f k (age t) * drift k
+  have hex : ∃ n : ℕ, ∃ t : D, age t = n ∧ tight t :=
+    ⟨age t₀, t₀, rfl, sub_eq_zero.mp ht₀⟩
+  obtain ⟨t, ht, he⟩ := Nat.find_spec hex
+  refine ⟨t, he, ?_, ?_⟩
+  · intro d hd
+    rw [ht]
+    exact Nat.find_min' hex ⟨d, rfl, hd⟩
+  · intro hd
+    apply negative_threshold (f k) w c (r k) (drift k) (age t) (hf k) hw hd (hage t) _ he
+    simpa [h1] using hdual k first
+
 theorem residual_factor : ResidualFactorStatement := by
   intro ε η hε hη
   have hd : 0 < 4 + ε := by linarith
@@ -267,5 +319,47 @@ theorem covered_price : CoveredPriceStatement := by
       intro e
       dsimp only [credit]
       split_ifs <;> linarith [hw e]
+
+theorem selected_credit : SelectedCreditStatement := by
+  intro f c w r d t y hf _ ht hselected
+  rcases hselected with ⟨_, rfl, rfl⟩ | ⟨hd, hy⟩
+  · simpa using ht.le
+  · rw [min_eq_right hy]
+    have h := mul_le_mul_of_nonneg_right (hf hy) hd
+    linarith
+
+theorem slot_drift : SlotDriftStatement := by
+  intro U V E _ _ _ _ left right w credit eligible M hw hm hsel hready hidle
+  classical
+  let price := fun e => vertexPrice left w (left e) + vertexPrice right w (right e)
+  have hcover : (∑ e ∈ eligible, w e) ≤ ∑ e ∈ M, price e := by
+    have h := covered_price left right w eligible M hw hm
+    change _ ≤ (∑ u ∈ M.image left, vertexPrice left w u) +
+      (∑ v ∈ M.image right, vertexPrice right w v) at h
+    simpa only [Finset.sum_image hm.2.1.1, Finset.sum_image hm.2.1.2,
+      ← Finset.sum_add_distrib, price] using h
+  have indicator (s : Finset E) (g : E → ℝ) :
+      (∑ e : E, if e ∈ s then g e else 0) = ∑ e ∈ s, g e := by
+    rw [← Finset.sum_filter]
+    simp
+  let idle := fun e => if e ∈ eligible then 0 else w e
+  calc
+    (∑ e, w e) = (∑ e ∈ eligible, w e) + ∑ e, idle e := by
+      rw [← indicator eligible w, ← Finset.sum_add_distrib]
+      apply Finset.sum_congr rfl
+      intro e _
+      by_cases h : e ∈ eligible <;> simp [idle, h]
+    _ ≤ (∑ e ∈ M, price e) + ∑ e, idle e := add_le_add hcover le_rfl
+    _ ≤ ∑ e, credit e := by
+      rw [← indicator M price, ← Finset.sum_add_distrib]
+      apply Finset.sum_le_sum
+      intro e _
+      by_cases hp : e ∈ M
+      · have he := hsel e hp
+        simp only [if_pos hp, idle, if_pos (hm.1 hp), add_zero, price]
+        linarith [hw e]
+      · by_cases hn : e ∈ eligible
+        · simpa only [if_neg hp, idle, if_pos hn, add_zero] using hready e hn hp
+        · simpa only [if_neg hp, idle, if_neg hn, zero_add] using hidle e hn
 
 end RestlessMatchings.Planning
