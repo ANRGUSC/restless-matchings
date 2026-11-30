@@ -2,6 +2,7 @@ import OAI.Optimization.LinearProgramming.Optimization
 import SolverAudit.MatrixTape
 import SolverAudit.NativeRedraw
 import SolverAudit.NativeBPM
+import SolverAudit.NativeLearner
 
 namespace RestlessMatchings.NativeSolver
 
@@ -28,5 +29,6 @@ theorem paperEngine_calls : paperEngine.Calls := Binary.fixedEngine_calls pricin
 #print axioms Binary.wordTicks_spec
 #print axioms Binary.rawWordTicks_spec
 #print axioms nativeBPM
+#print axioms nativeLearner
 #print axioms nativeBinaryRedraw
 end RestlessMatchings.NativeSolver

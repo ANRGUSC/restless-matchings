@@ -10,6 +10,8 @@ The corrected edition requires a full completion to preserve the conditional law
 
 The computational proof notes identify the pricing, threshold and learning routines used by each theorem and the input sizes governing their costs. The native proofs use the same rational LP engine for pricing and fitting. [Computational proof notes](complexity.md) · [Native proofs and reproduction instructions](solver-audit/README.md)
 
+The two top-level declarations checked by the native toolchain are `nativeBPM` for balanced-price matching and `nativeLearner` for learning persistent-redraw channels. Each combines the manuscript guarantee with the cost of executing its policy. [Theorem 2](solver-audit/SolverAudit/NativeBPM.lean) · [Theorem 3](solver-audit/SolverAudit/NativeLearner.lean)
+
 Run these commands from this directory with Elan installed. The toolchain file selects Lean 4.27.0 and the Lake manifest pins Mathlib and its dependencies.
 
 ```sh

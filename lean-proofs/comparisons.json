@@ -556,20 +556,20 @@
   "thm:redraw": {
     "bindings": {
       "paper": "ef83eca75c3a88c5d4cd2fdfcf3784e332da62d3cdadb07e64079312316cb830",
-      "statement": "cad4336edbbd51b8b00adeed6f1d1b779733bb36136cc0639586ab429f2a3db3",
-      "expected": "RestlessMatchings.RedrawRegret.CorrectedRedrawLearning",
-      "toolchain": "leanprover/lean4:v4.27.0",
-      "manifest": "0a160c5b861bfb9b89740d158320d6cd4b4f69b9354e4e1b6f83d82fd9cf0da8"
+      "statement": "e92074a94dc1af4a154a275aa174063b83aef16a26551e93eeb7ec506f1d4853",
+      "expected": "RestlessMatchings.NativeSolver.NativeLearner",
+      "toolchain": "leanprover/lean4:v4.34.1",
+      "manifest": "928ef079a875f0343803e67bf5962f40365b661353758610dea371b272f0738e"
     },
     "paper_reading": "For each fixed graph and state-size and regularity bounds, one CCM–BPM learner has an all-horizon expected shortfall from one third of the original full-assignment optimum bounded by C₀ T^(2/3)(log(2T))^(1/3). The statistical bound covers the stipulated regularity class. Rational input is required for the computation claim. Use observed transition frequencies on visited origins and the uniform row on unvisited origins. Fit the nearest regular redraw kernel in maximum row total variation. The corrected appendix bounds fitting from counts, preprocessing, and each decision, polynomially in graph and state sizes, input bits, numerical Λ and log(2T).",
-    "lean_reading": "The constant precedes the choice of true laws, rewards and priors. The learner depends on the known inputs, horizon and exploration observations. Its cubic cover is truncated when necessary. The comparator optimizes full assignments in the uncapped true information model. The exact rational-bounds version uses the prescribed cap; a second statistical theorem selects conservative rational envelopes for real supplied bounds. On every observation trace and each edge, the same data-only rational fit minimizes this objective against every feasible real parameter. The policy uses the greedy designated matching and completes every user assignment. The statistical theorem supplies fits and planners. Supplemental proofs bound LP sizes, precision for dyadic prices, age-dependent coefficients and matching comparisons.",
+    "lean_reading": "The regret constant is chosen before the true transitions, initial laws and rewards. The learner observes the cyclic cover, uses empirical rows with a uniform unvisited-row fallback, and selects a nearest regular fit from a fixed rational LP. It builds and deploys a padded BPM policy with the same priorities as the reward proof. The online phases charge count updates, clearing and full-assignment decisions. The input-size functions charge for deriving the numerical relaxation bound and horizon-dependent widths. Unknown channel parameters and priors are allowed to be real.",
     "paper_refs": "manuscript/1c20cb3/main.tex — thm:redraw",
-    "lean_refs": "Statements/CorrectedRedrawReal.lean",
-    "result": "difference",
+    "lean_refs": "solver-audit/SolverAudit/NativeLearner.lean, solver-audit/SolverAudit/LearnerGuarantee.lean, solver-audit/SolverAudit/LearnerPhases.lean, Proofs/CorrectedRedrawReal.lean",
+    "result": "match",
     "analysis": {
-      "summary": "The Lean development still needs an implementation and composed bit bounds for solving the rational LPs and constructing schedules.",
-      "scope": "A single data-only learner with uniform empirical rows at unvisited origins attains the stated C₀ T^(2/3)(log(2T))^(1/3) bound against one third of the original full-assignment optimum for every positive horizon. A proof of the full bit-operation cost for fitting, preprocessing and each decision remains open.",
-      "advice": "Connect the rational LP solver, preprocessing and per-slot policy to a single binary execution bound for the learner whose regret is proved.",
+      "summary": "The native theorem combines the all-horizon regret statement with a polynomial cost bound for the same history-dependent fitted policy.",
+      "scope": "On a complete bipartite graph with m ≤ n, the learner competes against one third of the original full-assignment horizon optimum. Its constant is uniform over true redraw parameters and priors under the supplied state-size and regularity bounds. Short horizons include truncated exploration. The statistical theorem covers real regularity bounds and real rewards. The computational theorem uses the explicit rational input described in the manuscript. It bounds setup and slot work polynomially in graph and state sizes, rational input bit lengths, log(2T) and the numerical value of Λ. The unknown channel parameters may be real.",
+      "advice": "The running time depends polynomially on the numerical relaxation bound Λ and on the binary length of the horizon. The statement review distinguishes this computation from the time spent collecting physical observations.",
       "cases": [
         {
           "case": "Uniform learner and benchmark",
@@ -595,9 +595,9 @@
         {
           "case": "Bit operations",
           "paper": "The corrected appendix bounds fitting from counts, preprocessing, and each decision, polynomially in graph and state sizes, input bits, numerical Λ and log(2T).",
-          "lean": "Lean checks the reward of the supplied fitting and scheduling routines plus executable binary stages for empirical counts, age truncation and fitted kernel construction. The fitting and price LPs have certified output adapters.",
-          "why": "Connect the rational LP solver, preprocessing and per-slot policy to a single binary execution bound for the learner whose regret is proved.",
-          "kind": "restriction"
+          "lean": "The observed counts supply the fitting LPs. The solver's returned registers determine the fitted model, price tables and full-assignment scheduler. Source-size polynomials bound preprocessing and each online decision.",
+          "why": "The physical exploration recorder updates the counts used by fitting, and the graph run returns the prices used to construct the reward policy. Its clearing and full-assignment routines update that policy's virtual labels using the designated observations.",
+          "kind": "agrees"
         }
       ],
       "default_assessments": {
@@ -661,11 +661,7 @@
           "status": "justified",
           "explanation": "The uniform row divides by the size of a finite nonempty state space; the observed-frequency branch has a positive departure count."
         }
-      },
-      "suggested_feedback": "The reward proof matches the corrected statement. Please keep the complete theorem open until its executable rational algorithm has a checked bit bound."
-    },
-    "actor": "Proof agent",
-    "issue": "The Lean development still needs an implementation and composed bit bounds for solving the rational LPs and constructing schedules.",
-    "next": "Verify the rational LP solver and compose its bit costs with the paper’s pricing and policy routines."
+      }
+    }
   }
 }

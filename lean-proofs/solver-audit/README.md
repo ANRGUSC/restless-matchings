@@ -38,13 +38,13 @@ binary machine. [Pinned optimizer](https://github.com/openai/math/blob/3344da599
 
 Prepare the Linux build directory using the commands above and check out
 the Proof Atlas revision used by GitHub Pages. From the repository root,
-run the auditor on the complete balanced-price theorem.
+run the auditor on the complete balanced-price and persistent-redraw theorems.
 
 ```sh
 git clone https://github.com/ANRGUSC/proof-atlas.git tmp/proof-atlas
 git -C tmp/proof-atlas checkout ed1f562a7e90e03683f0df5b0d28914e7e4ac72f
 python3 lean-proofs/solver-audit/audit_claims.py "$build_dir" tmp/proof-atlas \
-    /tmp/restless-proof-receipts thm-gmsmatching
+    /tmp/restless-proof-receipts thm-gmsmatching thm-redraw
 ```
 
 The receipt records the exact proposition, declaration, transitive axioms
