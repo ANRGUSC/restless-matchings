@@ -1,6 +1,11 @@
 {
   "cor:finite": ["CappedRegret", "CappedRegret.FinitePlannerCorollary", "CappedRegret.finitePlannerCorollary"],
   "padding-example": ["Padding", "Padding.ActualPlayPaddingWitness", "Padding.actualPlayPaddingWitness"],
+  "padding-prices": ["PaddingPrices", "Padding.CounterexamplePrices", "Padding.counterexamplePrices"],
+  "bpm-virtual-exact": ["GreedyFactor", "Planning.BPM.GreedyFactorStatement", "Planning.BPM.greedy_factor"],
+  "bpm-virtual-residual": ["GreedyFactor", "Planning.BPM.GreedyApproximationStatement", "Planning.BPM.greedy_approximation"],
+  "redraw-learning-bound": ["RedrawInitialization", "RedrawRegret.RedrawLearningBounds", "RedrawRegret.redrawLearningBounds"],
+  "redraw-statistical": ["RedrawLearning", "RedrawRegret.PersistentRedrawLearning", "RedrawRegret.persistentRedrawLearning"],
   "lem:span": ["AverageSpan", "Span.ObservationIndexedBiasSpan", "Span.observationIndexedBiasSpan"],
   "lem:certificate": ["BPMCertificate", "Planning.BPMCertificateStatement", "Planning.bpm_certificate"],
   "thm:main": ["OracleRegret", "MainRegret.OracleRegretBounds", "MainRegret.oracleRegretBounds"],

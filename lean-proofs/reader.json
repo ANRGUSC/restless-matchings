@@ -52,7 +52,7 @@
     "thm:gmsmatching": {
       "reference": "Theorem 2",
       "page": 6,
-      "summary": "Price both endpoints of each edge and use a maximal matching to certify a one-third average-reward guarantee.",
+      "summary": "Balanced prices give a factor-three bound for the scheduler with partial matchings or padding that leaves its observation kernel unchanged. A two-edge example shows how an actual reset on a padding play can violate that bound.",
       "source_url": "https://github.com/ANRGUSC/restless-matchings/blob/ee48a96a5c4626ff641882546934ab22d3e45c0c/wiopt2027/main.tex#L424"
     },
     "lem:certificate": {

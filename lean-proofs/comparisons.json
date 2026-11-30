@@ -161,7 +161,7 @@
     "result": "match",
     "analysis": {
       "summary": "The finite candidates encode the manuscript's positive integer breakpoints and constant tail. Linear interpolation transports the endpoint constraints to each intermediate age.",
-      "scope": "For a minimizing dual price and a normalized potential minimizing the sum of coordinates, the proof establishes tightness at every state, the least tight positive integer age, and tightness at age one when drift is negative. The finite-candidate hypothesis expresses the piecewise-linear and constant-tail reduction.",
+      "scope": "Given a positive minimum local dual value, the theorem constructs a normalized feasible potential with a tight integer endpoint at every state. It identifies the smallest tight endpoint and proves it is age one whenever drift is negative. The finite-candidate hypothesis expresses the piecewise-linear and constant-tail reduction.",
       "advice": "Review the correspondence for breakpoint and tail encoding and the cited assumptions before recording author approval.",
       "cases": [
         {
@@ -234,6 +234,258 @@
         "85f2250b367e4473db4b5d598bd61110474a5fc7f1545790818c9092c77ee804": {
           "status": "justified",
           "explanation": "The hypothesis ρ < 1 gives a strictly positive denominator 1−ρ."
+        }
+      }
+    }
+  },
+  "lem:span": {
+    "bindings": {
+      "paper": "54030d9489cc516ea8d583234b6d5f546450ea0bed4a25af56b243034c400f60",
+      "statement": "fde00b0392e034e5c9a3f27280eb0f2390b7813b63c90828f250ad65a0ba4ad6",
+      "expected": "RestlessMatchings.Span.ObservationIndexedBiasSpan",
+      "toolchain": "leanprover/lean4:v4.27.0",
+      "manifest": "0a160c5b861bfb9b89740d158320d6cd4b4f69b9354e4e1b6f83d82fd9cf0da8"
+    },
+    "paper_reading": "An observation-indexed solution of the average-reward optimality equation has one-edge oscillation at most Λ and total span at most EΛ. It bounds any finite-horizon genie by Tg+B₀.",
+    "lean_reading": "For finite edge, state and action sets, arbitrary priors and bounded utilities, pairwise row TV ≤ ρ yields a gain and a bias on every actual-age label. Every finite-horizon optimal value is bounded by ng+EΛ. A stationary selector has expected n-step reward within EΛ of ng from each label.",
+    "paper_refs": "manuscript/main.tex — lem:span",
+    "lean_refs": "Statements/AverageSpan.lean — RestlessMatchings.Span.ObservationIndexedBiasSpan",
+    "result": "match",
+    "analysis": {
+      "summary": "A matching is represented by its duplicate-free edge list. The row-diameter bound is the Dobrushin coefficient used in the paper. The stationary rollout bound also identifies the long-run optimal gain.",
+      "scope": "For finite edge and action sets and finite-state independent Markov channels with pairwise row variation bounded by ρ < 1, the proof constructs an average-reward bias and a stationary maximizing selector on actual last-observation and age labels. Its one-edge oscillation is at most Λ, its total span at most EΛ, and the finite-horizon oracle value is at most ng + EΛ.",
+      "advice": "Review the stated assumptions and their interpretation for global and local spans.",
+      "cases": [
+        {
+          "case": "Global and local spans",
+          "kind": "agrees",
+          "paper": "An observation-indexed solution of the average-reward optimality equation has one-edge oscillation at most Λ and total span at most EΛ. It bounds any finite-horizon genie by Tg+B₀.",
+          "lean": "For finite edge, state and action sets, arbitrary priors and bounded utilities, pairwise row TV ≤ ρ yields a gain and a bias on every actual-age label. Every finite-horizon optimal value is bounded by ng+EΛ. A stationary selector has expected n-step reward within EΛ of ng from each label.",
+          "why": "A matching is represented by its duplicate-free edge list. The row-diameter bound is the Dobrushin coefficient used in the paper. The stationary rollout bound also identifies the long-run optimal gain."
+        }
+      ],
+      "default_assessments": {
+        "a0854a7d6e87997ba08f38e220d30360cb69105aee78320b7b5653490504b03d": {
+          "status": "justified",
+          "explanation": "The mixing gap 1−ρ is strictly positive. Positivity of p₀ protects the sampling inverse wherever it occurs; the tuned confidence inverse also uses T>1."
+        }
+      }
+    }
+  },
+  "thm:main": {
+    "bindings": {
+      "paper": "cf02135a723f28068d56348c231174694cfc5e5c698d56f73ce2637396d33d51",
+      "statement": "65beba154cc0476bdad75f634568b9afdaa418398512281f9e13f0ddefb0da99",
+      "expected": "RestlessMatchings.MainRegret.OracleRegretBounds",
+      "toolchain": "leanprover/lean4:v4.27.0",
+      "manifest": "0a160c5b861bfb9b89740d158320d6cd4b4f69b9354e4e1b6f83d82fd9cf0da8"
+    },
+    "paper_reading": "CCM observes the cyclic cover on the complete assignment graph, fits the transition rows, and deploys an exact fitted selector. Its expected gap from the same-information genie obeys the fixed-q inequality and, with a feasible tuned q, the displayed T^(2/3) rate.",
+    "lean_reading": "On K(m,n) both oracles are constructed on the selected-edge history model. The calculation uses the independent distribution of the observed exploration blocks and the actual post-cover rollout. Both the fixed-q and tuned-q results give explicit constants and are also uniform over the supplied span-bounded maximizing selectors.",
+    "paper_refs": "manuscript/main.tex — thm:main",
+    "lean_refs": "Statements/OracleRegret.lean — RestlessMatchings.MainRegret.OracleRegretBounds",
+    "result": "match",
+    "analysis": {
+      "summary": "A nearest projection satisfies the comparison to the true feasible kernel required by Lean. Both versions charge q+1 observations per covered edge and require room for the full cover. The independent history-policy maximization result identifies the finite Bellman comparator.",
+      "scope": "CCM uses a cyclic cover on K(m,n), observes q consecutive transitions per edge and fits rows with the nearest-feasible projection inequality. The proof constructs both planning oracles and derives the finite-horizon expected regret bound, including the failure event. It proves the optimized T^(2/3) bound with explicit constants for feasible horizons and δ = 1/T. A finite-horizon Bellman value is the maximum over randomized own-history policies, as separately checked in HistoryOracle.",
+      "advice": "Review the stated assumptions and their interpretation for nearest feasible fit and horizon feasibility.",
+      "cases": [
+        {
+          "case": "Nearest feasible fit and horizon feasibility",
+          "kind": "other form",
+          "paper": "CCM observes the cyclic cover on the complete assignment graph, fits the transition rows, and deploys an exact fitted selector. Its expected gap from the same-information genie obeys the fixed-q inequality and, with a feasible tuned q, the displayed T^(2/3) rate.",
+          "lean": "On K(m,n) both oracles are constructed on the selected-edge history model. The calculation uses the independent distribution of the observed exploration blocks and the actual post-cover rollout. Both the fixed-q and tuned-q results give explicit constants and are also uniform over the supplied span-bounded maximizing selectors.",
+          "why": "A nearest projection satisfies the comparison to the true feasible kernel required by Lean. Both versions charge q+1 observations per covered edge and require room for the full cover. The independent history-policy maximization result identifies the finite Bellman comparator."
+        }
+      ],
+      "default_assessments": {
+        "cd0699902df019d57523079446afd699edc47e651c27db3f5393e72e902e15c4": {
+          "status": "justified",
+          "explanation": "A zero departure count takes the explicit fallback point mass. Division uses the positive-count branch."
+        },
+        "7b180a3b9fb554eef137a202843a23d81db7a4575ba07789c9e5a3c735c594d1": {
+          "status": "justified",
+          "explanation": "The confidence level and row lower bound are positive. The sample threshold implies q>0. The tuned exploration balances positive costs at T>1."
+        },
+        "7ca32d9a39611b9e243c820fb61fa3e84e02366e0832ee897a064c19b6f77840": {
+          "status": "justified",
+          "explanation": "The explicit feasibility condition n(q+1)≤T makes the natural subtraction equal to the actual remaining horizon."
+        },
+        "2f7d83fb7720df3c6547be19450d28538403d75c9a42b9d561bbcb6866131dbb": {
+          "status": "justified",
+          "explanation": "The mixing gap 1−ρ is strictly positive. Positivity of p₀ protects the sampling inverse wherever it occurs; the tuned confidence inverse also uses T>1."
+        },
+        "9cdaf7476ca16d27adc5d3869eca2f648afcc847b63150b9ddb46bfb49537fe6": {
+          "status": "justified",
+          "explanation": "There is at least one edge and one state per edge, and 0<δ<1, so the argument 4ED/δ is greater than one."
+        },
+        "be57481e7dfbf8dc3522ad5723b320579d4b768a6a991b83efd36d7f35f4cfda": {
+          "status": "justified",
+          "explanation": "The state bound and confidence logarithm give a positive numerator. The sample-size threshold and positive p₀ imply p₀q>0."
+        },
+        "333b516f55320e81196312bf8954335662d7dd7a195c47b3a9066e00e64fa860": {
+          "status": "justified",
+          "explanation": "The confidence level and row lower bound are positive. The sample threshold implies q>0. The tuned exploration balances positive costs at T>1."
+        },
+        "b47a63a88ed14fb161cd10b9e5197e8e0213ac00fde3ad986b08180389c88718": {
+          "status": "justified",
+          "explanation": "The explicit feasibility condition n(q+1)≤T makes the natural subtraction equal to the actual remaining horizon."
+        },
+        "057034e5a92a258d4e1cfe16e14723ebf2b3686bc930b6960de1b3bffbbdd286": {
+          "status": "justified",
+          "explanation": "The mixing gap 1−ρ is strictly positive. Positivity of p₀ protects the sampling inverse wherever it occurs; the tuned confidence inverse also uses T>1."
+        },
+        "644a19fcc9f0886e7f336c8e288c354dbf1ff3c213647f1085f1244d5dcf423d": {
+          "status": "justified",
+          "explanation": "There is at least one edge and one state per edge, and 0<δ<1, so the argument 4ED/δ is greater than one."
+        },
+        "96246b9a89d14aa37895a4a56c33cbcc0f554230d1b63ba71b140431582c6ecc": {
+          "status": "justified",
+          "explanation": "The state bound and confidence logarithm give a positive numerator. The sample-size threshold and positive p₀ imply p₀q>0."
+        },
+        "1d6b096c74e21e6f040ba6a65662a52b31e25e4cca09b65b78778798728dfb93": {
+          "status": "justified",
+          "explanation": "The confidence level and row lower bound are positive. The sample threshold implies q>0. The tuned exploration balances positive costs at T>1."
+        },
+        "86c1f1b2179d9ae34882f960c488c1b31b4b89ce281b95208710d33713b6c1fe": {
+          "status": "justified",
+          "explanation": "The explicit feasibility condition n(q+1)≤T makes the natural subtraction equal to the actual remaining horizon."
+        },
+        "cd5f69fbd5ad5d77128e50adba3239b2abf9ac7405b5e70808bbf4117e845db2": {
+          "status": "justified",
+          "explanation": "The mixing gap 1−ρ is strictly positive. Positivity of p₀ protects the sampling inverse wherever it occurs; the tuned confidence inverse also uses T>1."
+        },
+        "6c5427faf127b5127859065304f9aafb238748677141b382d4caae67c153b420": {
+          "status": "justified",
+          "explanation": "There is at least one edge and one state per edge, and 0<δ<1, so the argument 4ED/δ is greater than one."
+        },
+        "5b9b30c33334d23ad50850f9e0ed2164fbbbd332ead952937fb271c89636a87e": {
+          "status": "justified",
+          "explanation": "The state bound and confidence logarithm give a positive numerator. The sample-size threshold and positive p₀ imply p₀q>0."
+        },
+        "36fc15f2139dabc47a92515f44ebaa71d0bc975bea36569ed43a0de73b6ee9bf": {
+          "status": "justified",
+          "explanation": "The confidence level and row lower bound are positive. The sample threshold implies q>0. The tuned exploration balances positive costs at T>1."
+        },
+        "afc8635d2515256e3ff750731bbdecbfb62ae9214dff9b7ac70e1c286ab1cd0b": {
+          "status": "justified",
+          "explanation": "The explicit feasibility condition n(q+1)≤T makes the natural subtraction equal to the actual remaining horizon."
+        },
+        "b255a22652281873fb9857e35b441338d2c0a143620aefff7e1956aae3c133cc": {
+          "status": "justified",
+          "explanation": "The mixing gap 1−ρ is strictly positive. Positivity of p₀ protects the sampling inverse wherever it occurs; the tuned confidence inverse also uses T>1."
+        },
+        "c6bc8c3dd6351bf2eb0656a2321539e947fa17cc9f0bbc402330b83738c56bd6": {
+          "status": "justified",
+          "explanation": "There is at least one edge and one state per edge, and 0<δ<1, so the argument 4ED/δ is greater than one."
+        },
+        "5d003d96e86881ac768237b36420ee7d507bdd0760f90b50bddf1bf7391de8ee": {
+          "status": "justified",
+          "explanation": "The state bound and confidence logarithm give a positive numerator. The sample-size threshold and positive p₀ imply p₀q>0."
+        },
+        "e89b5902c0449cbf9165b61d7167dfce3eb98ef091a6cb8a9b820fd9e9295b8e": {
+          "status": "justified",
+          "explanation": "The cover index is an element of Fin n, hence at most n−1 for positive n. The difference counts the full blocks after that edge was observed."
+        },
+        "d7d87a6f3df754f5e3a1e2977b5a952cbd6fb930c5a753f8cda114d57e767dd7": {
+          "status": "justified",
+          "explanation": "Here a=mn>0, so the continuous optimizer divides by a positive exploration cost."
+        }
+      }
+    }
+  },
+  "cor:finite": {
+    "bindings": {
+      "paper": "07086a425b7a76b3824c2c342d89098cc064af519d94f10d1982421975bbc910",
+      "statement": "b1443a7126e8533b72067f736e3556656fa698d840e355970c2c7ed7df700288",
+      "expected": "RestlessMatchings.CappedRegret.FinitePlannerCorollary",
+      "toolchain": "leanprover/lean4:v4.27.0",
+      "manifest": "0a160c5b861bfb9b89740d158320d6cd4b4f69b9354e4e1b6f83d82fd9cf0da8"
+    },
+    "paper_reading": "After the same exploration, use finite backward induction in the fitted model with ages capped so that ρ^D ≤ 1/T. Running its policy on the true process adds at most 2H(1+Λ) to the finite-horizon regret bound.",
+    "lean_reading": "For the same fitted-row property and cyclic sample, every capped fitted optimum obeys the additive allowance under the true transition law. There exists such an optimum whose actions and values are exactly the finite backward recursion on stored labels.",
+    "paper_refs": "manuscript/main.tex — cor:finite",
+    "lean_refs": "Statements/CappedRegret.lean — RestlessMatchings.CappedRegret.FinitePlannerCorollary",
+    "result": "match",
+    "analysis": {
+      "summary": "Each coordinate stores an optional last state and an age in {0,…,D}. The proved lift matches the capped recursion while deployment evaluates the original, uncapped model.",
+      "scope": "The fitted selector is obtained by finite backward induction on the product of last-observation labels and ages capped at D. Its expected reward is evaluated under the uncapped true transitions following the actual cyclic cover. When T ρ^D ≤ 1, the additional term in the regret bound is at most 2 H (1+Λ). The proof constructs the selector on the finite label space and proves its lift has the same values on actual ages.",
+      "advice": "Review the stated assumptions and their interpretation for finite policy representation.",
+      "cases": [
+        {
+          "case": "Finite policy representation",
+          "kind": "agrees",
+          "paper": "After the same exploration, use finite backward induction in the fitted model with ages capped so that ρ^D ≤ 1/T. Running its policy on the true process adds at most 2H(1+Λ) to the finite-horizon regret bound.",
+          "lean": "For the same fitted-row property and cyclic sample, every capped fitted optimum obeys the additive allowance under the true transition law. There exists such an optimum whose actions and values are exactly the finite backward recursion on stored labels.",
+          "why": "Each coordinate stores an optional last state and an age in {0,…,D}. The proved lift matches the capped recursion while deployment evaluates the original, uncapped model."
+        }
+      ],
+      "default_assessments": {
+        "eec5718f5f977e8b8d860d2e5337f929760f413be8cc0a1b140e20ce74432ec1": {
+          "status": "justified",
+          "explanation": "The confidence level and row lower bound are positive. The sample threshold implies q>0. The tuned exploration balances positive costs at T>1."
+        },
+        "5837083d7a30566f25bccb7dd7b0ac53d7ed857a445f62b9dbde66c7bc046aa2": {
+          "status": "justified",
+          "explanation": "The explicit feasibility condition n(q+1)≤T makes the natural subtraction equal to the actual remaining horizon."
+        },
+        "603db4db77933dedcdd62381c61241a6f99c0a8cfff395ed9b486af850cf8852": {
+          "status": "justified",
+          "explanation": "The mixing gap 1−ρ is strictly positive. Positivity of p₀ protects the sampling inverse wherever it occurs; the tuned confidence inverse also uses T>1."
+        },
+        "6bd20d6771b756a788195f2b32f2339c7ee754c5ae8bb08d2cbcaf82e483d6f6": {
+          "status": "justified",
+          "explanation": "There is at least one edge and one state per edge, and 0<δ<1, so the argument 4ED/δ is greater than one."
+        },
+        "7b234ce3f0a78270fcb4e3cbd4d5ccfd9ba571f21ce16c3db240b394ad7368e2": {
+          "status": "justified",
+          "explanation": "The state bound and confidence logarithm give a positive numerator. The sample-size threshold and positive p₀ imply p₀q>0."
+        },
+        "cd0699902df019d57523079446afd699edc47e651c27db3f5393e72e902e15c4": {
+          "status": "justified",
+          "explanation": "A zero departure count takes the explicit fallback point mass. Division uses the positive-count branch."
+        },
+        "e89b5902c0449cbf9165b61d7167dfce3eb98ef091a6cb8a9b820fd9e9295b8e": {
+          "status": "justified",
+          "explanation": "The cover index is an element of Fin n, hence at most n−1 for positive n. The difference counts the full blocks after that edge was observed."
+        }
+      }
+    }
+  },
+  "lem:certificate": {
+    "bindings": {
+      "paper": "ea03f73aeab3bbf1b1e35306993e82169bc45009cc31ec49b5047b1f7df04f07",
+      "statement": "15808fa73bce6769170e6c8f602548fc25ecf1e8b8a8a1d80652ef07a5aed745",
+      "expected": "RestlessMatchings.Planning.BPMCertificateStatement",
+      "toolchain": "leanprover/lean4:v4.27.0",
+      "manifest": "0a160c5b861bfb9b89740d158320d6cd4b4f69b9354e4e1b6f83d82fd9cf0da8"
+    },
+    "paper_reading": "If BPM's charge plus expected drift in the finite-breakpoint planner is at least g_plan/α−κ after initialization, transfer the per-slot certificate to the true model using the fitted predictive TV error and positive age-one transitions.",
+    "lean_reading": "At an arbitrary initialized label and selected action, the charged credit is a common offset plus the selected expected reset potentials. The normalized minimizing potentials and age-one positivity supply the reset span. The planner gain is the supremum of achievable lower average expected rewards over randomized own-history policies.",
+    "paper_refs": "manuscript/main.tex — lem:certificate",
+    "lean_refs": "Statements/BPMCertificate.lean — RestlessMatchings.Planning.BPMCertificateStatement",
+    "result": "match",
+    "analysis": {
+      "summary": "The common offset collects already-known charges and deterministic idle aging. Only the selected reset potentials differ between the models. The gain lower bound and TV estimates yield exactly g_P/α−Hu((1+Λ)/α+1/p₀)−κ.",
+      "scope": "The planner gain is the supremum of lower long-run expected rewards over randomized policies using their own observation history. From finite-breakpoint planner rows, age-one positivity and normalized minimizing dual potentials on the selected edges, a planner slot certificate transfers to truth. The checked loss is H u ((1+Λ)/α + 1/p₀) + κ, for each post-initialization slot. The true bias uses the span lemma.",
+      "advice": "Review the stated assumptions and their interpretation for meaning of the planner gain and slot credit.",
+      "cases": [
+        {
+          "case": "Meaning of the planner gain and slot credit",
+          "kind": "other form",
+          "paper": "If BPM's charge plus expected drift in the finite-breakpoint planner is at least g_plan/α−κ after initialization, transfer the per-slot certificate to the true model using the fitted predictive TV error and positive age-one transitions.",
+          "lean": "At an arbitrary initialized label and selected action, the charged credit is a common offset plus the selected expected reset potentials. The normalized minimizing potentials and age-one positivity supply the reset span. The planner gain is the supremum of achievable lower average expected rewards over randomized own-history policies.",
+          "why": "The common offset collects already-known charges and deterministic idle aging. Only the selected reset potentials differ between the models. The gain lower bound and TV estimates yield exactly g_P/α−Hu((1+Λ)/α+1/p₀)−κ."
+        }
+      ],
+      "default_assessments": {
+        "01664b7e1850ee378c278f083fefb1535e880574b3b06a00e5c0dc3fbb28e44d": {
+          "status": "justified",
+          "explanation": "The denominators satisfy α≥1 and p₀>0."
+        },
+        "cffd31e5f682302524461b56d92069c5725e2af02b1e8d7cb553e5dbb0c08952": {
+          "status": "justified",
+          "explanation": "The proof constructs an attainable lower average from a stationary selector and bounds every achievable rate by H via history_ceiling. The set defining the supremum is nonempty and bounded above."
         }
       }
     }

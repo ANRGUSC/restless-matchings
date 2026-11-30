@@ -11,7 +11,9 @@ Take one user and two channels. One channel pays one in the good state and zero 
 | Bad to good | 1/16 | 3/4 |
 | Good to bad | 3/4 | 3/4 |
 
-The functions are positive at age one, nondecreasing, and constant after age two. They have rational piecewise-linear interpolants and a strongly connected switching graph. The second edge has zero excess value at every nonnegative price, so BPM can discard it. Whenever BPM's retained matching is empty, the instruction to complete it with real edges permits choosing the rewarding channel as the filler. With this choice the rewarding channel is physically played every slot, regardless of its virtual age.
+The functions are positive at age one, nondecreasing, and constant after age two. They have rational piecewise-linear interpolants and a strongly connected switching graph. The balanced user price is $1/7$ and the two channel prices are $1/7$ and $0$. At these prices the local optimal edge values are $1/7$ and $0$, so BPM discards the zero-reward edge. A normalized potential for the rewarding channel assigns $0$ to bad and $16/21$ to good. The good state is tight at age one, while the bad state first becomes tight at age two. These values and the local dual minima are [checked in Lean](Proofs/PaddingPrices.lean).
+
+Whenever BPM's retained matching is empty, the instruction to complete it with real edges permits choosing the rewarding channel as the filler. With this choice the rewarding channel is physically played every slot, regardless of its virtual age.
 
 If the probability of good at the last rewarding-channel play is $x$, its next value under consecutive plays is $(1-x)/16+x/4$. The limiting good fraction is $1/13$. A feasible comparator alternates the two channels. Its rewarding plays are two slots apart, giving update $3(1-x)/4+x/4$ and a good fraction of $1/2$ per rewarding play, or $1/4$ per slot. Since $3/13<1/4$, this permitted padding choice fails the factor-three bound under the actual-play reset interpretation. The checked finite-sum estimates give both limiting rewards for every initial good probability.
 

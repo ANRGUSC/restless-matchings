@@ -3,6 +3,13 @@ import Proofs.BPMCertificate
 import Proofs.BPMFactor
 import Proofs.BPMModel
 import Proofs.BPMScheduler
+import Proofs.BPMGreedy
+import Proofs.LocalOptimum
+import Proofs.PlannerConstruction
+import Proofs.GreedyFactor
+import Proofs.DyadicSchedule
+import Proofs.RedrawPlanner
+import Proofs.BPMTrueSlot
 import Proofs.Clearing
 import Proofs.BiasPerturbation
 import Proofs.CCM
@@ -15,10 +22,13 @@ import Proofs.ExcessValue
 import Proofs.Horizon
 import Proofs.HistoryOracle
 import Proofs.Planning
+import Proofs.LocalPriceLP
 import Proofs.Padding
+import Proofs.PaddingPrices
 import Proofs.RedrawApprox
 import Proofs.RedrawCutoff
 import Proofs.RoundedPrices
+import Proofs.DyadicPrices
 import Proofs.Regret
 import Proofs.Thresholds
 import Proofs.UniformEstimation
@@ -27,3 +37,9 @@ import Proofs.Span
 import Proofs.AverageSpan
 import Proofs.CappedRegret
 import Proofs.OracleRegret
+import Proofs.RedrawRegret
+import Proofs.RedrawLP
+import Proofs.RedrawScheduleRegret
+import Proofs.RedrawFit
+import Proofs.RedrawInitialization
+import Proofs.RedrawLearning
