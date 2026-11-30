@@ -1,5 +1,7 @@
 import Proofs.BalanceExistence
 import Proofs.BiasPerturbation
+import Proofs.CCM
+import Proofs.Capping
 import Proofs.Certificate
 import Proofs.Discount
 import Proofs.Estimation

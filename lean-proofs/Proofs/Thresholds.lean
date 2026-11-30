@@ -1,4 +1,5 @@
 import Statements.Thresholds
+import Mathlib.Data.Fintype.Prod
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
@@ -48,8 +49,7 @@ private theorem drift_lowered [DecidableEq S] (v : S → ℝ) (s i : S) (ε : �
       intro j _
       by_cases hj : j = s
       · subst j
-        simp only [lowered, if_pos rfl]
-        ring
+        by_cases hi : i = s <;> simp [lowered, hi] <;> ring
       · simp only [lowered, if_neg hj]
         ring
     _ = _ := by simp [drift, Finset.sum_add_distrib, Finset.sum_sub_distrib, Finset.sum_mul]
@@ -201,5 +201,7 @@ theorem local_thresholds : LocalThresholdStatement := by
     dsimp only [ThresholdData.slack] at hone he
     norm_num at hone
     linarith
+
+#print axioms local_thresholds
 
 end RestlessMatchings.Planning

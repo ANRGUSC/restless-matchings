@@ -20,7 +20,7 @@ theorem balancedPriceExistence : BalancedPriceExistence := by
   let L := 1+2*Δ
   have hL1 : 1 ≤ L := by dsimp [L]; linarith
   have hL : 0 < L := lt_of_lt_of_le zero_lt_one hL1
-  let K : ℝ≥0 := ⟨1 - 1/L, sub_nonneg.mpr ((div_le_one hL).mpr hL1)⟩
+  let K : NNReal := ⟨1 - 1/L, sub_nonneg.mpr ((div_le_one hL).mpr hL1)⟩
   let project (x : V → ℝ) := fun v => max (x v) 0
   let step (x : EuclideanSpace ℝ V) : EuclideanSpace ℝ V :=
     WithLp.toLp 2 (priceStep M F L (project (fun v => x v)))
@@ -63,7 +63,7 @@ theorem balancedPriceExistence : BalancedPriceExistence := by
   refine ⟨fun i => p i, ⟨hn,balance⟩, ?_⟩
   intro y hy
   let u : EuclideanSpace ℝ V := WithLp.toLp 2 y
-  have hfix : IsFixedPt step u := by
+  have hfix : Function.IsFixedPt step u := by
     apply PiLp.ext
     intro i
     change priceStep M F L (project y) i = y i

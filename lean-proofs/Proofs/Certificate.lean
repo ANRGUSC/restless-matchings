@@ -121,6 +121,11 @@ theorem certificate_transfer : CertificateStatement := by
   have hsum := accum (design.selected a)
   dsimp only [c] at hdiv
   dsimp only [chargedCredit] at hcert ⊢
-  linarith
+  simp only [div_eq_mul_inv] at hdiv hcert hbudget hsum ⊢
+  linarith only [hdiv, hcert, hbudget, hsum]
+
+#print axioms upper_gain_of_dual
+#print axioms reset_span_from_feasible_dual
+#print axioms certificate_transfer
 
 end RestlessMatchings.Planning

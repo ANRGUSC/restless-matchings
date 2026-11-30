@@ -88,7 +88,7 @@ private theorem incidence_energy {V E : Type*} [Fintype V] [Fintype E]
 private theorem price_secants {V E : Type} [Fintype V] [Fintype E] (M : V → E → ℝ)
     (F : E → ℝ → ℝ) (hM : ∀ v e, 0 ≤ M v e)
     (hF : ∀ e a b, 0 ≤ a → a ≤ b → 0 ≤ F e a - F e b ∧ F e a - F e b ≤ b-a)
-    (prices otherPrices : V → ℝ) (hλ : ∀ v, 0 ≤ prices v) (hμ : ∀ v, 0 ≤ otherPrices v) :
+    (prices otherPrices : V → ℝ) (hPrices : ∀ v, 0 ≤ prices v) (hOtherPrices : ∀ v, 0 ≤ otherPrices v) :
     ∃ s : E → ℝ, (∀ e, 0 ≤ s e) ∧ (∀ e, s e ≤ 1) ∧
       ∀ v, localBudget M F prices v - localBudget M F otherPrices v =
         -(∑ e, M v e * (s e * endpointPrice M (fun u => prices u - otherPrices u) e)) := by
@@ -97,7 +97,7 @@ private theorem price_secants {V E : Type} [Fintype V] [Fintype E] (M : V → E 
   have hn (p : V → ℝ) (hp : ∀ v, 0 ≤ p v) (e : E) : 0 ≤ endpointPrice M p e :=
     Finset.sum_nonneg fun v _ => mul_nonneg (hM v e) (hp v)
   choose s hs hs' hslope using fun e => secant (F e) (hF e) (endpointPrice M prices e)
-    (endpointPrice M otherPrices e) (hn prices hλ e) (hn otherPrices hμ e)
+    (endpointPrice M otherPrices e) (hn prices hPrices e) (hn otherPrices hOtherPrices e)
   let z := fun v => ∑ e, M v e * (s e * y e)
   have hy (e : E) : endpointPrice M prices e - endpointPrice M otherPrices e = y e := by
     simp [y,x,endpointPrice,mul_sub,Finset.sum_sub_distrib]
@@ -113,12 +113,12 @@ private theorem price_secants {V E : Type} [Fintype V] [Fintype E] (M : V → E 
   exact ⟨s,hs,hs',hz⟩
 
 theorem balancedPriceContraction : BalancedPriceContraction := by
-  intro V E _ _ M F Δ hΔ hM hrow hcol hF prices otherPrices hλ hμ
+  intro V E _ _ M F Δ hΔ hM hrow hcol hF prices otherPrices hPrices hOtherPrices
   let L := 1 + 2*Δ
   have hL : 0 < L := by dsimp [L]; linarith
   let x := fun v => prices v - otherPrices v
   let y := endpointPrice M x
-  obtain ⟨s,hs,hs',hz⟩ := price_secants M F hM hF prices otherPrices hλ hμ
+  obtain ⟨s,hs,hs',hz⟩ := price_secants M F hM hF prices otherPrices hPrices hOtherPrices
   let z := fun v => ∑ e, M v e * (s e * y e)
   change ∀ v, localBudget M F prices v - localBudget M F otherPrices v = -z v at hz
   obtain ⟨henergy, hsq⟩ := incidence_energy M s x Δ hΔ hM hrow hcol hs hs'
@@ -168,11 +168,11 @@ theorem balancedPriceContraction : BalancedPriceContraction := by
 #print axioms balancedPriceContraction
 
 theorem balancedPriceRegularity : BalancedPriceRegularity := by
-  intro V E _ _ M F Δ hΔ hM hrow hcol hF prices otherPrices hλ hμ
+  intro V E _ _ M F Δ hΔ hM hrow hcol hF prices otherPrices hPrices hOtherPrices
   let x := fun v => prices v - otherPrices v
   let y := endpointPrice M x
   let r := fun (p : V → ℝ) v => p v - localBudget M F p v
-  obtain ⟨s,hs,hs',hz⟩ := price_secants M F hM hF prices otherPrices hλ hμ
+  obtain ⟨s,hs,hs',hz⟩ := price_secants M F hM hF prices otherPrices hPrices hOtherPrices
   let z := fun v => ∑ e, M v e * (s e * y e)
   change ∀ v, localBudget M F prices v - localBudget M F otherPrices v = -z v at hz
   obtain ⟨hdot, hsq⟩ := incidence_energy M s x Δ hΔ hM hrow hcol hs hs'

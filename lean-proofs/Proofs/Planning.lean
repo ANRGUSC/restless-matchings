@@ -293,13 +293,17 @@ private theorem distinct_insert {E X : Type} [DecidableEq E] [DecidableEq X]
     (f : E → X) (M : Finset E) (e : E) (hm : DistinctEndpoints f M)
     (hf : f e ∉ M.image f) : DistinctEndpoints f (insert e M) := by
   intro x hx y hy hxy
-  rcases Finset.mem_insert.mp hx with rfl | hx
-  · rcases Finset.mem_insert.mp hy with rfl | hy
-    · rfl
-    · exact False.elim (hf (hxy.symm ▸ Finset.mem_image_of_mem f hy))
-  · rcases Finset.mem_insert.mp hy with rfl | hy
-    · exact False.elim (hf (hxy ▸ Finset.mem_image_of_mem f hx))
-    · exact hm x hx y hy hxy
+  by_cases hxe : x = e
+  · subst x
+    by_cases hye : y = e
+    · exact hye.symm
+    · have hym := (Finset.mem_insert.mp hy).resolve_left hye
+      exact False.elim (hf (hxy.symm ▸ Finset.mem_image_of_mem f hym))
+  · have hxm := (Finset.mem_insert.mp hx).resolve_left hxe
+    by_cases hye : y = e
+    · subst y
+      exact False.elim (hf (hxy ▸ Finset.mem_image_of_mem f hxm))
+    · exact hm x hxm y ((Finset.mem_insert.mp hy).resolve_left hye) hxy
 
 theorem covered_price : CoveredPriceStatement := by
   intro U V E _ _ _ _ left right w eligible M hw hmax
@@ -373,5 +377,12 @@ theorem slot_drift : SlotDriftStatement := by
       · by_cases hn : e ∈ eligible
         · simpa only [if_neg hp, idle, if_pos hn, add_zero] using hready e hn hp
         · simpa only [if_neg hp, idle, if_neg hn, zero_add] using hidle e hn
+
+#print axioms transfer
+#print axioms approximate_planning
+#print axioms local_thresholds_from_optima
+#print axioms selected_credit
+#print axioms slot_drift
+#print axioms approximation_from_residual
 
 end RestlessMatchings.Planning

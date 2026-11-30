@@ -45,10 +45,10 @@ theorem tv_iff_subsets {S : Type} [Fintype S] [DecidableEq S] (μ ν : Law S) (d
           apply Finset.sum_le_sum
           intro x _
           by_cases hx : 0 ≤ weight p x - weight q x
-          · have hm : x ∈ F := by simp [F,hx]
+          · have hm : x ∈ F := Finset.mem_filter.mpr ⟨Finset.mem_univ _, hx⟩
             simp only [indicator, if_pos hm, mul_one]
             simpa using mul_le_mul_of_nonneg_left (hf x).2 hx
-          · have hm : x ∉ F := by simp [F,hx]
+          · have hm : x ∉ F := fun hm => hx (Finset.mem_filter.mp hm).2
             simp only [indicator, if_neg hm, mul_zero]
             exact mul_nonpos_of_nonpos_of_nonneg (le_of_not_ge hx) (hf x).1
         _ = probability p (· ∈ F)-probability q (· ∈ F) := (diff p q _).symm
@@ -82,7 +82,11 @@ private theorem prob_union {Ω I : Type} [Fintype I] (μ : Law Ω) (A : I → Ω
   have aux (L : Finset I) :
       probability μ (fun x => ∃ i ∈ L, A i x) ≤ ∑ i ∈ L, probability μ (A i) := by
     induction L using Finset.induction_on with
-    | empty => simp [probability, indicator, μ.constant]
+    | empty =>
+      have hzero : indicator (fun _ : Ω => False) = fun _ => (0 : ℝ) := by
+        funext x
+        simp [indicator]
+      simp [probability, hzero, μ.constant]
     | @insert i L h ih =>
       rw [Finset.sum_insert h]
       refine (prob_mono μ (B := fun x => A i x ∨ ∃ j ∈ L, A j x) ?_).trans
