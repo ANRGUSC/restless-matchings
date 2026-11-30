@@ -75,9 +75,14 @@ private theorem unaryPolynomial_exists (q : Polynomial ℕ) :
     exact ⟨(Procedure.unaryMul.comp ((Procedure.constant _ _ a).pair (unaryPower n))).congrFun
       (by intro i; simp)⟩
 
+/-- A uniform binary-stack program for evaluating a fixed nonnegative
+    polynomial on a unary counter. -/
+noncomputable def evalUnaryPolynomial (q : Polynomial ℕ) :
+    P unaryCode unaryCode q.eval := (unaryPolynomial_exists q).some
+
 private noncomputable def evalSize (q : Polynomial ℕ) :
     P inputCode unaryCode (fun x => q.eval (inputCode x).length) :=
-  (unaryPolynomial_exists q).some.comp (Procedure.length.precompose inputCode)
+  (evalUnaryPolynomial q).comp (Procedure.length.precompose inputCode)
 
 private noncomputable def padTable {A : Type} (zero : A) (ea : A → List Bool)
     {cap : Input → ℕ} {data : Input → List A} (cp : P inputCode unaryCode cap)

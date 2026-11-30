@@ -144,7 +144,9 @@ theorem binaryPriceResidual : BinaryPriceResidual := by
     congr 1
     apply List.map_congr_left
     intro p h
-    simpa [Function.comp_def,div_eq_mul_inv] using (valid p h).2.2.2.1
+    change prefixValue (prefixNumbers (residualWord H p).1) = residualValue p*(H.value:ℚ)⁻¹
+    rw [← div_eq_mul_inv]
+    exact (valid p h).2.2.2.1
   have hh : H.value^2 ≤ R := Nat.pow_le_pow_right hp (by decide)
   have scaleBound : H.value*u.value ≤ H.value^2 := by rw [pow_two]; exact Nat.mul_le_mul_left _ (he ▸ ub)
   have scale := decodeProduct H u (scaleBound.trans_lt (hh.trans_lt fits))

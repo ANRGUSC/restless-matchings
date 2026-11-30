@@ -8,6 +8,49 @@ open OAI.Optimization.LinearProgramming.RAM Planning.BPMRuntime
 noncomputable def engineEnvelope (g : Engine) (precision : Polynomial ℕ) : PricingEnvelope :=
   pricingEnvelope precision (C g.B*(X+1)^g.E) normalizeWords.bound (rawWordClock g) (rawClock g)
 
+abbrev LaneInput := ℕ × ℕ × ℕ
+def laneInputCode : LaneInput → List Bool := prodCode unaryCode (prodCode unaryCode unaryCode)
+def laneSizes (B : Polynomial ℕ) (x : LaneInput) : ℕ × ℕ :=
+  let w := (x.2.1+4)*(B.eval x.1+1)+2
+  (w,(x.2.2+3)*(3*w+1)+3)
+
+/-- Compile the fixed polynomial and evaluate both dynamic lane widths on
+    the three source counters (field bound, edge count, vertex count). -/
+noncomputable def sizeLanes (B : Polynomial ℕ) :
+    P laneInputCode (prodCode unaryCode unaryCode) (laneSizes B) := by
+  let field := Procedure.first unaryCode (prodCode unaryCode unaryCode)
+  let counts := Procedure.second unaryCode (prodCode unaryCode unaryCode)
+  let edges := (Procedure.first unaryCode unaryCode).comp counts
+  let vertices := (Procedure.second unaryCode unaryCode).comp counts
+  let k := fun n => Procedure.constant laneInputCode unaryCode n
+  let b := (evalUnaryPolynomial B).comp field
+  let w := Procedure.unaryAdd.comp ((Procedure.unaryMul.comp
+    ((Procedure.unaryAdd.comp (edges.pair (k 4))).pair
+     (Procedure.unaryAdd.comp (b.pair (k 1))))).pair (k 2))
+  let wide := Procedure.unaryAdd.comp ((Procedure.unaryMul.comp
+    ((Procedure.unaryAdd.comp (vertices.pair (k 3))).pair
+     (Procedure.unaryAdd.comp ((Procedure.unaryMul.comp ((k 3).pair w)).pair (k 1))))).pair (k 3))
+  exact w.pair wide
+
+noncomputable def laneSizeClock (B : Polynomial ℕ) :=
+  (sizeLanes B).bound.comp (Polynomial.C 5*Polynomial.X+2)
+noncomputable def laneSizeTicks (B : Polynomial ℕ) (h e n : ℕ) :=
+  ((sizeLanes B).runs (h,e,n)).choose
+
+theorem laneSizeTicks_spec (B : Polynomial ℕ) (h e n : ℕ) (he : e ≤ h) (hn : n ≤ h) :
+    let m := sizeLanes B
+    let w := (e+4)*(B.eval h+1)+2
+    let W := (n+3)*(3*w+1)+3
+    laneSizeTicks B h e n ≤ (laneSizeClock B).eval h ∧
+      Runs m.program (singletonStore m.input (laneInputCode (h,e,n)))
+        (singletonStore m.output (prodCode unaryCode unaryCode (w,W))) (laneSizeTicks B h e n) := by
+  obtain ⟨steps,run⟩ := ((sizeLanes B).runs (h,e,n)).choose_spec
+  refine ⟨steps.trans ?_,run⟩
+  have width : (laneInputCode (h,e,n)).length ≤ 5*h+2 := by
+    simp only [laneInputCode,prodCode,pairBits_length,unaryCode,List.length_replicate]
+    omega
+  simpa [laneSizeClock,Polynomial.eval_comp] using (Procedure.eval_nat_mono (p:=(sizeLanes B).bound) width)
+
 /-- The widths and charges accepted by the physical graph pass follow from the
 source size. The register polynomial depends on the unpadded rational matrix,
 which avoids using the output width to justify its own size. -/

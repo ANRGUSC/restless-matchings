@@ -5,7 +5,7 @@ namespace RestlessMatchings.NativeSolver
 open OAI.Optimization.LinearProgramming OAI.Optimization.LinearProgramming.RAM
 open Planning Planning.BPMRuntime CostedLP
 
-private theorem fieldDigits {q : ℚ} {B : ℕ} (h : (Fraction.ofRat q).Fits B) :
+theorem fieldDigits {q : ℚ} {B : ℕ} (h : (Fraction.ofRat q).Fits B) :
     ratBits q ≤ 3+2*B := by
   have mono : Monotone Nat.log2 := by
     intro a b hab; simpa only [Nat.log2_eq_log_two] using Nat.log_mono_right (b:=2) hab

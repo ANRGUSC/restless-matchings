@@ -30,7 +30,8 @@ theorem bipartitePriceSweep_correct : BipartitePriceSweep := by
     omega
   have answer (j) : let v := (solve j (query j)).1
       0<v.2.value ∧ v.1.value ≤ v.2.value ∧ v.2.value ≤ 2^B ∧ prefixValue (prefixNumbers v) = scalar j (query j) := by
-    simpa [query,prices] using hsolve j
+    rw [← computed j,decodeAdd _ _ (room j),Nat.cast_add,add_div]
+    exact hsolve j
   obtain ⟨round,work⟩ := graphSweepCost (u+v) e B z one L grid p mask call
     hz ho hL hLb hg hgb hp (fun j => by
       rw [same]; exact ⟨(answer j).1,(answer j).2.1,(answer j).2.2.1⟩)

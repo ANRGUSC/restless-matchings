@@ -74,9 +74,10 @@ theorem finalDyadicWork {s d h w : ℕ} (a : PriceLayout s d) (g : Engine) (pr :
   have base : H ≤ b := by
     dsimp [b,E,engineEnvelope,pricingEnvelope]
     simp
+    omega
   have room : w+1 ≤ b := by change w ≤ E.lane.eval h at lane; omega
   have pow := Nat.pow_le_pow_right (by decide : 0 < 2) room
-  let f : Fraction := ⟨x.value+y.value,grid.value⟩
+  let f : Fraction := ⟨((x.value+y.value:ℕ):ℤ),grid.value⟩
   have num : x.value+y.value ≤ 2^(w+1) := by
     have := word_bound x
     have := word_bound y
@@ -85,7 +86,7 @@ theorem finalDyadicWork {s d h w : ℕ} (a : PriceLayout s d) (g : Engine) (pr :
   have fits : (Fraction.ofRat q).Fits b := by
     apply fraction_canonical_fits (x:=f)
     refine ⟨pos,?_,(word_bound grid).le.trans (Nat.pow_le_pow_right (by decide) (by omega : w ≤ b))⟩
-    simpa [f] using num.trans pow
+    exact num.trans pow
   have big : h ≤ H := by omega
   have bound := envelopeLayout a g pr H 0 (hs.trans big) (hd.trans big) (Nat.zero_le _)
   exact ⟨fits,by
@@ -178,7 +179,9 @@ theorem loadLane_spec (w : ℕ) (xs : List Bool) :
     cases xs with
     | nil => simp [loadLane,ih,Word.ofNat,RedrawRuntime.Binary.value,Nat.mul_succ]
     | cons b xs =>
-      cases b <;> simp [loadLane,ih,Word.ofNat,RedrawRuntime.Binary.value,Nat.add_mod,Nat.mul_succ] <;> omega
+      have odd (n : ℕ) : (1+2*n)%2 = 1 := by omega
+      have half (n : ℕ) : (1+2*n)/2 = n := by omega
+      cases b <;> simp [loadLane,ih,Word.ofNat,RedrawRuntime.Binary.value,odd,half,Nat.mul_succ]
 
 /-- The loop consumes the supplied unary clock one cell at a time. Its
     branch and control costs coincide with those in the priced loop. -/
@@ -258,12 +261,13 @@ theorem engineGraphRunSetup_spec {u v e : ℕ} {s d : Fin e → ℕ}
   change RedrawRuntime.Binary.value _ = graphGrid (u+v) degree.length _ at grid
   have z : RedrawRuntime.Binary.value [] = 0 := rfl
   have o : RedrawRuntime.Binary.value [true] = 1 := rfl
+  have charge (w W n : ℕ) : (4*w+1)+(4*w+1)+(4*w+1)+(4*w+1)+
+      (4*W+1)+(4*W+1)+(4*W+1)+(4*W+1)+2*w+2+n*(w+1)+2 = setupLaneCost n w W := by
+    unfold setupLaneCost
+    ring
   dsimp only
   constructor
-  · simp only [engineGraphRunSetup,engineGraphRun,loadLane_spec,z,o,grid,lip,high_value,timedCellLoop_eq,fuel]
-    congr 2
-    dsimp [setupLaneCost]
-    ring
+  · simp only [engineGraphRunSetup,engineGraphRun,loadLane_spec,z,o,grid,lip,high_value,timedCellLoop_eq,fuel,charge]
   · simp only [loadLane_spec,grid]
 
 #print axioms engineGraphRunSetup_spec

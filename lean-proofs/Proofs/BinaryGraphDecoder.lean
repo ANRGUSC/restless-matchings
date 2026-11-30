@@ -5,7 +5,7 @@ import Proofs.ExactPriceRun
 namespace RestlessMatchings.CorrectedPricing
 open Planning.BPMRuntime
 
-private theorem many {w : ℕ} {I : Type} (one four grid cap : Word w) (a : I → Word w)
+theorem decodeVertices_spec {w : ℕ} {I : Type} (one four grid cap : Word w) (a : I → Word w)
     (p : I → ℚ) (K : ℕ) (per : ∀ i,
       (binaryDecode one four (a i) grid cap).1.map (prefixValue ∘ prefixNumbers) = some (p i) ∧
       (binaryDecode one four (a i) grid cap).2 ≤ K) (indices : List I) :
@@ -26,7 +26,7 @@ theorem binaryGraphDecoder : BinaryGraphDecoder := by
   cases Option.some.inj found
   have per (i : Fin n) := binaryPriceDecoder B one four (a i) grid cap h1 h4 (ha i) hs
     (hJ ▸ hcap) hg (p i) (hJ ▸ hd i) (by simpa [hJ] using near i)
-  have all := many one four grid cap a p _ per (List.finRange n)
+  have all := decodeVertices_spec one four grid cap a p _ per (List.finRange n)
   simp only [List.finRange,List.map_ofFn,Function.comp_def,List.length_ofFn] at all
   refine ⟨all.1,all.2.trans_eq ?_⟩
   ring

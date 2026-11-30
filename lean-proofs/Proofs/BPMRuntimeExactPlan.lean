@@ -6,7 +6,7 @@ namespace RestlessMatchings.Planning.BPMRuntime
 open BPM Matrix
 open scoped BigOperators
 
-private theorem graph_columns {u v e} (left : Fin e → Fin u) (right : Fin e → Fin v) :
+theorem graph_columns {u v e} (left : Fin e → Fin u) (right : Fin e → Fin v) :
     (∀ i j, 0 ≤ graphIncidence left right i j ∧ graphIncidence left right i j ≤ 1) ∧
       (∀ j, ∑ i, graphIncidence left right i j = 2) := by
   let M := graphIncidence left right
@@ -23,7 +23,7 @@ private theorem graph_columns {u v e} (left : Fin e → Fin u) (right : Fin e �
     simp [ml,mr] <;> norm_num
   exact ⟨range,cs⟩
 
-private theorem bipartite_balance {u v e} (left : Fin e → Fin u) (right : Fin e → Fin v)
+theorem bipartite_balance {u v e} (left : Fin e → Fin u) (right : Fin e → Fin v)
     (F : Fin e → ℚ → ℚ) (p : Fin (u+v) → ℚ)
     (bal : ∀ i, p i = ∑ j, (graphIncidence left right i j:ℚ) *
       F j (∑ k, (graphIncidence left right k j:ℚ)*p k)) :

@@ -1,5 +1,9 @@
 import SolverAudit.GraphWords
 import SolverAudit.EngineGraphLoop
+import SolverAudit.NativeBPM
+import SolverAudit.LearnerGraph
+import SolverAudit.SharedRedraw
+import SolverAudit.RedrawCallCost
 import OAI.Optimization.LinearProgramming.Optimization
 import SolverAudit.MatrixTape
 import SolverAudit.NativeRedraw
@@ -32,4 +36,8 @@ theorem paperEngine_calls : paperEngine.Calls := Binary.fixedEngine_calls pricin
 #print axioms Binary.nativeWordSolver
 #print axioms Binary.envelopeLayout
 #print axioms Binary.engineGraphLoop
+#print axioms nativeBPM
+#print axioms learnerGraphExecution
+#print axioms policyFromFixedEngine
+#print axioms fittedCallTicks
 end RestlessMatchings.NativeSolver

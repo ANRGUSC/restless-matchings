@@ -37,9 +37,11 @@ private theorem vertices_spec {w} {A : Type} (zero one L grid : Word w) (edges :
   | nil => simp [updateVertices]
   | cons i xs ih =>
     obtain ⟨correct,bound⟩ := h i
-    dsimp only [List.map_cons,updateVertices,List.length_cons]
-    refine ⟨by rw [correct,ih.1], ?_⟩
-    rw [Nat.add_mul,Nat.one_mul]; linarith only [ih.2,bound]
+    obtain ⟨price,flags,hrow⟩ : ∃ a b, row i = (a,b) := ⟨(row i).1,(row i).2,rfl⟩
+    simp only [hrow] at correct bound
+    simp only [List.map_cons,hrow,updateVertices,List.length_cons,correct,ih.1,true_and]
+    rw [Nat.add_mul,Nat.one_mul]
+    omega
 
 theorem filter_sum {A : Type} (flag : A → Bool) (f : A → ℚ) (xs : List A) :
     ((xs.filter flag).map f).sum = (xs.map fun j => if flag j then f j else 0).sum := by
