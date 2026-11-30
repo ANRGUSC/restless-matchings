@@ -1,0 +1,152 @@
+$ /home/runner/.elan/bin/elan run leanprover/lean4:v4.27.0 lake --no-cache build Proofs.InitializedBPM
+⚠ [1000/1089] Replayed Statements.BPMScheduler
+warning: Statements/BPMScheduler.lean:66:8: automatically included section variable(s) unused in theorem `_private.Statements.BPMScheduler.0.RestlessMatchings.Planning.BPM.Schedule.update_cases`:
+  [Fintype E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+ℹ [1009/1089] Replayed Proofs.Clearing
+info: Proofs/Clearing.lean:147:0: 'RestlessMatchings.Planning.BPM.clearing' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proofs/Clearing.lean:148:0: 'RestlessMatchings.Planning.BPM.clearing_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [1010/1089] Replayed Proofs.QueueClearing
+info: Proofs/QueueClearing.lean:99:0: 'RestlessMatchings.Planning.BPM.queue_clearing' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [1011/1089] Replayed Proofs.ClearedReward
+info: Proofs/ClearedReward.lean:61:0: 'RestlessMatchings.Planning.BPM.cleared_reward' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [1514/1573] Replayed Proofs.LocalOptimum
+info: Proofs/LocalOptimum.lean:105:0: 'RestlessMatchings.Planning.local_optimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [1515/1573] Replayed Proofs.Thresholds
+warning: Proofs/Thresholds.lean:21:8: automatically included section variable(s) unused in theorem `_private.Proofs.Thresholds.0.RestlessMatchings.Planning.ThresholdData.extend_endpoints`:
+  [Fintype D]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype D] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Proofs/Thresholds.lean:41:8: automatically included section variable(s) unused in theorem `_private.Proofs.Thresholds.0.RestlessMatchings.Planning.ThresholdData.drift_lowered`:
+  [Fintype D]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype D] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Proofs/Thresholds.lean:52:51: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+info: Proofs/Thresholds.lean:205:0: 'RestlessMatchings.Planning.local_thresholds' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [1516/1573] Replayed Proofs.BPMGreedy
+info: Proofs/BPMGreedy.lean:119:0: 'RestlessMatchings.Planning.BPM.greedy_completion' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proofs/BPMGreedy.lean:120:0: 'RestlessMatchings.Planning.BPM.complete_padding' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [1517/1573] Replayed Proofs.Prediction
+warning: Proofs/Prediction.lean:31:14: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Proofs/Prediction.lean:62:35: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Proofs/Prediction.lean:67:73: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Proofs/Prediction.lean:80:15: unused variable `hρ`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Proofs/Prediction.lean:92:33: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Proofs/Prediction.lean:121:16: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Proofs/Prediction.lean:137:16: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+info: Proofs/Prediction.lean:157:0: 'RestlessMatchings.Prediction.prediction_and_matching' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [1518/1573] Replayed Proofs.BiasPerturbation
+warning: Proofs/BiasPerturbation.lean:51:16: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Proofs/BiasPerturbation.lean:75:28: This simp argument is unused:
+  ih
+
+Hint: Omit it from the simp argument list.
+  simp [i̵h̵,̵ ̵add_mul, add_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+info: Proofs/BiasPerturbation.lean:107:0: 'RestlessMatchings.BiasPerturbation.componentwise_bias_perturbation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [1519/1573] Replayed Proofs.Planning
+info: Proofs/Planning.lean:381:0: 'RestlessMatchings.Planning.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proofs/Planning.lean:382:0: 'RestlessMatchings.Planning.approximate_planning' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proofs/Planning.lean:383:0: 'RestlessMatchings.Planning.local_thresholds_from_optima' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proofs/Planning.lean:384:0: 'RestlessMatchings.Planning.selected_credit' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proofs/Planning.lean:385:0: 'RestlessMatchings.Planning.slot_drift' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proofs/Planning.lean:386:0: 'RestlessMatchings.Planning.approximation_from_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [1520/1573] Replayed Proofs.Certificate
+info: Proofs/Certificate.lean:127:0: 'RestlessMatchings.Planning.upper_gain_of_dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proofs/Certificate.lean:128:0: 'RestlessMatchings.Planning.reset_span_from_feasible_dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proofs/Certificate.lean:129:0: 'RestlessMatchings.Planning.certificate_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [1521/1573] Replayed Proofs.BPMCertificate
+info: Proofs/BPMCertificate.lean:165:0: 'RestlessMatchings.Planning.floor_le_optimal_average' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proofs/BPMCertificate.lean:166:0: 'RestlessMatchings.Planning.minimum_potential_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proofs/BPMCertificate.lean:167:0: 'RestlessMatchings.Planning.bpm_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [1522/1573] Replayed Proofs.BPMFactor
+info: Proofs/BPMFactor.lean:128:0: 'RestlessMatchings.Planning.residual_budgets' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proofs/BPMFactor.lean:129:0: 'RestlessMatchings.Planning.certified_bpm_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [1523/1573] Replayed Proofs.BPMModel
+warning: Proofs/BPMModel.lean:30:69: This simp argument is unused:
+  Function.update_of_ne hi
+
+Hint: Omit it from the simp argument list.
+  simp [productLaw, Law.bind, Law.map, Law.point, nextLabel, hi, F̵u̵n̵c̵t̵i̵o̵n̵.̵u̵p̵d̵a̵t̵e̵_̵o̵f̵_̵n̵e̵ ̵h̵i̵,̵ih, Law.constant]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Proofs/BPMModel.lean:56:8: automatically included section variable(s) unused in theorem `_private.Proofs.BPMModel.0.RestlessMatchings.Planning.BPM.mean_upper_reset`:
+  [DecidableEq E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+info: Proofs/BPMModel.lean:108:0: 'RestlessMatchings.Planning.BPM.additive_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proofs/BPMModel.lean:109:0: 'RestlessMatchings.Planning.BPM.matching_dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [1524/1573] Replayed Proofs.BPMScheduler
+warning: Proofs/BPMScheduler.lean:84:29: This simp argument is unused:
+  aged
+
+Hint: Omit it from the simp argument list.
+  simp [Prices.lowerLocal, a̵g̵e̵d̵,̵ ̵hw]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Proofs/BPMScheduler.lean:86:0: automatically included section variable(s) unused in theorem `RestlessMatchings.Planning.BPM.mean_bounds`:
+  [Fintype E]
+  [DecidableEq E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype E] [DecidableEq E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+info: Proofs/BPMScheduler.lean:162:0: 'RestlessMatchings.Planning.BPM.scheduler_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [1525/1573] Replayed Proofs.PlannerConstruction
+info: Proofs/PlannerConstruction.lean:93:0: 'RestlessMatchings.Planning.BPM.local_rules_exist' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [1563/1573] Replayed Proofs.Balance
+warning: Proofs/Balance.lean:23:26: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+info: Proofs/Balance.lean:168:0: 'RestlessMatchings.balancedPriceContraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proofs/Balance.lean:215:0: 'RestlessMatchings.balancedPriceRegularity' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2405/2407] Replayed Proofs.BalanceExistence
+info: Proofs/BalanceExistence.lean:76:0: 'RestlessMatchings.balancedPriceExistence' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [2406/2407] Replayed Proofs.GreedyFactor
+warning: Proofs/GreedyFactor.lean:55:4: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+info: Proofs/GreedyFactor.lean:88:0: 'RestlessMatchings.Planning.BPM.balanced_planner' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proofs/GreedyFactor.lean:89:0: 'RestlessMatchings.Planning.BPM.greedy_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proofs/GreedyFactor.lean:101:0: 'RestlessMatchings.Planning.BPM.greedy_approximation' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [2407/2407] Replayed Proofs.InitializedBPM
+warning: Proofs/InitializedBPM.lean:12:8: automatically included section variable(s) unused in theorem `_private.Proofs.InitializedBPM.0.RestlessMatchings.Planning.BPM.post_step`:
+  [(e : E) → Fintype (S e)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [(e : E) → Fintype (S e)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+info: Proofs/InitializedBPM.lean:153:0: 'RestlessMatchings.Planning.BPM.initialized_bpm' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proofs/InitializedBPM.lean:164:0: 'RestlessMatchings.Planning.BPM.initialized_exact_bpm' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (2407 jobs).
+Warning: no --witness was given, so nothing shows that the hypotheses of the expected proposition can hold. See 'Show the hypotheses can hold' in SKILL.md.
