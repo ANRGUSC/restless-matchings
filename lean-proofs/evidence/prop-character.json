@@ -8,6 +8,73 @@
     "Classical.choice",
     "Quot.sound"
   ],
+  "axiom_profile": "Standard classical axioms (Classical.choice, Quot.sound, propext)",
+  "external_packages": [
+    {
+      "name": "aesop",
+      "rev": "cb837cc26236ada03c81837bebe0acd9c70ced7d",
+      "direct": false,
+      "third_party": false,
+      "url": "https://github.com/leanprover-community/aesop"
+    },
+    {
+      "name": "batteries",
+      "rev": "b25b36a7caf8e237e7d1e6121543078a06777c8a",
+      "direct": false,
+      "third_party": false,
+      "url": "https://github.com/leanprover-community/batteries"
+    },
+    {
+      "name": "Cli",
+      "rev": "55c37290ff6186e2e965d68cf853a57c0702db82",
+      "direct": false,
+      "third_party": false,
+      "url": "https://github.com/leanprover/lean4-cli"
+    },
+    {
+      "name": "importGraph",
+      "rev": "8f497d55985a189cea8020d9dc51260af1e41ad2",
+      "direct": false,
+      "third_party": false,
+      "url": "https://github.com/leanprover-community/import-graph"
+    },
+    {
+      "name": "LeanSearchClient",
+      "rev": "5ce7f0a355f522a952a3d678d696bd563bb4fd28",
+      "direct": false,
+      "third_party": false,
+      "url": "https://github.com/leanprover-community/LeanSearchClient"
+    },
+    {
+      "name": "mathlib",
+      "rev": "a3a10db0e9d66acbebf76c5e6a135066525ac900",
+      "direct": true,
+      "third_party": false,
+      "url": "https://github.com/leanprover-community/mathlib4.git"
+    },
+    {
+      "name": "plausible",
+      "rev": "009dc1e6f2feb2c96c081537d80a0905b2c6498f",
+      "direct": false,
+      "third_party": false,
+      "url": "https://github.com/leanprover-community/plausible"
+    },
+    {
+      "name": "proofwidgets",
+      "rev": "c04225ee7c0585effbd933662b3151f01b600e40",
+      "direct": false,
+      "third_party": false,
+      "url": "https://github.com/leanprover-community/ProofWidgets4"
+    },
+    {
+      "name": "Qq",
+      "rev": "bd58c9efe2086d56ca361807014141a860ddbf8c",
+      "direct": false,
+      "third_party": false,
+      "url": "https://github.com/leanprover-community/quote4"
+    }
+  ],
+  "theorem_info": true,
   "targets": [
     "Proofs.Redraw"
   ],
@@ -20,10 +87,34 @@
     "lakefile.toml": "9b69cd5ee84d9b9a864d377382b505bc37d7da62ec18989871d5050e8d60b806",
     "lean-toolchain": "d55ca0039a5479db5b38919d005b2c427b89b3be4f0184a20f2f4eae931f5bdb"
   },
+  "checked_lean_loc": 214,
   "statements": [
     "Statements"
   ],
-  "lean_output": "'RestlessMatchings.paperRedrawCharacterization' depends on axioms: [propext, Classical.choice, Quot.sound]",
+  "hygiene": {
+    "checked": true,
+    "statements_checked": true
+  },
+  "lean_output": "'RestlessMatchings.paperRedrawCharacterization' depends on axioms: [propext, Classical.choice, Quot.sound]\nPROOF-ATLAS-DECL-KIND theorem",
+  "used_local_theorems": [
+    "RestlessMatchings.monotoneSeparable_of_persistentRedraw",
+    "RestlessMatchings.persistentRedraw_of_monotoneSeparable",
+    "RestlessMatchings.redrawCharacterization",
+    "RestlessMatchings.redrawKernel_mul",
+    "RestlessMatchings.redrawKernel_pow",
+    "_private.Proofs.Redraw.0.RestlessMatchings.eq_of_offDiag_of_zeroRows",
+    "_private.Proofs.Redraw.0.RestlessMatchings.persistentRedraw_of_two_ages",
+    "_private.Proofs.Redraw.0.RestlessMatchings.persistentRedraw_of_two_ages._simp_1_1",
+    "_private.Proofs.Redraw.0.RestlessMatchings.persistentRedraw_of_two_ages._simp_1_2",
+    "_private.Proofs.Redraw.0.RestlessMatchings.weighted_constant"
+  ],
+  "used_local_statements": [
+    "RestlessMatchings.MonotoneSeparable",
+    "RestlessMatchings.PersistentRedraw",
+    "RestlessMatchings.RedrawCharacterization"
+  ],
+  "reachable_local_defs": 5,
+  "reachable_local_theorems": 10,
   "statement": {
     "expected": "RestlessMatchings.PaperRedrawCharacterization",
     "sha256": "4289e9c04e55532ba4681a570898ba465261588abfca88f5ee00c7c48886b014",
@@ -35,7 +126,9 @@
           10,
           17
         ],
-        "sha256": "17305bf186f306300ab38dcc4f55a8906f1f459482f6c34662c976257d03b228"
+        "sha256": "17305bf186f306300ab38dcc4f55a8906f1f459482f6c34662c976257d03b228",
+        "noncomputable": false,
+        "pp_no_notation": "{S : Type u_1} \u2192 [Fintype S] \u2192 [DecidableEq S] \u2192 Matrix S S Real \u2192 Prop := fun {S} [Fintype S] [DecidableEq S] P =>\n  Exists fun f =>\n    Exists fun \u03bd =>\n      And (\u2200 (i : S), LT.lt 0 (f i 0))\n        (And (\u2200 (i : S), Monotone (f i))\n          (\u2200 (a : Nat) (i j : S), Ne i j \u2192 Eq (HPow.hPow P (HAdd.hAdd a 1) i j) (HMul.hMul (f i a) (\u03bd i j))))"
       },
       {
         "name": "RestlessMatchings.PaperRedrawCharacterization",
@@ -44,7 +137,9 @@
           34,
           37
         ],
-        "sha256": "8b111d9ea78c55ae5f3f4a00634b807ace0a28b4bbff7715a2dbbde868a06f28"
+        "sha256": "8b111d9ea78c55ae5f3f4a00634b807ace0a28b4bbff7715a2dbbde868a06f28",
+        "noncomputable": false,
+        "pp_no_notation": "Prop := \u2200 (S : Type) [inst : Fintype S] [inst_1 : DecidableEq S] [inst_2 : Nontrivial S],\n  RestlessMatchings.RedrawCharacterization S"
       },
       {
         "name": "RestlessMatchings.PersistentRedraw",
@@ -53,7 +148,9 @@
           24,
           26
         ],
-        "sha256": "92b646894af9551799c30db269a8846847040f319fd22bec750119e183073631"
+        "sha256": "92b646894af9551799c30db269a8846847040f319fd22bec750119e183073631",
+        "noncomputable": false,
+        "pp_no_notation": "{S : Type u_1} \u2192 [Fintype S] \u2192 [DecidableEq S] \u2192 Matrix S S Real \u2192 Prop := fun {S} [Fintype S] [DecidableEq S] P =>\n  Exists fun \u03b8 =>\n    Exists fun \u03c0 =>\n      And (LE.le 0 \u03b8)\n        (And (LT.lt \u03b8 1)\n          (And (\u2200 (j : S), LE.le 0 (\u03c0 j))\n            (And (Eq (Finset.univ.sum fun j => \u03c0 j) 1) (Eq P (RestlessMatchings.redrawKernel \u03b8 \u03c0)))))"
       },
       {
         "name": "RestlessMatchings.RedrawCharacterization",
@@ -62,7 +159,9 @@
           28,
           32
         ],
-        "sha256": "525bb46b95ab9aec068eae8df6cb9fd8ea0d2befc6356ebfb79f1e8feb26d6f1"
+        "sha256": "525bb46b95ab9aec068eae8df6cb9fd8ea0d2befc6356ebfb79f1e8feb26d6f1",
+        "noncomputable": false,
+        "pp_no_notation": "(S : Type u_2) \u2192 [Fintype S] \u2192 [DecidableEq S] \u2192 [Nontrivial S] \u2192 Prop := fun S [Fintype S] [DecidableEq S] [Nontrivial S] =>\n  \u2200 (P : Matrix S S Real),\n    (\u2200 (i j : S), LT.lt 0 (P i j)) \u2192\n      (\u2200 (i : S), Eq (Finset.univ.sum fun j => P i j) 1) \u2192\n        Iff (RestlessMatchings.MonotoneSeparable P) (RestlessMatchings.PersistentRedraw P)"
       },
       {
         "name": "RestlessMatchings.redrawKernel",
@@ -71,7 +170,9 @@
           19,
           22
         ],
-        "sha256": "db410ed0f6dcf76d02f9ac92c359aa4bc34f35454df8d300a398c9030beec4ac"
+        "sha256": "db410ed0f6dcf76d02f9ac92c359aa4bc34f35454df8d300a398c9030beec4ac",
+        "noncomputable": true,
+        "pp_no_notation": "{S : Type u_1} \u2192 [DecidableEq S] \u2192 Real \u2192 (S \u2192 Real) \u2192 Matrix S S Real := fun {S} [DecidableEq S] \u03b8 \u03c0 => HAdd.hAdd (HSMul.hSMul \u03b8 1) (HSMul.hSMul (HSub.hSub 1 \u03b8) (Matrix.of fun x j => \u03c0 j))"
       }
     ]
   },

@@ -8,6 +8,73 @@
     "Classical.choice",
     "Quot.sound"
   ],
+  "axiom_profile": "Standard classical axioms (Classical.choice, Quot.sound, propext)",
+  "external_packages": [
+    {
+      "name": "aesop",
+      "rev": "cb837cc26236ada03c81837bebe0acd9c70ced7d",
+      "direct": false,
+      "third_party": false,
+      "url": "https://github.com/leanprover-community/aesop"
+    },
+    {
+      "name": "batteries",
+      "rev": "b25b36a7caf8e237e7d1e6121543078a06777c8a",
+      "direct": false,
+      "third_party": false,
+      "url": "https://github.com/leanprover-community/batteries"
+    },
+    {
+      "name": "Cli",
+      "rev": "55c37290ff6186e2e965d68cf853a57c0702db82",
+      "direct": false,
+      "third_party": false,
+      "url": "https://github.com/leanprover/lean4-cli"
+    },
+    {
+      "name": "importGraph",
+      "rev": "8f497d55985a189cea8020d9dc51260af1e41ad2",
+      "direct": false,
+      "third_party": false,
+      "url": "https://github.com/leanprover-community/import-graph"
+    },
+    {
+      "name": "LeanSearchClient",
+      "rev": "5ce7f0a355f522a952a3d678d696bd563bb4fd28",
+      "direct": false,
+      "third_party": false,
+      "url": "https://github.com/leanprover-community/LeanSearchClient"
+    },
+    {
+      "name": "mathlib",
+      "rev": "a3a10db0e9d66acbebf76c5e6a135066525ac900",
+      "direct": true,
+      "third_party": false,
+      "url": "https://github.com/leanprover-community/mathlib4.git"
+    },
+    {
+      "name": "plausible",
+      "rev": "009dc1e6f2feb2c96c081537d80a0905b2c6498f",
+      "direct": false,
+      "third_party": false,
+      "url": "https://github.com/leanprover-community/plausible"
+    },
+    {
+      "name": "proofwidgets",
+      "rev": "c04225ee7c0585effbd933662b3151f01b600e40",
+      "direct": false,
+      "third_party": false,
+      "url": "https://github.com/leanprover-community/ProofWidgets4"
+    },
+    {
+      "name": "Qq",
+      "rev": "bd58c9efe2086d56ca361807014141a860ddbf8c",
+      "direct": false,
+      "third_party": false,
+      "url": "https://github.com/leanprover-community/quote4"
+    }
+  ],
+  "theorem_info": true,
   "targets": [
     "Proofs.Thresholds"
   ],
@@ -23,10 +90,35 @@
     "lakefile.toml": "9b69cd5ee84d9b9a864d377382b505bc37d7da62ec18989871d5050e8d60b806",
     "lean-toolchain": "d55ca0039a5479db5b38919d005b2c427b89b3be4f0184a20f2f4eae931f5bdb"
   },
+  "checked_lean_loc": 223,
   "statements": [
     "Statements"
   ],
-  "lean_output": "'RestlessMatchings.Planning.local_thresholds' depends on axioms: [propext, Classical.choice, Quot.sound]",
+  "hygiene": {
+    "checked": true,
+    "statements_checked": true
+  },
+  "lean_output": "'RestlessMatchings.Planning.local_thresholds' depends on axioms: [propext, Classical.choice, Quot.sound]\nPROOF-ATLAS-DECL-KIND theorem",
+  "used_local_theorems": [
+    "RestlessMatchings.Planning.ThresholdData.age_pos",
+    "RestlessMatchings.Planning.ThresholdData.connected",
+    "RestlessMatchings.Planning.ThresholdData.endpoints",
+    "RestlessMatchings.Planning.ThresholdData.factor_mono",
+    "RestlessMatchings.Planning.ThresholdData.factor_pos",
+    "RestlessMatchings.Planning.ThresholdData.tight_at_optimum",
+    "RestlessMatchings.Planning.ThresholdData.weight_nonneg",
+    "_private.Proofs.Thresholds.0.RestlessMatchings.Planning.ThresholdData.along_path",
+    "_private.Proofs.Thresholds.0.RestlessMatchings.Planning.ThresholdData.drift_lowered",
+    "_private.Proofs.Thresholds.0.RestlessMatchings.Planning.ThresholdData.extend_endpoints",
+    "_private.Proofs.Thresholds.0.RestlessMatchings.Planning.ThresholdData.move_slack",
+    "_private.Proofs.Thresholds.0.RestlessMatchings.Planning.ThresholdData.positive_floor"
+  ],
+  "used_local_statements": [
+    "RestlessMatchings.Planning.ThresholdData.Feasible",
+    "RestlessMatchings.Planning.ThresholdData.Minimizes"
+  ],
+  "reachable_local_defs": 14,
+  "reachable_local_theorems": 12,
   "statement": {
     "expected": "RestlessMatchings.Planning.LocalThresholdStatement",
     "sha256": "98d566bef909a753b0163556967f12d6444d7da43f1a62e20ac002ab64759cdc",
@@ -38,7 +130,9 @@
           46,
           54
         ],
-        "sha256": "7f1933b25278e2b2754ddeaef07292c2c03867978cdc94fd506a8ce0df9ba14d"
+        "sha256": "7f1933b25278e2b2754ddeaef07292c2c03867978cdc94fd506a8ce0df9ba14d",
+        "noncomputable": false,
+        "pp_no_notation": "Prop := \u2200 {S D : Type} [inst : Fintype S] [Fintype D] [Nonempty S] (K : RestlessMatchings.Planning.ThresholdData S D)\n  (c w : Real),\n  LE.le 0 c \u2192\n    LT.lt 0 w \u2192\n      K.Minimizes c w \u2192\n        Exists fun v =>\n          And (\u2200 (i : S), LE.le 0 (v i))\n            (And (Exists fun i => Eq (v i) 0)\n              (And (K.Feasible c w v)\n                (\u2200 (i : S),\n                  Exists fun t =>\n                    And (Eq (K.slack c w v i (K.age t)) 0)\n                      (And (\u2200 (d : D), Eq (K.slack c w v i (K.age d)) 0 \u2192 LE.le (K.age t) (K.age d))\n                        (LT.lt (K.drift v i) 0 \u2192 Eq (K.age t) 1)))))"
       },
       {
         "name": "RestlessMatchings.Planning.ThresholdData",
@@ -47,7 +141,9 @@
           8,
           25
         ],
-        "sha256": "78c931975f4093ec084ebbc8d1d55fa6592a323153f94debc401d01ad9a3cc08"
+        "sha256": "78c931975f4093ec084ebbc8d1d55fa6592a323153f94debc401d01ad9a3cc08",
+        "noncomputable": false,
+        "pp_no_notation": "(S : Type) \u2192 Type \u2192 [Fintype S] \u2192 Type"
       },
       {
         "name": "RestlessMatchings.Planning.ThresholdData.Feasible",
@@ -56,7 +152,9 @@
           37,
           38
         ],
-        "sha256": "755ba78b411ec2e9e28ae971ffae73abb47e1ad907b93ce54c2f5bbe6440b378"
+        "sha256": "755ba78b411ec2e9e28ae971ffae73abb47e1ad907b93ce54c2f5bbe6440b378",
+        "noncomputable": false,
+        "pp_no_notation": "{S D : Type} \u2192 [inst : Fintype S] \u2192 RestlessMatchings.Planning.ThresholdData S D \u2192 Real \u2192 Real \u2192 (S \u2192 Real) \u2192 Prop := fun {S D} [Fintype S] K c w v => \u2200 (i : S) (n : Nat), LE.le 1 n \u2192 LE.le 0 (K.slack c w v i n)"
       },
       {
         "name": "RestlessMatchings.Planning.ThresholdData.Minimizes",
@@ -65,7 +163,9 @@
           40,
           42
         ],
-        "sha256": "4ee21dd17162c31ac477cba4953693ff360c20d56233a36cbb51b3e0674fea1b"
+        "sha256": "4ee21dd17162c31ac477cba4953693ff360c20d56233a36cbb51b3e0674fea1b",
+        "noncomputable": false,
+        "pp_no_notation": "{S D : Type} \u2192 [inst : Fintype S] \u2192 RestlessMatchings.Planning.ThresholdData S D \u2192 Real \u2192 Real \u2192 Prop := fun {S D} [Fintype S] K c w => IsLeast (setOf fun h => And (LE.le 0 h) (Exists fun v => K.Feasible c h v)) w"
       },
       {
         "name": "RestlessMatchings.Planning.ThresholdData.age",
@@ -74,7 +174,9 @@
           12,
           12
         ],
-        "sha256": "73d657d7b3beceac66c09d4c4cf184ed4ff9798a9262c6b81e62abd23d2c1445"
+        "sha256": "73d657d7b3beceac66c09d4c4cf184ed4ff9798a9262c6b81e62abd23d2c1445",
+        "noncomputable": false,
+        "pp_no_notation": "{S D : Type} \u2192 [inst : Fintype S] \u2192 RestlessMatchings.Planning.ThresholdData S D \u2192 D \u2192 Nat := fun S D [Fintype S] self => self.1"
       },
       {
         "name": "RestlessMatchings.Planning.ThresholdData.drift",
@@ -83,7 +185,9 @@
           31,
           32
         ],
-        "sha256": "6c5a5c03796008981a1af0905ddeab18346fb1b068485342ffd096bf8265a33d"
+        "sha256": "6c5a5c03796008981a1af0905ddeab18346fb1b068485342ffd096bf8265a33d",
+        "noncomputable": false,
+        "pp_no_notation": "{S D : Type} \u2192 [inst : Fintype S] \u2192 RestlessMatchings.Planning.ThresholdData S D \u2192 (S \u2192 Real) \u2192 S \u2192 Real := fun {S D} [Fintype S] K v i => Finset.univ.sum fun j => HMul.hMul (K.weight i j) (HSub.hSub (v j) (v i))"
       },
       {
         "name": "RestlessMatchings.Planning.ThresholdData.factor",
@@ -92,7 +196,9 @@
           17,
           17
         ],
-        "sha256": "0c1ee3380dda621b1e64d1b27d33a76dc57002aecc532f0b96ac28dc1342ccf5"
+        "sha256": "0c1ee3380dda621b1e64d1b27d33a76dc57002aecc532f0b96ac28dc1342ccf5",
+        "noncomputable": false,
+        "pp_no_notation": "{S D : Type} \u2192 [inst : Fintype S] \u2192 RestlessMatchings.Planning.ThresholdData S D \u2192 S \u2192 Nat \u2192 Real := fun S D [Fintype S] self => self.6"
       },
       {
         "name": "RestlessMatchings.Planning.ThresholdData.mk",
@@ -101,7 +207,9 @@
           11,
           11
         ],
-        "sha256": "ae124612c0551e0867bfdf1fb2757670070f31668349b046786e4bdd898e313f"
+        "sha256": "ae124612c0551e0867bfdf1fb2757670070f31668349b046786e4bdd898e313f",
+        "noncomputable": false,
+        "pp_no_notation": "{S D : Type} \u2192\n  [inst : Fintype S] \u2192\n    (age : D \u2192 Nat) \u2192\n      (first : D) \u2192\n        Eq (age first) 1 \u2192\n          (\u2200 (d : D), LE.le 1 (age d)) \u2192\n            (S \u2192 Real) \u2192\n              (factor : S \u2192 Nat \u2192 Real) \u2192\n                (\u2200 (i : S), MonotoneOn (factor i) (Set.Ici 1)) \u2192\n                  (\u2200 (i : S), LT.lt 0 (factor i 1)) \u2192\n                    (weight : S \u2192 S \u2192 Real) \u2192\n                      (\u2200 (i j : S), LE.le 0 (weight i j)) \u2192\n                        (\u2200 (i j : S), Relation.ReflTransGen (fun k l => LT.lt 0 (weight k l)) i j) \u2192\n                          (\u2200 (i : S) (n : Nat),\n                              LE.le 1 n \u2192\n                                Exists fun l =>\n                                  Exists fun u =>\n                                    Exists fun \u03b8 =>\n                                      And (LE.le 0 \u03b8)\n                                        (And (LE.le \u03b8 1)\n                                          (And\n                                            (LE.le\n                                              (HAdd.hAdd (HMul.hMul (HSub.hSub 1 \u03b8) \u2191(age l)) (HMul.hMul \u03b8 \u2191(age u)))\n                                              \u2191n)\n                                            (Eq (factor i n)\n                                              (HAdd.hAdd (HMul.hMul (HSub.hSub 1 \u03b8) (factor i (age l)))\n                                                (HMul.hMul \u03b8 (factor i (age u)))))))) \u2192\n                            RestlessMatchings.Planning.ThresholdData S D"
       },
       {
         "name": "RestlessMatchings.Planning.ThresholdData.reward",
@@ -110,7 +218,9 @@
           16,
           16
         ],
-        "sha256": "bfc22c0ead9863f88cec1c9d391de9e09f89a5ba1f597b94e244634de7037da6"
+        "sha256": "bfc22c0ead9863f88cec1c9d391de9e09f89a5ba1f597b94e244634de7037da6",
+        "noncomputable": false,
+        "pp_no_notation": "{S D : Type} \u2192 [inst : Fintype S] \u2192 RestlessMatchings.Planning.ThresholdData S D \u2192 S \u2192 Real := fun S D [Fintype S] self => self.5"
       },
       {
         "name": "RestlessMatchings.Planning.ThresholdData.slack",
@@ -119,7 +229,9 @@
           34,
           35
         ],
-        "sha256": "2863aad1ae6fbac2f4d786dd7142e0e76b41cfa15404ec073f0a6b9c85ac4cbd"
+        "sha256": "2863aad1ae6fbac2f4d786dd7142e0e76b41cfa15404ec073f0a6b9c85ac4cbd",
+        "noncomputable": false,
+        "pp_no_notation": "{S D : Type} \u2192\n  [inst : Fintype S] \u2192 RestlessMatchings.Planning.ThresholdData S D \u2192 Real \u2192 Real \u2192 (S \u2192 Real) \u2192 S \u2192 Nat \u2192 Real := fun {S D} [Fintype S] K c w v i n =>\n  HSub.hSub (HSub.hSub (HAdd.hAdd c (HMul.hMul (\u2191n) w)) (K.reward i)) (HMul.hMul (K.factor i n) (K.drift v i))"
       },
       {
         "name": "RestlessMatchings.Planning.ThresholdData.weight",
@@ -128,7 +240,9 @@
           20,
           20
         ],
-        "sha256": "234d56793738fc6eb85efbfade352bec9be4258c1d72437f27c52854e5eaacb4"
+        "sha256": "234d56793738fc6eb85efbfade352bec9be4258c1d72437f27c52854e5eaacb4",
+        "noncomputable": false,
+        "pp_no_notation": "{S D : Type} \u2192 [inst : Fintype S] \u2192 RestlessMatchings.Planning.ThresholdData S D \u2192 S \u2192 S \u2192 Real := fun S D [Fintype S] self => self.9"
       }
     ]
   },

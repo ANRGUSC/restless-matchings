@@ -500,7 +500,7 @@
   "thm:gmsmatching": {
     "bindings": {
       "paper": "8e071b821aa65fb609910c1741b9cf2c4b8f7025ce72e3bdb3ed46d805c3f25b",
-      "statement": "ccdcdbf8c839c3f11160a08fa556378103426c6467da8abfac0ebf849852a015",
+      "statement": "4727e78f838ebd31bdd21064f7c93d6b0b748123b78b4a9227a3a9b028ffb4f5",
       "expected": "RestlessMatchings.NativeSolver.Binary.NativeBPMStatement",
       "toolchain": "leanprover/lean4:v4.34.1",
       "manifest": "928ef079a875f0343803e67bf5962f40365b661353758610dea371b272f0738e"
@@ -508,7 +508,7 @@
     "paper_reading": "At exact prices BPM’s lower limiting expected average is at least one third of the upper limit of the individually optimized horizon averages. Partial play is admissible. A full completion must preserve the conditional designated law. For ε>0, total absolute imbalance at most ηB and η≤ε/(4+ε) give factor 3+ε. The corrected appendix gives exact rational pricing and polynomial designated-matching cost with completion charged separately.",
     "lean_reading": "The reward contract compares the lower limiting expected average with the horizon-by-horizon oracle. It includes finite-mean clearing, partial play, admissible full completions and the stated total-imbalance relaxation. The execution contract uses a fixed rational LP engine. From explicit rational graph tables it returns exact balanced prices, builds the clearing queue and thresholds, and bounds both clearing and designated decisions for the schedule in the reward inequality.",
     "paper_refs": "manuscript/1c20cb3/main.tex — thm:gmsmatching",
-    "lean_refs": "solver-audit/SolverAudit/BPMStatement.lean, solver-audit/SolverAudit/BPMComplete.lean, solver-audit/SolverAudit/NativeBPM.lean",
+    "lean_refs": "solver-audit/SolverAudit/Statements/BPMStatement.lean, solver-audit/SolverAudit/BPMComplete.lean, solver-audit/SolverAudit/NativeBPM.lean",
     "result": "match",
     "analysis": {
       "summary": "The native theorem combines the reward clauses with the exact pricing and designated scheduling costs stated in Theorem 2.",
@@ -556,7 +556,7 @@
   "thm:redraw": {
     "bindings": {
       "paper": "ef83eca75c3a88c5d4cd2fdfcf3784e332da62d3cdadb07e64079312316cb830",
-      "statement": "e92074a94dc1af4a154a275aa174063b83aef16a26551e93eeb7ec506f1d4853",
+      "statement": "ba236782e9b72a9b0e25af70a1d9a9ef479f09a43c92c5c12f0d0bd8da836e9c",
       "expected": "RestlessMatchings.NativeSolver.NativeLearner",
       "toolchain": "leanprover/lean4:v4.34.1",
       "manifest": "928ef079a875f0343803e67bf5962f40365b661353758610dea371b272f0738e"
@@ -564,7 +564,7 @@
     "paper_reading": "For each fixed graph and state-size and regularity bounds, one CCM–BPM learner has an all-horizon expected shortfall from one third of the original full-assignment optimum bounded by C₀ T^(2/3)(log(2T))^(1/3). The statistical bound covers the stipulated regularity class. Rational input is required for the computation claim. Use observed transition frequencies on visited origins and the uniform row on unvisited origins. Fit the nearest regular redraw kernel in maximum row total variation. The corrected appendix bounds fitting from counts, preprocessing, and each decision, polynomially in graph and state sizes, input bits, numerical Λ and log(2T).",
     "lean_reading": "The regret constant is chosen before the true transitions, initial laws and rewards. The learner observes the cyclic cover, uses empirical rows with a uniform unvisited-row fallback, and selects a nearest regular fit from a fixed rational LP. It builds and deploys a padded BPM policy with the same priorities as the reward proof. The online phases charge count updates, clearing and full-assignment decisions. The input-size functions charge for deriving the numerical relaxation bound and horizon-dependent widths. Unknown channel parameters and priors are allowed to be real.",
     "paper_refs": "manuscript/1c20cb3/main.tex — thm:redraw",
-    "lean_refs": "solver-audit/SolverAudit/NativeLearner.lean, solver-audit/SolverAudit/LearnerGuarantee.lean, solver-audit/SolverAudit/LearnerPhases.lean, Proofs/CorrectedRedrawReal.lean",
+    "lean_refs": "solver-audit/SolverAudit/Statements/NativeLearner.lean, solver-audit/SolverAudit/NativeLearner.lean, solver-audit/SolverAudit/Statements/LearnerGuarantee.lean, solver-audit/SolverAudit/LearnerPhases.lean, Proofs/CorrectedRedrawReal.lean",
     "result": "match",
     "analysis": {
       "summary": "The native theorem combines the all-horizon regret statement with a polynomial cost bound for the same history-dependent fitted policy.",

@@ -36,6 +36,14 @@ binary machine. [Pinned optimizer](https://github.com/openai/math/blob/3344da599
 
 ## Reproduce a Proof Atlas receipt
 
+The independent specifications for [Theorem 2](SolverAudit/Statements/BPMStatement.lean)
+and [Theorem 3](SolverAudit/Statements/NativeLearner.lean) name the programs whose costs
+they bound. Their imports contain the program definitions and the supporting lemmas
+needed to construct them. The proofs import these specifications and apply the pinned
+optimizer. Proof Atlas checks the full import boundary, including the
+[vendored interface modules](statement-vendor-modules.txt) that are built inside the native
+Lake package.
+
 Prepare the Linux build directory using the commands above and check out
 the Proof Atlas revision used by GitHub Pages. From the repository root,
 run the auditor on the complete balanced-price and persistent-redraw theorems.

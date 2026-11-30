@@ -1,30 +1,30 @@
 $ /home/runner/.elan/bin/elan run leanprover/lean4:v4.34.1 lake --no-cache build SolverAudit.NativeLearner
-⚠ [8925/9347] Replayed SolverAudit.Simulation
-warning: SolverAudit/Simulation.lean:54:34: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+⚠ [8928/9360] Replayed SolverAudit.Simulation
+warning: SolverAudit/Simulation.lean:38:34: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
 
 Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-warning: SolverAudit/Simulation.lean:58:35: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+warning: SolverAudit/Simulation.lean:42:35: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
 
 Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-warning: SolverAudit/Simulation.lean:86:32: `if_neg` has been deprecated: Use `ite_eq_right` instead
-warning: SolverAudit/Simulation.lean:103:8: `if_true` has been deprecated: Use `ite_true` instead
-info: SolverAudit/Simulation.lean:157:0: 'RestlessMatchings.NativeSolver.Binary.traceSnapshots' depends on axioms: [propext, Classical.choice, Quot.sound]
-⚠ [8927/9347] Replayed Statements.Prediction
+warning: SolverAudit/Simulation.lean:70:32: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: SolverAudit/Simulation.lean:87:8: `if_true` has been deprecated: Use `ite_true` instead
+info: SolverAudit/Simulation.lean:141:0: 'RestlessMatchings.NativeSolver.Binary.traceSnapshots' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [8930/9360] Replayed Statements.Prediction
 warning: Statements/Prediction.lean:2:0: 'Mathlib.Data.Real.Basic' has been deprecated: please replace this import by
 
 import Mathlib.Basic.Real.Basic
-⚠ [8932/9347] Replayed Statements.Redraw
+⚠ [8935/9360] Replayed Statements.Redraw
 warning: Statements/Redraw.lean:2:0: 'Mathlib.Data.Real.Basic' has been deprecated: please replace this import by
 
 import Mathlib.Basic.Real.Basic
-⚠ [8933/9347] Replayed Statements.RedrawApprox
+⚠ [8936/9360] Replayed Statements.RedrawApprox
 warning: Statements/RedrawApprox.lean:2:0: 'Mathlib.Data.Real.Sqrt' has been deprecated: please replace this import by
 
 import Mathlib.Analysis.Real.Sqrt
-ℹ [8936/9347] Replayed Proofs.CostedLPBridge
-info: Proofs/CostedLPBridge.lean:146:0: 'RestlessMatchings.CostedLP.pricingAndFittingSolverOutputs' depends on axioms: [propext, Classical.choice, Quot.sound]
-⚠ [8937/9347] Replayed Proofs.RedrawLP
-warning: Proofs/RedrawLP.lean:21:16: automatically included section variable(s) unused in theorem `_private.Proofs.RedrawLP.0.RestlessMatchings.RedrawFit.eval_neg`:
+ℹ [8940/9360] Replayed Proofs.CostedLPBridge
+info: Proofs/CostedLPBridge.lean:76:0: 'RestlessMatchings.CostedLP.pricingAndFittingSolverOutputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [8941/9360] Replayed Statements.Implementation.RedrawLP
+warning: Statements/Implementation/RedrawLP.lean:21:16: automatically included section variable(s) unused in theorem `_private.Statements.Implementation.RedrawLP.0.RestlessMatchings.RedrawFit.eval_neg`:
   [DecidableEq S]
   [LinearOrder K]
   [IsStrictOrderedRing K]
@@ -32,27 +32,27 @@ consider restructuring your `variable` declarations so that the variables are no
   omit [DecidableEq S] [LinearOrder K] [IsStrictOrderedRing K] in theorem ...
 
 Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
-warning: Proofs/RedrawLP.lean:24:16: automatically included section variable(s) unused in theorem `_private.Proofs.RedrawLP.0.RestlessMatchings.RedrawFit.eval_add`:
+warning: Statements/Implementation/RedrawLP.lean:24:16: automatically included section variable(s) unused in theorem `_private.Statements.Implementation.RedrawLP.0.RestlessMatchings.RedrawFit.eval_add`:
   [DecidableEq S]
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
   omit [DecidableEq S] in theorem ...
 
 Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
-warning: Proofs/RedrawLP.lean:28:16: automatically included section variable(s) unused in theorem `_private.Proofs.RedrawLP.0.RestlessMatchings.RedrawFit.eval_sub`:
+warning: Statements/Implementation/RedrawLP.lean:28:16: automatically included section variable(s) unused in theorem `_private.Statements.Implementation.RedrawLP.0.RestlessMatchings.RedrawFit.eval_sub`:
   [DecidableEq S]
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
   omit [DecidableEq S] in theorem ...
 
 Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
-warning: Proofs/RedrawLP.lean:32:16: automatically included section variable(s) unused in theorem `_private.Proofs.RedrawLP.0.RestlessMatchings.RedrawFit.eval_sum`:
+warning: Statements/Implementation/RedrawLP.lean:32:16: automatically included section variable(s) unused in theorem `_private.Statements.Implementation.RedrawLP.0.RestlessMatchings.RedrawFit.eval_sum`:
   [DecidableEq S]
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
   omit [DecidableEq S] in theorem ...
 
 Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
-warning: Proofs/RedrawLP.lean:47:26: `if_pos` has been deprecated: Use `ite_eq_left` instead
-warning: Proofs/RedrawLP.lean:49:26: `if_neg` has been deprecated: Use `ite_eq_right` instead
-warning: Proofs/RedrawLP.lean:101:0: automatically included section variable(s) unused in theorem `RestlessMatchings.RedrawFit.coordinates`:
+warning: Statements/Implementation/RedrawLP.lean:47:26: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: Statements/Implementation/RedrawLP.lean:49:26: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: Statements/Implementation/RedrawLP.lean:101:0: automatically included section variable(s) unused in theorem `RestlessMatchings.RedrawFit.coordinates`:
   [Fintype S]
   [DecidableEq S]
   [Field K]
@@ -62,53 +62,56 @@ consider restructuring your `variable` declarations so that the variables are no
   omit [Fintype S] [DecidableEq S] [Field K] [LinearOrder K] [IsStrictOrderedRing K] in theorem ...
 
 Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
-info: Proofs/RedrawLP.lean:145:0: 'RestlessMatchings.RedrawFit.redrawLP' depends on axioms: [propext, Classical.choice, Quot.sound]
-warning: Proofs/RedrawLP.lean:147:8: automatically included section variable(s) unused in theorem `_private.Proofs.RedrawLP.0.RestlessMatchings.RedrawFit.kernelEntry`:
+⚠ [8942/9360] Replayed Proofs.RedrawLP
+info: Proofs/RedrawLP.lean:32:0: 'RestlessMatchings.RedrawFit.redrawLP' depends on axioms: [propext, Classical.choice, Quot.sound]
+warning: Proofs/RedrawLP.lean:34:8: automatically included section variable(s) unused in theorem `_private.Proofs.RedrawLP.0.RestlessMatchings.RedrawFit.kernelEntry`:
   [Fintype S]
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
   omit [Fintype S] in theorem ...
 
 Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
-warning: Proofs/RedrawLP.lean:149:48: This simp argument is unused:
+warning: Proofs/RedrawLP.lean:36:48: This simp argument is unused:
   Matrix.one_apply
 
 Hint: Omit it from the simp argument list.
   [apply] simp [redrawKernel, entry, h]
 
 Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-info: Proofs/RedrawLP.lean:175:0: 'RestlessMatchings.RedrawFit.redrawParameterization' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: Proofs/RedrawLP.lean:211:0: 'RestlessMatchings.RedrawFit.coefficientEncoding' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [8938/9347] Replayed SolverAudit.Applications
-info: SolverAudit/Applications.lean:187:0: 'RestlessMatchings.NativeSolver.applications' depends on axioms: [propext, Classical.choice, Quot.sound]
-⚠ [8947/9347] Replayed Statements.BPMCertificate
+info: Proofs/RedrawLP.lean:62:0: 'RestlessMatchings.RedrawFit.redrawParameterization' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proofs/RedrawLP.lean:98:0: 'RestlessMatchings.RedrawFit.coefficientEncoding' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8944/9360] Replayed SolverAudit.Applications
+info: SolverAudit/Applications.lean:173:0: 'RestlessMatchings.NativeSolver.applications' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [8953/9360] Replayed Statements.BPMCertificate
 warning: Statements/BPMCertificate.lean:3:0: 'Mathlib.Data.Real.CompleteField' has been deprecated: please replace this import by
 
 import Mathlib.Analysis.Real.Sqrt
-⚠ [8950/9347] Replayed Statements.BPMScheduler
+⚠ [8956/9360] Replayed Statements.BPMScheduler
 warning: Statements/BPMScheduler.lean:66:8: automatically included section variable(s) unused in theorem `_private.Statements.BPMScheduler.0.RestlessMatchings.Planning.BPM.Schedule.update_cases`:
   [Fintype E]
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
   omit [Fintype E] in theorem ...
 
 Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
-⚠ [8964/9347] Replayed Proofs.BPMRuntimeRows
-warning: Proofs/BPMRuntimeRows.lean:17:52: Unused tactic linter: `ring` does nothing
+⚠ [8970/9360] Replayed Statements.Implementation.BPMRuntimeRows
+warning: Statements/Implementation/BPMRuntimeRows.lean:17:52: Unused tactic linter: `ring` does nothing
 
 Note: This linter can be disabled with `set_option linter.unusedTactic false`
-warning: Proofs/BPMRuntimeRows.lean:17:52: this tactic is never executed
+warning: Statements/Implementation/BPMRuntimeRows.lean:17:52: this tactic is never executed
 
 Note: This linter can be disabled with `set_option linter.unreachableTactic false`
-warning: Proofs/BPMRuntimeRows.lean:23:52: Unused tactic linter: `ring` does nothing
+warning: Statements/Implementation/BPMRuntimeRows.lean:23:52: Unused tactic linter: `ring` does nothing
 
 Note: This linter can be disabled with `set_option linter.unusedTactic false`
-warning: Proofs/BPMRuntimeRows.lean:23:52: this tactic is never executed
+warning: Statements/Implementation/BPMRuntimeRows.lean:23:52: this tactic is never executed
 
 Note: This linter can be disabled with `set_option linter.unreachableTactic false`
-info: Proofs/BPMRuntimeRows.lean:115:0: 'RestlessMatchings.Planning.BPMRuntime.integerThresholdRows' depends on axioms: [propext, Classical.choice, Quot.sound]
-⚠ [8965/9347] Replayed Proofs.BPMRuntimeMatrix
-warning: Proofs/BPMRuntimeMatrix.lean:17:27: `if_neg` has been deprecated: Use `ite_eq_right` instead
-info: Proofs/BPMRuntimeMatrix.lean:66:0: 'RestlessMatchings.Planning.BPMRuntime.localMatrixEncoding' depends on axioms: [propext, Classical.choice, Quot.sound]
-⚠ [8966/9347] Replayed Proofs.BPMRuntimeBinary
+ℹ [8971/9360] Replayed Proofs.BPMRuntimeRows
+info: Proofs/BPMRuntimeRows.lean:54:0: 'RestlessMatchings.Planning.BPMRuntime.integerThresholdRows' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [8972/9360] Replayed Statements.Implementation.BPMRuntimeMatrix
+warning: Statements/Implementation/BPMRuntimeMatrix.lean:16:27: `if_neg` has been deprecated: Use `ite_eq_right` instead
+ℹ [8973/9360] Replayed Proofs.BPMRuntimeMatrix
+info: Proofs/BPMRuntimeMatrix.lean:9:0: 'RestlessMatchings.Planning.BPMRuntime.localMatrixEncoding' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [8974/9360] Replayed Proofs.BPMRuntimeBinary
 warning: Proofs/BPMRuntimeBinary.lean:23:23: This simp argument is unused:
   Prod.fst
 
@@ -233,12 +236,12 @@ Hint: Omit it from the simp argument list.
 
 Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
 info: Proofs/BPMRuntimeBinary.lean:105:0: 'RestlessMatchings.Planning.BPMRuntime.Word.binaryArithmetic' depends on axioms: [propext, Classical.choice, Quot.sound]
-⚠ [8967/9347] Replayed Proofs.BPMRuntimeSlack
+⚠ [8975/9360] Replayed Proofs.BPMRuntimeSlack
 warning: Proofs/BPMRuntimeSlack.lean:152:2: Try this: intro s d b m c q v i hc hq hr hweight hv ht w z localV C Q R rows endpoints hz hl hC hQ hR hrows hend
 info: Proofs/BPMRuntimeSlack.lean:168:0: 'RestlessMatchings.Planning.BPMRuntime.bitCostedThresholdTests' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
-⚠ [8968/9347] Replayed Proofs.BPMRuntimePolicy
+⚠ [8976/9360] Replayed Proofs.BPMRuntimePolicy
 warning: Proofs/BPMRuntimePolicy.lean:15:18: This simp argument is unused:
   Prod.fst
 
@@ -305,10 +308,11 @@ Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
 info: Proofs/BPMRuntimePolicy.lean:84:0: 'RestlessMatchings.Planning.BPMRuntime.bitCostedThresholdPolicy' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
-⚠ [8969/9347] Replayed Proofs.LocalPriceLP
-warning: Proofs/LocalPriceLP.lean:18:21: `if_true` has been deprecated: Use `ite_true` instead
-info: Proofs/LocalPriceLP.lean:63:0: 'RestlessMatchings.Planning.LocalLP.localPriceReduction' depends on axioms: [propext, Classical.choice, Quot.sound]
-⚠ [8970/9347] Replayed Proofs.Thresholds
+⚠ [8977/9360] Replayed Statements.Implementation.LocalPriceLP
+warning: Statements/Implementation/LocalPriceLP.lean:18:21: `if_true` has been deprecated: Use `ite_true` instead
+ℹ [8978/9360] Replayed Proofs.LocalPriceLP
+info: Proofs/LocalPriceLP.lean:10:0: 'RestlessMatchings.Planning.LocalLP.localPriceReduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [8979/9360] Replayed Proofs.Thresholds
 warning: Proofs/Thresholds.lean:21:8: automatically included section variable(s) unused in theorem `_private.Proofs.Thresholds.0.RestlessMatchings.Planning.ThresholdData.extend_endpoints`:
   [Fintype D]
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
@@ -344,7 +348,7 @@ But this is not relevant for proofs because of proof irrelevance.
 
 Note: This linter can be disabled with `set_option linter.style.haveILetI false`
 info: Proofs/Thresholds.lean:205:0: 'RestlessMatchings.Planning.local_thresholds' depends on axioms: [propext, Classical.choice, Quot.sound]
-⚠ [8971/9347] Replayed Proofs.BPMRuntimeThresholds
+⚠ [8980/9360] Replayed Proofs.BPMRuntimeThresholds
 warning: Proofs/BPMRuntimeThresholds.lean:42:22: This simp argument is unused:
   Prod.fst
 
@@ -416,7 +420,7 @@ Hint: Omit it from the simp argument list.
 
 Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
 info: Proofs/BPMRuntimeThresholds.lean:153:0: 'RestlessMatchings.Planning.BPMRuntime.extractsThresholds' depends on axioms: [propext, Classical.choice, Quot.sound]
-⚠ [8972/9347] Replayed Proofs.BPMRuntimeExtraction
+⚠ [8981/9360] Replayed Proofs.BPMRuntimeExtraction
 warning: Proofs/BPMRuntimeExtraction.lean:28:14: This simp argument is unused:
   Int.natCast_natAbs
 
@@ -427,7 +431,7 @@ Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
 info: Proofs/BPMRuntimeExtraction.lean:60:0: 'RestlessMatchings.Planning.BPMRuntime.retainedEdgeExtraction' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
-⚠ [8973/9347] Replayed Proofs.BPMRuntimeMatrixCost
+⚠ [8982/9360] Replayed Proofs.BPMRuntimeMatrixCost
 warning: Proofs/BPMRuntimeMatrixCost.lean:60:37: `if_pos` has been deprecated: Use `ite_eq_left` instead
 warning: Proofs/BPMRuntimeMatrixCost.lean:61:36: `if_neg` has been deprecated: Use `ite_eq_right` instead
 warning: Proofs/BPMRuntimeMatrixCost.lean:61:46: This simp argument is unused:
@@ -445,18 +449,18 @@ Hint: Omit it from the simp argument list.
 
 Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
 info: Proofs/BPMRuntimeMatrixCost.lean:70:0: 'RestlessMatchings.Planning.BPMRuntime.localMatrixBitCost' depends on axioms: [propext, Classical.choice, Quot.sound]
-⚠ [8974/9347] Replayed Proofs.BPMRuntimeMarshal
+⚠ [8983/9360] Replayed Proofs.BPMRuntimeMarshal
 warning: Proofs/BPMRuntimeMarshal.lean:44:54: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
 
 Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
 info: Proofs/BPMRuntimeMarshal.lean:56:0: 'RestlessMatchings.Planning.BPMRuntime.signedParts_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [8975/9347] Replayed SolverAudit.PriceInput
-info: SolverAudit/PriceInput.lean:56:0: 'RestlessMatchings.NativeSolver.nativePricingInputSize' depends on axioms: [propext, Classical.choice, Quot.sound]
-⚠ [8978/9347] Replayed Statements.Balance
+ℹ [8985/9360] Replayed SolverAudit.PriceInput
+info: SolverAudit/PriceInput.lean:9:0: 'RestlessMatchings.NativeSolver.nativePricingInputSize' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [8988/9360] Replayed Statements.Balance
 warning: Statements/Balance.lean:1:0: 'Mathlib.Data.Real.Sqrt' has been deprecated: please replace this import by
 
 import Mathlib.Analysis.Real.Sqrt
-⚠ [8983/9347] Replayed Statements.ExcessValue
+⚠ [8993/9360] Replayed Statements.ExcessValue
 warning: Statements/ExcessValue.lean:1:0: 'Mathlib.Data.Real.Archimedean' has been deprecated: please replace this import by
 
 import Mathlib.Algebra.Order.AbsoluteValue.Basic
@@ -464,9 +468,9 @@ import Mathlib.Data.Rat.Floor
 warning: Statements/ExcessValue.lean:2:0: 'Mathlib.Data.Real.CompleteField' has been deprecated: please replace this import by
 
 import Mathlib.Analysis.Real.Sqrt
-ℹ [9005/9347] Replayed Proofs.BPMRuntimeWordLP
+ℹ [9015/9360] Replayed Proofs.BPMRuntimeWordLP
 info: Proofs/BPMRuntimeWordLP.lean:64:0: 'RestlessMatchings.Planning.BPMRuntime.edgeAnswerWordSpec' depends on axioms: [propext, Classical.choice, Quot.sound]
-⚠ [9007/9347] Replayed Proofs.PriceLoopCost
+⚠ [9017/9360] Replayed Proofs.PriceLoopCost
 warning: Proofs/PriceLoopCost.lean:20:48: This simp argument is unused:
   Bool.decide_coe
 
@@ -475,25 +479,25 @@ Hint: Omit it from the simp argument list.
 
 Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
 info: Proofs/PriceLoopCost.lean:64:0: 'RestlessMatchings.CorrectedPricing.priceLoopCost' depends on axioms: [propext, Classical.choice, Quot.sound]
-⚠ [9008/9347] Replayed Proofs.PricingEnvelope
+⚠ [9018/9360] Replayed Proofs.PricingEnvelope
 warning: Proofs/PricingEnvelope.lean:22:55: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
 
 Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
 info: Proofs/PricingEnvelope.lean:58:0: 'RestlessMatchings.Planning.BPMRuntime.pricingEnvelopeBound' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [9009/9347] Replayed Proofs.BinaryDivision
+ℹ [9019/9360] Replayed Proofs.BinaryDivision
 info: Proofs/BinaryDivision.lean:56:0: 'RestlessMatchings.Planning.BPMRuntime.Word.binaryDivision' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [9010/9347] Replayed Proofs.CorrectedPricing
+ℹ [9020/9360] Replayed Proofs.CorrectedPricing
 info: Proofs/CorrectedPricing.lean:87:0: 'RestlessMatchings.CorrectedPricing.exactPriceReconstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: Proofs/CorrectedPricing.lean:88:0: 'RestlessMatchings.CorrectedPricing.integerPriceSystem' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [9011/9347] Replayed Proofs.PriceDecoder
+ℹ [9021/9360] Replayed Proofs.PriceDecoder
 info: Proofs/PriceDecoder.lean:120:0: 'RestlessMatchings.CorrectedPricing.priceDecoderCorrect' depends on axioms: [propext, Classical.choice, Quot.sound]
-⚠ [9012/9347] Replayed Proofs.BinaryPricePrefixes
+⚠ [9022/9360] Replayed Proofs.BinaryPricePrefixes
 warning: Proofs/BinaryPricePrefixes.lean:63:25: `dif_neg` has been deprecated: Use `dite_eq_right` instead
 warning: Proofs/BinaryPricePrefixes.lean:74:26: `dif_pos` has been deprecated: Use `dite_eq_left` instead
 info: Proofs/BinaryPricePrefixes.lean:115:0: 'RestlessMatchings.CorrectedPricing.binaryPricePrefixes' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [9013/9347] Replayed Proofs.BinaryPriceUpdate
+ℹ [9023/9360] Replayed Proofs.BinaryPriceUpdate
 info: Proofs/BinaryPriceUpdate.lean:208:0: 'RestlessMatchings.CorrectedPricing.binaryPriceUpdate' depends on axioms: [propext, Classical.choice, Quot.sound]
-⚠ [9014/9347] Replayed Proofs.BPMRuntimePriceSweep
+⚠ [9024/9360] Replayed Proofs.BPMRuntimePriceSweep
 warning: Proofs/BPMRuntimePriceSweep.lean:26:85: This simp argument is unused:
   Prod.fst
 
@@ -512,14 +516,14 @@ warning: Proofs/BPMRuntimePriceSweep.lean:91:6: Unused tactic linter: `change _ 
 
 Note: This linter can be disabled with `set_option linter.unusedTactic false`
 info: Proofs/BPMRuntimePriceSweep.lean:108:0: 'RestlessMatchings.Planning.BPMRuntime.graphSweepCost' depends on axioms: [propext, Classical.choice, Quot.sound]
-⚠ [9015/9347] Replayed Proofs.BPMRuntimeRound
+⚠ [9025/9360] Replayed Proofs.BPMRuntimeRound
 warning: Proofs/BPMRuntimeRound.lean:24:42: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
 
 Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
 info: Proofs/BPMRuntimeRound.lean:67:0: 'RestlessMatchings.Planning.BPMRuntime.bipartitePriceSweep_correct' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
-⚠ [9016/9347] Replayed Proofs.BinaryPriceResidual
+⚠ [9026/9360] Replayed Proofs.BinaryPriceResidual
 warning: Proofs/BinaryPriceResidual.lean:58:44: Unused tactic linter: `ring` does nothing
 
 Note: This linter can be disabled with `set_option linter.unusedTactic false`
@@ -528,9 +532,9 @@ warning: Proofs/BinaryPriceResidual.lean:58:44: this tactic is never executed
 Note: This linter can be disabled with `set_option linter.unreachableTactic false`
 warning: Proofs/BinaryPriceResidual.lean:183:20: `List.sum_le_card_nsmul` has been deprecated: Use `List.sum_le_length_nsmul` instead
 info: Proofs/BinaryPriceResidual.lean:200:0: 'RestlessMatchings.CorrectedPricing.binaryPriceResidual' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [9017/9347] Replayed Proofs.BPMRuntimePass
+ℹ [9027/9360] Replayed Proofs.BPMRuntimePass
 info: Proofs/BPMRuntimePass.lean:167:0: 'RestlessMatchings.Planning.BPMRuntime.sharedGraphPassCost' depends on axioms: [propext, Classical.choice, Quot.sound]
-⚠ [9018/9347] Replayed Proofs.BPMRuntimeLoop
+⚠ [9028/9360] Replayed Proofs.BPMRuntimeLoop
 warning: Proofs/BPMRuntimeLoop.lean:98:23: This simp argument is unused:
   flag
 
@@ -556,7 +560,7 @@ info: Proofs/BPMRuntimeLoop.lean:137:0: 'RestlessMatchings.Planning.BPMRuntime.b
  Classical.choice,
  Quot.sound]
 info: Proofs/BPMRuntimeLoop.lean:138:0: 'RestlessMatchings.Planning.BPMRuntime.bipartitePriceLoop' depends on axioms: [propext, Classical.choice, Quot.sound]
-⚠ [9022/9347] Replayed Statements.UniformEstimation
+⚠ [9032/9360] Replayed Statements.UniformEstimation
 warning: Statements/UniformEstimation.lean:3:0: 'Mathlib.Data.Real.Sqrt' has been deprecated: please replace this import by
 
 import Mathlib.Analysis.Real.Sqrt
@@ -572,7 +576,7 @@ Hint: The binding can be removed (if unused) or named `_` (if used implicitly). 
   [apply] _hD
 
 Note: This linter can be disabled with `set_option linter.unusedVariables false`
-⚠ [9030/9347] Replayed Statements.RedrawInitialization
+⚠ [9040/9360] Replayed Statements.RedrawInitialization
 warning: Statements/RedrawInitialization.lean:40:17: `if_neg` has been deprecated: Use `ite_eq_right` instead
 warning: Statements/RedrawInitialization.lean:91:21: `if_pos` has been deprecated: Use `ite_eq_left` instead
 warning: Statements/RedrawInitialization.lean:91:48: `if_true` has been deprecated: Use `ite_true` instead
@@ -583,7 +587,7 @@ Hint: Omit it from the simp argument list.
   [apply] simp only [if_pos h, decide_eq_true_eq]
 
 Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-⚠ [9031/9347] Replayed Statements.RedrawFit
+⚠ [9041/9360] Replayed Statements.RedrawFit
 warning: Statements/RedrawFit.lean:38:80: `if_true` has been deprecated: Use `ite_true` instead
 warning: Statements/RedrawFit.lean:48:5: Variable name `reg` is not explicitly referenced.
 
@@ -591,57 +595,59 @@ Hint: The binding can be removed (if unused) or named `_` (if used implicitly). 
   [apply] _reg
 
 Note: This linter can be disabled with `set_option linter.unusedVariables false`
-ℹ [9044/9347] Replayed Proofs.RedrawCutoff
-info: Proofs/RedrawCutoff.lean:37:0: 'RestlessMatchings.redrawCutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
-⚠ [9045/9347] Replayed Proofs.RedrawRuntime
-warning: Proofs/RedrawRuntime.lean:87:10: `if_pos` has been deprecated: Use `ite_eq_left` instead
-warning: Proofs/RedrawRuntime.lean:93:17: `if_neg` has been deprecated: Use `ite_eq_right` instead
-warning: Proofs/RedrawRuntime.lean:94:12: `if_neg` has been deprecated: Use `ite_eq_right` instead
-info: Proofs/RedrawRuntime.lean:96:0: 'RestlessMatchings.RedrawRuntime.cutoffAndEmpiricalEncoding' depends on axioms: [propext, Classical.choice, Quot.sound]
-⚠ [9046/9347] Replayed Proofs.RedrawRuntimeBits
-warning: Proofs/RedrawRuntimeBits.lean:51:40: `if_false` has been deprecated: Use `ite_false` instead
-warning: Proofs/RedrawRuntimeBits.lean:56:21: `if_true` has been deprecated: Use `ite_true` instead
-warning: Proofs/RedrawRuntimeBits.lean:72:28: `if_false` has been deprecated: Use `ite_false` instead
-warning: Proofs/RedrawRuntimeBits.lean:72:37: `if_true` has been deprecated: Use `ite_true` instead
-warning: Proofs/RedrawRuntimeBits.lean:72:28: `if_false` has been deprecated: Use `ite_false` instead
-warning: Proofs/RedrawRuntimeBits.lean:72:37: `if_true` has been deprecated: Use `ite_true` instead
-warning: Proofs/RedrawRuntimeBits.lean:72:28: `if_false` has been deprecated: Use `ite_false` instead
-warning: Proofs/RedrawRuntimeBits.lean:72:37: `if_true` has been deprecated: Use `ite_true` instead
-warning: Proofs/RedrawRuntimeBits.lean:72:28: `if_false` has been deprecated: Use `ite_false` instead
-warning: Proofs/RedrawRuntimeBits.lean:72:37: `if_true` has been deprecated: Use `ite_true` instead
-warning: Proofs/RedrawRuntimeBits.lean:79:28: `if_false` has been deprecated: Use `ite_false` instead
-warning: Proofs/RedrawRuntimeBits.lean:79:37: `if_true` has been deprecated: Use `ite_true` instead
-warning: Proofs/RedrawRuntimeBits.lean:79:28: `if_false` has been deprecated: Use `ite_false` instead
-warning: Proofs/RedrawRuntimeBits.lean:79:37: `if_true` has been deprecated: Use `ite_true` instead
-warning: Proofs/RedrawRuntimeBits.lean:79:28: `if_false` has been deprecated: Use `ite_false` instead
-warning: Proofs/RedrawRuntimeBits.lean:79:37: `if_true` has been deprecated: Use `ite_true` instead
-warning: Proofs/RedrawRuntimeBits.lean:79:28: `if_false` has been deprecated: Use `ite_false` instead
-warning: Proofs/RedrawRuntimeBits.lean:79:37: `if_true` has been deprecated: Use `ite_true` instead
-warning: Proofs/RedrawRuntimeBits.lean:84:28: `if_false` has been deprecated: Use `ite_false` instead
-warning: Proofs/RedrawRuntimeBits.lean:84:37: `if_true` has been deprecated: Use `ite_true` instead
-warning: Proofs/RedrawRuntimeBits.lean:84:28: `if_false` has been deprecated: Use `ite_false` instead
-warning: Proofs/RedrawRuntimeBits.lean:84:37: `if_true` has been deprecated: Use `ite_true` instead
-warning: Proofs/RedrawRuntimeBits.lean:84:28: `if_false` has been deprecated: Use `ite_false` instead
-warning: Proofs/RedrawRuntimeBits.lean:84:37: `if_true` has been deprecated: Use `ite_true` instead
-warning: Proofs/RedrawRuntimeBits.lean:84:28: `if_false` has been deprecated: Use `ite_false` instead
-warning: Proofs/RedrawRuntimeBits.lean:84:37: `if_true` has been deprecated: Use `ite_true` instead
-warning: Proofs/RedrawRuntimeBits.lean:84:28: `if_false` has been deprecated: Use `ite_false` instead
-warning: Proofs/RedrawRuntimeBits.lean:84:37: `if_true` has been deprecated: Use `ite_true` instead
-warning: Proofs/RedrawRuntimeBits.lean:84:28: `if_false` has been deprecated: Use `ite_false` instead
-warning: Proofs/RedrawRuntimeBits.lean:84:37: `if_true` has been deprecated: Use `ite_true` instead
-warning: Proofs/RedrawRuntimeBits.lean:84:28: `if_false` has been deprecated: Use `ite_false` instead
-warning: Proofs/RedrawRuntimeBits.lean:84:37: `if_true` has been deprecated: Use `ite_true` instead
-warning: Proofs/RedrawRuntimeBits.lean:84:28: `if_false` has been deprecated: Use `ite_false` instead
-warning: Proofs/RedrawRuntimeBits.lean:84:37: `if_true` has been deprecated: Use `ite_true` instead
-warning: Proofs/RedrawRuntimeBits.lean:99:24: `if_pos` has been deprecated: Use `ite_eq_left` instead
-warning: Proofs/RedrawRuntimeBits.lean:99:46: `if_pos` has been deprecated: Use `ite_eq_left` instead
-warning: Proofs/RedrawRuntimeBits.lean:108:24: `if_neg` has been deprecated: Use `ite_eq_right` instead
-warning: Proofs/RedrawRuntimeBits.lean:108:46: `if_neg` has been deprecated: Use `ite_eq_right` instead
-info: Proofs/RedrawRuntimeBits.lean:128:0: 'RestlessMatchings.RedrawRuntime.Binary.cutoffDigitCost' depends on axioms: [propext, Classical.choice, Quot.sound]
-warning: Proofs/RedrawRuntimeBits.lean:141:22: `if_neg` has been deprecated: Use `ite_eq_right` instead
-warning: Proofs/RedrawRuntimeBits.lean:172:24: `if_neg` has been deprecated: Use `ite_eq_right` instead
-info: Proofs/RedrawRuntimeBits.lean:232:0: 'RestlessMatchings.RedrawRuntime.Binary.learnerCutoffRuntime' depends on axioms: [propext, Classical.choice, Quot.sound]
-⚠ [9047/9347] Replayed Proofs.RationalLP
+ℹ [9055/9360] Replayed Proofs.RedrawCutoff
+info: Proofs/RedrawCutoff.lean:7:0: 'RestlessMatchings.redrawCutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [9056/9360] Replayed Statements.Implementation.RedrawRuntime
+warning: Statements/Implementation/RedrawRuntime.lean:86:10: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: Statements/Implementation/RedrawRuntime.lean:92:17: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: Statements/Implementation/RedrawRuntime.lean:93:12: `if_neg` has been deprecated: Use `ite_eq_right` instead
+ℹ [9057/9360] Replayed Proofs.RedrawRuntime
+info: Proofs/RedrawRuntime.lean:8:0: 'RestlessMatchings.RedrawRuntime.cutoffAndEmpiricalEncoding' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [9058/9360] Replayed Statements.Implementation.RedrawRuntimeBits
+warning: Statements/Implementation/RedrawRuntimeBits.lean:50:40: `if_false` has been deprecated: Use `ite_false` instead
+warning: Statements/Implementation/RedrawRuntimeBits.lean:55:21: `if_true` has been deprecated: Use `ite_true` instead
+warning: Statements/Implementation/RedrawRuntimeBits.lean:71:28: `if_false` has been deprecated: Use `ite_false` instead
+warning: Statements/Implementation/RedrawRuntimeBits.lean:71:37: `if_true` has been deprecated: Use `ite_true` instead
+warning: Statements/Implementation/RedrawRuntimeBits.lean:71:28: `if_false` has been deprecated: Use `ite_false` instead
+warning: Statements/Implementation/RedrawRuntimeBits.lean:71:37: `if_true` has been deprecated: Use `ite_true` instead
+warning: Statements/Implementation/RedrawRuntimeBits.lean:71:28: `if_false` has been deprecated: Use `ite_false` instead
+warning: Statements/Implementation/RedrawRuntimeBits.lean:71:37: `if_true` has been deprecated: Use `ite_true` instead
+warning: Statements/Implementation/RedrawRuntimeBits.lean:71:28: `if_false` has been deprecated: Use `ite_false` instead
+warning: Statements/Implementation/RedrawRuntimeBits.lean:71:37: `if_true` has been deprecated: Use `ite_true` instead
+warning: Statements/Implementation/RedrawRuntimeBits.lean:78:28: `if_false` has been deprecated: Use `ite_false` instead
+warning: Statements/Implementation/RedrawRuntimeBits.lean:78:37: `if_true` has been deprecated: Use `ite_true` instead
+warning: Statements/Implementation/RedrawRuntimeBits.lean:78:28: `if_false` has been deprecated: Use `ite_false` instead
+warning: Statements/Implementation/RedrawRuntimeBits.lean:78:37: `if_true` has been deprecated: Use `ite_true` instead
+warning: Statements/Implementation/RedrawRuntimeBits.lean:78:28: `if_false` has been deprecated: Use `ite_false` instead
+warning: Statements/Implementation/RedrawRuntimeBits.lean:78:37: `if_true` has been deprecated: Use `ite_true` instead
+warning: Statements/Implementation/RedrawRuntimeBits.lean:78:28: `if_false` has been deprecated: Use `ite_false` instead
+warning: Statements/Implementation/RedrawRuntimeBits.lean:78:37: `if_true` has been deprecated: Use `ite_true` instead
+warning: Statements/Implementation/RedrawRuntimeBits.lean:83:28: `if_false` has been deprecated: Use `ite_false` instead
+warning: Statements/Implementation/RedrawRuntimeBits.lean:83:37: `if_true` has been deprecated: Use `ite_true` instead
+warning: Statements/Implementation/RedrawRuntimeBits.lean:83:28: `if_false` has been deprecated: Use `ite_false` instead
+warning: Statements/Implementation/RedrawRuntimeBits.lean:83:37: `if_true` has been deprecated: Use `ite_true` instead
+warning: Statements/Implementation/RedrawRuntimeBits.lean:83:28: `if_false` has been deprecated: Use `ite_false` instead
+warning: Statements/Implementation/RedrawRuntimeBits.lean:83:37: `if_true` has been deprecated: Use `ite_true` instead
+warning: Statements/Implementation/RedrawRuntimeBits.lean:83:28: `if_false` has been deprecated: Use `ite_false` instead
+warning: Statements/Implementation/RedrawRuntimeBits.lean:83:37: `if_true` has been deprecated: Use `ite_true` instead
+warning: Statements/Implementation/RedrawRuntimeBits.lean:83:28: `if_false` has been deprecated: Use `ite_false` instead
+warning: Statements/Implementation/RedrawRuntimeBits.lean:83:37: `if_true` has been deprecated: Use `ite_true` instead
+warning: Statements/Implementation/RedrawRuntimeBits.lean:83:28: `if_false` has been deprecated: Use `ite_false` instead
+warning: Statements/Implementation/RedrawRuntimeBits.lean:83:37: `if_true` has been deprecated: Use `ite_true` instead
+warning: Statements/Implementation/RedrawRuntimeBits.lean:83:28: `if_false` has been deprecated: Use `ite_false` instead
+warning: Statements/Implementation/RedrawRuntimeBits.lean:83:37: `if_true` has been deprecated: Use `ite_true` instead
+warning: Statements/Implementation/RedrawRuntimeBits.lean:83:28: `if_false` has been deprecated: Use `ite_false` instead
+warning: Statements/Implementation/RedrawRuntimeBits.lean:83:37: `if_true` has been deprecated: Use `ite_true` instead
+warning: Statements/Implementation/RedrawRuntimeBits.lean:98:24: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: Statements/Implementation/RedrawRuntimeBits.lean:98:46: `if_pos` has been deprecated: Use `ite_eq_left` instead
+warning: Statements/Implementation/RedrawRuntimeBits.lean:107:24: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: Statements/Implementation/RedrawRuntimeBits.lean:107:46: `if_neg` has been deprecated: Use `ite_eq_right` instead
+warning: Statements/Implementation/RedrawRuntimeBits.lean:138:22: `if_neg` has been deprecated: Use `ite_eq_right` instead
+⚠ [9059/9360] Replayed Proofs.RedrawRuntimeBits
+info: Proofs/RedrawRuntimeBits.lean:8:0: 'RestlessMatchings.RedrawRuntime.Binary.cutoffDigitCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+warning: Proofs/RedrawRuntimeBits.lean:19:24: `if_neg` has been deprecated: Use `ite_eq_right` instead
+info: Proofs/RedrawRuntimeBits.lean:48:0: 'RestlessMatchings.RedrawRuntime.Binary.learnerCutoffRuntime' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [9060/9360] Replayed Proofs.RationalLP
 warning: Proofs/RationalLP.lean:37:0: automatically included section variable(s) unused in theorem `RestlessMatchings.RedrawFit.Elimination.ev_cons`:
   [LinearOrder K]
   [IsStrictOrderedRing K]
@@ -656,7 +662,7 @@ consider restructuring your `variable` declarations so that the variables are no
 
 Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
 info: Proofs/RationalLP.lean:264:0: 'RestlessMatchings.RedrawFit.rationalLPOptima' depends on axioms: [propext, Classical.choice, Quot.sound]
-⚠ [9048/9347] Replayed Proofs.Regret
+⚠ [9061/9360] Replayed Proofs.Regret
 warning: Proofs/Regret.lean:17:21: This simp argument is unused:
   add_comm
 
@@ -668,10 +674,10 @@ warning: Proofs/Regret.lean:41:23: `if_pos` has been deprecated: Use `ite_eq_lef
 warning: Proofs/Regret.lean:43:23: `if_neg` has been deprecated: Use `ite_eq_right` instead
 info: Proofs/Regret.lean:52:0: 'RestlessMatchings.Regret.cyclicPartition' depends on axioms: [propext, Quot.sound]
 info: Proofs/Regret.lean:53:0: 'RestlessMatchings.Regret.regretDecomposition' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [9049/9347] Replayed Proofs.Horizon
+ℹ [9062/9360] Replayed Proofs.Horizon
 info: Proofs/Horizon.lean:62:0: 'RestlessMatchings.Horizon.finitePlanningComparison' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: Proofs/Horizon.lean:63:0: 'RestlessMatchings.Horizon.biasBridge' depends on axioms: [propext, Classical.choice, Quot.sound]
-⚠ [9050/9347] Replayed Proofs.Prediction
+⚠ [9063/9360] Replayed Proofs.Prediction
 warning: Proofs/Prediction.lean:31:14: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
 
 Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
@@ -697,7 +703,7 @@ warning: Proofs/Prediction.lean:137:16: Used `tac1 <;> tac2` where `(tac1; tac2)
 
 Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
 info: Proofs/Prediction.lean:157:0: 'RestlessMatchings.Prediction.prediction_and_matching' depends on axioms: [propext, Classical.choice, Quot.sound]
-⚠ [9051/9347] Replayed Proofs.BiasPerturbation
+⚠ [9064/9360] Replayed Proofs.BiasPerturbation
 warning: Proofs/BiasPerturbation.lean:51:16: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
 
 Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
@@ -711,7 +717,7 @@ Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
 info: Proofs/BiasPerturbation.lean:107:0: 'RestlessMatchings.BiasPerturbation.componentwise_bias_perturbation' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
-⚠ [9052/9347] Replayed Proofs.Planning
+⚠ [9065/9360] Replayed Proofs.Planning
 warning: Proofs/Planning.lean:4:0: 'Mathlib.Data.Real.CompleteField' has been deprecated: please replace this import by
 
 import Mathlib.Analysis.Real.Sqrt
@@ -727,9 +733,9 @@ info: Proofs/Planning.lean:383:0: 'RestlessMatchings.Planning.local_thresholds_f
 info: Proofs/Planning.lean:384:0: 'RestlessMatchings.Planning.selected_credit' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: Proofs/Planning.lean:385:0: 'RestlessMatchings.Planning.slot_drift' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: Proofs/Planning.lean:386:0: 'RestlessMatchings.Planning.approximation_from_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [9053/9347] Replayed Proofs.CCM
+ℹ [9066/9360] Replayed Proofs.CCM
 info: Proofs/CCM.lean:36:0: 'RestlessMatchings.CCM.finiteRegret' depends on axioms: [propext, Classical.choice, Quot.sound]
-⚠ [9054/9347] Replayed Proofs.Estimation
+⚠ [9067/9360] Replayed Proofs.Estimation
 warning: Proofs/Estimation.lean:21:28: `if_pos` has been deprecated: Use `ite_eq_left` instead
 warning: Proofs/Estimation.lean:23:28: `if_neg` has been deprecated: Use `ite_eq_right` instead
 warning: Proofs/Estimation.lean:85:58: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
@@ -748,7 +754,7 @@ warning: Proofs/Estimation.lean:215:20: Used `tac1 <;> tac2` where `(tac1; tac2)
 
 Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
 info: Proofs/Estimation.lean:221:0: 'RestlessMatchings.Estimation.row_concentration' depends on axioms: [propext, Classical.choice, Quot.sound]
-⚠ [9055/9347] Replayed Proofs.UniformEstimation
+⚠ [9068/9360] Replayed Proofs.UniformEstimation
 warning: Proofs/UniformEstimation.lean:49:34: `if_pos` has been deprecated: Use `ite_eq_left` instead
 warning: Proofs/UniformEstimation.lean:52:34: `if_neg` has been deprecated: Use `ite_eq_right` instead
 warning: Proofs/UniformEstimation.lean:139:40: `if_neg` has been deprecated: Use `ite_eq_right` instead
@@ -779,7 +785,7 @@ warning: Proofs/UniformEstimation.lean:333:61: Used `tac1 <;> tac2` where `(tac1
 
 Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
 info: Proofs/UniformEstimation.lean:395:0: 'RestlessMatchings.Estimation.uniform_transition_estimation' depends on axioms: [propext, Classical.choice, Quot.sound]
-⚠ [9056/9347] Replayed Proofs.MainRegret
+⚠ [9069/9360] Replayed Proofs.MainRegret
 warning: Proofs/MainRegret.lean:28:36: This simp argument is unused:
   add_comm
 
@@ -791,19 +797,19 @@ info: Proofs/MainRegret.lean:137:0: 'RestlessMatchings.MainRegret.strongRegret' 
 info: Proofs/MainRegret.lean:190:0: 'RestlessMatchings.MainRegret.explorationOptimization' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: Proofs/MainRegret.lean:243:0: 'RestlessMatchings.MainRegret.optimizedStrongRegret' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: Proofs/MainRegret.lean:247:0: 'RestlessMatchings.MainRegret.strongRegretBounds' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [9057/9347] Replayed Proofs.Capping
+ℹ [9070/9360] Replayed Proofs.Capping
 info: Proofs/Capping.lean:44:0: 'RestlessMatchings.Capping.predictionError' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [9059/9347] Replayed Proofs.Certificate
+ℹ [9072/9360] Replayed Proofs.Certificate
 info: Proofs/Certificate.lean:127:0: 'RestlessMatchings.Planning.upper_gain_of_dual' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: Proofs/Certificate.lean:128:0: 'RestlessMatchings.Planning.reset_span_from_feasible_dual' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: Proofs/Certificate.lean:129:0: 'RestlessMatchings.Planning.certificate_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
-⚠ [9060/9347] Replayed Proofs.BPMCertificate
+⚠ [9073/9360] Replayed Proofs.BPMCertificate
 warning: Proofs/BPMCertificate.lean:89:31: `if_neg` has been deprecated: Use `ite_eq_right` instead
 info: Proofs/BPMCertificate.lean:170:0: 'RestlessMatchings.Planning.designated_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: Proofs/BPMCertificate.lean:171:0: 'RestlessMatchings.Planning.floor_le_optimal_average' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: Proofs/BPMCertificate.lean:172:0: 'RestlessMatchings.Planning.minimum_potential_span' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: Proofs/BPMCertificate.lean:173:0: 'RestlessMatchings.Planning.bpm_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
-⚠ [9061/9347] Replayed Proofs.RedrawRegret
+⚠ [9074/9360] Replayed Proofs.RedrawRegret
 warning: Proofs/RedrawRegret.lean:64:20: `dif_neg` has been deprecated: Use `dite_eq_right` instead
 warning: Proofs/RedrawRegret.lean:74:31: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
 
@@ -816,11 +822,11 @@ info: Proofs/RedrawRegret.lean:227:0: 'RestlessMatchings.RedrawRegret.expected_i
 info: Proofs/RedrawRegret.lean:228:0: 'RestlessMatchings.RedrawRegret.learnedBlockRegret' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: Proofs/RedrawRegret.lean:274:0: 'RestlessMatchings.RedrawRegret.tunedRedrawBudget' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: Proofs/RedrawRegret.lean:275:0: 'RestlessMatchings.RedrawRegret.tested_hazard' depends on axioms: [propext, Classical.choice, Quot.sound]
-⚠ [9062/9347] Replayed Proofs.BPMFactor
+⚠ [9075/9360] Replayed Proofs.BPMFactor
 warning: Proofs/BPMFactor.lean:27:27: `if_pos` has been deprecated: Use `ite_eq_left` instead
 info: Proofs/BPMFactor.lean:128:0: 'RestlessMatchings.Planning.residual_budgets' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: Proofs/BPMFactor.lean:129:0: 'RestlessMatchings.Planning.certified_bpm_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
-⚠ [9063/9347] Replayed Proofs.BPMModel
+⚠ [9076/9360] Replayed Proofs.BPMModel
 warning: Proofs/BPMModel.lean:30:69: This simp argument is unused:
   Function.update_of_ne hi
 
@@ -838,7 +844,7 @@ warning: Proofs/BPMModel.lean:89:19: `if_pos` has been deprecated: Use `ite_eq_l
 warning: Proofs/BPMModel.lean:99:19: `if_neg` has been deprecated: Use `ite_eq_right` instead
 info: Proofs/BPMModel.lean:108:0: 'RestlessMatchings.Planning.BPM.additive_score' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: Proofs/BPMModel.lean:109:0: 'RestlessMatchings.Planning.BPM.matching_dual' depends on axioms: [propext, Classical.choice, Quot.sound]
-⚠ [9064/9347] Replayed Proofs.BPMScheduler
+⚠ [9077/9360] Replayed Proofs.BPMScheduler
 warning: Proofs/BPMScheduler.lean:61:6: `if_pos` has been deprecated: Use `ite_eq_left` instead
 warning: Proofs/BPMScheduler.lean:64:6: `if_pos` has been deprecated: Use `ite_eq_left` instead
 warning: Proofs/BPMScheduler.lean:71:6: `if_neg` has been deprecated: Use `ite_eq_right` instead
@@ -865,25 +871,25 @@ warning: Proofs/BPMScheduler.lean:127:32: `if_neg` has been deprecated: Use `ite
 warning: Proofs/BPMScheduler.lean:136:10: `if_pos` has been deprecated: Use `ite_eq_left` instead
 warning: Proofs/BPMScheduler.lean:137:10: `if_neg` has been deprecated: Use `ite_eq_right` instead
 info: Proofs/BPMScheduler.lean:162:0: 'RestlessMatchings.Planning.BPM.scheduler_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
-⚠ [9065/9347] Replayed Proofs.BPMTrueSlot
+⚠ [9078/9360] Replayed Proofs.BPMTrueSlot
 warning: Proofs/BPMTrueSlot.lean:25:22: `if_pos` has been deprecated: Use `ite_eq_left` instead
 warning: Proofs/BPMTrueSlot.lean:74:32: `if_neg` has been deprecated: Use `ite_eq_right` instead
 warning: Proofs/BPMTrueSlot.lean:82:12: `if_pos` has been deprecated: Use `ite_eq_left` instead
 warning: Proofs/BPMTrueSlot.lean:83:12: `if_neg` has been deprecated: Use `ite_eq_right` instead
 warning: Proofs/BPMTrueSlot.lean:92:24: `if_pos` has been deprecated: Use `ite_eq_left` instead
 info: Proofs/BPMTrueSlot.lean:122:0: 'RestlessMatchings.Planning.BPM.true_slot' depends on axioms: [propext, Classical.choice, Quot.sound]
-⚠ [9066/9347] Replayed Proofs.RedrawScheduleRegret
+⚠ [9079/9360] Replayed Proofs.RedrawScheduleRegret
 warning: Proofs/RedrawScheduleRegret.lean:144:35: `if_pos` has been deprecated: Use `ite_eq_left` instead
 warning: Proofs/RedrawScheduleRegret.lean:150:35: `if_neg` has been deprecated: Use `ite_eq_right` instead
 info: Proofs/RedrawScheduleRegret.lean:190:0: 'RestlessMatchings.RedrawRegret.scheduledRedrawRegret' depends on axioms: [propext, Classical.choice, Quot.sound]
-⚠ [9070/9347] Replayed Statements.AverageSpan
+⚠ [9083/9360] Replayed Statements.AverageSpan
 warning: Statements/AverageSpan.lean:10:62: Variable name `hn` is not explicitly referenced.
 
 Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
   [apply] _hn
 
 Note: This linter can be disabled with `set_option linter.unusedVariables false`
-⚠ [9071/9347] Replayed Proofs.Span
+⚠ [9084/9360] Replayed Proofs.Span
 warning: Proofs/Span.lean:147:10: `if_neg` has been deprecated: Use `ite_eq_right` instead
 warning: Proofs/Span.lean:164:15: `if_pos` has been deprecated: Use `ite_eq_left` instead
 warning: Proofs/Span.lean:167:46: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
@@ -897,15 +903,15 @@ consider restructuring your `variable` declarations so that the variables are no
 
 Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
 info: Proofs/Span.lean:218:0: 'RestlessMatchings.Span.finiteValueSpan' depends on axioms: [propext, Classical.choice, Quot.sound]
-⚠ [9073/9347] Replayed Proofs.Discount
+⚠ [9086/9360] Replayed Proofs.Discount
 warning: Proofs/Discount.lean:34:12: `tendsto_finset_sum` has been deprecated: Use `tendsto_finsetSum` instead
 info: Proofs/Discount.lean:46:0: 'RestlessMatchings.Discount.vanishingDiscount' depends on axioms: [propext, Classical.choice, Quot.sound]
-⚠ [9074/9347] Replayed Proofs.FinitePlanner
+⚠ [9087/9360] Replayed Proofs.FinitePlanner
 warning: Proofs/FinitePlanner.lean:108:42: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
 
 Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
 info: Proofs/FinitePlanner.lean:118:0: 'RestlessMatchings.FinitePlanner.cappedBlockComparison' depends on axioms: [propext, Classical.choice, Quot.sound]
-⚠ [9075/9347] Replayed Proofs.AverageSpan
+⚠ [9088/9360] Replayed Proofs.AverageSpan
 warning: Proofs/AverageSpan.lean:15:8: automatically included section variable(s) unused in theorem `_private.Proofs.AverageSpan.0.RestlessMatchings.Span.finite_obs`:
   [DecidableEq E]
   [∀ (e : E), Nonempty (S e)]
@@ -959,7 +965,7 @@ consider restructuring your `variable` declarations so that the variables are no
 
 Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
 info: Proofs/AverageSpan.lean:257:0: 'RestlessMatchings.Span.observationIndexedBiasSpan' depends on axioms: [propext, Classical.choice, Quot.sound]
-⚠ [9076/9347] Replayed Proofs.OracleRegret
+⚠ [9089/9360] Replayed Proofs.OracleRegret
 warning: Proofs/OracleRegret.lean:20:2: Try this: 
   haveI̵
 
@@ -969,11 +975,11 @@ But this is not relevant for proofs because of proof irrelevance.
 
 Note: This linter can be disabled with `set_option linter.style.haveILetI false`
 info: Proofs/OracleRegret.lean:83:0: 'RestlessMatchings.MainRegret.oracleRegretBounds' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [9077/9347] Replayed Proofs.RedrawInitialization
+ℹ [9090/9360] Replayed Proofs.RedrawInitialization
 info: Proofs/RedrawInitialization.lean:64:0: 'RestlessMatchings.RedrawRegret.initializedRedrawRegret' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: Proofs/RedrawInitialization.lean:99:0: 'RestlessMatchings.RedrawRegret.optimizedRedrawRegret' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: Proofs/RedrawInitialization.lean:104:0: 'RestlessMatchings.RedrawRegret.redrawLearningBounds' depends on axioms: [propext, Classical.choice, Quot.sound]
-⚠ [9078/9347] Replayed Proofs.RedrawFit
+⚠ [9091/9360] Replayed Proofs.RedrawFit
 warning: Proofs/RedrawFit.lean:9:8: automatically included section variable(s) unused in theorem `_private.Proofs.RedrawFit.0.RestlessMatchings.RedrawFit.count_sum`:
   [Fintype S]
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
@@ -994,39 +1000,39 @@ warning: Proofs/RedrawFit.lean:80:40: Used `tac1 <;> tac2` where `(tac1; tac2)` 
 
 Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
 info: Proofs/RedrawFit.lean:179:0: 'RestlessMatchings.RedrawFit.redrawNearestFit' depends on axioms: [propext, Classical.choice, Quot.sound]
-⚠ [9079/9347] Replayed Statements.RedrawPlanner
+⚠ [9092/9360] Replayed Statements.RedrawPlanner
 warning: Statements/RedrawPlanner.lean:11:37: Variable name `hmn` is not explicitly referenced.
 
 Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
   [apply] _hmn
 
 Note: This linter can be disabled with `set_option linter.unusedVariables false`
-ℹ [9080/9347] Replayed Proofs.LocalOptimum
+ℹ [9093/9360] Replayed Proofs.LocalOptimum
 info: Proofs/LocalOptimum.lean:105:0: 'RestlessMatchings.Planning.local_optimum' depends on axioms: [propext, Classical.choice, Quot.sound]
-⚠ [9081/9347] Replayed Proofs.BPMGreedy
+⚠ [9094/9360] Replayed Proofs.BPMGreedy
 warning: Proofs/BPMGreedy.lean:34:25: `if_pos` has been deprecated: Use `ite_eq_left` instead
 warning: Proofs/BPMGreedy.lean:44:25: `if_neg` has been deprecated: Use `ite_eq_right` instead
 info: Proofs/BPMGreedy.lean:132:0: 'RestlessMatchings.Planning.BPM.greedy_completion' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: Proofs/BPMGreedy.lean:133:0: 'RestlessMatchings.Planning.BPM.complete_padding' depends on axioms: [propext, Classical.choice, Quot.sound]
-⚠ [9082/9347] Replayed Proofs.PlannerConstruction
+⚠ [9095/9360] Replayed Proofs.PlannerConstruction
 warning: Proofs/PlannerConstruction.lean:48:31: `if_neg` has been deprecated: Use `ite_eq_right` instead
 info: Proofs/PlannerConstruction.lean:93:0: 'RestlessMatchings.Planning.BPM.local_rules_exist' depends on axioms: [propext, Classical.choice, Quot.sound]
-⚠ [9083/9347] Replayed Proofs.Balance
+⚠ [9096/9360] Replayed Proofs.Balance
 warning: Proofs/Balance.lean:23:26: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
 
 Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
 info: Proofs/Balance.lean:168:0: 'RestlessMatchings.balancedPriceContraction' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: Proofs/Balance.lean:215:0: 'RestlessMatchings.balancedPriceRegularity' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [9084/9347] Replayed Proofs.BalanceExistence
+ℹ [9097/9360] Replayed Proofs.BalanceExistence
 info: Proofs/BalanceExistence.lean:76:0: 'RestlessMatchings.balancedPriceExistence' depends on axioms: [propext, Classical.choice, Quot.sound]
-⚠ [9085/9347] Replayed Proofs.GreedyFactor
+⚠ [9098/9360] Replayed Proofs.GreedyFactor
 warning: Proofs/GreedyFactor.lean:55:4: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
 
 Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
 info: Proofs/GreedyFactor.lean:88:0: 'RestlessMatchings.Planning.BPM.balanced_planner' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: Proofs/GreedyFactor.lean:89:0: 'RestlessMatchings.Planning.BPM.greedy_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: Proofs/GreedyFactor.lean:101:0: 'RestlessMatchings.Planning.BPM.greedy_approximation' depends on axioms: [propext, Classical.choice, Quot.sound]
-⚠ [9086/9347] Replayed Proofs.Redraw
+⚠ [9099/9360] Replayed Proofs.Redraw
 warning: Proofs/Redraw.lean:31:17: This simp argument is unused:
   smul_smul
 
@@ -1094,7 +1100,7 @@ warning: Proofs/Redraw.lean:204:4: Used `tac1 <;> tac2` where `(tac1; tac2)` wou
 
 Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
 info: Proofs/Redraw.lean:217:0: 'RestlessMatchings.paperRedrawCharacterization' depends on axioms: [propext, Classical.choice, Quot.sound]
-⚠ [9087/9347] Replayed Proofs.RedrawApprox
+⚠ [9100/9360] Replayed Proofs.RedrawApprox
 warning: Proofs/RedrawApprox.lean:101:37: this tactic is never executed
 
 Note: This linter can be disabled with `set_option linter.unreachableTactic false`
@@ -1114,19 +1120,19 @@ info: Proofs/RedrawApprox.lean:122:0: 'RestlessMatchings.redrawAgeTruncation' de
 info: Proofs/RedrawApprox.lean:123:0: 'RestlessMatchings.redrawPowerCoefficients' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: Proofs/RedrawApprox.lean:124:0: 'RestlessMatchings.redrawRoundingBound' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: Proofs/RedrawApprox.lean:125:0: 'RestlessMatchings.redrawCoordinateNorms' depends on axioms: [propext, Classical.choice, Quot.sound]
-⚠ [9088/9347] Replayed Proofs.RoundedPrices
+⚠ [9101/9360] Replayed Proofs.RoundedPrices
 warning: Proofs/RoundedPrices.lean:39:25: try 'simp' instead of 'simpa'
 
 Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
 info: Proofs/RoundedPrices.lean:103:0: 'RestlessMatchings.roundedPriceResidual' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [9089/9347] Replayed Proofs.DyadicPrices
+ℹ [9102/9360] Replayed Proofs.DyadicPrices
 info: Proofs/DyadicPrices.lean:51:0: 'RestlessMatchings.dyadicPrices' depends on axioms: [propext, Classical.choice, Quot.sound]
-⚠ [9090/9347] Replayed Proofs.DyadicSchedule
+⚠ [9103/9360] Replayed Proofs.DyadicSchedule
 warning: Proofs/DyadicSchedule.lean:45:4: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
 
 Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
 info: Proofs/DyadicSchedule.lean:81:0: 'RestlessMatchings.RedrawRegret.dyadic_schedule' depends on axioms: [propext, Classical.choice, Quot.sound]
-⚠ [9091/9347] Replayed Proofs.RedrawPlanner
+⚠ [9104/9360] Replayed Proofs.RedrawPlanner
 warning: Proofs/RedrawPlanner.lean:42:35: `if_neg` has been deprecated: Use `ite_eq_right` instead
 warning: Proofs/RedrawPlanner.lean:48:8: try 'simp' instead of 'simpa'
 
@@ -1148,34 +1154,34 @@ warning: Proofs/RedrawPlanner.lean:59:75: Used `tac1 <;> tac2` where `(tac1; tac
 
 Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
 info: Proofs/RedrawPlanner.lean:94:0: 'RestlessMatchings.RedrawRegret.dyadic_fitted_schedule' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [9092/9347] Replayed Proofs.RedrawLearning
+ℹ [9105/9360] Replayed Proofs.RedrawLearning
 info: Proofs/RedrawLearning.lean:51:0: 'RestlessMatchings.RedrawRegret.learning_from_price_constructor' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
 info: Proofs/RedrawLearning.lean:56:0: 'RestlessMatchings.RedrawRegret.persistentRedrawLearning' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [9093/9347] Replayed Proofs.StatisticalRedraw
+ℹ [9106/9360] Replayed Proofs.StatisticalRedraw
 info: Proofs/StatisticalRedraw.lean:12:0: 'RestlessMatchings.RedrawRegret.statisticalRedrawRegret' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [9094/9347] Replayed Proofs.UniformRedraw
+ℹ [9107/9360] Replayed Proofs.UniformRedraw
 info: Proofs/UniformRedraw.lean:48:0: 'RestlessMatchings.RedrawRegret.uniformPersistentRedraw' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [9095/9347] Replayed Proofs.RedrawAsymptotics
+ℹ [9108/9360] Replayed Proofs.RedrawAsymptotics
 info: Proofs/RedrawAsymptotics.lean:140:0: 'RestlessMatchings.RedrawRegret.persistentRedrawStatisticalTheorem' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
-⚠ [9096/9347] Replayed Proofs.CorrectedRedrawCover
+⚠ [9109/9360] Replayed Proofs.CorrectedRedrawCover
 warning: Proofs/CorrectedRedrawCover.lean:20:24: `dif_pos` has been deprecated: Use `dite_eq_left` instead
 info: Proofs/CorrectedRedrawCover.lean:94:0: 'RestlessMatchings.RedrawRegret.cubicCover_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: Proofs/CorrectedRedrawCover.lean:95:0: 'RestlessMatchings.RedrawRegret.cubicCover_estimates' depends on axioms: [propext, Classical.choice, Quot.sound]
-⚠ [9097/9347] Replayed Proofs.CoverSearch
+⚠ [9110/9360] Replayed Proofs.CoverSearch
 warning: Proofs/CoverSearch.lean:24:10: `if_pos` has been deprecated: Use `ite_eq_left` instead
 warning: Proofs/CoverSearch.lean:25:10: `if_neg` has been deprecated: Use `ite_eq_right` instead
 info: Proofs/CoverSearch.lean:66:0: 'RestlessMatchings.RedrawRegret.coverSearchCorrect' depends on axioms: [propext, Classical.choice, Quot.sound]
-⚠ [9098/9347] Replayed Proofs.RedrawRuntimeCover
+⚠ [9111/9360] Replayed Proofs.RedrawRuntimeCover
 warning: Proofs/RedrawRuntimeCover.lean:54:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
 warning: Proofs/RedrawRuntimeCover.lean:59:8: `if_neg` has been deprecated: Use `ite_eq_right` instead
 info: Proofs/RedrawRuntimeCover.lean:173:0: 'RestlessMatchings.RedrawRuntime.Binary.explorationDigitRuntime' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
-⚠ [9099/9347] Replayed Proofs.GraphPrecisionInit
+⚠ [9112/9360] Replayed Proofs.GraphPrecisionInit
 warning: Proofs/GraphPrecisionInit.lean:17:35: This simp argument is unused:
   ← List.replicate_add
 
@@ -1197,45 +1203,45 @@ info: Proofs/GraphPrecisionInit.lean:63:0: 'RestlessMatchings.Planning.BPMRuntim
 warning: Proofs/GraphPrecisionInit.lean:74:41: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
 
 Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-⚠ [9100/9347] Replayed Proofs.PriceLoopSetup
+⚠ [9113/9360] Replayed Proofs.PriceLoopSetup
 warning: Proofs/PriceLoopSetup.lean:91:27: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
 
 Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
 info: Proofs/PriceLoopSetup.lean:110:0: 'RestlessMatchings.CorrectedPricing.priceLoopSetup' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [9103/9347] Replayed Proofs.RedrawRuntimeFitTape
+ℹ [9117/9360] Replayed Proofs.RedrawRuntimeFitTape
 info: Proofs/RedrawRuntimeFitTape.lean:100:0: 'RestlessMatchings.RedrawRuntime.fittingInputTapeSize' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [9104/9347] Replayed SolverAudit.FitInput
+ℹ [9118/9360] Replayed SolverAudit.FitInput
 info: SolverAudit/FitInput.lean:30:0: 'RestlessMatchings.NativeSolver.nativeFittingInputSize' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [9115/9347] Replayed Proofs.RedrawRuntimeRelaxation
+ℹ [9130/9360] Replayed Proofs.RedrawRuntimeRelaxation
 info: Proofs/RedrawRuntimeRelaxation.lean:29:0: 'RestlessMatchings.RedrawRuntime.numericalCutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: Proofs/RedrawRuntimeRelaxation.lean:43:0: 'RestlessMatchings.RedrawRuntime.cutoffByParameters' depends on axioms: [propext, Classical.choice, Quot.sound]
-⚠ [9116/9347] Replayed Proofs.RedrawRuntimeEnvelope
+⚠ [9131/9360] Replayed Proofs.RedrawRuntimeEnvelope
 warning: Proofs/RedrawRuntimeEnvelope.lean:20:2: Try this: intro m n S reward T B E ρ p₀ h0 h1 hT x h D R V tape
 info: Proofs/RedrawRuntimeEnvelope.lean:59:0: 'RestlessMatchings.RedrawRuntime.learnerLayoutBound' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [9117/9347] Replayed Proofs.RedrawRuntimeModelBits
+ℹ [9132/9360] Replayed Proofs.RedrawRuntimeModelBits
 info: Proofs/RedrawRuntimeModelBits.lean:110:0: 'RestlessMatchings.RedrawRuntime.fittedModelEncoding' depends on axioms: [propext, Classical.choice, Quot.sound]
-⚠ [9119/9347] Replayed Statements.RedrawRuntimeSchedule
+⚠ [9134/9360] Replayed Statements.RedrawRuntimeSchedule
 warning: Statements/RedrawRuntimeSchedule.lean:41:31: Variable name `hmn` is not explicitly referenced.
 
 Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
   [apply] _hmn
 
 Note: This linter can be disabled with `set_option linter.unusedVariables false`
-ℹ [9122/9347] Replayed Proofs.CorrectedRedrawRate
+ℹ [9137/9360] Replayed Proofs.CorrectedRedrawRate
 info: Proofs/CorrectedRedrawRate.lean:131:0: 'RestlessMatchings.RedrawRegret.correctedBudget' depends on axioms: [propext, Classical.choice, Quot.sound]
-⚠ [9123/9347] Replayed Proofs.CorrectedRedrawRows
+⚠ [9138/9360] Replayed Proofs.CorrectedRedrawRows
 warning: Proofs/CorrectedRedrawRows.lean:141:26: `if_neg` has been deprecated: Use `ite_eq_right` instead
 warning: Proofs/CorrectedRedrawRows.lean:147:29: `if_pos` has been deprecated: Use `ite_eq_left` instead
 info: Proofs/CorrectedRedrawRows.lean:151:0: 'RestlessMatchings.RedrawRegret.uniform_rows_on_event' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: Proofs/CorrectedRedrawRows.lean:152:0: 'RestlessMatchings.RedrawRegret.compareRowPolicies' depends on axioms: [propext, Classical.choice, Quot.sound]
-⚠ [9125/9347] Replayed Proofs.CorrectedRedraw
+⚠ [9140/9360] Replayed Proofs.CorrectedRedraw
 warning: Proofs/CorrectedRedraw.lean:112:34: `if_pos` has been deprecated: Use `ite_eq_left` instead
 info: Proofs/CorrectedRedraw.lean:188:0: 'RestlessMatchings.RedrawRegret.correctedRewardForSchedule' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: Proofs/CorrectedRedraw.lean:189:0: 'RestlessMatchings.RedrawRegret.correctedImplementedReward' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: Proofs/CorrectedRedraw.lean:190:0: 'RestlessMatchings.RedrawRegret.correctedRedrawStatistical' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [9127/9347] Replayed Proofs.RedrawRuntimePolicy
-info: Proofs/RedrawRuntimePolicy.lean:39:0: 'RestlessMatchings.RedrawRegret.CertifiedFitVector.nearest' depends on axioms: [propext, Classical.choice, Quot.sound]
-⚠ [9129/9347] Replayed Proofs.Clearing
+ℹ [9143/9360] Replayed Proofs.RedrawRuntimePolicy
+info: Proofs/RedrawRuntimePolicy.lean:33:0: 'RestlessMatchings.RedrawRegret.CertifiedFitVector.nearest' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [9145/9360] Replayed Proofs.Clearing
 warning: Proofs/Clearing.lean:4:0: 'Mathlib.Data.Real.Archimedean' has been deprecated: please replace this import by
 
 import Mathlib.Algebra.Order.AbsoluteValue.Basic
@@ -1254,15 +1260,15 @@ warning: Proofs/Clearing.lean:117:16: `if_neg` has been deprecated: Use `ite_eq_
 warning: Proofs/Clearing.lean:142:17: `if_neg` has been deprecated: Use `ite_eq_right` instead
 info: Proofs/Clearing.lean:147:0: 'RestlessMatchings.Planning.BPM.clearing' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: Proofs/Clearing.lean:148:0: 'RestlessMatchings.Planning.BPM.clearing_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
-⚠ [9130/9347] Replayed Proofs.QueueClearing
+⚠ [9146/9360] Replayed Proofs.QueueClearing
 warning: Proofs/QueueClearing.lean:19:77: `if_false` has been deprecated: Use `ite_false` instead
 warning: Proofs/QueueClearing.lean:45:37: `if_neg` has been deprecated: Use `ite_eq_right` instead
 warning: Proofs/QueueClearing.lean:73:48: `if_false` has been deprecated: Use `ite_false` instead
 warning: Proofs/QueueClearing.lean:77:29: `if_true` has been deprecated: Use `ite_true` instead
 info: Proofs/QueueClearing.lean:99:0: 'RestlessMatchings.Planning.BPM.queue_clearing' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [9131/9347] Replayed Proofs.ClearedReward
+ℹ [9147/9360] Replayed Proofs.ClearedReward
 info: Proofs/ClearedReward.lean:61:0: 'RestlessMatchings.Planning.BPM.cleared_reward' depends on axioms: [propext, Classical.choice, Quot.sound]
-⚠ [9132/9347] Replayed Proofs.InitializedBPM
+⚠ [9148/9360] Replayed Proofs.InitializedBPM
 warning: Proofs/InitializedBPM.lean:32:10: `if_pos` has been deprecated: Use `ite_eq_left` instead
 warning: Proofs/InitializedBPM.lean:33:10: `if_neg` has been deprecated: Use `ite_eq_right` instead
 warning: Proofs/InitializedBPM.lean:12:8: automatically included section variable(s) unused in theorem `_private.Proofs.InitializedBPM.0.RestlessMatchings.Planning.BPM.post_step`:
@@ -1276,7 +1282,7 @@ warning: Proofs/InitializedBPM.lean:69:35: `if_neg` has been deprecated: Use `it
 warning: Proofs/InitializedBPM.lean:83:22: `dif_pos` has been deprecated: Use `dite_eq_left` instead
 info: Proofs/InitializedBPM.lean:153:0: 'RestlessMatchings.Planning.BPM.initialized_bpm' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: Proofs/InitializedBPM.lean:164:0: 'RestlessMatchings.Planning.BPM.initialized_exact_bpm' depends on axioms: [propext, Classical.choice, Quot.sound]
-⚠ [9133/9347] Replayed Proofs.CorrectedBPM
+⚠ [9149/9360] Replayed Proofs.CorrectedBPM
 warning: Proofs/CorrectedBPM.lean:57:8: automatically included section variable(s) unused in theorem `_private.Proofs.CorrectedBPM.0.RestlessMatchings.Planning.BPM.completion_mono`:
   [DecidableEq E]
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
@@ -1285,9 +1291,9 @@ consider restructuring your `variable` declarations so that the variables are no
 Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
 warning: Proofs/CorrectedBPM.lean:99:49: `dif_pos` has been deprecated: Use `dite_eq_left` instead
 info: Proofs/CorrectedBPM.lean:269:0: 'RestlessMatchings.Planning.BPM.correctedBPMReward' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [9134/9347] Replayed Proofs.BPMRuntimeReward
+ℹ [9150/9360] Replayed Proofs.BPMRuntimeReward
 info: Proofs/BPMRuntimeReward.lean:80:0: 'RestlessMatchings.Planning.BPMRuntime.scheduleFromLocalLPs' depends on axioms: [propext, Classical.choice, Quot.sound]
-⚠ [9135/9347] Replayed Proofs.MatchingCost
+⚠ [9151/9360] Replayed Proofs.MatchingCost
 warning: Proofs/MatchingCost.lean:43:26: `if_pos` has been deprecated: Use `ite_eq_left` instead
 warning: Proofs/MatchingCost.lean:45:26: `if_neg` has been deprecated: Use `ite_eq_right` instead
 warning: Proofs/MatchingCost.lean:66:24: `if_true` has been deprecated: Use `ite_true` instead
@@ -1295,7 +1301,7 @@ warning: Proofs/MatchingCost.lean:66:52: `if_pos` has been deprecated: Use `ite_
 warning: Proofs/MatchingCost.lean:79:43: `if_false` has been deprecated: Use `ite_false` instead
 warning: Proofs/MatchingCost.lean:79:72: `if_neg` has been deprecated: Use `ite_eq_right` instead
 info: Proofs/MatchingCost.lean:88:0: 'RestlessMatchings.MatchingCost.scanCost' depends on axioms: [propext, Classical.choice, Quot.sound]
-⚠ [9136/9347] Replayed Proofs.BPMRuntimeSlot
+⚠ [9152/9360] Replayed Proofs.BPMRuntimeSlot
 warning: Proofs/BPMRuntimeSlot.lean:44:33: This simp argument is unused:
   le_min_iff
 
@@ -1304,9 +1310,9 @@ Hint: Omit it from the simp argument list.
 
 Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
 info: Proofs/BPMRuntimeSlot.lean:66:0: 'RestlessMatchings.Planning.BPMRuntime.designatedSlotCost' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [9137/9347] Replayed Proofs.BPMRuntimeDesignation
+ℹ [9153/9360] Replayed Proofs.BPMRuntimeDesignation
 info: Proofs/BPMRuntimeDesignation.lean:55:0: 'RestlessMatchings.Planning.BPMRuntime.costedBPMDesignation' depends on axioms: [propext, Classical.choice, Quot.sound]
-⚠ [9138/9347] Replayed Proofs.RedrawRuntimePadding
+⚠ [9154/9360] Replayed Proofs.RedrawRuntimePadding
 warning: Proofs/RedrawRuntimePadding.lean:66:39: This simp argument is unused:
   Bool.true_eq
 
@@ -1316,36 +1322,41 @@ Hint: Omit it from the simp argument list.
 Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
 info: Proofs/RedrawRuntimePadding.lean:73:0: 'RestlessMatchings.RedrawRuntime.paddedPriorityExecution' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: Proofs/RedrawRuntimePadding.lean:74:0: 'RestlessMatchings.RedrawRuntime.designatedListLength' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [9139/9347] Replayed Proofs.BPMRuntimeOutput
-info: Proofs/BPMRuntimeOutput.lean:65:0: 'RestlessMatchings.Planning.BPMRuntime.solverCreatesEdge' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [9140/9347] Replayed Proofs.RedrawRuntimeSchedule
+⚠ [9155/9360] Replayed Statements.Implementation.BPMRuntimeOutput
+warning: Statements/Implementation/BPMRuntimeOutput.lean:8:0: 'Mathlib.Data.Real.Archimedean' has been deprecated: please replace this import by
+
+import Mathlib.Algebra.Order.AbsoluteValue.Basic
+import Mathlib.Data.Rat.Floor
+ℹ [9156/9360] Replayed Proofs.BPMRuntimeOutput
+info: Proofs/BPMRuntimeOutput.lean:13:0: 'RestlessMatchings.Planning.BPMRuntime.solverCreatesEdge' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [9157/9360] Replayed Proofs.RedrawRuntimeSchedule
 info: Proofs/RedrawRuntimeSchedule.lean:51:0: 'RestlessMatchings.RedrawRuntime.learnerScheduleAssembly' depends on axioms: [propext, Classical.choice, Quot.sound]
-⚠ [9141/9347] Replayed Proofs.RationalPriceRun
+⚠ [9158/9360] Replayed Proofs.RationalPriceRun
 warning: Proofs/RationalPriceRun.lean:36:40: `if_pos` has been deprecated: Use `ite_eq_left` instead
 warning: Proofs/RationalPriceRun.lean:39:42: `if_pos` has been deprecated: Use `ite_eq_left` instead
 warning: Proofs/RationalPriceRun.lean:46:45: `if_neg` has been deprecated: Use `ite_eq_right` instead
 info: Proofs/RationalPriceRun.lean:113:0: 'RestlessMatchings.CorrectedPricing.rationalPriceRun' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [9142/9347] Replayed Proofs.RedrawRuntimePricing
+ℹ [9159/9360] Replayed Proofs.RedrawRuntimePricing
 info: Proofs/RedrawRuntimePricing.lean:105:0: 'RestlessMatchings.RedrawRuntime.fittedGraphPricing' depends on axioms: [propext, Classical.choice, Quot.sound]
-⚠ [9143/9347] Replayed Proofs.RedrawRuntimeRows
+⚠ [9160/9360] Replayed Proofs.RedrawRuntimeRows
 warning: Proofs/RedrawRuntimeRows.lean:66:58: `if_neg` has been deprecated: Use `ite_eq_right` instead
 info: Proofs/RedrawRuntimeRows.lean:68:0: 'RestlessMatchings.RedrawRuntime.Binary.empiricalRowRuntime' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [9144/9347] Replayed Proofs.RedrawRuntimeKernel
+ℹ [9161/9360] Replayed Proofs.RedrawRuntimeKernel
 info: Proofs/RedrawRuntimeKernel.lean:114:0: 'RestlessMatchings.RedrawRuntime.Binary.fittedKernelRuntime' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [9145/9347] Replayed Proofs.RedrawRuntimeGraph
+ℹ [9162/9360] Replayed Proofs.RedrawRuntimeGraph
 info: Proofs/RedrawRuntimeGraph.lean:36:0: 'RestlessMatchings.RedrawRuntime.Binary.graphPreprocessing' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [9146/9347] Replayed Proofs.RedrawRuntimeExecution
+ℹ [9163/9360] Replayed Proofs.RedrawRuntimeExecution
 info: Proofs/RedrawRuntimeExecution.lean:129:0: 'RestlessMatchings.RedrawRuntime.countToPolicyExecution' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [9147/9347] Replayed Proofs.RedrawRuntimePriorityPlan
+ℹ [9164/9360] Replayed Proofs.RedrawRuntimePriorityPlan
 info: Proofs/RedrawRuntimePriorityPlan.lean:75:0: 'RestlessMatchings.RedrawRuntime.priorityLearnerReward' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [9149/9347] Replayed Proofs.RedrawRuntimeDegree
+ℹ [9166/9360] Replayed Proofs.RedrawRuntimeDegree
 info: Proofs/RedrawRuntimeDegree.lean:36:0: 'RestlessMatchings.RedrawRuntime.learnerIncidence' depends on axioms: [propext, Classical.choice, Quot.sound]
-⚠ [9155/9347] Replayed Proofs.BPMRuntimeFlags
+⚠ [9172/9360] Replayed Proofs.BPMRuntimeFlags
 warning: Proofs/BPMRuntimeFlags.lean:33:33: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
 
 Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
 info: Proofs/BPMRuntimeFlags.lean:76:0: 'RestlessMatchings.Planning.BPMRuntime.slotFlagCost' depends on axioms: [propext, Classical.choice, Quot.sound]
-⚠ [9156/9347] Replayed Proofs.BPMRuntimeStateRows
+⚠ [9173/9360] Replayed Proofs.BPMRuntimeStateRows
 warning: Proofs/BPMRuntimeStateRows.lean:54:19: `if_true` has been deprecated: Use `ite_true` instead
 warning: Proofs/BPMRuntimeStateRows.lean:57:34: `if_pos` has been deprecated: Use `ite_eq_left` instead
 warning: Proofs/BPMRuntimeStateRows.lean:71:37: `if_false` has been deprecated: Use `ite_false` instead
@@ -1353,32 +1364,32 @@ warning: Proofs/BPMRuntimeStateRows.lean:73:4: Unused tactic linter: `change f.2
 
 Note: This linter can be disabled with `set_option linter.unusedTactic false`
 info: Proofs/BPMRuntimeStateRows.lean:80:0: 'RestlessMatchings.Planning.BPMRuntime.solvedStateRows' depends on axioms: [propext, Classical.choice, Quot.sound]
-⚠ [9157/9347] Replayed Proofs.BPMRuntimeLabelAccess
+⚠ [9174/9360] Replayed Proofs.BPMRuntimeLabelAccess
 warning: Proofs/BPMRuntimeLabelAccess.lean:27:56: `if_false` has been deprecated: Use `ite_false` instead
 info: Proofs/BPMRuntimeLabelAccess.lean:53:0: 'RestlessMatchings.Planning.BPMRuntime.labelAccessCost' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [9158/9347] Replayed Proofs.BPMRuntimeReadPlan
+ℹ [9175/9360] Replayed Proofs.BPMRuntimeReadPlan
 info: Proofs/BPMRuntimeReadPlan.lean:49:0: 'RestlessMatchings.Planning.BPMRuntime.readSolvedPlan' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [9159/9347] Replayed Proofs.BPMRuntimeDeploy
+ℹ [9176/9360] Replayed Proofs.BPMRuntimeDeploy
 info: Proofs/BPMRuntimeDeploy.lean:85:0: 'RestlessMatchings.Planning.BPMRuntime.deploymentWithPriority' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
 info: Proofs/BPMRuntimeDeploy.lean:86:0: 'RestlessMatchings.Planning.BPMRuntime.deploySolvedPolicy' depends on axioms: [propext, Classical.choice, Quot.sound]
-⚠ [9160/9347] Replayed Statements.RedrawRuntimeSavedSlot
+⚠ [9177/9360] Replayed Statements.RedrawRuntimeSavedSlot
 warning: Statements/RedrawRuntimeSavedSlot.lean:29:64: Variable name `e` is not explicitly referenced.
 
 Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
   [apply] _e
 
 Note: This linter can be disabled with `set_option linter.unusedVariables false`
-ℹ [9161/9347] Replayed Proofs.RedrawRuntimeSavedSlot
+ℹ [9178/9360] Replayed Proofs.RedrawRuntimeSavedSlot
 info: Proofs/RedrawRuntimeSavedSlot.lean:68:0: 'RestlessMatchings.RedrawRuntime.learnerSavedSlot' depends on axioms: [propext, Classical.choice, Quot.sound]
-⚠ [9162/9347] Replayed Proofs.RedrawRuntimeThresholdWidth
+⚠ [9179/9360] Replayed Proofs.RedrawRuntimeThresholdWidth
 warning: Proofs/RedrawRuntimeThresholdWidth.lean:21:32: `if_pos` has been deprecated: Use `ite_eq_left` instead
 warning: Proofs/RedrawRuntimeThresholdWidth.lean:21:43: `if_pos` has been deprecated: Use `ite_eq_left` instead
 warning: Proofs/RedrawRuntimeThresholdWidth.lean:23:31: `if_neg` has been deprecated: Use `ite_eq_right` instead
 warning: Proofs/RedrawRuntimeThresholdWidth.lean:23:42: `if_neg` has been deprecated: Use `ite_eq_right` instead
 info: Proofs/RedrawRuntimeThresholdWidth.lean:25:0: 'RestlessMatchings.Planning.BPMRuntime.threshold_same_output' depends on axioms: [propext, Classical.choice, Quot.sound]
-⚠ [9164/9347] Replayed Proofs.RedrawRuntimeLabels
+⚠ [9181/9360] Replayed Proofs.RedrawRuntimeLabels
 warning: Proofs/RedrawRuntimeLabels.lean:159:42: `if_true` has been deprecated: Use `ite_true` instead
 warning: Proofs/RedrawRuntimeLabels.lean:159:42: `if_true` has been deprecated: Use `ite_true` instead
 warning: Proofs/RedrawRuntimeLabels.lean:168:57: `if_false` has been deprecated: Use `ite_false` instead
@@ -1391,83 +1402,83 @@ info: Proofs/RedrawRuntimeLabels.lean:220:0: 'RestlessMatchings.RedrawRuntime.La
 info: Proofs/RedrawRuntimeLabels.lean:221:0: 'RestlessMatchings.RedrawRuntime.Labels.registerCostPolynomial' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
-⚠ [9166/9347] Replayed Proofs.RedrawRuntimeQueue
+⚠ [9183/9360] Replayed Proofs.RedrawRuntimeQueue
 warning: Proofs/RedrawRuntimeQueue.lean:16:42: `if_true` has been deprecated: Use `ite_true` instead
 warning: Proofs/RedrawRuntimeQueue.lean:33:18: `if_true` has been deprecated: Use `ite_true` instead
 warning: Proofs/RedrawRuntimeQueue.lean:33:18: `if_true` has been deprecated: Use `ite_true` instead
 info: Proofs/RedrawRuntimeQueue.lean:72:0: 'RestlessMatchings.RedrawRuntime.queueWordExecution' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [9168/9347] Replayed Proofs.RedrawRuntimeFitWords
+ℹ [9185/9360] Replayed Proofs.RedrawRuntimeFitWords
 info: Proofs/RedrawRuntimeFitWords.lean:68:0: 'RestlessMatchings.RedrawRuntime.Binary.empiricalWordMatrix' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [9170/9347] Replayed Proofs.RedrawRuntimeAssignments
+ℹ [9187/9360] Replayed Proofs.RedrawRuntimeAssignments
 info: Proofs/RedrawRuntimeAssignments.lean:70:0: 'RestlessMatchings.RedrawRuntime.assignmentWordExecution' depends on axioms: [propext, Classical.choice, Quot.sound]
-⚠ [9172/9347] Replayed Proofs.RedrawRuntimeCounters
+⚠ [9189/9360] Replayed Proofs.RedrawRuntimeCounters
 warning: Proofs/RedrawRuntimeCounters.lean:37:28: `if_true` has been deprecated: Use `ite_true` instead
 warning: Proofs/RedrawRuntimeCounters.lean:75:60: `if_pos` has been deprecated: Use `ite_eq_left` instead
 warning: Proofs/RedrawRuntimeCounters.lean:82:31: `if_neg` has been deprecated: Use `ite_eq_right` instead
 warning: Proofs/RedrawRuntimeCounters.lean:82:41: `if_neg` has been deprecated: Use `ite_eq_right` instead
 info: Proofs/RedrawRuntimeCounters.lean:135:0: 'RestlessMatchings.RedrawRuntime.Binary.onlineCountUpdates' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [9173/9347] Replayed SolverAudit.LearnerExplore
-info: SolverAudit/LearnerExplore.lean:89:0: 'RestlessMatchings.NativeSolver.explorationAt' depends on axioms: [propext, Classical.choice, Quot.sound]
-⚠ [9174/9347] Replayed SolverAudit.LearnerRecorder
-warning: SolverAudit/LearnerRecorder.lean:71:34: `dif_pos` has been deprecated: Use `dite_eq_left` instead
-warning: SolverAudit/LearnerRecorder.lean:74:34: `dif_neg` has been deprecated: Use `dite_eq_right` instead
-warning: SolverAudit/LearnerRecorder.lean:71:34: This simp argument is unused:
+ℹ [9191/9360] Replayed SolverAudit.LearnerExplore
+info: SolverAudit/LearnerExplore.lean:56:0: 'RestlessMatchings.NativeSolver.explorationAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [9193/9360] Replayed SolverAudit.LearnerRecorder
+warning: SolverAudit/LearnerRecorder.lean:43:34: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+warning: SolverAudit/LearnerRecorder.lean:46:34: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+warning: SolverAudit/LearnerRecorder.lean:43:34: This simp argument is unused:
   dif_pos rfl
 
 Hint: Omit it from the simp argument list.
   [apply] simp only [seen, blockSample, Option.map_some]
 
 Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-warning: SolverAudit/LearnerRecorder.lean:71:46: This simp argument is unused:
+warning: SolverAudit/LearnerRecorder.lean:43:46: This simp argument is unused:
   Option.map_some
 
 Hint: Omit it from the simp argument list.
   [apply] simp only [seen, blockSample, dif_pos rfl]
 
 Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-warning: SolverAudit/LearnerRecorder.lean:106:42: This simp argument is unused:
+warning: SolverAudit/LearnerRecorder.lean:78:42: This simp argument is unused:
   recordFeedback
 
 Hint: Omit it from the simp argument list.
   [apply] simp [got, se, oe, pair, streamCounts, extra]
 
 Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-warning: SolverAudit/LearnerRecorder.lean:110:42: This simp argument is unused:
+warning: SolverAudit/LearnerRecorder.lean:82:42: This simp argument is unused:
   recordFeedback
 
 Hint: Omit it from the simp argument list.
   [apply] simp [got, se, oe, pair, streamCounts, extra]
 
 Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-info: SolverAudit/LearnerRecorder.lean:123:0: 'RestlessMatchings.NativeSolver.blockRecorder' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: SolverAudit/LearnerRecorder.lean:159:0: 'RestlessMatchings.NativeSolver.recordedExploration' depends on axioms: [propext, Classical.choice, Quot.sound]
-⚠ [9175/9347] Replayed SolverAudit.LearnerReplay
-warning: SolverAudit/LearnerReplay.lean:85:36: This simp argument is unused:
+info: SolverAudit/LearnerRecorder.lean:95:0: 'RestlessMatchings.NativeSolver.blockRecorder' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SolverAudit/LearnerRecorder.lean:112:0: 'RestlessMatchings.NativeSolver.recordedExploration' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [9195/9360] Replayed SolverAudit.LearnerReplay
+warning: SolverAudit/LearnerReplay.lean:70:36: This simp argument is unused:
   add_comm
 
 Hint: Omit it from the simp argument list.
   [apply] simp [Regret.channel, b, coverIndex]
 
 Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-info: SolverAudit/LearnerReplay.lean:87:0: 'RestlessMatchings.NativeSolver.replayObservedBlock' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [9177/9347] Replayed Proofs.RedrawRuntimePhaseBounds
+info: SolverAudit/LearnerReplay.lean:72:0: 'RestlessMatchings.NativeSolver.replayObservedBlock' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [9197/9360] Replayed Proofs.RedrawRuntimePhaseBounds
 info: Proofs/RedrawRuntimePhaseBounds.lean:63:0: 'RestlessMatchings.RedrawRuntime.learnerPhaseBounds' depends on axioms: [propext, Classical.choice, Quot.sound]
-⚠ [9178/9347] Replayed SolverAudit.LearnerClock
-warning: SolverAudit/LearnerClock.lean:91:27: This simp argument is unused:
+⚠ [9199/9360] Replayed SolverAudit.LearnerClock
+warning: SolverAudit/LearnerClock.lean:50:27: This simp argument is unused:
   hit
 
 Hint: Omit it from the simp argument list.
   [apply] simp [tickCover, stop.1, atT, cost]
 
 Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-warning: SolverAudit/LearnerClock.lean:95:41: This simp argument is unused:
+warning: SolverAudit/LearnerClock.lean:54:41: This simp argument is unused:
   hit
 
 Hint: Omit it from the simp argument list.
   [apply] simp [tickCover, stop.1, ready.1, alive, atT, atN, cost]
 
 Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-warning: SolverAudit/LearnerClock.lean:101:56: This simp argument is unused:
+warning: SolverAudit/LearnerClock.lean:60:56: This simp argument is unused:
   hit
 
 Hint: Omit it from the simp argument list.
@@ -1475,117 +1486,118 @@ Hint: Omit it from the simp argument list.
     Nat.add_mul]
 
 Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-warning: SolverAudit/LearnerClock.lean:102:19: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+warning: SolverAudit/LearnerClock.lean:61:19: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
 
 Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-warning: SolverAudit/LearnerClock.lean:105:92: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+warning: SolverAudit/LearnerClock.lean:64:92: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
 
 Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-info: SolverAudit/LearnerClock.lean:107:0: 'RestlessMatchings.NativeSolver.coverControl' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [9179/9347] Replayed SolverAudit.LearnerExplorationControl
-info: SolverAudit/LearnerExplorationControl.lean:46:0: 'RestlessMatchings.NativeSolver.runningExploration' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [9181/9347] Replayed Proofs.CorrectedRedrawReal
+info: SolverAudit/LearnerClock.lean:66:0: 'RestlessMatchings.NativeSolver.coverControl' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [9201/9360] Replayed SolverAudit.LearnerExplorationControl
+info: SolverAudit/LearnerExplorationControl.lean:24:0: 'RestlessMatchings.NativeSolver.runningExploration' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [9203/9360] Replayed Proofs.CorrectedRedrawReal
 info: Proofs/CorrectedRedrawReal.lean:30:0: 'RestlessMatchings.RedrawRegret.correctedRedrawLearning' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [9962/10486] Replayed SolverAudit.SignedWords
-info: SolverAudit/SignedWords.lean:33:0: 'RestlessMatchings.NativeSolver.Binary.normalizeWords_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
-⚠ [9971/10486] Replayed SolverAudit.BinaryMemory
-warning: SolverAudit/BinaryMemory.lean:46:39: This simp argument is unused:
+ℹ [10758/11147] Replayed SolverAudit.SignedWords
+info: SolverAudit/SignedWords.lean:18:0: 'RestlessMatchings.NativeSolver.Binary.normalizeWords_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [10768/11147] Replayed SolverAudit.Statements.BinaryMemory
+warning: SolverAudit/Statements/BinaryMemory.lean:46:39: This simp argument is unused:
   select
 
 Hint: Omit it from the simp argument list.
   [apply] simp [ix, env, Function.comp_apply]
 
 Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-warning: SolverAudit/BinaryMemory.lean:46:47: This simp argument is unused:
+warning: SolverAudit/Statements/BinaryMemory.lean:46:47: This simp argument is unused:
   ix
 
 Hint: Omit it from the simp argument list.
   [apply] simp [select, env, Function.comp_apply]
 
 Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-warning: SolverAudit/BinaryMemory.lean:46:51: This simp argument is unused:
+warning: SolverAudit/Statements/BinaryMemory.lean:46:51: This simp argument is unused:
   env
 
 Hint: Omit it from the simp argument list.
   [apply] simp [select, ix, Function.comp_apply]
 
 Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-⚠ [9973/10486] Replayed SolverAudit.BinaryLoop
-warning: SolverAudit/BinaryLoop.lean:56:31: This simp argument is unused:
+⚠ [10772/11147] Replayed SolverAudit.Statements.BinaryLoop
+warning: SolverAudit/Statements/BinaryLoop.lean:28:31: This simp argument is unused:
   check
 
 Hint: Omit it from the simp argument list.
   [apply] simp [guardedStep, length, next, limit, frame, Function.comp_apply]
 
 Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-warning: SolverAudit/BinaryLoop.lean:56:37: This simp argument is unused:
+warning: SolverAudit/Statements/BinaryLoop.lean:28:37: This simp argument is unused:
   length
 
 Hint: Omit it from the simp argument list.
   [apply] simp [guardedStep, check, next, limit, frame, Function.comp_apply]
 
 Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-warning: SolverAudit/BinaryLoop.lean:56:44: This simp argument is unused:
+warning: SolverAudit/Statements/BinaryLoop.lean:28:44: This simp argument is unused:
   next
 
 Hint: Omit it from the simp argument list.
   [apply] simp [guardedStep, check, length, limit, frame, Function.comp_apply]
 
 Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-warning: SolverAudit/BinaryLoop.lean:56:49: This simp argument is unused:
+warning: SolverAudit/Statements/BinaryLoop.lean:28:49: This simp argument is unused:
   limit
 
 Hint: Omit it from the simp argument list.
   [apply] simp [guardedStep, check, length, next, frame, Function.comp_apply]
 
 Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-warning: SolverAudit/BinaryLoop.lean:56:55: This simp argument is unused:
+warning: SolverAudit/Statements/BinaryLoop.lean:28:55: This simp argument is unused:
   frame
 
 Hint: Omit it from the simp argument list.
   [apply] simp [guardedStep, check, length, next, limit, Function.comp_apply]
 
 Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-⚠ [9974/10486] Replayed SolverAudit.BinaryPrepare
-warning: SolverAudit/BinaryPrepare.lean:114:35: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+⚠ [10774/11147] Replayed SolverAudit.Statements.BinaryPrepare
+warning: SolverAudit/Statements/BinaryPrepare.lean:85:35: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
 
 Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-warning: SolverAudit/BinaryPrepare.lean:128:31: This simp argument is unused:
+warning: SolverAudit/Statements/BinaryPrepare.lean:99:31: This simp argument is unused:
   input
 
 Hint: Omit it from the simp argument list.
   [apply] simp [compute]
 
 Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-⚠ [9975/10486] Replayed SolverAudit.BinaryOutput
-warning: SolverAudit/BinaryOutput.lean:49:35: try 'simp' instead of 'simpa'
+⚠ [10777/11147] Replayed SolverAudit.BinaryOutput
+warning: SolverAudit/BinaryOutput.lean:11:35: try 'simp' instead of 'simpa'
 
 Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
-info: SolverAudit/BinaryOutput.lean:52:0: 'RestlessMatchings.NativeSolver.Binary.solverProgram' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [9976/10486] Replayed SolverAudit.BinarySolver
-info: SolverAudit/BinarySolver.lean:124:0: 'RestlessMatchings.NativeSolver.Binary.binaryApplications' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [9977/10486] Replayed SolverAudit.BinaryRegisters
-info: SolverAudit/BinaryRegisters.lean:54:0: 'RestlessMatchings.NativeSolver.Binary.readSameRegisters' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [9978/10486] Replayed SolverAudit.PolicyEngine
-info: SolverAudit/PolicyEngine.lean:90:0: 'RestlessMatchings.NativeSolver.Binary.fixedEngine_calls' depends on axioms: [propext, Classical.choice, Quot.sound]
-⚠ [9979/10486] Replayed SolverAudit.PolicyWords
-warning: SolverAudit/PolicyWords.lean:31:23: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+info: SolverAudit/BinaryOutput.lean:14:0: 'RestlessMatchings.NativeSolver.Binary.solverProgram' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10779/11147] Replayed SolverAudit.BinarySolver
+info: SolverAudit/BinarySolver.lean:107:0: 'RestlessMatchings.NativeSolver.Binary.binaryApplications' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10781/11147] Replayed SolverAudit.BinaryRegisters
+info: SolverAudit/BinaryRegisters.lean:48:0: 'RestlessMatchings.NativeSolver.Binary.readSameRegisters' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10783/11147] Replayed SolverAudit.PolicyEngine
+info: SolverAudit/PolicyEngine.lean:49:0: 'RestlessMatchings.NativeSolver.Binary.fixedEngine_calls' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [10784/11147] Replayed SolverAudit.Statements.PolicyWords
+warning: SolverAudit/Statements/PolicyWords.lean:31:23: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
 
 Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-info: SolverAudit/PolicyWords.lean:128:0: 'RestlessMatchings.NativeSolver.Binary.wordTicks_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [9980/10486] Replayed SolverAudit.PriceMarshal
-info: SolverAudit/PriceMarshal.lean:61:0: 'RestlessMatchings.NativeSolver.Binary.matrixWordNormalized' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [9981/10486] Replayed SolverAudit.MatrixTape
-info: SolverAudit/MatrixTape.lean:93:0: 'RestlessMatchings.NativeSolver.Binary.rawWordTicks_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
-⚠ [9982/10486] Replayed SolverAudit.PriceTape
-warning: SolverAudit/PriceTape.lean:80:53: This simp argument is unused:
+ℹ [10785/11147] Replayed SolverAudit.PolicyWords
+info: SolverAudit/PolicyWords.lean:34:0: 'RestlessMatchings.NativeSolver.Binary.wordTicks_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10787/11147] Replayed SolverAudit.PriceMarshal
+info: SolverAudit/PriceMarshal.lean:54:0: 'RestlessMatchings.NativeSolver.Binary.matrixWordNormalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10789/11147] Replayed SolverAudit.MatrixTape
+info: SolverAudit/MatrixTape.lean:57:0: 'RestlessMatchings.NativeSolver.Binary.rawWordTicks_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [10791/11147] Replayed SolverAudit.PriceTape
+warning: SolverAudit/PriceTape.lean:67:53: This simp argument is unused:
   eq
 
 Hint: Omit it from the simp argument list.
   [apply] simp [objectiveWord, w, assemblyBudget]
 
 Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-warning: SolverAudit/PriceTape.lean:82:70: This simp argument is unused:
+warning: SolverAudit/PriceTape.lean:69:70: This simp argument is unused:
   List.map_map
 
 Hint: Omit it from the simp argument list.
@@ -1593,54 +1605,28 @@ Hint: Omit it from the simp argument list.
     ← show raw = matrixSignedInput b m q from rfl, entry, rhs, obj]
 
 Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-info: SolverAudit/PriceTape.lean:89:0: 'RestlessMatchings.NativeSolver.Binary.priceTapeCells_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [9983/10486] Replayed SolverAudit.GraphWords
-info: SolverAudit/GraphWords.lean:182:0: 'RestlessMatchings.NativeSolver.Binary.nativeWordSolver' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [9984/10486] Replayed SolverAudit.GraphEnvelope
-info: SolverAudit/GraphEnvelope.lean:113:0: 'RestlessMatchings.NativeSolver.Binary.envelopeLayout' depends on axioms: [propext, Classical.choice, Quot.sound]
-⚠ [9985/10486] Replayed SolverAudit.EngineGraphLoop
-warning: SolverAudit/EngineGraphLoop.lean:44:27: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+info: SolverAudit/PriceTape.lean:76:0: 'RestlessMatchings.NativeSolver.Binary.priceTapeCells_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10793/11147] Replayed SolverAudit.GraphWords
+info: SolverAudit/GraphWords.lean:128:0: 'RestlessMatchings.NativeSolver.Binary.nativeWordSolver' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10795/11147] Replayed SolverAudit.GraphEnvelope
+info: SolverAudit/GraphEnvelope.lean:82:0: 'RestlessMatchings.NativeSolver.Binary.envelopeLayout' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [10797/11147] Replayed SolverAudit.EngineGraphLoop
+warning: SolverAudit/EngineGraphLoop.lean:42:27: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
 
 Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-info: SolverAudit/EngineGraphLoop.lean:163:0: 'RestlessMatchings.NativeSolver.Binary.engineGraphLoop' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: SolverAudit/EngineGraphLoop.lean:273:0: 'RestlessMatchings.NativeSolver.Binary.engineGraphRunSetup_spec' depends on axioms: [propext,
+info: SolverAudit/EngineGraphLoop.lean:155:0: 'RestlessMatchings.NativeSolver.Binary.engineGraphLoop' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SolverAudit/EngineGraphLoop.lean:224:0: 'RestlessMatchings.NativeSolver.Binary.engineGraphRunSetup_spec' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
-ℹ [9986/10486] Replayed SolverAudit.RedrawLayout
-info: SolverAudit/RedrawLayout.lean:57:0: 'RestlessMatchings.NativeSolver.layoutForObservedFit' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [9987/10486] Replayed SolverAudit.LearnerGraph
-info: SolverAudit/LearnerGraph.lean:93:0: 'RestlessMatchings.NativeSolver.learnerGraphExecution' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [9988/10486] Replayed SolverAudit.EngineBank
-info: SolverAudit/EngineBank.lean:84:0: 'RestlessMatchings.NativeSolver.Binary.bankTicks_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [9989/10486] Replayed SolverAudit.EngineDeploy
-info: SolverAudit/EngineDeploy.lean:249:0: 'RestlessMatchings.NativeSolver.Binary.deployFinalPrices' depends on axioms: [propext, Classical.choice, Quot.sound]
-⚠ [9990/10486] Replayed SolverAudit.LearnerDeploy
-warning: SolverAudit/LearnerDeploy.lean:77:55: this tactic is never executed
-
-Note: This linter can be disabled with `set_option linter.unreachableTactic false`
-warning: SolverAudit/LearnerDeploy.lean:77:55: Unused tactic linter: `exact ages` does nothing
-
-Note: This linter can be disabled with `set_option linter.unusedTactic false`
-info: SolverAudit/LearnerDeploy.lean:106:0: 'RestlessMatchings.NativeSolver.nativePriorityDeployment' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [9991/10486] Replayed SolverAudit.LearnerSlot
-info: SolverAudit/LearnerSlot.lean:67:0: 'RestlessMatchings.NativeSolver.withSlotFeedback' depends on axioms: [propext, Classical.choice, Quot.sound]
-⚠ [9993/10486] Replayed SolverAudit.LearnerRuntime
-warning: SolverAudit/LearnerRuntime.lean:146:46: This simp argument is unused:
-  Polynomial.eval_natCast
-
-Hint: Omit it from the simp argument list.
-  [apply] simp only [prepPolynomial, learnerLanePolynomial, Polynomial.eval_comp, Polynomial.eval_add,
-    Polynomial.eval_mul, Polynomial.eval_pow, Polynomial.eval_X, Polynomial.eval_one, Polynomial.eval_ofNat]
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-info: SolverAudit/LearnerRuntime.lean:165:0: 'RestlessMatchings.NativeSolver.planExecution' depends on axioms: [propext, Classical.choice, Quot.sound]
-⚠ [9994/10486] Replayed SolverAudit.BPMSlotRegisters
-warning: SolverAudit/BPMSlotRegisters.lean:20:10: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
-
-Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-ℹ [9996/10486] Replayed SolverAudit.LearnerQueue
-info: SolverAudit/LearnerQueue.lean:175:0: 'RestlessMatchings.NativeSolver.InstalledPlan.queueExecution' depends on axioms: [propext, Classical.choice, Quot.sound]
-⚠ [9999/10486] Replayed SolverAudit.FitMarshal
+ℹ [10799/11147] Replayed SolverAudit.RedrawLayout
+info: SolverAudit/RedrawLayout.lean:48:0: 'RestlessMatchings.NativeSolver.layoutForObservedFit' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10801/11147] Replayed SolverAudit.LearnerGraph
+info: SolverAudit/LearnerGraph.lean:75:0: 'RestlessMatchings.NativeSolver.learnerGraphExecution' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10803/11147] Replayed SolverAudit.EngineBank
+info: SolverAudit/EngineBank.lean:28:0: 'RestlessMatchings.NativeSolver.Binary.bankTicks_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10805/11147] Replayed SolverAudit.EngineDeploy
+info: SolverAudit/EngineDeploy.lean:186:0: 'RestlessMatchings.NativeSolver.Binary.deployFinalPrices' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [10811/11147] Replayed SolverAudit.FitMarshal
 warning: SolverAudit/FitMarshal.lean:23:24: This simp argument is unused:
   Nat.add_mul_mod_self_left
 
@@ -1809,33 +1795,27 @@ Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus fa
 info: SolverAudit/FitMarshal.lean:285:0: 'RestlessMatchings.NativeSolver.Binary.FitMachine.fitMachineRun' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
-ℹ [10000/10486] Replayed SolverAudit.FitObserved
-info: SolverAudit/FitObserved.lean:135:0: 'RestlessMatchings.NativeSolver.Binary.FitMachine.observedFitRun' depends on axioms: [propext,
+ℹ [10813/11147] Replayed SolverAudit.FitObserved
+info: SolverAudit/FitObserved.lean:129:0: 'RestlessMatchings.NativeSolver.Binary.FitMachine.observedFitRun' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
-ℹ [10001/10486] Replayed SolverAudit.FitPhase
-info: SolverAudit/FitPhase.lean:47:0: 'RestlessMatchings.NativeSolver.Binary.FitMachine.observedFitsForHistory' depends on axioms: [propext,
+ℹ [10815/11147] Replayed SolverAudit.FitPhase
+info: SolverAudit/FitPhase.lean:36:0: 'RestlessMatchings.NativeSolver.Binary.FitMachine.observedFitsForHistory' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
-⚠ [10002/10486] Replayed SolverAudit.FitRegisters
-warning: SolverAudit/FitRegisters.lean:39:75: `if_true` has been deprecated: Use `ite_true` instead
-warning: SolverAudit/FitRegisters.lean:72:79: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+⚠ [10817/11147] Replayed SolverAudit.FitRegisters
+warning: SolverAudit/FitRegisters.lean:14:75: `if_true` has been deprecated: Use `ite_true` instead
+warning: SolverAudit/FitRegisters.lean:47:79: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
 
 Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-info: SolverAudit/FitRegisters.lean:111:0: 'RestlessMatchings.NativeSolver.Binary.FitMachine.readObservedFit' depends on axioms: [propext,
+info: SolverAudit/FitRegisters.lean:81:0: 'RestlessMatchings.NativeSolver.Binary.FitMachine.readObservedFit' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
-info: SolverAudit/FitRegisters.lean:112:0: 'RestlessMatchings.NativeSolver.Binary.FitMachine.historyReadCost_le' depends on axioms: [propext,
+info: SolverAudit/FitRegisters.lean:82:0: 'RestlessMatchings.NativeSolver.Binary.FitMachine.historyReadCost_le' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
-ℹ [10003/10486] Replayed SolverAudit.InitialLabels
-info: SolverAudit/InitialLabels.lean:201:0: 'RestlessMatchings.NativeSolver.Binary.InitialLabels.initialRegisters' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
-ℹ [10004/10486] Replayed SolverAudit.LearnerStart
-info: SolverAudit/LearnerStart.lean:121:0: 'RestlessMatchings.NativeSolver.startMemory' depends on axioms: [propext, Classical.choice, Quot.sound]
-⚠ [10005/10486] Replayed SolverAudit.LearnerSizing
-warning: SolverAudit/LearnerSizing.lean:124:8: This simp argument is unused:
+⚠ [10820/11147] Replayed SolverAudit.LearnerSizing
+warning: SolverAudit/LearnerSizing.lean:61:8: This simp argument is unused:
   ← List.replicate_add
 
 Hint: Omit it from the simp argument list.
@@ -1844,57 +1824,88 @@ Hint: Omit it from the simp argument list.
 Note: Simp arguments with `←` have the additional effect of removing the other direction from the simp set, even if the simp argument itself is unused. If the hint above does not work, try replacing `←` with `-` to only get that effect and silence this warning.
 
 Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-warning: SolverAudit/LearnerSizing.lean:127:17: This simp argument is unused:
+warning: SolverAudit/LearnerSizing.lean:64:17: This simp argument is unused:
   Prod.snd
 
 Hint: Omit it from the simp argument list.
   [apply] simp only [len, List.length_cons, binaryValue]
 
 Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-info: SolverAudit/LearnerSizing.lean:224:0: 'RestlessMatchings.NativeSolver.Binary.LearnerSizing.sourceClock' depends on axioms: [propext,
+info: SolverAudit/LearnerSizing.lean:145:0: 'RestlessMatchings.NativeSolver.Binary.LearnerSizing.sourceClock' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
-info: SolverAudit/LearnerSizing.lean:225:0: 'RestlessMatchings.NativeSolver.Binary.LearnerSizing.sizedPolynomial' depends on axioms: [propext,
+info: SolverAudit/LearnerSizing.lean:146:0: 'RestlessMatchings.NativeSolver.Binary.LearnerSizing.sizedPolynomial' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
-info: SolverAudit/LearnerSizing.lean:226:0: 'RestlessMatchings.NativeSolver.Binary.LearnerSizing.sizedList' depends on axioms: [propext,
+info: SolverAudit/LearnerSizing.lean:147:0: 'RestlessMatchings.NativeSolver.Binary.LearnerSizing.sizedList' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
-ℹ [10006/10486] Replayed SolverAudit.LearnerWidths
-info: SolverAudit/LearnerWidths.lean:43:0: 'RestlessMatchings.NativeSolver.widthsWritten' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [10007/10486] Replayed SolverAudit.LearnerClearingSlot
-info: SolverAudit/LearnerClearingSlot.lean:155:0: 'RestlessMatchings.NativeSolver.clearingStepImplementation' depends on axioms: [propext, Classical.choice, Quot.sound]
-⚠ [10008/10486] Replayed SolverAudit.LearnerModelWords
-warning: SolverAudit/LearnerModelWords.lean:112:64: this tactic is never executed
+⚠ [10822/11147] Replayed SolverAudit.LearnerModelWords
+warning: SolverAudit/LearnerModelWords.lean:79:64: this tactic is never executed
 
 Note: This linter can be disabled with `set_option linter.unreachableTactic false`
-warning: SolverAudit/LearnerModelWords.lean:112:77: this tactic is never executed
+warning: SolverAudit/LearnerModelWords.lean:79:77: this tactic is never executed
 
 Note: This linter can be disabled with `set_option linter.unreachableTactic false`
-warning: SolverAudit/LearnerModelWords.lean:112:88: this tactic is never executed
+warning: SolverAudit/LearnerModelWords.lean:79:88: this tactic is never executed
 
 Note: This linter can be disabled with `set_option linter.unreachableTactic false`
-warning: SolverAudit/LearnerModelWords.lean:112:51: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+warning: SolverAudit/LearnerModelWords.lean:79:51: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
 
 Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-warning: SolverAudit/LearnerModelWords.lean:112:64: Unused tactic linter: `exact size` does nothing
+warning: SolverAudit/LearnerModelWords.lean:79:64: Unused tactic linter: `exact size` does nothing
 
 Note: This linter can be disabled with `set_option linter.unusedTactic false`
-warning: SolverAudit/LearnerModelWords.lean:112:77: Unused tactic linter: `exact hd` does nothing
+warning: SolverAudit/LearnerModelWords.lean:79:77: Unused tactic linter: `exact hd` does nothing
 
 Note: This linter can be disabled with `set_option linter.unusedTactic false`
-warning: SolverAudit/LearnerModelWords.lean:112:88: Unused tactic linter: `exact hb` does nothing
+warning: SolverAudit/LearnerModelWords.lean:79:88: Unused tactic linter: `exact hb` does nothing
 
 Note: This linter can be disabled with `set_option linter.unusedTactic false`
-info: SolverAudit/LearnerModelWords.lean:114:0: 'RestlessMatchings.NativeSolver.Binary.modelEntry_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [10009/10486] Replayed SolverAudit.LearnerModelTable
-info: SolverAudit/LearnerModelTable.lean:54:0: 'RestlessMatchings.NativeSolver.fittedFieldsBound' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [10010/10486] Replayed SolverAudit.LearnerPhases
-info: SolverAudit/LearnerPhases.lean:87:0: 'RestlessMatchings.NativeSolver.historyExecution' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [10011/10486] Replayed SolverAudit.LearnerGuarantee
-info: SolverAudit/LearnerGuarantee.lean:59:0: 'RestlessMatchings.NativeSolver.nativePriorityLearner' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [11083/11083] Replayed SolverAudit.NativeLearner
-info: SolverAudit/NativeLearner.lean:15:0: 'RestlessMatchings.NativeSolver.nativeLearner' depends on axioms: [propext, Classical.choice, Quot.sound]
-Build completed successfully (11083 jobs).
+info: SolverAudit/LearnerModelWords.lean:81:0: 'RestlessMatchings.NativeSolver.Binary.modelEntry_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [10824/11147] Replayed SolverAudit.LearnerModelTable
+info: SolverAudit/LearnerModelTable.lean:48:0: 'RestlessMatchings.NativeSolver.fittedFieldsBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [11114/11147] Replayed SolverAudit.LearnerDeploy
+warning: SolverAudit/LearnerDeploy.lean:64:55: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: SolverAudit/LearnerDeploy.lean:64:55: Unused tactic linter: `exact ages` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+info: SolverAudit/LearnerDeploy.lean:93:0: 'RestlessMatchings.NativeSolver.nativePriorityDeployment' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [11116/11147] Replayed SolverAudit.LearnerSlot
+info: SolverAudit/LearnerSlot.lean:50:0: 'RestlessMatchings.NativeSolver.withSlotFeedback' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [11120/11147] Replayed SolverAudit.LearnerRuntime
+warning: SolverAudit/LearnerRuntime.lean:116:46: This simp argument is unused:
+  Polynomial.eval_natCast
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [prepPolynomial, learnerLanePolynomial, Polynomial.eval_comp, Polynomial.eval_add,
+    Polynomial.eval_mul, Polynomial.eval_pow, Polynomial.eval_X, Polynomial.eval_one, Polynomial.eval_ofNat]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+info: SolverAudit/LearnerRuntime.lean:135:0: 'RestlessMatchings.NativeSolver.planExecution' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [11121/11147] Replayed SolverAudit.BPMSlotRegisters
+warning: SolverAudit/BPMSlotRegisters.lean:21:10: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+ℹ [11125/11147] Replayed SolverAudit.LearnerQueue
+info: SolverAudit/LearnerQueue.lean:148:0: 'RestlessMatchings.NativeSolver.InstalledPlan.queueExecution' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [11126/11147] Replayed SolverAudit.InitialLabels
+info: SolverAudit/InitialLabels.lean:135:0: 'RestlessMatchings.NativeSolver.Binary.InitialLabels.initialRegisters' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [11128/11147] Replayed SolverAudit.LearnerStart
+info: SolverAudit/LearnerStart.lean:74:0: 'RestlessMatchings.NativeSolver.startMemory' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [11130/11147] Replayed SolverAudit.LearnerWidths
+info: SolverAudit/LearnerWidths.lean:21:0: 'RestlessMatchings.NativeSolver.widthsWritten' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [11132/11147] Replayed SolverAudit.LearnerClearingSlot
+info: SolverAudit/LearnerClearingSlot.lean:96:0: 'RestlessMatchings.NativeSolver.clearingStepImplementation' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [11134/11147] Replayed SolverAudit.LearnerPhases
+info: SolverAudit/LearnerPhases.lean:46:0: 'RestlessMatchings.NativeSolver.historyExecution' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [11136/11147] Replayed SolverAudit.LearnerGuarantee
+info: SolverAudit/LearnerGuarantee.lean:29:0: 'RestlessMatchings.NativeSolver.nativePriorityLearner' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [11147/11147] Replayed SolverAudit.NativeLearner
+info: SolverAudit/NativeLearner.lean:12:0: 'RestlessMatchings.NativeSolver.nativeLearner' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (11147 jobs).
 Warning: no --witness was given, so nothing shows that the hypotheses of the expected proposition can hold. See 'Show the hypotheses can hold' in SKILL.md.
-Warning: no --statements path was given, so nothing checks that the expected proposition and its definitions are independent of the proof modules. Older atlases keep working; see 'Separate statements from proofs' in SKILL.md to migrate.
