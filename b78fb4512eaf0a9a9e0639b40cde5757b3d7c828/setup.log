@@ -1,0 +1,18 @@
+info: downloading https://releases.lean-lang.org/lean4/v4.27.0/lean-4.27.0-linux.tar.zst
+info: installing /home/runner/.elan/toolchains/leanprover--lean4---v4.27.0
+Lake version 5.0.0-src+db93fe1 (Lean version 4.27.0)
+info: toolchain not updated; already up-to-date
+info: mathlib: running post-update hooks
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+100 1125k  100 1125k    0     0  4207k      0 --:--:-- --:--:-- --:--:-- 4207k
+
+installing leantar 0.1.16
+Current branch: HEAD
+Using cache (Azure) from origin: leanprover-community/mathlib4
+Attempting to download 2446 file(s) from leanprover-community/mathlib4 cache
+Downloaded: 1 file(s) [attempted 1/2446 = 0%, 27 KB/s]Downloaded: 44 file(s) [attempted 44/2446 = 1%, 22 KB/s]Downloaded: 105 file(s) [attempted 105/2446 = 4%, 393 KB/s]Downloaded: 191 file(s) [attempted 191/2446 = 7%, 1256 KB/s]Downloaded: 274 file(s) [attempted 274/2446 = 11%, 150 KB/s]Downloaded: 357 file(s) [attempted 357/2446 = 14%, 997 KB/s]Downloaded: 447 file(s) [attempted 447/2446 = 18%, 3826 KB/s]Downloaded: 530 file(s) [attempted 530/2446 = 21%, 596 KB/s]Downloaded: 615 file(s) [attempted 615/2446 = 25%, 3165 KB/s]Downloaded: 705 file(s) [attempted 705/2446 = 28%, 442 KB/s]Downloaded: 796 file(s) [attempted 796/2446 = 32%, 402 KB/s]Downloaded: 883 file(s) [attempted 883/2446 = 36%, 497 KB/s]Downloaded: 966 file(s) [attempted 966/2446 = 39%, 241 KB/s]Downloaded: 1056 file(s) [attempted 1056/2446 = 43%, 545 KB/s]Downloaded: 1144 file(s) [attempted 1144/2446 = 46%, 362 KB/s]Downloaded: 1235 file(s) [attempted 1235/2446 = 50%, 3097 KB/s]Downloaded: 1319 file(s) [attempted 1319/2446 = 53%, 281 KB/s]Downloaded: 1407 file(s) [attempted 1407/2446 = 57%, 1482 KB/s]Downloaded: 1492 file(s) [attempted 1492/2446 = 60%, 152 KB/s]Downloaded: 1582 file(s) [attempted 1582/2446 = 64%, 2573 KB/s]Downloaded: 1672 file(s) [attempted 1672/2446 = 68%, 4242 KB/s]Downloaded: 1764 file(s) [attempted 1764/2446 = 72%, 1304 KB/s]Downloaded: 1850 file(s) [attempted 1850/2446 = 75%, 450 KB/s]Downloaded: 1940 file(s) [attempted 1940/2446 = 79%, 327 KB/s]Downloaded: 2027 file(s) [attempted 2027/2446 = 82%, 1636 KB/s]Downloaded: 2113 file(s) [attempted 2113/2446 = 86%, 2114 KB/s]Downloaded: 2200 file(s) [attempted 2200/2446 = 89%, 1942 KB/s]Downloaded: 2290 file(s) [attempted 2290/2446 = 93%, 318 KB/s]Downloaded: 2376 file(s) [attempted 2376/2446 = 97%, 527 KB/s]Downloaded: 2444 file(s) [attempted 2444/2446 = 99%, 898 KB/s]Downloaded: 2446 file(s) [attempted 2446/2446 = 100%, 898 KB/s]
+Decompressing 2446 file(s)
+Unpacked in 15300 ms
+Completed successfully!

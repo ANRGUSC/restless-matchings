@@ -1,0 +1,47 @@
+$ /home/runner/.elan/bin/elan run leanprover/lean4:v4.27.0 lake --no-cache build Proofs.Thresholds
+✖ [977/977] Building Proofs.Thresholds (1.5s)
+trace: .> LEAN_PATH=/home/runner/work/restless-matchings/restless-matchings/lean-proofs/.lake/packages/Cli/.lake/build/lib/lean:/home/runner/work/restless-matchings/restless-matchings/lean-proofs/.lake/packages/batteries/.lake/build/lib/lean:/home/runner/work/restless-matchings/restless-matchings/lean-proofs/.lake/packages/Qq/.lake/build/lib/lean:/home/runner/work/restless-matchings/restless-matchings/lean-proofs/.lake/packages/aesop/.lake/build/lib/lean:/home/runner/work/restless-matchings/restless-matchings/lean-proofs/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/runner/work/restless-matchings/restless-matchings/lean-proofs/.lake/packages/importGraph/.lake/build/lib/lean:/home/runner/work/restless-matchings/restless-matchings/lean-proofs/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/runner/work/restless-matchings/restless-matchings/lean-proofs/.lake/packages/plausible/.lake/build/lib/lean:/home/runner/work/restless-matchings/restless-matchings/lean-proofs/.lake/packages/mathlib/.lake/build/lib/lean:/home/runner/work/restless-matchings/restless-matchings/lean-proofs/.lake/build/lib/lean /home/runner/.elan/toolchains/leanprover--lean4---v4.27.0/bin/lean /home/runner/work/restless-matchings/restless-matchings/lean-proofs/Proofs/Thresholds.lean -o /home/runner/work/restless-matchings/restless-matchings/lean-proofs/.lake/build/lib/lean/Proofs/Thresholds.olean -i /home/runner/work/restless-matchings/restless-matchings/lean-proofs/.lake/build/lib/lean/Proofs/Thresholds.ilean -c /home/runner/work/restless-matchings/restless-matchings/lean-proofs/.lake/build/ir/Proofs/Thresholds.c --setup /home/runner/work/restless-matchings/restless-matchings/lean-proofs/.lake/build/ir/Proofs/Thresholds.setup.json --json
+warning: Proofs/Thresholds.lean:20:8: automatically included section variable(s) unused in theorem `_private.Proofs.Thresholds.0.RestlessMatchings.Planning.ThresholdData.extend_endpoints`:
+  [Fintype D]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype D] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+info: Proofs/Thresholds.lean:52:8: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+error: Proofs/Thresholds.lean:50:6: unsolved goals
+case pos
+S D : Type
+inst✝² : Fintype S
+inst✝¹ : Fintype D
+K : ThresholdData S D
+inst✝ : DecidableEq S
+v : S → ℝ
+s i : S
+ε : ℝ
+a✝ : s ∈ Finset.univ
+⊢ (K.weight i s * v s + (-(K.weight i s * if True then ε else 0) - K.weight i s * v i) +
+      K.weight i s * if i = s then ε else 0) =
+    K.weight i s * v s - K.weight i s * v i +
+      ((K.weight i s * if i = s then ε else 0) - if True then K.weight i s * ε else 0)
+warning: Proofs/Thresholds.lean:51:28: This simp argument is unused:
+  if_pos rfl
+
+Hint: Omit it from the simp argument list.
+  simp only [lowered,̵ ̵i̵f̵_̵p̵o̵s̵ ̵r̵f̵l̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+error: Proofs/Thresholds.lean:145:27: failed to synthesize instance of type class
+  Fintype (S × D)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+error: Proofs/Thresholds.lean:145:9: Tactic `rcases` failed: `x✝ : ?m.266` is not an inductive datatype
+error: Lean exited with code 1
+Some required targets logged failures:
+- Proofs.Thresholds
+error: build failed
+Proofs.Thresholds exited 1; see preceding command output

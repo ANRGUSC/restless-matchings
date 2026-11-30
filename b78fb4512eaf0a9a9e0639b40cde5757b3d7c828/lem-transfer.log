@@ -1,0 +1,53 @@
+$ /home/runner/.elan/bin/elan run leanprover/lean4:v4.27.0 lake --no-cache build Proofs.Planning
+⚠ [978/1001] Replayed Proofs.Prediction
+warning: Proofs/Prediction.lean:31:14: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Proofs/Prediction.lean:62:35: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Proofs/Prediction.lean:67:73: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Proofs/Prediction.lean:80:15: unused variable `hρ`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Proofs/Prediction.lean:92:33: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Proofs/Prediction.lean:121:16: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Proofs/Prediction.lean:137:16: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+info: Proofs/Prediction.lean:157:0: 'RestlessMatchings.Prediction.prediction_and_matching' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [979/1001] Replayed Proofs.BiasPerturbation
+warning: Proofs/BiasPerturbation.lean:51:16: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Proofs/BiasPerturbation.lean:75:28: This simp argument is unused:
+  ih
+
+Hint: Omit it from the simp argument list.
+  simp [i̵h̵,̵ ̵add_mul, add_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+info: Proofs/BiasPerturbation.lean:107:0: 'RestlessMatchings.BiasPerturbation.componentwise_bias_perturbation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+✖ [1001/1001] Building Proofs.Planning (2.1s)
+trace: .> LEAN_PATH=/home/runner/work/restless-matchings/restless-matchings/lean-proofs/.lake/packages/Cli/.lake/build/lib/lean:/home/runner/work/restless-matchings/restless-matchings/lean-proofs/.lake/packages/batteries/.lake/build/lib/lean:/home/runner/work/restless-matchings/restless-matchings/lean-proofs/.lake/packages/Qq/.lake/build/lib/lean:/home/runner/work/restless-matchings/restless-matchings/lean-proofs/.lake/packages/aesop/.lake/build/lib/lean:/home/runner/work/restless-matchings/restless-matchings/lean-proofs/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/runner/work/restless-matchings/restless-matchings/lean-proofs/.lake/packages/importGraph/.lake/build/lib/lean:/home/runner/work/restless-matchings/restless-matchings/lean-proofs/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/runner/work/restless-matchings/restless-matchings/lean-proofs/.lake/packages/plausible/.lake/build/lib/lean:/home/runner/work/restless-matchings/restless-matchings/lean-proofs/.lake/packages/mathlib/.lake/build/lib/lean:/home/runner/work/restless-matchings/restless-matchings/lean-proofs/.lake/build/lib/lean /home/runner/.elan/toolchains/leanprover--lean4---v4.27.0/bin/lean /home/runner/work/restless-matchings/restless-matchings/lean-proofs/Proofs/Planning.lean -o /home/runner/work/restless-matchings/restless-matchings/lean-proofs/.lake/build/lib/lean/Proofs/Planning.olean -i /home/runner/work/restless-matchings/restless-matchings/lean-proofs/.lake/build/lib/lean/Proofs/Planning.ilean -c /home/runner/work/restless-matchings/restless-matchings/lean-proofs/.lake/build/ir/Proofs/Planning.c --setup /home/runner/work/restless-matchings/restless-matchings/lean-proofs/.lake/build/ir/Proofs/Planning.setup.json --json
+error: Proofs/Planning.lean:301:60: Application type mismatch: The argument
+  hx
+has type
+  x ∈ insert y M
+but is expected to have type
+  x ∈ M
+in the application
+  Finset.mem_image_of_mem f hx
+error: Lean exited with code 1
+Some required targets logged failures:
+- Proofs.Planning
+error: build failed
+Proofs.Planning exited 1; see preceding command output

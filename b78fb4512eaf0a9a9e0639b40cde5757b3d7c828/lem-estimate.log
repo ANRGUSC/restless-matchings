@@ -1,0 +1,160 @@
+$ /home/runner/.elan/bin/elan run leanprover/lean4:v4.27.0 lake --no-cache build Proofs.UniformEstimation
+⚠ [1882/2022] Replayed Statements.UniformEstimation
+warning: Statements/UniformEstimation.lean:28:38: unused variable `hD`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Statements/UniformEstimation.lean:52:15: unused variable `hD`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [1883/2022] Replayed Proofs.Prediction
+warning: Proofs/Prediction.lean:31:14: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Proofs/Prediction.lean:62:35: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Proofs/Prediction.lean:67:73: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Proofs/Prediction.lean:80:15: unused variable `hρ`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Proofs/Prediction.lean:92:33: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Proofs/Prediction.lean:121:16: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Proofs/Prediction.lean:137:16: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+info: Proofs/Prediction.lean:157:0: 'RestlessMatchings.Prediction.prediction_and_matching' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [2082/2083] Replayed Proofs.Estimation
+warning: Proofs/Estimation.lean:85:58: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Proofs/Estimation.lean:136:20: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Proofs/Estimation.lean:151:51: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Proofs/Estimation.lean:151:51: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Proofs/Estimation.lean:215:20: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+info: Proofs/Estimation.lean:221:0: 'RestlessMatchings.Estimation.row_concentration' depends on axioms: [propext, Classical.choice, Quot.sound]
+✖ [2083/2083] Building Proofs.UniformEstimation (5.5s)
+trace: .> LEAN_PATH=/home/runner/work/restless-matchings/restless-matchings/lean-proofs/.lake/packages/Cli/.lake/build/lib/lean:/home/runner/work/restless-matchings/restless-matchings/lean-proofs/.lake/packages/batteries/.lake/build/lib/lean:/home/runner/work/restless-matchings/restless-matchings/lean-proofs/.lake/packages/Qq/.lake/build/lib/lean:/home/runner/work/restless-matchings/restless-matchings/lean-proofs/.lake/packages/aesop/.lake/build/lib/lean:/home/runner/work/restless-matchings/restless-matchings/lean-proofs/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/runner/work/restless-matchings/restless-matchings/lean-proofs/.lake/packages/importGraph/.lake/build/lib/lean:/home/runner/work/restless-matchings/restless-matchings/lean-proofs/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/runner/work/restless-matchings/restless-matchings/lean-proofs/.lake/packages/plausible/.lake/build/lib/lean:/home/runner/work/restless-matchings/restless-matchings/lean-proofs/.lake/packages/mathlib/.lake/build/lib/lean:/home/runner/work/restless-matchings/restless-matchings/lean-proofs/.lake/build/lib/lean /home/runner/.elan/toolchains/leanprover--lean4---v4.27.0/bin/lean /home/runner/work/restless-matchings/restless-matchings/lean-proofs/Proofs/UniformEstimation.lean -o /home/runner/work/restless-matchings/restless-matchings/lean-proofs/.lake/build/lib/lean/Proofs/UniformEstimation.olean -i /home/runner/work/restless-matchings/restless-matchings/lean-proofs/.lake/build/lib/lean/Proofs/UniformEstimation.ilean -c /home/runner/work/restless-matchings/restless-matchings/lean-proofs/.lake/build/ir/Proofs/UniformEstimation.c --setup /home/runner/work/restless-matchings/restless-matchings/lean-proofs/.lake/build/ir/Proofs/UniformEstimation.setup.json --json
+error: Proofs/UniformEstimation.lean:48:31: unsolved goals
+S : Type
+inst✝¹ : Fintype S
+inst✝ : DecidableEq S
+μ ν : Law S
+d : ℝ
+h : ∀ (F : Finset S), |(probability μ fun x => x ∈ F) - probability ν fun x => x ∈ F| ≤ d
+f : S → ℝ
+hf : UnitTest f
+weight : Law S → S → ℝ := fun p x => probability p fun x_1 => x_1 = x
+expand : ∀ (p : Law S) (g : S → ℝ), p.mean g = ∑ x, g x * weight p x
+diff : ∀ (p q : Law S) (g : S → ℝ), p.mean g - q.mean g = ∑ x, (weight p x - weight q x) * g x
+p q : Law S
+hs : ∀ (F : Finset S), ((probability p fun x => x ∈ F) - probability q fun x => x ∈ F) ≤ d
+F : Finset S := {x | 0 ≤ weight p x - weight q x}
+x : S
+a✝ : x ∈ Finset.univ
+hx : 0 ≤ weight p x - weight q x
+⊢ weight q x ≤ weight p x
+error: Proofs/UniformEstimation.lean:51:31: unsolved goals
+S : Type
+inst✝¹ : Fintype S
+inst✝ : DecidableEq S
+μ ν : Law S
+d : ℝ
+h : ∀ (F : Finset S), |(probability μ fun x => x ∈ F) - probability ν fun x => x ∈ F| ≤ d
+f : S → ℝ
+hf : UnitTest f
+weight : Law S → S → ℝ := fun p x => probability p fun x_1 => x_1 = x
+expand : ∀ (p : Law S) (g : S → ℝ), p.mean g = ∑ x, g x * weight p x
+diff : ∀ (p q : Law S) (g : S → ℝ), p.mean g - q.mean g = ∑ x, (weight p x - weight q x) * g x
+p q : Law S
+hs : ∀ (F : Finset S), ((probability p fun x => x ∈ F) - probability q fun x => x ∈ F) ≤ d
+F : Finset S := {x | 0 ≤ weight p x - weight q x}
+x : S
+a✝ : x ∈ Finset.univ
+hx : ¬0 ≤ weight p x - weight q x
+⊢ weight p x < weight q x
+warning: Proofs/UniformEstimation.lean:48:42: This simp argument is unused:
+  hx
+
+Hint: Omit it from the simp argument list.
+  simp [F,̵h̵x̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Proofs/UniformEstimation.lean:51:42: This simp argument is unused:
+  hx
+
+Hint: Omit it from the simp argument list.
+  simp [F,̵h̵x̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+error: Proofs/UniformEstimation.lean:85:12: unsolved goals
+case empty
+Ω I : Type
+inst✝ : Fintype I
+μ : Law Ω
+A : I → Ω → Prop
+⊢ μ.mean (indicator fun x => False) ≤ 0
+warning: Proofs/UniformEstimation.lean:85:34: This simp argument is unused:
+  indicator
+
+Hint: Omit it from the simp argument list.
+  simp [probability, i̵n̵d̵i̵c̵a̵t̵o̵r̵,̵ ̵μ.constant]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Proofs/UniformEstimation.lean:85:45: This simp argument is unused:
+  μ.constant
+
+Hint: Omit it from the simp argument list.
+  simp [probability, indicator,̵ ̵μ̵.̵c̵o̵n̵s̵t̵a̵n̵t̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Proofs/UniformEstimation.lean:136:25: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Proofs/UniformEstimation.lean:136:25: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Proofs/UniformEstimation.lean:178:72: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Proofs/UniformEstimation.lean:248:23: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Proofs/UniformEstimation.lean:248:37: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+info: Proofs/UniformEstimation.lean:250:0: 'RestlessMatchings.Estimation.projected_estimation_tail' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+warning: Proofs/UniformEstimation.lean:286:15: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Proofs/UniformEstimation.lean:300:47: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Proofs/UniformEstimation.lean:329:61: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+info: Proofs/UniformEstimation.lean:391:0: 'RestlessMatchings.Estimation.uniform_transition_estimation' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+error: Lean exited with code 1
+Some required targets logged failures:
+- Proofs.UniformEstimation
+error: build failed
+Proofs.UniformEstimation exited 1; see preceding command output
