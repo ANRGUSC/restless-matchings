@@ -1,7 +1,7 @@
 import SolverAudit.LearnerPhases
 
 namespace RestlessMatchings.NativeSolver
-open MainRegret RedrawRegret RedrawFit RedrawRuntime Prediction Planning BPM
+open MainRegret RedrawRegret RedrawFit RedrawRuntime Prediction Estimation Planning BPM
 
 /-- Uniform regret and counted computation of the same policy, for the
 same fixed native engine at each possible observed history. -/

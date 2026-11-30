@@ -19,7 +19,7 @@ ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
 def main(build):
     subprocess.run(
         ["lake", "build", "OAI.Optimization.LinearProgramming.Optimization",
-         "SolverAudit.MatrixTape", "SolverAudit.NativeRedraw", 'SolverAudit.GraphWords', 'SolverAudit.EngineGraphLoop', 'SolverAudit.EngineExactPrices', 'SolverAudit.NativeBPM', 'SolverAudit.LearnerGuarantee', 'SolverAudit.FitPhase', 'SolverAudit.FitRegisters', 'SolverAudit.SharedRedraw', 'SolverAudit.RedrawCallCost'],
+         "SolverAudit.MatrixTape", "SolverAudit.NativeRedraw", 'SolverAudit.GraphWords', 'SolverAudit.EngineGraphLoop', 'SolverAudit.EngineExactPrices', 'SolverAudit.NativeBPM', 'SolverAudit.LearnerGuarantee', 'SolverAudit.LearnerPhases', 'SolverAudit.FitPhase', 'SolverAudit.FitRegisters', 'SolverAudit.SharedRedraw', 'SolverAudit.RedrawCallCost'],
         cwd=build, check=True,
     )
     result = subprocess.run(

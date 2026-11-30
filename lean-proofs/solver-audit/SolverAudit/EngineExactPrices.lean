@@ -161,7 +161,9 @@ theorem exactNativePrices {u v e} (s d : Fin e → ℕ)
   · by_cases zero : n=0
     · have empty : List.ofFn (fun i : Fin (u+v) => some (p i)) = [] :=
         List.length_eq_zero_iff.mp (by simpa only [List.length_ofFn] using zero)
-      simp only [result,exactBinaryTable,if_pos zero,List.map_nil,empty]
+      dsimp only [result,exactBinaryTable]
+      rw [ite_eq_left (show u+v=0 from zero), empty]
+      rfl
     · obtain ⟨r,g₁⟩ := initFacts (Nat.pos_of_ne_zero zero)
       dsimp only [result,exactBinaryTable]
       rw [if_neg zero]

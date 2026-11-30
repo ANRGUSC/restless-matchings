@@ -3,6 +3,7 @@ import SolverAudit.EngineGraphLoop
 import SolverAudit.EngineExactPrices
 import SolverAudit.NativeBPM
 import SolverAudit.LearnerGuarantee
+import SolverAudit.LearnerPhases
 import SolverAudit.FitPhase
 import SolverAudit.FitRegisters
 import SolverAudit.SharedRedraw
