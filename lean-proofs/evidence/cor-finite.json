@@ -22,7 +22,7 @@
     "Proofs/FinitePlanner.lean": "22ee5339e327cc4d706929489ccd73fc06aae6e38806254e26eb4d6019554062",
     "Proofs/Horizon.lean": "2004f1bc9125ca00623026b7e1d6fd7e9c98c26632f288f7a44efd624b9c9942",
     "Proofs/MainRegret.lean": "af353f0967b37ad9c69acf1b38bea5773289cb9cc3378e2efc546d7f3750999f",
-    "Proofs/Planning.lean": "83e0a187bd82e31e1ed3175e33565c4a611c13c1b3a10e9e182224bd083f8318",
+    "Proofs/Planning.lean": "58ef8a6f511641298d40c5e91da106a72ad84b505b7b674d5d60eb2a4465a0f0",
     "Proofs/Prediction.lean": "3c74e1715ce42a25a610d4671c29407bce9a3b0072637174fb3030846bc7a263",
     "Proofs/Regret.lean": "4726c6e4e7b423e895ee37a4ade91012f3fb21c4ed60fa12b5b550a9fb6bfa82",
     "Proofs/Span.lean": "6f4ae1c0043569edee71d497879d530ec2d64cac4342a3155500624f92f9a18e",

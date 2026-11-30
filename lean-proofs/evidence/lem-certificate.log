@@ -1,5 +1,5 @@
 $ /var/tmp/restless-matchings-lean-427/elan/bin/elan run leanprover/lean4:v4.27.0 lake --no-cache build Proofs.BPMCertificate
-⚠ [1461/1467] Replayed Proofs.Prediction
+⚠ [1460/1467] Replayed Proofs.Prediction
 warning: Proofs/Prediction.lean:31:14: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
 
 Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
@@ -22,7 +22,7 @@ warning: Proofs/Prediction.lean:137:16: Used `tac1 <;> tac2` where `(tac1; tac2)
 
 Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
 info: Proofs/Prediction.lean:157:0: 'RestlessMatchings.Prediction.prediction_and_matching' depends on axioms: [propext, Classical.choice, Quot.sound]
-⚠ [1462/1467] Replayed Proofs.BiasPerturbation
+⚠ [1461/1467] Replayed Proofs.BiasPerturbation
 warning: Proofs/BiasPerturbation.lean:51:16: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
 
 Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
@@ -36,7 +36,7 @@ Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
 info: Proofs/BiasPerturbation.lean:107:0: 'RestlessMatchings.BiasPerturbation.componentwise_bias_perturbation' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
-ℹ [1465/1467] Replayed Proofs.Planning
+ℹ [1464/1467] Replayed Proofs.Planning
 info: Proofs/Planning.lean:381:0: 'RestlessMatchings.Planning.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: Proofs/Planning.lean:382:0: 'RestlessMatchings.Planning.approximate_planning' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: Proofs/Planning.lean:383:0: 'RestlessMatchings.Planning.local_thresholds_from_optima' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,5 +1,5 @@
-$ /home/runner/.elan/bin/elan run leanprover/lean4:v4.27.0 lake --no-cache build Proofs.AverageSpan
-⚠ [1886/1895] Replayed Statements.UniformEstimation
+$ /var/tmp/restless-matchings-lean-427/elan/bin/elan run leanprover/lean4:v4.27.0 lake --no-cache build Proofs.AverageSpan
+⚠ [1886/1900] Replayed Statements.UniformEstimation
 warning: Statements/UniformEstimation.lean:28:38: unused variable `hD`
 
 Note: This linter can be disabled with `set_option linter.unusedVariables false`
@@ -71,7 +71,7 @@ warning: Proofs/FinitePlanner.lean:108:42: Used `tac1 <;> tac2` where `(tac1; ta
 
 Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
 info: Proofs/FinitePlanner.lean:118:0: 'RestlessMatchings.FinitePlanner.cappedBlockComparison' depends on axioms: [propext, Classical.choice, Quot.sound]
-⚠ [1979/1979] Replayed Proofs.AverageSpan
+⚠ [1979/1979] Built Proofs.AverageSpan (8.8s)
 warning: Proofs/AverageSpan.lean:15:8: automatically included section variable(s) unused in theorem `_private.Proofs.AverageSpan.0.RestlessMatchings.Span.finite_obs`:
   [DecidableEq E]
   [∀ (e : E), Nonempty (S e)]

@@ -65,7 +65,7 @@ private noncomputable def unaryPower : (e : ℕ) → P unaryCode unaryCode (fun 
   | e+1 => (Procedure.unaryMul.comp ((unaryPower e).pair (Procedure.identity _))).congrFun
       (by intro n; simp [pow_succ])
 
-private theorem unaryPolynomial_exists (q : Polynomial ℕ) :
+theorem unaryPolynomial_exists (q : Polynomial ℕ) :
     Nonempty (P unaryCode unaryCode q.eval) := by
   induction q using Polynomial.induction_on' with
   | add p q hp hq =>

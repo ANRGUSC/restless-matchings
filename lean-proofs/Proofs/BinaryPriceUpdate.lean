@@ -111,7 +111,8 @@ theorem sumEdgeWordsCorrect {w} (z o : Word w) (hz : z.value=0) (ho : o.value=1)
   obtain ⟨pos,den,num,total⟩ := natTotalSpec H (edges.map prefixNumbers) (by
     intro p hp; obtain ⟨q,hq,rfl⟩ := List.mem_map.mp hp; exact bounds q hq)
   rw [← val] at pos den num total
-  exact ⟨pos,by simpa using den,by simpa using num,by simpa [prefixValue] using total,cost⟩
+  exact ⟨pos,by simpa [prefixNumbers] using den,by simpa [prefixNumbers] using num,
+    by simpa [prefixValue] using total,cost⟩
 
 theorem binaryPriceUpdate : BinaryPriceUpdate := by
   intro B m w z o L grid a edges len hz ho lp lc gp gc ac bounds

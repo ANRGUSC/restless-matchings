@@ -14,7 +14,7 @@
   "input_scope": "module-closure",
   "checked_inputs": {
     "Contracts/AverageSpan.lean": "c2ae48c284e67df9dfc4b5e1f61b219f813021962afe80732128ad4bb2a4820e",
-    "Proofs/AverageSpan.lean": "05755731680243138375bd4ad2817761ecfbe9e62d8154c7cb61613c31cb99f9",
+    "Proofs/AverageSpan.lean": "794454e3eeadbe41d4583bb131d84b6e1acccaf508714240b628993711d079a5",
     "Proofs/BiasPerturbation.lean": "986085dcbd5aaca4317f9475fbfceef74abcac4339cfe3ec4a19568733a00df4",
     "Proofs/Capping.lean": "294500e305ce5e02232869df79e38a05d7713f1b381247d417b639bec37db2d1",
     "Proofs/Discount.lean": "1e2d264975043e208b1bef66f48adc10b4e0354b18f314db00f6990539728ed0",

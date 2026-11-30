@@ -5,10 +5,21 @@ namespace RestlessMatchings.Planning.BPMRuntime
 open BPM
 open scoped BigOperators
 
+/-- Keep the designated priority order visible when a caller will add
+another scheduling pass, as in the learned full-assignment policy. -/
+def withPriority (showOrder : Bool) (orderFact result : Prop) : Prop :=
+  if showOrder then orderFact ∧ result else result
+
+theorem withPriority_intro (showOrder : Bool) {orderFact result : Prop}
+    (order : orderFact) (h : result) : withPriority showOrder orderFact result := by
+  cases showOrder with
+  | false => exact h
+  | true => exact ⟨order,h⟩
+
 /-- The binary slot implementation and the reward conclusion concern a
 single scheduler and a common fixed edge order. Endpoint names are
 consistent binary encodings of the graph's actual vertices. -/
-def CostedBPMDesignation : Prop :=
+def CostedDesignationWithPriority (showOrder : Bool) : Prop :=
   ∀ {U V E A : Type} [Fintype U] [Fintype V] [Fintype E] [DecidableEq E]
     [DecidableEq U] [DecidableEq V] [Nonempty A] {s d : E → ℕ}
     (K : ∀ e, ThresholdData (Fin (s e+1)) (Fin (d e)))
@@ -19,6 +30,8 @@ def CostedBPMDesignation : Prop :=
     (∀ u, 0 ≤ pL u) → (∀ v, 0 ≤ pR v) →
     let p := pricesFromLP rows
     ∃ scheduler : Schedule p left right,
+      withPriority showOrder (∀ z, scheduler.choose z = greedy left right
+        (order.filter fun e => decide (e ∈ p.eligible z.val)) (p.good z.val)) <|
       (∀ ε η : ℝ, 0 ≤ ε → η ≤ ε/(4+ε) → residualNorm left right p.w pL pR ≤ η * ∑ e, p.w e →
         RewardFactor ch acts p scheduler (3+ε)) ∧
       ∀ (z : {z // p.Valid left right z}) (w cap : ℕ) (record : E → SlotRow w)
@@ -32,5 +45,7 @@ def CostedBPMDesignation : Prop :=
         let result := slotPlan (order.map record)
         result.1.toFinset = (scheduler.choose z).image (fun e => (record e).edge) ∧
           result.2 ≤ 2+order.length*(13*w+12+(2*w+3)*(2*order.length))
+
+abbrev CostedBPMDesignation := CostedDesignationWithPriority false
 
 end RestlessMatchings.Planning.BPMRuntime

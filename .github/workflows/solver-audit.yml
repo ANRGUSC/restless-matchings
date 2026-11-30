@@ -6,6 +6,8 @@ on:
     paths:
       - '.github/workflows/solver-audit.yml'
       - 'lean-proofs/solver-audit/**'
+      - 'lean-proofs/Proofs/**'
+      - 'lean-proofs/Statements/**'
       - 'lean-proofs/Proofs/CostedLPBridge.lean'
       - 'lean-proofs/Statements/CostedLPBridge.lean'
 

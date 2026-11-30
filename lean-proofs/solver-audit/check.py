@@ -12,13 +12,14 @@ BINARY = "RestlessMatchings.NativeSolver.binaryPricingAndFittingSolver"
 ENGINE = "RestlessMatchings.NativeSolver.paperEngine_calls"
 WORDS = "RestlessMatchings.NativeSolver.Binary.wordTicks_spec"
 TAPE = "RestlessMatchings.NativeSolver.Binary.rawWordTicks_spec"
+LEARNER = "RestlessMatchings.NativeSolver.nativeBinaryRedraw"
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
 
 
 def main(build):
     subprocess.run(
         ["lake", "build", "OAI.Optimization.LinearProgramming.Optimization",
-         "SolverAudit.MatrixTape"],
+         "SolverAudit.MatrixTape", "SolverAudit.NativeRedraw"],
         cwd=build, check=True,
     )
     result = subprocess.run(
@@ -26,7 +27,7 @@ def main(build):
         capture_output=True, text=True,
     )
     print(result.stdout, end="")
-    for name in [SOLVER, APPLICATION, BINARY, ENGINE, WORDS, TAPE]:
+    for name in [SOLVER, APPLICATION, BINARY, ENGINE, WORDS, TAPE, LEARNER]:
         pattern = rf"'{re.escape(name)}' depends on axioms:\s*\[([^\]]*)\]"
         match = re.search(pattern, result.stdout)
         if not match:

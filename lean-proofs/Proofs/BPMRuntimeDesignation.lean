@@ -11,7 +11,7 @@ private theorem vertex_image {E X Y : Type} [DecidableEq X] [DecidableEq Y]
   simp only [Finset.mem_image]
   exact ⟨fun ⟨e,he,h⟩ => ⟨e,he,hk h⟩,fun ⟨e,he,h⟩ => ⟨e,he,congrArg k h⟩⟩
 
-private theorem greedy_image {U V E : Type} [DecidableEq U] [DecidableEq V] [DecidableEq E]
+theorem greedy_image {U V E : Type} [DecidableEq U] [DecidableEq V] [DecidableEq E]
     (left : E → U) (right : E → V) (l : U → List Bool) (r : V → List Bool)
     (hl : Function.Injective l) (hr : Function.Injective r) (order : List E) (seed : Finset E) :
     let key := fun e => (l (left e),r (right e))
@@ -26,11 +26,11 @@ private theorem greedy_image {U V E : Type} [DecidableEq U] [DecidableEq V] [Dec
     · apply ih
     · simpa only [Finset.image_insert] using ih (insert e seed)
 
-theorem costedBPMDesignation : CostedBPMDesignation := by
+theorem costedDesignationWithPriority (showOrder : Bool) : CostedDesignationWithPriority showOrder := by
   intro U V E A _ _ _ _ _ _ _ s d K ch left right acts rows pL pR order covers H ha price hl hr
   obtain ⟨_,sched,greedy,_,reward⟩ :=
     scheduleFromLocalLPs K ch left right acts rows pL pR order covers H ha price hl hr
-  refine ⟨sched,reward,?_⟩
+  refine ⟨sched,withPriority_intro showOrder greedy ⟨reward,?_⟩⟩
   intro z w cap record l r il ir key widths agree
   obtain ⟨same,charge⟩ := designatedSlotCost (pricesFromLP rows) z.val order w cap record widths agree
   let p := pricesFromLP rows
@@ -49,6 +49,8 @@ theorem costedBPMDesignation : CostedBPMDesignation := by
     (((order.filter fun e => decide (e ∈ p.good z.val)).map (fun e => (record e).edge)).toFinset) at same
   simp only [mapSeed,seed,key] at same ⊢
   exact same.trans image
+
+theorem costedBPMDesignation : CostedBPMDesignation := costedDesignationWithPriority false
 
 #print axioms costedBPMDesignation
 

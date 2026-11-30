@@ -60,5 +60,15 @@
   "runtime-bpmruntimeround": ["BPMRuntimeRound", "Planning.BPMRuntime.BipartitePriceSweep", "Planning.BPMRuntime.bipartitePriceSweep_correct"],
   "runtime-redrawruntimecover": ["RedrawRuntimeCover", "RedrawRuntime.Binary.ExplorationDigitRuntime", "RedrawRuntime.Binary.explorationDigitRuntime"],
   "runtime-redrawruntimefittape": ["RedrawRuntimeFitTape", "RedrawRuntime.FittingInputTapeSize", "RedrawRuntime.fittingInputTapeSize"],
-  "runtime-redrawruntimemodelbits": ["RedrawRuntimeModelBits", "RedrawRuntime.FittedModelEncoding", "RedrawRuntime.fittedModelEncoding"]
+  "runtime-redrawruntimemodelbits": ["RedrawRuntimeModelBits", "RedrawRuntime.FittedModelEncoding", "RedrawRuntime.fittedModelEncoding"],
+  "runtime-bpmruntimepass": ["BPMRuntimePass", "Planning.BPMRuntime.SharedGraphPassCost", "Planning.BPMRuntime.sharedGraphPassCost"],
+  "runtime-bpmruntimeloop": ["BPMRuntimeLoop", "Planning.BPMRuntime.BipartitePriceLoopDegree", "Planning.BPMRuntime.bipartitePriceLoopDegree"],
+  "runtime-priceloopsetup": ["PriceLoopSetup", "CorrectedPricing.PriceLoopSetup", "CorrectedPricing.priceLoopSetup"],
+  "runtime-pricingenvelope": ["PricingEnvelope", "Planning.BPMRuntime.PricingEnvelopeBound", "Planning.BPMRuntime.pricingEnvelopeBound"],
+  "runtime-bpmruntimedeploy": ["BPMRuntimeDeploy", "Planning.BPMRuntime.DeploySolvedPolicy", "Planning.BPMRuntime.deploySolvedPolicy"],
+  "runtime-redrawruntimedegree": ["RedrawRuntimeDegree", "RedrawRuntime.LearnerIncidence", "RedrawRuntime.learnerIncidence"],
+  "runtime-redrawruntimecounters": ["RedrawRuntimeCounters", "RedrawRuntime.Binary.OnlineCountUpdates", "RedrawRuntime.Binary.onlineCountUpdates"],
+  "runtime-redrawruntimeenvelope": ["RedrawRuntimeEnvelope", "RedrawRuntime.LearnerLayoutBound", "RedrawRuntime.learnerLayoutBound"],
+  "runtime-redrawruntimerelaxation": ["RedrawRuntimeRelaxation", "RedrawRuntime.NumericalCutoff", "RedrawRuntime.numericalCutoff"],
+  "runtime-redrawruntimepriceloop": ["RedrawRuntimePriceLoop", "RedrawRuntime.LearnerPriceLoop", "RedrawRuntime.learnerPriceLoop"]
 }

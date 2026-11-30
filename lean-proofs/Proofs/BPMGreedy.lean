@@ -79,11 +79,14 @@ theorem greedy_completion : GreedyCompletionStatement := by
   intro U V E _ _ _ left right eligible seed hm hseed
   exact greedy_completion_in_order left right eligible seed eligible.toList (by simp) hm hseed
 
-theorem complete_padding : CompletePaddingStatement := by
-  intro U V _ _ _ _ hcard seed hseed
-  let allEdges : Finset (U × V) := Finset.univ
-  let M := greedy Prod.fst Prod.snd allEdges.toList seed
-  obtain ⟨hs,hm,_,hcov⟩ := scan Prod.fst Prod.snd allEdges.toList seed hseed
+theorem complete_padding_in_order {U V : Type} [Fintype U] [Fintype V]
+    [DecidableEq U] [DecidableEq V] (hcard : Fintype.card U ≤ Fintype.card V)
+    (order : List (U × V)) (covers : ∀ e, e ∈ order) (seed : Finset (U × V))
+    (hseed : Matching Prod.fst Prod.snd seed) :
+    let M := greedy Prod.fst Prod.snd order seed
+    seed ⊆ M ∧ Matching Prod.fst Prod.snd M ∧ ∀ u, u ∈ M.image Prod.fst := by
+  let M := greedy Prod.fst Prod.snd order seed
+  obtain ⟨hs,hm,_,hcov⟩ := scan Prod.fst Prod.snd order seed hseed
   refine ⟨hs, hm, ?_⟩
   intro u
   by_contra! hu
@@ -99,7 +102,11 @@ theorem complete_padding : CompletePaddingStatement := by
     rw [rightCard, Finset.card_univ]
     exact hlt.trans_le hcard
   obtain ⟨v,_,hv⟩ := Finset.exists_mem_notMem_of_card_lt_card hr
-  exact (hcov (u,v) (by simp [allEdges])).elim hu hv
+  exact (hcov (u,v) (covers _)).elim hu hv
+
+theorem complete_padding : CompletePaddingStatement := by
+  intro U V _ _ _ _ hcard seed hseed
+  exact complete_padding_in_order hcard (Finset.univ : Finset (U × V)).toList (by simp) seed hseed
 
 /-- On a complete bipartite graph, use the actual greedy construction for
 both retained service and real-edge padding. -/

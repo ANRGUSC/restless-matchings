@@ -15,7 +15,8 @@ private theorem field_sum_spec {w : ℕ} {A : Type} {zero : EncodedFraction w}
     obtain ⟨plus,c⟩ := combine_spec false (h a) ih.1
     refine ⟨plus,?_⟩
     dsimp only [List.map_cons,wordFieldSum,List.length_cons]
-    rw [Nat.add_mul,Nat.one_mul]; linarith only [ih.2,c]
+    rw [Nat.add_mul,Nat.one_mul]
+    exact (Nat.add_le_add_right (Nat.add_le_add ih.2 c) 2).trans_eq (by ring)
 
 theorem localMatrixBitCost : LocalMatrixBitCost := by
   intro s d b m c hc hr hw hf ha row col
