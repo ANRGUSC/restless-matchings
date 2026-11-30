@@ -53,4 +53,19 @@ def GraphPriceFromLPs : Prop :=
       some (Vector.ofFn fun i => some (p i)) ∧ (∀ i, 0 ≤ p i) ∧
       ∀ i, p i = ∑ j, (M i j:ℚ) * priceAnswerValue solve j (∑ v, (M v j:ℚ)*p v)
 
+/-- Exact pricing works with any computable upper bound on the coordinate denominators. -/
+def GraphPriceWithBound : Prop :=
+  ∀ (n e : ℕ) (s d : Fin e → ℕ)
+    (K : ∀ j, ThresholdData (Fin (s j+1)) (Fin (d j))) (ch : Channels (Fin e) (fun j => Fin (s j+1)))
+    (data : ∀ j, RationalEndpoints (K j)) (M : Matrix (Fin n) (Fin e) ℤ)
+    (solve : ∀ j c, 0 ≤ c → PriceAnswer (data j).model c), Represents K ch →
+    (∀ i j, 0 ≤ M i j ∧ M i j ≤ 1) → (∀ j, ∑ i, M i j = 2) →
+    ∀ J : ℕ, representedPriceBound n e (fun j => (data j).model.age)
+      (fun j => transitionEntry (data j).model) (fun j => (data j).model.reward) ≤ J →
+    ∃ p : Fin n → ℚ, (if n=0 then some (Vector.replicate n (some 0)) else
+      exactPriceVector (M.map (Int.cast : ℤ → ℚ)) (priceAnswerValue solve) e J) =
+      some (Vector.ofFn fun i => some (p i)) ∧ graphExactPriceVector M (fun j => (data j).model) solve =
+      some (Vector.ofFn fun i => some (p i)) ∧ (∀ i, 0 ≤ p i) ∧
+      ∀ i, p i = ∑ j, (M i j:ℚ) * priceAnswerValue solve j (∑ v, (M v j:ℚ)*p v)
+
 end RestlessMatchings.Planning.BPMRuntime

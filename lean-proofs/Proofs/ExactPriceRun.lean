@@ -5,7 +5,7 @@ import Proofs.PriceDecoder
 namespace RestlessMatchings.CorrectedPricing
 open scoped BigOperators
 
-theorem exactPriceRun : ExactPriceRun := by
+theorem priceDistanceAtStop : PriceDistanceAtStop := by
   intro n e Δ J M oracle F p hn hJ hm hr hc hf hs spec hp hd bal
   let u := 4*J^2
   obtain ⟨x,success,ok⟩ := rationalPriceRun n e Δ u M oracle F hn
@@ -44,6 +44,16 @@ theorem exactPriceRun : ExactPriceRun := by
     have nonneg := Real.sqrt_nonneg (∑ i, diff i^2)
     have invpos : 0 ≤ 1/(u:ℝ) := by positivity
     nlinarith
+  refine ⟨x,success,?_⟩
+  intro i
+  apply (Rat.cast_le (K:=ℝ)).mp
+  push_cast
+  simpa [diff,xr,pr,u] using (each i).trans bound
+
+theorem exactPriceRun : ExactPriceRun := by
+  intro n e Δ J M oracle F p hn hJ hm hr hc hf hs spec hp hd bal
+  obtain ⟨x,success,close⟩ := priceDistanceAtStop n e Δ J M oracle F p hn hJ hm hr hc hf hs spec hp hd bal
+  have positive := priceRunNonnegative success
   unfold exactPriceVector
   rw [success]
   apply congrArg some
@@ -53,13 +63,10 @@ theorem exactPriceRun : ExactPriceRun := by
   have num : 0 ≤ q.num := Rat.num_nonneg.mpr (positive v)
   have rep : (q.num.toNat:ℚ)/q.den = q := by
     rw [← Int.cast_natCast,Int.toNat_of_nonneg num,Rat.num_div_den]
-  have near : |q-p v| ≤ 1/(4*(J:ℚ)^2) := by
-    apply (Rat.cast_le (K:=ℝ)).mp
-    push_cast
-    simpa [diff,xr,pr,u,q] using (each v).trans bound
   have dec := (priceDecoderCorrect q.num.toNat q.den J q.den_pos).2.2 (p v) (hd v)
-    (by rw [rep]; exact near)
+    (by rw [rep]; exact close v)
   simpa [q,v] using dec
 
+#print axioms priceDistanceAtStop
 #print axioms exactPriceRun
 end RestlessMatchings.CorrectedPricing

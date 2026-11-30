@@ -65,6 +65,18 @@ private theorem count_le_length {S : Type} [DecidableEq S] (i j x : S) (q : ℕ)
     simp only [count]
     split <;> (try split) <;> omega
 
+/-- The empirical matrix physically prepared for the solver agrees with
+the statistical empirical matrix, for every possible exploration history. -/
+theorem preparedObserved {E : Type} {s : E → ℕ} [∀ e,NeZero (s e)] {q : ℕ}
+    (hist : Data (fun e => Fin (s e)) q) (e : E) :
+    preparedMatrix (s e).bits (observedCounts hist e) =
+      uniformEmpirical (hist e).1 q (hist e).2 := by
+  funext i j
+  exact (empiricalRowRuntime (s e) q (hist e).1 (hist e).2 i (observedCounts hist e i)
+    (s e).bits q.size (read_bits _) (fun k =>
+      ⟨read_bits _,by rw [observedCounts,Nat.size_eq_bits_len]
+                      exact Nat.size_le_size (count_le_length _ _ _ _ _)⟩)).2.1 j
+
 theorem countToPolicyExecution : CountToPolicyExecution := by
   intro m n _ _ hmn S p₀ ρ hS hp hρ hρ'
   obtain ⟨C,positive,regret⟩ := correctedImplementedReward m n hmn S p₀ ρ hS hp hρ hρ'
@@ -100,9 +112,7 @@ theorem countToPolicyExecution : CountToPolicyExecution := by
   have same : actual = routines.fitRows (q:=q) := by
     funext h e
     apply congrArg (routines.fitAt e)
-    funext i j
-    exact (empiricalRowRuntime (s e) q (h e).1 (h e).2 i (observedCounts h e i)
-      (s e).bits w (read_bits _) (widths h e i)).2.1 j
+    exact preparedObserved h e
   constructor
   · intro P θ weights reg truth prior v
     change v.value T _/3 - correctedReward hmn P prior r hr T q c actual

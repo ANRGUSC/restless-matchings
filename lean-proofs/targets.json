@@ -48,5 +48,17 @@
   "runtime-learner-from-lp": ["RedrawRuntimeEndToEnd", "RedrawRuntime.RedrawWithExactLP", "RedrawRuntime.redrawWithExactLP"],
   "runtime-binary-update": ["BinaryPriceUpdate", "CorrectedPricing.BinaryPriceUpdate", "CorrectedPricing.binaryPriceUpdate"],
   "runtime-fit-calls": ["RedrawRuntimeCalls", "RedrawRuntime.FittingCallComposition", "RedrawRuntime.fittingCallComposition"],
-  "runtime-exact-graph-policy": ["BPMRuntimeExactReward", "Planning.BPMRuntime.ExactGraphReward", "Planning.BPMRuntime.exactGraphReward"]
+  "runtime-exact-graph-policy": ["BPMRuntimeExactReward", "Planning.BPMRuntime.ExactGraphReward", "Planning.BPMRuntime.exactGraphReward"],
+  "runtime-graphprecisioncost": ["GraphPrecisionCost", "Planning.BPMRuntime.GraphPrecisionCost", "Planning.BPMRuntime.graphPrecisionCost"],
+  "runtime-initializedgraphprice": ["InitializedGraphPrice", "Planning.BPMRuntime.InitializedGraphPrice", "Planning.BPMRuntime.initializedGraphPrice"],
+  "runtime-priceloopcost": ["PriceLoopCost", "CorrectedPricing.PriceLoopCost", "CorrectedPricing.priceLoopCost"],
+  "runtime-binarypriceresidual": ["BinaryPriceResidual", "CorrectedPricing.BinaryPriceResidual", "CorrectedPricing.binaryPriceResidual"],
+  "runtime-binarygraphdecoder": ["BinaryGraphDecoder", "CorrectedPricing.BinaryGraphDecoder", "CorrectedPricing.binaryGraphDecoder"],
+  "runtime-bpmruntimematrix": ["BPMRuntimeMatrix", "Planning.BPMRuntime.LocalMatrixEncoding", "Planning.BPMRuntime.localMatrixEncoding"],
+  "runtime-bpmruntimematrixcost": ["BPMRuntimeMatrixCost", "Planning.BPMRuntime.LocalMatrixBitCost", "Planning.BPMRuntime.localMatrixBitCost"],
+  "runtime-bpmruntimepricesweep": ["BPMRuntimePriceSweep", "Planning.BPMRuntime.GraphSweepCost", "Planning.BPMRuntime.graphSweepCost"],
+  "runtime-bpmruntimeround": ["BPMRuntimeRound", "Planning.BPMRuntime.BipartitePriceSweep", "Planning.BPMRuntime.bipartitePriceSweep_correct"],
+  "runtime-redrawruntimecover": ["RedrawRuntimeCover", "RedrawRuntime.Binary.ExplorationDigitRuntime", "RedrawRuntime.Binary.explorationDigitRuntime"],
+  "runtime-redrawruntimefittape": ["RedrawRuntimeFitTape", "RedrawRuntime.FittingInputTapeSize", "RedrawRuntime.fittingInputTapeSize"],
+  "runtime-redrawruntimemodelbits": ["RedrawRuntimeModelBits", "RedrawRuntime.FittedModelEncoding", "RedrawRuntime.fittedModelEncoding"]
 }

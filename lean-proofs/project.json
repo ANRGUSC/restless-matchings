@@ -205,7 +205,16 @@
         "Proofs/BPMRuntimeSlot.lean",
         "Proofs/BPMRuntimeDesignation.lean",
         "Proofs/BPMRuntimeGraphPrice.lean",
-        "Proofs/BPMRuntimeExactReward.lean"
+        "Proofs/BPMRuntimeExactReward.lean",
+        "Proofs/GraphPrecisionCost.lean",
+        "Proofs/InitializedGraphPrice.lean",
+        "Proofs/PriceLoopCost.lean",
+        "Proofs/BinaryPriceResidual.lean",
+        "Proofs/BinaryGraphDecoder.lean",
+        "Proofs/BPMRuntimeMatrix.lean",
+        "Proofs/BPMRuntimeMatrixCost.lean",
+        "Proofs/BPMRuntimePriceSweep.lean",
+        "Proofs/BPMRuntimeRound.lean"
       ],
       "subproofs": [
         {
@@ -369,6 +378,51 @@
           "declaration": "RestlessMatchings.Planning.BPMRuntime.exactGraphReward"
         },
         {
+          "title": "An explicit polynomial in graph dimensions and source-field widths bounds the required precision",
+          "status": "checked",
+          "declaration": "RestlessMatchings.Planning.BPMRuntime.graphPrecisionCost"
+        },
+        {
+          "title": "The bit-counted precision initializer gives the same exact price vector as the reward-certified planner",
+          "status": "checked",
+          "declaration": "RestlessMatchings.Planning.BPMRuntime.initializedGraphPrice"
+        },
+        {
+          "title": "An explicit polynomial bounds the number of full graph passes and composes their binary costs",
+          "status": "checked",
+          "declaration": "RestlessMatchings.CorrectedPricing.priceLoopCost"
+        },
+        {
+          "title": "Exact binary test of the total absolute vertex-price imbalance within a polynomial operation bound",
+          "status": "checked",
+          "declaration": "RestlessMatchings.CorrectedPricing.binaryPriceResidual"
+        },
+        {
+          "title": "All vertices of an actual successful loop are decoded together with a polynomial bit cost",
+          "status": "checked",
+          "declaration": "RestlessMatchings.CorrectedPricing.binaryGraphDecoder"
+        },
+        {
+          "title": "All source coefficients of an edge price LP have polynomial raw and canonical binary lengths",
+          "status": "checked",
+          "declaration": "RestlessMatchings.Planning.BPMRuntime.localMatrixEncoding"
+        },
+        {
+          "title": "Bit operations to build the signed rational coefficients in a local pricing LP",
+          "status": "checked",
+          "declaration": "RestlessMatchings.Planning.BPMRuntime.localMatrixBitCost"
+        },
+        {
+          "title": "One full rounded pricing update caches each graph edge result and charges the binary vertex operations",
+          "status": "checked",
+          "declaration": "RestlessMatchings.Planning.BPMRuntime.graphSweepCost"
+        },
+        {
+          "title": "Each edge LP is charged once at its true endpoint price in a complete bipartite pricing update",
+          "status": "checked",
+          "declaration": "RestlessMatchings.Planning.BPMRuntime.bipartitePriceSweep_correct"
+        },
+        {
           "status": "open",
           "title": "Connect execution of the rational LP solver to the pricing loop and prove a composed binary cost bound for the same BPM policy."
         }
@@ -389,7 +443,7 @@
         "Statements/BPMScheduler.lean": "4e6e1323798d008512a69e4eafb9b76662756d0fb1d533ce4f4696f8676ba0fa",
         "Statements/BPMModel.lean": "edf1ea274396938bd5ec2f4a6bfc675f6bbad7fdc2d8746fb13db3be11ab233e",
         "Statements/BPMFactor.lean": "1940f1f573cc574b4130ece1e4d6feb72f83048c4f040fd4953c533e9ff0d398",
-        "Statements/BPMCertificate.lean": "45b6e34b28397e615dbb690d9c8f861cfa6f61f7b7329f77e3d2fea55c209a0d",
+        "Statements/BPMCertificate.lean": "94f1b73323980304e64e18528fce103a6ec979de076d35b582157e56359a832d",
         "Statements/Certificate.lean": "7e11e2f82dc0d5b12c2b40e76c09b41aeaaab7bb76bd83f33e80047937ea55d7",
         "Statements/Clearing.lean": "fa109d10d23dab895fac657d1c18d7b264a87a59abee3abe579d195aef15446b",
         "Statements/GreedyFactor.lean": "ed4c9de64f8f1cdd92345f79fcc01dccefe04cf46e7f0a29740616465042cd6d",
@@ -412,7 +466,7 @@
         "Proofs/BiasPerturbation.lean": "986085dcbd5aaca4317f9475fbfceef74abcac4339cfe3ec4a19568733a00df4",
         "Proofs/Prediction.lean": "3c74e1715ce42a25a610d4671c29407bce9a3b0072637174fb3030846bc7a263",
         "Proofs/BalanceExistence.lean": "d1cdecd8b960ba791ad1fba6472900d96eae167b015c531fb53eb40461b5a806",
-        "Proofs/Balance.lean": "8f9dec772695d23b838ab0ee674e2ee1f18d17581a52f2ead34a1a4108498659",
+        "Proofs/Balance.lean": "342eb677d8e04b22df7e392ca4cb0cea48aee76c9737c05f4e5424e61c606d1e",
         "Statements/Balance.lean": "c16a47be96cc023f746053d586c4edaf1f3a47a790c469b5550dfbfbf87dcb54",
         "Proofs/PhysicalSchedule.lean": "8a4d15c014e58861e3d685ea287f50a1cba6be7ce4d592507f3cfda405559d01",
         "Statements/PhysicalSchedule.lean": "811c756de5901031a653000931749453e66bd0a541c8a1d340b63a899adc0143",
@@ -468,9 +522,9 @@
         "Statements/PriceDecoder.lean": "0e5852b34353cfbe5681be9d5b2ee1f0f3f6d342fbe2e5bdfc97131b2858778e",
         "Proofs/RationalPriceRun.lean": "9547863bd86b464991f560df3b018b21242d586e5ba1a44a9881ca36aabf30fb",
         "Statements/RationalPriceRun.lean": "c33b0e3ee9dc0e15576ad95e6d713b804bf4d8497cecfc8de556fd3bb70c7626",
-        "Proofs/ExactPriceRun.lean": "40e0889b3cb83182edde65c542899935eb588ac6296cb82d694b6f993ebdf7e4",
-        "Statements/ExactPriceRun.lean": "93b7955c0fd38f4a5a4644c4aacac1261e0618fed16c0f468f861339fcd4dfcd",
-        "Proofs/BPMRuntimeExtraction.lean": "f88d3e1c62ceac3ed3da5cd518d32b7aee0310dd9ce026ec8dc1c84d9be843a0",
+        "Proofs/ExactPriceRun.lean": "1885babf77c756f08a0e96197f51cd5d4ce72ad5faa1692daea7fe6a3fd70584",
+        "Statements/ExactPriceRun.lean": "cd6abe0e2a290b8f2dc839b6b127de29c7d4257ebbc5247050bc65d8061d77da",
+        "Proofs/BPMRuntimeExtraction.lean": "b37c4935eb313d2bc909cbe65e18e69c1e8afe9749b25c0afd184ed905b8633f",
         "Statements/BPMRuntimeExtraction.lean": "5d84de6c6df3e44ae9f1ae3905084dc07ac57ecc2b38d6cbc8c3b9def6153f2b",
         "Statements/BPMRuntimePolicy.lean": "c2ec4efdc399db37cf14a503b2a22183705b400ab64bc68a43ca172cece7acc1",
         "Statements/BPMRuntimeSlack.lean": "4628efd0e15f4b2dbf722c174c22cd8aa23386002db13110d0c85369f2761010",
@@ -498,17 +552,49 @@
         "Statements/BPMRuntimeSlot.lean": "90cf287df8200968d77644c11972e951551d0efe533e9143f69b096cf5cf7394",
         "Proofs/BPMRuntimeDesignation.lean": "f2d151ecc867dc61ac43e4fac92dcef33b5e5bca63e763cabba6de893ed84951",
         "Statements/BPMRuntimeDesignation.lean": "380e91d3bb8b44ca4ee991f17752d99a361909a5e19fe9588d0e56f88177a8bb",
-        "Proofs/BPMRuntimeGraphPrice.lean": "e7a4db6bf30ede27ba5ccc50a88fcd3e5e97520bf21d7e51ff2394b939553db8",
-        "Statements/BPMRuntimeGraphPrice.lean": "73281809e0f5a3e09dd4818609f1a8899e1139bebc077b13b2b406026636c05e",
+        "Proofs/BPMRuntimeGraphPrice.lean": "28c1c73b9fba2e8e3e49a3179473938e20e8078eb0eb9190eeb76718c2832f42",
+        "Statements/BPMRuntimeGraphPrice.lean": "8766dfa5195f7e8a5a36a73779604abd2580baa766c39cb4748986f0b5b39773",
         "Proofs/BPMRuntimeExactReward.lean": "ebe97782d90f0b2ff086cb554f5300ef6644165bde854a5b2f75de6ba0045d8b",
         "Statements/BPMRuntimeExactReward.lean": "5fd362239110b9c97fa9880d89614cb464b5710d5f1f3b7b98d5c342dc79843a",
         "Statements/BPMRuntimeExactPlan.lean": "6e1f7c97a18731705c115fc690a7ae1a380ae2d789b1bdb79702ae0effc0e1bb",
         "Proofs/BPMRuntimeExactPlan.lean": "308c6e05b09b77cbac488a828e662e5d8a566beedb4217945c2bd12ba91e617c",
+        "Proofs/GraphPrecisionCost.lean": "184c2cff2e081528967282f5555c845b8b3a871fc200c4f3bd7d9d2ba28618dc",
+        "Statements/GraphPrecisionCost.lean": "ded9efd555c18e1cf79a8fcf3358527012f7f68523b529d2b1b7d86d5e711a76",
+        "Statements/BPMRuntimeMatrix.lean": "2cc11fef50768abe5a6733134f3ad98d5a931304bd06c707b87f27212d307733",
+        "Proofs/BPMRuntimeMatrix.lean": "508ffc59afa73bb0d41e5ab12726bd6ec1082a2c0e824659e9763d3a4a377d9a",
+        "Proofs/InitializedGraphPrice.lean": "3cf21bc4bb82ed2cf48b09c5e7b1b16ce0efed1e88b18c956ee2ae24f1f47be3",
+        "Statements/InitializedGraphPrice.lean": "a23a204a171c8f4e4be3548eb16c1707bd4ee3a9e7973eaed33c40e4bc868338",
+        "Statements/GraphPrecisionInit.lean": "733a1c29157808535213296209092985f0953c866fa4d3219883789977447b60",
+        "Statements/RedrawRuntimeBits.lean": "2289ff711bd20d82d51fedf1f497a02f0d27ce569a82daa45f4845ddcedfb77a",
+        "Statements/RedrawRuntime.lean": "a95525954c3de3fb50872b4d66ecaa060b7202c250d4d928aa7f718d3a0cc4e5",
+        "Statements/CorrectedRedraw.lean": "77581d683fff08596958e3b99828032077d8cc18186d512d93d41ccd4e38cef7",
+        "Statements/RedrawAsymptotics.lean": "77d36f4f03221a466cfba32dfc73cbc91ff801945b708985648c80a547c728ee",
+        "Statements/UniformRedraw.lean": "f3792af9070eae4ef45dd7a672c5c357215ec7af025b3054f2916dd732e3145a",
+        "Statements/RedrawLearning.lean": "cd92ebcd20b1c121fe0a1fdf134d5c9ebcbe6e81962d1b92c784715a28e519b3",
+        "Statements/RedrawInitialization.lean": "17708cf0a7ea8f88a359035308102222be4976a99f48250a87855069d93632fb",
+        "Statements/RedrawScheduleRegret.lean": "ad79a2dee6b90f1ffd66329c1a1c35f19ee77fcef21db894fd2cc1550b8edc32",
+        "Statements/RedrawRegret.lean": "08ea3f44c86a572cb7ed8230d6ee700389d7928f1870bda1b346e7f84619c1d1",
+        "Statements/Capping.lean": "a7117aefe3e3c6e45b219ec9c63f0a09e14edb41b44890bea98b823937093f08",
+        "Statements/BPMTrueSlot.lean": "2ee5342e9cdd05a3da1f0d8f8118c57650713c6c9dff90991830b0d63811a083",
+        "Statements/RedrawFit.lean": "d7dff437b72675ad2734e474f1dfedcd064cf6556fa7633deb81b323d189564b",
+        "Proofs/GraphPrecisionInit.lean": "1a6417d64681318ac95d317a4f280c6c18b7a19b6ae68b3b862f74dbfe8d918d",
+        "Proofs/PriceLoopCost.lean": "862121979d30b882ae62790195eeaa47efa53f107c9244154da58cfb84a3af84",
+        "Statements/PriceLoopCost.lean": "6cd2752f9cfdeb215d5c99bf6383b65346a82a7f7363a993f8c844ae01ca8b5c",
+        "Proofs/BinaryPriceResidual.lean": "73cc6474c945f162d15627d5bb8bacb78d561895b609eefc209e9a3c3dcde39a",
+        "Statements/BinaryPriceResidual.lean": "4b89c2ffc9f1053c8c1d094603aad4258c122af0ca952053205766d898c0c544",
+        "Proofs/BinaryGraphDecoder.lean": "2942973c39af914cf2046695452ff3d89a028dc0646153692c95af10af65d364",
+        "Statements/BinaryGraphDecoder.lean": "b5e45b0ff762ea062bb3b68be2f356032b19d7f1cc6d5ecb289082fb9789d296",
+        "Proofs/BPMRuntimeMatrixCost.lean": "b5096d30757c78e669188921bb6c9e5da137742cca0c85d0fcd1b0711d2e8622",
+        "Statements/BPMRuntimeMatrixCost.lean": "0b05920c6aecdccaa2d29bb2ae97b79cd3f53e1024c4887fcf0cfe904dcf7c4a",
+        "Proofs/BPMRuntimePriceSweep.lean": "b66d0781de240efb1c6e6ac5c8dddf62093a4248abd5747d5fe4441a9bf9b2b8",
+        "Statements/BPMRuntimePriceSweep.lean": "c1ba1a5f6045549cd6334a3f12001afdc752769de5dcd480c75dd8818a9b7a65",
+        "Proofs/BPMRuntimeRound.lean": "516307751f47d01154cd4b51b636b45a2047175ea3e943d7e8fca4f01d804238",
+        "Statements/BPMRuntimeRound.lean": "71a9a0b4792ef0783b12b3d159268686006020b8840e2baa1de108ba07c3d14d",
         "lean-toolchain": "d55ca0039a5479db5b38919d005b2c427b89b3be4f0184a20f2f4eae931f5bdb",
         "lake-manifest.json": "0a160c5b861bfb9b89740d158320d6cd4b4f69b9354e4e1b6f83d82fd9cf0da8",
         "lakefile.toml": "9b69cd5ee84d9b9a864d377382b505bc37d7da62ec18989871d5050e8d60b806"
       },
-      "run_log": "evidence/runtime-e51792661518.log",
+      "run_log": "evidence/runtime-d1fdcbf45277.log",
       "scope": "The liminf reward guarantee is checked for partial play and completions that preserve designated observations, including during clearing. Exact and approximate prices use the corrected total-imbalance condition. The polynomial execution cost of the rational planner remains open.",
       "statement_check": {
         "audit": "evidence/thm-gmsmatching-statement.json",
@@ -780,7 +866,7 @@
         "Proofs/Certificate.lean": "e05b65e3a9539be8444056825ca10a0ef3c2c2d1318397459e9f7017b2694c53",
         "Proofs/Planning.lean": "83e0a187bd82e31e1ed3175e33565c4a611c13c1b3a10e9e182224bd083f8318",
         "Proofs/Prediction.lean": "3c74e1715ce42a25a610d4671c29407bce9a3b0072637174fb3030846bc7a263",
-        "Statements/BPMCertificate.lean": "45b6e34b28397e615dbb690d9c8f861cfa6f61f7b7329f77e3d2fea55c209a0d",
+        "Statements/BPMCertificate.lean": "94f1b73323980304e64e18528fce103a6ec979de076d35b582157e56359a832d",
         "Statements/BiasPerturbation.lean": "c480e7827ce691eeeb88198f58f97aa25b8a6dad6c589a922d858e560f804358",
         "Statements/Certificate.lean": "7e11e2f82dc0d5b12c2b40e76c09b41aeaaab7bb76bd83f33e80047937ea55d7",
         "Statements/DesignatedCertificate.lean": "a12080b99d3f0960e4ef31a85e07d9e16f34f515b5215505ececcbac7b3248e5",
@@ -830,7 +916,16 @@
         "Proofs/RedrawRuntimeExecution.lean",
         "Proofs/RedrawRuntimeCalls.lean",
         "Proofs/RedrawRuntimePrice.lean",
-        "Proofs/RedrawRuntimeEndToEnd.lean"
+        "Proofs/RedrawRuntimeEndToEnd.lean",
+        "Proofs/PriceLoopCost.lean",
+        "Proofs/BinaryPriceResidual.lean",
+        "Proofs/BPMRuntimeMatrix.lean",
+        "Proofs/BPMRuntimeMatrixCost.lean",
+        "Proofs/BPMRuntimePriceSweep.lean",
+        "Proofs/BPMRuntimeRound.lean",
+        "Proofs/RedrawRuntimeCover.lean",
+        "Proofs/RedrawRuntimeFitTape.lean",
+        "Proofs/RedrawRuntimeModelBits.lean"
       ],
       "subproofs": [
         {
@@ -944,6 +1039,51 @@
           "declaration": "RestlessMatchings.RedrawRuntime.redrawWithExactLP"
         },
         {
+          "title": "An explicit polynomial bounds the number of full graph passes and composes their binary costs",
+          "status": "checked",
+          "declaration": "RestlessMatchings.CorrectedPricing.priceLoopCost"
+        },
+        {
+          "title": "Exact binary test of the total absolute vertex-price imbalance within a polynomial operation bound",
+          "status": "checked",
+          "declaration": "RestlessMatchings.CorrectedPricing.binaryPriceResidual"
+        },
+        {
+          "title": "All source coefficients of an edge price LP have polynomial raw and canonical binary lengths",
+          "status": "checked",
+          "declaration": "RestlessMatchings.Planning.BPMRuntime.localMatrixEncoding"
+        },
+        {
+          "title": "Bit operations to build the signed rational coefficients in a local pricing LP",
+          "status": "checked",
+          "declaration": "RestlessMatchings.Planning.BPMRuntime.localMatrixBitCost"
+        },
+        {
+          "title": "One full rounded pricing update caches each graph edge result and charges the binary vertex operations",
+          "status": "checked",
+          "declaration": "RestlessMatchings.Planning.BPMRuntime.graphSweepCost"
+        },
+        {
+          "title": "Each edge LP is charged once at its true endpoint price in a complete bipartite pricing update",
+          "status": "checked",
+          "declaration": "RestlessMatchings.Planning.BPMRuntime.bipartitePriceSweep_correct"
+        },
+        {
+          "title": "A charged binary search returns the learner's least cubic exploration length",
+          "status": "checked",
+          "declaration": "RestlessMatchings.RedrawRuntime.Binary.explorationDigitRuntime"
+        },
+        {
+          "title": "The full LP input from observed counts has polynomial binary length, including fallback rows",
+          "status": "checked",
+          "declaration": "RestlessMatchings.RedrawRuntime.fittingInputTapeSize"
+        },
+        {
+          "title": "Binary construction and polynomial width of fitted pricing fields from the returned fitting coordinates",
+          "status": "checked",
+          "declaration": "RestlessMatchings.RedrawRuntime.fittedModelEncoding"
+        },
+        {
           "status": "open",
           "title": "Connect the rational LP solver, preprocessing and per-slot policy to a single binary execution bound for the learner whose regret is proved."
         }
@@ -968,7 +1108,7 @@
         "Statements/Estimation.lean": "e0ee5e4c1041521b709fabc464b38e0f62a6b4a41702228d458987619f9fb35c",
         "Statements/Regret.lean": "2c58720776f89d694e00a4f96e15d1c9cb98d3740b499e3cba5b853cfd9c02b9",
         "Statements/Capping.lean": "a7117aefe3e3c6e45b219ec9c63f0a09e14edb41b44890bea98b823937093f08",
-        "Statements/BPMCertificate.lean": "45b6e34b28397e615dbb690d9c8f861cfa6f61f7b7329f77e3d2fea55c209a0d",
+        "Statements/BPMCertificate.lean": "94f1b73323980304e64e18528fce103a6ec979de076d35b582157e56359a832d",
         "Statements/Certificate.lean": "7e11e2f82dc0d5b12c2b40e76c09b41aeaaab7bb76bd83f33e80047937ea55d7",
         "Statements/Thresholds.lean": "3dd405ea0746b83d35cd43cdcf577f27521213e122df38069ef696f26958bfe1",
         "Statements/BPMTrueSlot.lean": "2ee5342e9cdd05a3da1f0d8f8118c57650713c6c9dff90991830b0d63811a083",
@@ -1035,7 +1175,7 @@
         "Proofs/Thresholds.lean": "95d81d2fbc15b5a218d54df6cc805ec0d9501dcbcdcc2c5b6023a8c8da407755",
         "Proofs/BPMGreedy.lean": "50fc182dd3a8bf9959f0a025529f92cab43b0c7774ca5a33b087d0a3e0abd72c",
         "Proofs/BalanceExistence.lean": "d1cdecd8b960ba791ad1fba6472900d96eae167b015c531fb53eb40461b5a806",
-        "Proofs/Balance.lean": "8f9dec772695d23b838ab0ee674e2ee1f18d17581a52f2ead34a1a4108498659",
+        "Proofs/Balance.lean": "342eb677d8e04b22df7e392ca4cb0cea48aee76c9737c05f4e5424e61c606d1e",
         "Statements/Balance.lean": "c16a47be96cc023f746053d586c4edaf1f3a47a790c469b5550dfbfbf87dcb54",
         "Proofs/DyadicPrices.lean": "8e716ff46460c11c9dc7865cf4679d5172f4589e9d0984b5a99da761fe4cf893",
         "Statements/DyadicPrices.lean": "5b1947636a4364ea1c2bf36ef1af91567b5a8797a33db40b796f076a2c6bdcfb",
@@ -1057,7 +1197,7 @@
         "Statements/LocalPriceLP.lean": "dd2c1486d1ba081d500446ade5ac083f3abf8fc807da1d20feb1a4680f3f0300",
         "Proofs/RationalPriceRun.lean": "9547863bd86b464991f560df3b018b21242d586e5ba1a44a9881ca36aabf30fb",
         "Statements/RationalPriceRun.lean": "c33b0e3ee9dc0e15576ad95e6d713b804bf4d8497cecfc8de556fd3bb70c7626",
-        "Proofs/BPMRuntimeExtraction.lean": "f88d3e1c62ceac3ed3da5cd518d32b7aee0310dd9ce026ec8dc1c84d9be843a0",
+        "Proofs/BPMRuntimeExtraction.lean": "b37c4935eb313d2bc909cbe65e18e69c1e8afe9749b25c0afd184ed905b8633f",
         "Statements/BPMRuntimeExtraction.lean": "5d84de6c6df3e44ae9f1ae3905084dc07ac57ecc2b38d6cbc8c3b9def6153f2b",
         "Statements/BPMRuntimePolicy.lean": "c2ec4efdc399db37cf14a503b2a22183705b400ab64bc68a43ca172cece7acc1",
         "Statements/BPMRuntimeSlack.lean": "4628efd0e15f4b2dbf722c174c22cd8aa23386002db13110d0c85369f2761010",
@@ -1108,7 +1248,7 @@
         "Proofs/Clearing.lean": "6b46384666327c577f4128197b0f6b8574cf8f8af5ef9283b552dfa1d72719bc",
         "Proofs/BPMRuntimeSlot.lean": "e20a394f7521c4678f1b1f61b0f11eb78d132933ecab339104bf886f6e61cb87",
         "Statements/BPMRuntimeSlot.lean": "90cf287df8200968d77644c11972e951551d0efe533e9143f69b096cf5cf7394",
-        "Proofs/RedrawRuntimeExecution.lean": "9a1161189cf2f3e5cb4d6943a92cfdd896e09af57d6d102670bb2dc195bb7cf4",
+        "Proofs/RedrawRuntimeExecution.lean": "540e715a5e92966732320fa173ff316703598c9eb9c953c7aed7bf700fdb52b8",
         "Statements/RedrawRuntimeExecution.lean": "9b6f74ec51971f1571744662df21f9a1ebc68651929b5ef468cb89001be081d5",
         "Statements/RedrawRuntimeGraph.lean": "a872f5ff44eb6340c5b20091529434c03f17ee988e8fa897c49b5b83f9cfe251",
         "Proofs/RedrawRuntimeGraph.lean": "a40c7e417d17e49e68c9256a6992191ea4e5cc449454d334fd28817d1b0b0a07",
@@ -1122,11 +1262,40 @@
         "Statements/RedrawRuntimeSchedule.lean": "32f5c13c5998236b5a1a7ee0706899698bcf17cde0ab0198493b6a0bcef9483a",
         "Proofs/RedrawRuntimePricing.lean": "a69028de8253f4e1c76996cc745a5336c203b868484d99ac8fdba287a15ca9a1",
         "Proofs/RedrawRuntimeSchedule.lean": "1a4748be219b18cce3d016e53589703cc4abdb4fdb398c8df85514b6e858e224",
+        "Proofs/PriceLoopCost.lean": "862121979d30b882ae62790195eeaa47efa53f107c9244154da58cfb84a3af84",
+        "Statements/PriceLoopCost.lean": "6cd2752f9cfdeb215d5c99bf6383b65346a82a7f7363a993f8c844ae01ca8b5c",
+        "Proofs/BinaryPriceResidual.lean": "73cc6474c945f162d15627d5bb8bacb78d561895b609eefc209e9a3c3dcde39a",
+        "Statements/BinaryPriceResidual.lean": "4b89c2ffc9f1053c8c1d094603aad4258c122af0ca952053205766d898c0c544",
+        "Proofs/BPMRuntimeMatrix.lean": "508ffc59afa73bb0d41e5ab12726bd6ec1082a2c0e824659e9763d3a4a377d9a",
+        "Statements/BPMRuntimeMatrix.lean": "2cc11fef50768abe5a6733134f3ad98d5a931304bd06c707b87f27212d307733",
+        "Proofs/BPMRuntimeMatrixCost.lean": "b5096d30757c78e669188921bb6c9e5da137742cca0c85d0fcd1b0711d2e8622",
+        "Statements/BPMRuntimeMatrixCost.lean": "0b05920c6aecdccaa2d29bb2ae97b79cd3f53e1024c4887fcf0cfe904dcf7c4a",
+        "Proofs/BPMRuntimePriceSweep.lean": "b66d0781de240efb1c6e6ac5c8dddf62093a4248abd5747d5fe4441a9bf9b2b8",
+        "Statements/BPMRuntimePriceSweep.lean": "c1ba1a5f6045549cd6334a3f12001afdc752769de5dcd480c75dd8818a9b7a65",
+        "Proofs/BPMRuntimeRound.lean": "516307751f47d01154cd4b51b636b45a2047175ea3e943d7e8fca4f01d804238",
+        "Statements/BPMRuntimeRound.lean": "71a9a0b4792ef0783b12b3d159268686006020b8840e2baa1de108ba07c3d14d",
+        "Statements/BPMRuntimeExactPlan.lean": "6e1f7c97a18731705c115fc690a7ae1a380ae2d789b1bdb79702ae0effc0e1bb",
+        "Statements/BPMRuntimeGraphPrice.lean": "8766dfa5195f7e8a5a36a73779604abd2580baa766c39cb4748986f0b5b39773",
+        "Statements/ExactPriceRun.lean": "cd6abe0e2a290b8f2dc839b6b127de29c7d4257ebbc5247050bc65d8061d77da",
+        "Statements/RepresentedPriceRecovery.lean": "3f6a9296e761ac52fef84eab35723ad032e32634977c446958d6e38bfe7e7ad7",
+        "Statements/OccupationPrice.lean": "6ff3955b7c89b73aebf10f83e2cf8b61f0dab5a00fe0ac5861abd7e5db077302",
+        "Statements/ExcessValue.lean": "89422468e7b4c6f00e2d3542ab3da89ecbae709c24fa6215ddf0e275f69e5ac9",
+        "Statements/EdgeOccupationBasis.lean": "0943925ae1ba8c1230fe0dbaefa188132d777d19eb501d762bfadd5911c88713",
+        "Statements/OccupationEncoding.lean": "3a8a2b6d1911fcc2bd0c822b0a45c05eb5b007a4de0d9b511cb99886f4cc5fbb",
+        "Statements/CorrectedPricingBasis.lean": "351adfc717c7009d1530419f50abf64b505a746e8ba6e7fd99b14ba0f1234845",
+        "Statements/CorrectedPricingCell.lean": "f1ba5c4f332e76b01b76b04f4f3565f50b74e8eb2ffbb672e57c6086563ca751",
+        "Statements/BPMRuntimeDesignation.lean": "380e91d3bb8b44ca4ee991f17752d99a361909a5e19fe9588d0e56f88177a8bb",
+        "Proofs/RedrawRuntimeCover.lean": "e62683aff80801a91f29eaf1b1b46d9b2a3932ef1aff893ee2e58207344e3a69",
+        "Statements/RedrawRuntimeCover.lean": "dc6584bf60dee73a35152f0cb588b875d3ab44e2c78b5f6a099fcf7577579612",
+        "Proofs/RedrawRuntimeFitTape.lean": "f8caf0e5bc335b1fe7b13fd5c1f30cd0d1b3ffbc26c2293c70575f323909bb2b",
+        "Statements/RedrawRuntimeFitTape.lean": "f86caa83121734dda0b61b9861d4f770ec18ddd22239587ef684dc7d6b97ad18",
+        "Proofs/RedrawRuntimeModelBits.lean": "059b12aa801b1ca22fdb1f3a4810d52daa3dbd8bb74e3e343ed1f65fd2cd651f",
+        "Statements/RedrawRuntimeModelBits.lean": "3c2022bb9e166a54faac204ec5b36c509703e21d6a3676e5ea11bd25381c38a2",
         "lean-toolchain": "d55ca0039a5479db5b38919d005b2c427b89b3be4f0184a20f2f4eae931f5bdb",
         "lake-manifest.json": "0a160c5b861bfb9b89740d158320d6cd4b4f69b9354e4e1b6f83d82fd9cf0da8",
         "lakefile.toml": "9b69cd5ee84d9b9a864d377382b505bc37d7da62ec18989871d5050e8d60b806"
       },
-      "run_log": "evidence/runtime-e51792661518.log",
+      "run_log": "evidence/runtime-d1fdcbf45277.log",
       "scope": "A single data-only learner with uniform empirical rows at unvisited origins attains the stated C₀ T^(2/3)(log(2T))^(1/3) bound against one third of the original full-assignment optimum for every positive horizon. A proof of the full bit-operation cost for fitting, preprocessing and each decision remains open.",
       "statement_check": {
         "audit": "evidence/thm-redraw-statement.json",

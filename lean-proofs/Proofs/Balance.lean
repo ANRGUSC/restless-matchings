@@ -181,7 +181,7 @@ theorem balancedPriceRegularity : BalancedPriceRegularity := by
   change (∑ v, (z v)^2) ≤ 2*Δ*B at hsq
   have hB : 0 ≤ B := Finset.sum_nonneg fun e _ => mul_nonneg (hs e) (sq_nonneg _)
   have he (e : E) : (y e)^2 ≤ 2 * ∑ v, M v e * (x v)^2 := by
-    simpa only [hcol] using weighted_sq (fun v => M v e) x (fun v => hM v e)
+    simpa only [y, endpointPrice, hcol] using weighted_sq (fun v => M v e) x (fun v => hM v e)
   have hupper : B ≤ 2*Δ*∑ v, (x v)^2 := by
     calc
       _ ≤ ∑ e, 2 * ∑ v, M v e * (x v)^2 := Finset.sum_le_sum fun e _ =>

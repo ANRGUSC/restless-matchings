@@ -83,3 +83,15 @@ import Proofs.RedrawRuntimeEndToEnd
 import Proofs.BinaryPriceUpdate
 import Proofs.RedrawRuntimeCalls
 import Proofs.BPMRuntimeExactReward
+import Proofs.GraphPrecisionCost
+import Proofs.InitializedGraphPrice
+import Proofs.PriceLoopCost
+import Proofs.BinaryPriceResidual
+import Proofs.BinaryGraphDecoder
+import Proofs.BPMRuntimeMatrix
+import Proofs.BPMRuntimeMatrixCost
+import Proofs.BPMRuntimePriceSweep
+import Proofs.BPMRuntimeRound
+import Proofs.RedrawRuntimeCover
+import Proofs.RedrawRuntimeFitTape
+import Proofs.RedrawRuntimeModelBits

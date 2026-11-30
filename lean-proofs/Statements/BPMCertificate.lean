@@ -1,6 +1,6 @@
 import Statements.Certificate
 import Statements.Thresholds
-import Mathlib.Data.Real.Archimedean
+import Mathlib.Data.Real.CompleteField
 
 namespace RestlessMatchings.Planning
 

@@ -24,13 +24,12 @@ theorem GraphAnswer_min {s d K} (data : @RationalEndpoints s d K) (c : ℚ)
   (solvedEdgeOfOutput K data.model c answer.x answer.y data.age data.rewards data.factors
     data.weights answer.correct).optimal
 
-theorem graphPriceFromLPs : GraphPriceFromLPs := by
+theorem graphPriceWithBound : GraphPriceWithBound := by
   classical
-  intro n e s d K ch data M solve H entries columns
+  intro n e s d K ch data M solve H entries columns J cap
   by_cases hn : n=0
   · subst n
-    refine ⟨fun _ => 0,?_,fun i => i.elim0,fun i => i.elim0⟩
-    simp [graphExactPriceVector]
+    refine ⟨fun _ => 0,?_,?_,fun i => i.elim0,fun i => i.elim0⟩ <;> simp [graphExactPriceVector]
   have values (j : Fin e) (c : ℝ) := local_optimum (K j) (max c 0) (le_max_right _ _)
     (show Prediction.UnitTest (K j).reward by
       intro i; simpa only [H.reward] using ch.bounded j i)
@@ -69,22 +68,22 @@ theorem graphPriceFromLPs : GraphPriceFromLPs := by
     (fun j => transitionEntry (data j).model) (fun j => (data j).model.reward) H
     (fun j => transitionEntry_cast (data j)) (fun j i => ((data j).rewards i).symm)
     entries degree p w hp balance (fun j => opt j (positiveCost j))
-  let J := representedPriceBound n e (fun j => (data j).model.age) (fun j => transitionEntry (data j).model)
-    (fun j => (data j).model.reward)
   choose q eq bd _ using recovery
   have ages : (fun j => (K j).age) = fun j => (data j).model.age := funext fun j => (data j).age
   rw [ages] at bd
-  have hJ : 0 < J := (q ⟨0,Nat.pos_of_ne_zero hn⟩).den_pos.trans_le (bd _)
+  have denom (i) := (bd i).trans cap
   have qpos (i) : 0 ≤ q i := by exact_mod_cast (eq i ▸ hp i : (0:ℝ) ≤ (q i:ℝ))
   let A := M.map (Int.cast : ℤ → ℚ)
   have nc (i j) : (A i j:ℝ) = m i j := by simp [A,m]
   have qbal (i) : (q i:ℝ) = localBudget (fun v j => (A v j:ℝ)) F (fun v => (q v:ℝ)) i := by
     simpa only [nc,eq] using balance i
-  have ed := exactPriceRun n e e J A (priceAnswerValue solve) F q
-    (Nat.pos_of_ne_zero hn) hJ (fun i j => by dsimp only [A,Matrix.map_apply]; exact_mod_cast (entries i j).1)
+  have ed (D : ℕ) (hD : ∀ i, (q i).den ≤ D) := exactPriceRun n e e D A (priceAnswerValue solve) F q
+    (Nat.pos_of_ne_zero hn) ((q ⟨0,Nat.pos_of_ne_zero hn⟩).den_pos.trans_le (hD _))
+    (fun i j => by dsimp only [A,Matrix.map_apply]; exact_mod_cast (entries i j).1)
     (fun i => by dsimp only [A,Matrix.map_apply]; exact_mod_cast degree i)
-    (fun j => by dsimp only [A,Matrix.map_apply]; exact_mod_cast columns j) bounded lip oracle qpos bd qbal
-  refine ⟨q,by simpa only [graphExactPriceVector,if_neg hn] using ed,qpos,?_⟩
+    (fun j => by dsimp only [A,Matrix.map_apply]; exact_mod_cast columns j) bounded lip oracle qpos hD qbal
+  refine ⟨q,by simpa only [if_neg hn] using ed _ denom,
+    by simpa only [graphExactPriceVector,if_neg hn] using ed _ bd,qpos,?_⟩
   intro i
   apply Rat.cast_injective (α := ℝ)
   push_cast
@@ -95,6 +94,12 @@ theorem graphPriceFromLPs : GraphPriceFromLPs := by
   simp only [endpoint,eq]
   exact balance i
 
+theorem graphPriceFromLPs : GraphPriceFromLPs := by
+  intro n e s d K ch data M solve H entries columns
+  obtain ⟨p,_,old,rest⟩ := graphPriceWithBound n e s d K ch data M solve H entries columns _ le_rfl
+  exact ⟨p,old,rest⟩
+
+#print axioms graphPriceWithBound
 #print axioms graphPriceFromLPs
 
 end RestlessMatchings.Planning.BPMRuntime

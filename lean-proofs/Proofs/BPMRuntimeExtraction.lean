@@ -15,7 +15,7 @@ theorem fromNat_exact {w n : ℕ} (h : n < 2^w) : (Word.ofNat w n).value = n := 
     simp only [Word.ofNat,Word.value,ih small]
     by_cases even : n%2=1 <;> simp [even] <;> omega
 
-private theorem encodes {b w : ℕ} {x : Fraction} (h : x.Fits b) (lt : b < w) :
+theorem encodeFraction_spec {b w : ℕ} {x : Fraction} (h : x.Fits b) (lt : b < w) :
     (encodeFraction w x).Encodes x := by
   have less : 2^b < 2^w := Nat.pow_lt_pow_right (by decide) lt
   have num := fromNat_exact (h.2.1.trans_lt less)
@@ -44,10 +44,10 @@ theorem retainedEdgeExtraction : RetainedEdgeExtraction := by
     (encodeFraction w (Fraction.ofRat (m.reward i)))
     (fun j => ⟨encodeFraction w (Fraction.ofRat (m.weight i j)),encodeFraction w (Fraction.ofRat (v j))⟩)
     (fun t => ⟨encodeFraction w (Fraction.ofNat (m.age t)),encodeFraction w (Fraction.ofRat (m.switch i t))⟩)
-    (encodes (fnat 0 (Nat.zero_le _)) lt) (encodes (hv i) lt)
-    (encodes hc lt) (encodes hq lt) (encodes (hr i) lt)
-    (fun j => ⟨encodes (hwt i j) lt,encodes (hv j) lt⟩)
-    (fun t => ⟨encodes (fnat _ (ht i t).2) lt,encodes (ht i t).1 lt⟩)
+    (encodeFraction_spec (fnat 0 (Nat.zero_le _)) lt) (encodeFraction_spec (hv i) lt)
+    (encodeFraction_spec hc lt) (encodeFraction_spec hq lt) (encodeFraction_spec (hr i) lt)
+    (fun j => ⟨encodeFraction_spec (hwt i j) lt,encodeFraction_spec (hv j) lt⟩)
+    (fun t => ⟨encodeFraction_spec (fnat _ (ht i t).2) lt,encodeFraction_spec (ht i t).1 lt⟩)
   obtain ⟨t,pick,tight,least,early⟩ := spec i
   have same : edgeDrift m (normalizedPotential v) i = edgeDrift m v i := by
     apply Finset.sum_congr rfl
