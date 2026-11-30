@@ -31,8 +31,8 @@ noncomputable def InstalledPlan.tables (i : InstalledPlan g calls s fit r hr pla
   numberedTables (W:=Binary.PriceLayout.finalWidth H b B) i.rows
 
 noncomputable def InstalledPlan.work (i : InstalledPlan g calls s fit r hr plan b B) (H : ℕ) :=
-  (∑ e : Edge m n, Binary.PriceLayout.endpointTicks (plan.out.left e.1) (plan.out.right e.2)+
-    (learnerLayout (fit e) (r e) (hr e) D).finalPass g b B (plan.out.left e.1+plan.out.right e.2))+
+  (∑ e : Edge m n, (Binary.PriceLayout.endpointTicks (plan.out.left e.1) (plan.out.right e.2)+
+    (learnerLayout (fit e) (r e) (hr e) D).finalPass g b B (plan.out.left e.1+plan.out.right e.2)))+
       (i.tables H).2
 
 noncomputable def learnerLanePolynomial (g : Binary.Engine) : Polynomial ℕ :=

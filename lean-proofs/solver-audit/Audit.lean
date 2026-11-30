@@ -1,7 +1,10 @@
 import SolverAudit.GraphWords
 import SolverAudit.EngineGraphLoop
+import SolverAudit.EngineExactPrices
 import SolverAudit.NativeBPM
 import SolverAudit.LearnerGuarantee
+import SolverAudit.FitPhase
+import SolverAudit.FitRegisters
 import SolverAudit.SharedRedraw
 import SolverAudit.RedrawCallCost
 import OAI.Optimization.LinearProgramming.Optimization
@@ -36,7 +39,11 @@ theorem paperEngine_calls : paperEngine.Calls := Binary.fixedEngine_calls pricin
 #print axioms Binary.nativeWordSolver
 #print axioms Binary.envelopeLayout
 #print axioms Binary.engineGraphLoop
+#print axioms Binary.exactNativePrices
 #print axioms nativeBPM
+#print axioms nativePriorityLearner
+#print axioms Binary.FitMachine.observedFitsForHistory
+#print axioms Binary.FitMachine.readObservedFit
 #print axioms policyFromFixedEngine
 #print axioms fittedCallTicks
 end RestlessMatchings.NativeSolver

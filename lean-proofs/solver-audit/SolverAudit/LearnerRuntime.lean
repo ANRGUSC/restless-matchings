@@ -6,10 +6,10 @@ open MainRegret RedrawRegret RedrawFit RedrawRuntime Prediction Planning BPM BPM
 
 /-- Bounds the real graph clock and final vector/table computations by
 source parameters, and deploys that same plan in every slot. -/
-def PlanExecution {m n D T : ℕ} (g : Binary.Engine) (calls : g.Calls)
+def PlanExecutionWithCost {m n D T : ℕ} (g : Binary.Engine) (calls : g.Calls)
     (s : Edge m n → ℕ) {ρ p₀ : ℚ} (fit : ∀ e, Fit (Fin (s e+1)) ρ p₀)
     (r : ∀ e, Fin (s e+1) → ℚ) (hr : ∀ e, UnitTest (fun i => (r e i:ℝ)))
-    (plan : PriorityPlan s fit r hr D T (fun e => nativeLearnerPrice g calls (fit e) (r e) (hr e))) (x : ℕ) : Prop :=
+    (plan : PriorityPlan s fit r hr D T (fun e => nativeLearnerPrice g calls (fit e) (r e) (hr e))) (x : ℕ) (charge budget : ℕ) : Prop :=
   let h := (learnerLayoutPolynomial g.B g.E).eval x
   let E := Binary.engineEnvelope g X
   let H := (Binary.finalQuerySize g X).eval h
@@ -20,8 +20,14 @@ def PlanExecution {m n D T : ℕ} (g : Binary.Engine) (calls : g.Calls)
   let grid := (Binary.loadLane w setup.grid).1
   physical.1.map (vertexPrices grid)=some plan.prices ∧
     ∃ installed : InstalledPlan g calls s fit r hr plan (E.queryWidth.eval H) (E.outputWidth.eval H),
-      setup.cost+physical.2+installed.work H ≤ (prepPolynomial g).eval x ∧
+      charge+(setup.cost+physical.2+installed.work H) ≤ budget ∧
       PaddedSlotImplements plan.policy.selector (installed.tables H).1 ((slotPolynomial g).eval x)
+
+abbrev PlanExecution {m n D T : ℕ} (g : Binary.Engine) (calls : g.Calls)
+    (s : Edge m n → ℕ) {ρ p₀ : ℚ} (fit : ∀ e, Fit (Fin (s e+1)) ρ p₀)
+    (r : ∀ e, Fin (s e+1) → ℚ) (hr : ∀ e, UnitTest (fun i => (r e i:ℝ)))
+    (plan : PriorityPlan s fit r hr D T (fun e => nativeLearnerPrice g calls (fit e) (r e) (hr e))) (x : ℕ) : Prop :=
+  PlanExecutionWithCost g calls s fit r hr plan x 0 ((prepPolynomial g).eval x)
 
 theorem planExecution (g : Binary.Engine) (calls : g.Calls) (m n S reward T : ℕ) [NeZero m] [NeZero n]
     (hmn : m ≤ n) (ρ p₀ : ℚ) (hp : 0 < p₀) (h0 : 0 ≤ ρ) (h1 : ρ < 1) (ht : 0 < T)
@@ -66,7 +72,7 @@ theorem planExecution (g : Binary.Engine) (calls : g.Calls) (m n S reward T : �
   have finite : 0 < m+n := by have := Nat.pos_of_ne_zero (NeZero.ne n); omega
   have bit := RedrawRuntime.Binary.bitval T
   have setupEq := Binary.engineGraphRunSetup_spec g calls X h verts deg T.bits (by simp [verts]) finite
-    (bit ▸ ht) (leftIndex m n) (rightIndex m n) (observedMask m n) a
+    (by simpa only [bit] using ht) (leftIndex m n) (rightIndex m n) (observedMask m n) a
   simp only [deg,List.length_replicate,bit] at setupEq
   obtain ⟨pec,gridEq⟩ := setupEq
   change physical = (run.1,run.2+Binary.setupLaneCost (m+n) w W) at pec
@@ -79,19 +85,20 @@ theorem planExecution (g : Binary.Engine) (calls : g.Calls) (m n S reward T : �
     cases eqn : run.1 with
     | none => simp [eqn] at same
     | some a => exact ⟨a,rfl,by simpa [eqn] using same⟩
-  have hH : h ≤ H := by simp [H,Binary.finalQuerySize]
+  have hH : h ≤ H := by simp [H,Binary.finalQuerySize]; omega
   have Hb : H ≤ b := by dsimp [b,E,Binary.engineEnvelope,pricingEnvelope]; simp; omega
+  have stateBound (e : Edge m n) : s e ≤ h := (Nat.le_succ _).trans ((hs e).trans sz)
   have sizes (e : Edge m n) : Binary.PriceLayout.outWidth g (s e) D b ≤ B :=
     (Binary.envelopeLayout (learnerLayout (fit e) (r e) (hr e) D) g X H 0
-      (by have := hs e; omega) (dim.trans hH) (Nat.zero_le _)).1
+      ((stateBound e).trans hH) (dim.trans hH) (Nat.zero_le _)).1
   have weighted (e : Edge m n) (u v : Word w) :=
     (Binary.finalDyadicWork (learnerLayout (fit e) (r e) (hr e) D) g X
-      (by have := hs e; omega : s e ≤ h) dim (fields e) lane u v grid gp).1
+      (stateBound e) dim (fields e) lane u v grid gp).1
   have each (k : Fin (m+n)) : plan.prices[k] = (p[k].value:ℚ)/grid.value := by
     rw [←eqp]; simp [vertexPrices]
   have single (e : Edge m n) (k : Fin (m+n)) : (Fraction.ofRat plan.prices[k]).Fits b := by
     rw [each]
-    simpa only [Word.zero_value,Nat.add_zero,Nat.cast_natCast] using weighted e p[k] (Word.zero w)
+    simpa only [Word.zero_value,Nat.add_zero] using weighted e p[k] (Word.zero w)
   have left (i : Fin m) : (Fraction.ofRat (plan.out.left i)).Fits b := by
     rw [plan.left]; exact single (i,0) _
   have right (j : Fin n) : (Fraction.ofRat (plan.out.right j)).Fits b := by
@@ -103,7 +110,7 @@ theorem planExecution (g : Binary.Engine) (calls : g.Calls) (m n S reward T : �
   have posD : 0 < D := by
     dsimp only [D,executableCutoff]; rw [Nat.add_comm 1]; simp only [cutoffLoop]; split <;> omega
   obtain ⟨K,model,align,build,act⟩ := nativePriorityDeployment (h:=H) hmn g calls s hp h1 posD (ne.trans hH)
-    (fun e => by have := hs e; omega) (dim.trans hH) fit r hr plan fits field sizes left right
+    (fun e => (stateBound e).trans hH) (dim.trans hH) fit r hr plan fits field sizes left right
   let installed : InstalledPlan g calls s fit r hr plan b B := ⟨K,model,align,fits,field,sizes⟩
   refine ⟨installed,?_,?_⟩
   · have lanes := Binary.setupLaneCost_le (m+n) w W h (E.lane.eval h) (E.residualLane.eval h) nv lane rlane
@@ -113,7 +120,9 @@ theorem planExecution (g : Binary.Engine) (calls : g.Calls) (m n S reward T : �
       rw [Nat.size_eq_bits_len]
       exact (Nat.size_le_size tbits).trans (by simp [Nat.size_pow]; omega)
     simp only [verts,deg,List.length_replicate] at setCost
-    have boot : setup.cost ≤ 300*(3*h+4)^2 := setCost.trans (by gcongr; omega)
+    change m+n ≤ h at nv
+    change n ≤ h at delta
+    have boot : setup.cost ≤ 300*(3*h+4)^2 := setCost.trans (Nat.mul_le_mul_left 300 (Nat.pow_le_pow_left (by omega : m+n+n+T.bits.length+3 ≤ 3*h+4) 2))
     have graph : run.2 ≤ E.loopWork.eval h := by simpa only [Polynomial.eval_comp] using clock.2
     have init : installed.work H ≤ Binary.PriceLayout.setupBudget g H b B := build
     have fin := (Binary.PriceLayout.deployPolynomials_eval g E.queryWidth E.outputWidth H).1
@@ -123,6 +132,7 @@ theorem planExecution (g : Binary.Engine) (calls : g.Calls) (m n S reward T : �
       simp only [prepPolynomial,learnerLanePolynomial,Polynomial.eval_comp,Polynomial.eval_add,Polynomial.eval_mul,
         Polynomial.eval_pow,Polynomial.eval_X,Polynomial.eval_natCast,Polynomial.eval_one,Polynomial.eval_ofNat]
       rw [fin]
+    simp only [Nat.zero_add]
     change setup.cost+physical.2+installed.work H ≤ _
     rw [polynomial,pec]; omega
   · have polynomial : (slotPolynomial g).eval x = paddedSlotBudget H (Binary.PriceLayout.finalWidth H b B) := by

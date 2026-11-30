@@ -1,5 +1,6 @@
 import SolverAudit.EngineExactPrices
-import SolverAudit.BPMSlotRegisters
+import SolverAudit.BPMQueue
+import Statements.BPMOrderReward
 import Proofs.GraphInputTape
 import Statements.CorrectedBPM
 
@@ -18,7 +19,24 @@ def labelInput {u v e} {s : Fin e → ℕ} (W : ℕ) (left : Fin e → Fin u) (r
 
 noncomputable def feedbackClock (b B : Polynomial ℕ) : Polynomial ℕ :=
   let W := (X+1)*(3*(b+B)+2)+5*(b+B)+4+X+2
-  1+X*(28*W+19)
+  1+X*(28*W+19)+7*W+18+(X+2)*(20*W+12)
+
+noncomputable def initialQueueClock (b B : Polynomial ℕ) : Polynomial ℕ :=
+  let W := (X+1)*(3*(b+B)+2)+5*(b+B)+4+X+2
+  2+X*(3*W+(X+1)*(W+4)+8)+X*(4*W+5)
+
+/-- At a nonempty clearing queue, designate the head, read its saved
+bad-state flag after observing it, and refresh the virtual history.
+The head is removed exactly when the designated model removes it. -/
+def ClearingSlotCost {u v e} {s d : Fin e → ℕ} {K : ∀ j, ThresholdData (Fin (s j+1)) (Fin (d j))}
+    (W : ℕ) (left : Fin e → Fin u) (right : Fin e → Fin v) (rows : ∀ j, SolvedEdge (K j)) (budget : ℕ) : Prop :=
+  ∀ (z : Labels (fun j => Fin (s j+1))) (j : Fin e) (x : Fin (s j+1)),
+    let inputs := labelInput W left right z
+    let flag := clearHead (Word.ofNat W 1) (inputs j).edge (savedEdgeTable W (rows j)).1 (Word.ofNat W x.val)
+    let fb := slotFeedback W [j] (x,())
+    let next := refreshInputs (Word.ofNat W 1) (Word.ofNat W (2^W-1)) (List.ofFn fun k => (inputs k,fb k))
+    flag.1 = (vertexName W (left j),vertexName W (right j)) ∧ flag.2.1=isBad (pricesFromLP rows) j x ∧
+      next.1=List.ofFn (labelInput W left right (clearingUpdate z j x)) ∧ flag.2.2+next.2 ≤ budget
 
 /-- Uniform polynomial bit costs for exactly the scheduler appearing in the
 reward inequality. Input length is measured on the explicit graph tables.
@@ -51,11 +69,15 @@ def ExecutableBPM (g : Engine) (calls : g.Calls) (setupTime slotTime : Polynomia
           ∀ i, (rows j).potential i=((a j).answer g calls (q j) (add_nonneg (lo _) (lo _))).x (some i)) ∧
         let p := pricesFromLP rows
         let tables := storeGraphTables (List.ofFn fun j => savedEdgeTable W (rows j))
+        let queue := prepareClearingQueue (List.ofFn (queueKeys W left right)) tables.1
+        let order := (List.finRange e).filter fun j => decide (0<p.w j)
+        queue.1=order.map (savedQueueCell (W:=W) rows left right) ∧
         pre.2+((∑ j, (PriceLayout.endpointTicks (L (left j)) (R (right j))+(a j).finalPass g b B (q j)))+
-          tables.2) ≤ setupTime.eval h ∧
+          tables.2)+queue.2 ≤ setupTime.eval h ∧
         residualNorm left right p.w (fun i => (L i:ℝ)) (fun i => (R i:ℝ)) = 0 ∧
         ∃ sched : Schedule p left right,
-          RewardFactor ch acts p sched 3 ∧
+          RewardFactor ch acts p sched 3 ∧ RewardFromQueue ch acts p sched 3 order ∧
+          ClearingSlotCost W left right rows (slotTime.eval h) ∧
           ∀ z : {z // p.Valid left right z},
             let inputs := labelInput W left right z.val
             let out := deploySlot (Word.ofNat W 1) (List.ofFn inputs) tables.1

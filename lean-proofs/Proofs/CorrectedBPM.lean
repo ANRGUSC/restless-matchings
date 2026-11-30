@@ -1,4 +1,4 @@
-import Statements.CorrectedBPM
+import Statements.BPMOrderReward
 import Proofs.InitializedBPM
 
 namespace RestlessMatchings.Planning.BPM
@@ -154,7 +154,7 @@ private theorem oracle_ceiling [Nonempty A] (ch : Channels E S) (acts : A → Fi
 
 /-- The factor proof applies to the very local rules supplied by a
 planner, including its chosen optimal potentials and tight endpoints. -/
-theorem supplied_schedule_reward [Fintype U] [Fintype V] [DecidableEq U] [DecidableEq V]
+theorem supplied_schedule_reward_for [Fintype U] [Fintype V] [DecidableEq U] [DecidableEq V]
     [Nonempty A] [∀ e, Fintype (S e)] [∀ e, DecidableEq (S e)] [∀ e, Nonempty (S e)]
     [∀ e, Fintype (D e)] (K : (e : E) → ThresholdData (S e) (D e)) (ch : Channels E S)
     (left : E → U) (right : E → V) (acts : A → Finset E)
@@ -162,10 +162,10 @@ theorem supplied_schedule_reward [Fintype U] [Fintype V] [DecidableEq U] [Decida
     (pL : U → ℝ) (pR : V → ℝ) (hL : ∀ u, 0 ≤ pL u) (hR : ∀ v, 0 ≤ pR v)
     (p : Prices S) (R : LocalRules ch p left right pL pR)
     (hpos : ∀ e i, 0 < p.factor e i 1) (s : Schedule p left right)
-    (partialPick : ∀ z, s.pad z = s.choose z) :
+    (partialPick : ∀ z, s.pad z = s.choose z) (queue : List E) (covers : ∀ e,0<p.w e → e∈queue) :
     AdmissibleCompletion (designatedModel ch s) (designatedModel ch s) id ∧
       ∀ ε η : ℝ, 0 ≤ ε → η ≤ ε/(4+ε) → residualNorm left right p.w pL pR ≤ η * ∑ e, p.w e →
-        RewardFactor ch acts p s (3+ε) := by
+        RewardFromQueue ch acts p s (3+ε) queue := by
   classical
   refine ⟨identity_admissible _ _,?_⟩
   have eqBad : isBad p = fun e i => decide (0 ≤ (K e).drift (p.v e) i) := by
@@ -196,15 +196,16 @@ theorem supplied_schedule_reward [Fintype U] [Fintype V] [DecidableEq U] [Decida
   intro ε η hε hη hres z X actual prj adm x hstart
   have heta : η ≤ 1 := hη.trans ((div_le_one (by linarith)).mpr (by linarith))
   have hg : 0 ≤ g := sub_nonneg.mpr (hres.trans ((mul_le_mul_of_nonneg_right heta hB).trans_eq (one_mul B)))
-  let L := ((retainedQueue p).map C).sum
+  let L := (queue.map C).sum
   let z₀ := (prj x).2
+  have inv : QueueInvariant p queue z₀ := fun e he hn => (hn (covers e he)).elim
   have floor (n : ℕ) : n*g-(D₀+g*L) ≤ blockReward actual (fun _ => ()) n x := by
     have hh := cleared_reward ch p left right (fun _ _ => 0) (runAfter s ch) g D₀ hD₀
-      (fun _ _ => le_rfl) post n (retainedQueue p) z₀ (full_queue_invariant p z₀)
-    have cc := mul_le_mul_of_nonneg_left (hcost n (retainedQueue p) z₀) hg
-    have low := queue_lower ch s partialPick n _ z₀ (full_queue_invariant p z₀)
+      (fun _ _ => le_rfl) post n queue z₀ inv
+    have cc := mul_le_mul_of_nonneg_left (hcost n queue z₀) hg
+    have low := queue_lower ch s partialPick n _ z₀ inv
     have lift := completion_mono _ actual prj adm n x
-    rw [show prj x = (retainedQueue p,z₀) from Prod.ext hstart rfl] at lift
+    rw [show prj x = (queue,z₀) from Prod.ext hstart rfl] at lift
     have combined := hh.trans (low.trans lift)
     change _ ≤ g*L at cc
     linarith only [combined,cc]
@@ -217,6 +218,21 @@ theorem supplied_schedule_reward [Fintype U] [Fintype V] [DecidableEq U] [Decida
     have ratio := approximation_from_residual B ξ η ε _ g hB hε hη hres (hUpper.trans budget) le_rfl
     exact ratio.trans (by simpa only [mul_comm (3+ε)] using
       mul_le_mul_of_nonneg_left hactual (show 0 ≤ 3+ε by linarith)))
+
+theorem supplied_schedule_reward [Fintype U] [Fintype V] [DecidableEq U] [DecidableEq V]
+    [Nonempty A] [∀ e, Fintype (S e)] [∀ e, DecidableEq (S e)] [∀ e, Nonempty (S e)]
+    [∀ e, Fintype (D e)] (K : (e : E) → ThresholdData (S e) (D e)) (ch : Channels E S)
+    (left : E → U) (right : E → V) (acts : A → Finset E)
+    (H : Represents K ch) (hacts : ∀ a, Matching left right (acts a))
+    (pL : U → ℝ) (pR : V → ℝ) (hL : ∀ u, 0 ≤ pL u) (hR : ∀ v, 0 ≤ pR v)
+    (p : Prices S) (R : LocalRules ch p left right pL pR)
+    (hpos : ∀ e i, 0 < p.factor e i 1) (s : Schedule p left right)
+    (partialPick : ∀ z, s.pad z = s.choose z) :
+    AdmissibleCompletion (designatedModel ch s) (designatedModel ch s) id ∧
+      ∀ ε η : ℝ, 0 ≤ ε → η ≤ ε/(4+ε) → residualNorm left right p.w pL pR ≤ η * ∑ e, p.w e →
+        RewardFactor ch acts p s (3+ε) :=
+  supplied_schedule_reward_for K ch left right acts H hacts pL pR hL hR p R hpos s partialPick (retainedQueue p)
+    (fun e he => by simpa [retainedQueue] using he)
 
 private theorem supplied_prices [Fintype U] [Fintype V] [DecidableEq U] [DecidableEq V]
     [Nonempty A] [∀ e, Fintype (S e)] [∀ e, DecidableEq (S e)] [∀ e, Nonempty (S e)]

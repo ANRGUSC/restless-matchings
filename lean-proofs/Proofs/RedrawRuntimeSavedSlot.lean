@@ -40,7 +40,7 @@ theorem learnerSavedSlot : LearnerSavedSlot := by
   have mapSet (ys : List (U × V)) : (ys.map key).toFinset = ys.toFinset.image key := by ext e; simp
   have retained : first.1.toFinset=(sched.choose z).image key := by
     have selected := actual.1
-    dsimp only at selected
+    try dsimp only at selected
     simp_rw [keys] at selected
     rw [mapSet,seedEq] at selected
     rw [(greedyRule z).1]

@@ -68,17 +68,18 @@ private theorem materialized {W I} (one cap : Word W) (xs : List I) (old : I →
 list. Its values represent the actual next state, including saturated
 ages at idle edges. -/
 theorem refreshSlot {e W} {s : Fin e → ℕ} (one cap : Word W) (ho : one.value=1)
-    (hc : 0 < cap.value) (z : Labels (fun j => Fin (s j+1))) (M : Finset (Fin e))
-    (obs : Observations (fun j => Fin (s j+1)) M.toList)
+    (hc : 0 < cap.value) (z : Labels (fun j => Fin (s j+1))) (es : List (Fin e))
+    (obs : Observations (fun j => Fin (s j+1)) es)
     (old : Fin e → SlotInput W)
     (ids : ∀ j, (old j).id=Word.ofNat W (z j).1.val)
     (ages : ∀ j, (old j).age.value=min (age z j) cap.value) :
-    let fb := slotFeedback W M.toList obs
+    let fb := slotFeedback W es obs
     let xs := refreshInputs one cap (List.ofFn fun j => (old j,fb j))
     let next := fun j => (refreshInput one cap (old j) (fb j)).1
     xs.1=List.ofFn next ∧ xs.2 ≤ 1+e*(28*W+19) ∧
-      ∀ j, (next j).id=Word.ofNat W ((after z M obs j).1.val) ∧
-        (next j).age.value=min (age (after z M obs) j) cap.value ∧ (next j).edge=(old j).edge := by
+      let updated := nextLabel (aged z) (fun _ x => (x,0)) es obs
+      ∀ j, (next j).id=Word.ofNat W ((updated j).1.val) ∧
+        (next j).age.value=min (age updated j) cap.value ∧ (next j).edge=(old j).edge := by
   intro fb xs next
   have step (j) := (labelAccessCost W one cap ho hc).2 (fb j).isSome (old j).age (age z j) (ages j)
   have built := materialized one cap (List.finRange e) old fb (fun j => by
@@ -87,10 +88,34 @@ theorem refreshSlot {e W} {s : Fin e → ℕ} (one cap : Word W) (ho : one.value
     omega)
   simp only [List.finRange,List.map_ofFn,List.length_ofFn,Function.comp_def] at built
   refine ⟨built.1,built.2,?_⟩
-  intro j
-  have rule := semantics (W:=W) z M.toList obs j
+  intro updated j
+  have rule := semantics (W:=W) z es obs j
   refine ⟨?_,(step j).1.trans (congrArg (fun n => min n cap.value) rule.2),rfl⟩
   change (fb j).getD (old j).id = _
   rw [ids]; exact rule.1
+
+/-- A clearing queue cell holds the designated edge and its stored state
+table. After that edge is observed, the bad-state flag advances the queue.
+The table is the same one used in regular matching slots. -/
+def clearHead {W} (one : Word W) (edge : MatchingCost.Edge)
+    (table : List (StoredState W)) (observed : Word W) : MatchingCost.Edge × Bool × ℕ :=
+  let row := resolvedSlotRow one observed one edge table
+  (edge,!row.1.negative,row.2+2*W+5)
+
+theorem clearHead_spec {e W} {s d : Fin e → ℕ} {K : ∀ j, ThresholdData (Fin (s j+1)) (Fin (d j))}
+    (rows : ∀ j, SolvedEdge (K j)) (one : Word W) (ho : one.value=1)
+    (j : Fin e) (edge : MatchingCost.Edge) (x : Fin (s j+1)) (w : stateWidth (s j) (rows j).bits ≤ W)
+    (valid : x.val < 2^W) :
+    let out := clearHead one edge (savedEdgeTable W (rows j)).1 (Word.ofNat W x.val)
+    out.1=edge ∧ out.2.1=isBad (pricesFromLP rows) j x ∧
+      out.2.2 ≤ 7*W+18+(s j+2)*(20*W+12) := by
+  obtain ⟨_,_,_,neg,_,charge⟩ := (readSolvedPlan (s j) (d j) (K j) (rows j) W w).2 x one
+    (Word.ofNat W x.val) one edge ho (fromNat_exact valid)
+  refine ⟨rfl,?_,by dsimp only [clearHead]; omega⟩
+  dsimp only [clearHead]
+  rw [neg]
+  by_cases lt : (K j).drift (fun k => (normalizedPotential (rows j).potential k:ℝ)) x < 0
+  · simp [isBad,pricesFromLP,lt,not_le.mpr lt]
+  · simp [isBad,pricesFromLP,lt,le_of_not_gt lt]
 
 end RestlessMatchings.NativeSolver.Binary

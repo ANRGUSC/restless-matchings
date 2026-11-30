@@ -1,4 +1,4 @@
-import SolverAudit.LearnerRuntime
+import SolverAudit.LearnerPhases
 
 namespace RestlessMatchings.NativeSolver
 open MainRegret RedrawRegret RedrawFit RedrawRuntime Prediction Planning BPM
@@ -18,7 +18,7 @@ def NativePriorityLearner (g : Binary.Engine) (calls : g.Calls) : Prop :=
       (fitter e (RedrawRuntime.Binary.preparedMatrix (s e+1).bits (observedCounts hist e))).fit
     ∃ make : ∀ u, PriorityPlan s u r hr D T (fun e => nativeLearnerPrice g calls (u e) (r e) (hr e)),
       (∀ reward, (∀ e i, scalarDigits (r e i) ≤ reward) → ∀ hist,
-        PlanExecution g calls s (fitted hist) r hr (make (fitted hist)) (learnerInputSize m n S reward T ρ p₀)) ∧
+        HistoryExecution (S:=S) (R:=reward) g calls s valid r hr hist (make (fitted hist))) ∧
       ∀ (P : Kernel (fun e => Fin (s e+1))) (θ : Edge m n → ℝ) (w : (e : Edge m n) → Fin (s e+1) → ℝ),
       (∀ e, Regular ρ p₀ (θ e) (w e)) → (∀ e i j, probability (P e i) (· = j) = entry (θ e) (w e) i j) →
       ∀ (prior : (e : Edge m n) → Law (Fin (s e+1)))
@@ -35,6 +35,7 @@ theorem nativePriorityLearner (g : Binary.Engine) (calls : g.Calls) : NativePrio
   obtain ⟨make,reward⟩ := regret s size r hr T hT fitter solve
   refine ⟨make,?_,reward⟩
   intro b bits hist
+  apply historyExecution g calls s size h0 h1 hT valid r hr hist
   exact planExecution g calls m n S b T hmn ρ p₀ hp h0 h1 hT s size r hr bits (fitted hist)
     (fitRegisterWidth g calls S T s size ρ p₀ valid hist) (make (fitted hist))
 

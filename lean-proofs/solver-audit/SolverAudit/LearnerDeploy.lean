@@ -14,7 +14,7 @@ def numberedTables {m n W} {s : Edge m n → ℕ} {D} {K : ∀ e, ThresholdData 
 def paddedSlotBudget (h W : ℕ) :=
   6+h*(5*W+16+(h+2)*(20*W+12)+13*W+12+(2*W+3)*(2*h)+2+(2*W+3)*(3*h))
 
-def PaddedSlotImplements {m n W : ℕ} {S : Edge m n → Type} {p : Prices S}
+def PaddedSlotImplements {m n W : ℕ} {s : Edge m n → ℕ} {p : Prices (fun e => Fin (s e+1))}
     (sched : Schedule p Prod.fst Prod.snd) (tables : List (List (StoredState W))) (budget : ℕ) : Prop :=
   ∀ (z : {z // p.Valid Prod.fst Prod.snd z}) (l : Fin m → List Bool) (r : Fin n → List Bool),
     Function.Injective l → Function.Injective r → ∀ input : Edge m n → SlotInput W,
@@ -40,7 +40,7 @@ theorem nativePriorityDeployment {m n D T h b B : ℕ} [NeZero m] [NeZero n] (hm
       let rows := fun e => (a e).finalRow g calls (model e) (align e) (q e)
         (add_nonneg (plan.out.left_nonneg _) (plan.out.right_nonneg _)) (fits e) (fields e) (sizes e)
       let table := numberedTables (W:=W) rows
-      (∑ e, Binary.PriceLayout.endpointTicks (plan.out.left e.1) (plan.out.right e.2)+(a e).finalPass g b B (q e))+
+      (∑ e : Edge m n, (Binary.PriceLayout.endpointTicks (plan.out.left e.1) (plan.out.right e.2)+(a e).finalPass g b B (q e)))+
         table.2 ≤ Binary.PriceLayout.setupBudget g h b B ∧
       PaddedSlotImplements plan.policy.selector table.1 (paddedSlotBudget h W) := by
   classical
