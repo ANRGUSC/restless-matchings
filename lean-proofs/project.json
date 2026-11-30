@@ -77,22 +77,39 @@
   },
   "work": {
     "lem:tensor": {
-      "status": "drafted",
+      "status": "closed",
       "summary": "Control how much a transition error can change future beliefs, the expected matching reward, and the law of the next observation.",
-      "step": "Lean source drafted.",
-      "next": "Check the declaration, its axioms and its correspondence to the manuscript.",
-      "updated": "2026-11-29",
+      "step": "Propagate the pairwise row discrepancy through Markov powers. Sum selected-edge reward differences and tensorize the observation laws.",
+      "next": "Compare the statement and definitions in the review view.",
+      "updated": "2026-11-30",
       "lean": "Proofs/Prediction.lean",
       "lean_sources": [
         "Statements/Prediction.lean"
-      ]
+      ],
+      "scope": "Finite nonempty state spaces. The contraction hypothesis is a bound on the pairwise TV distances between candidate transition rows. TV is tested against [0,1]-valued functions. Taking the uniform error at the maximum row TV gives the manuscript bounds. Enumerating a matching supplies the list of selected edges; mapping its product observation law gives the next label. The power bound includes age zero.",
+      "checked_inputs": {
+        "Contracts/Prediction.lean": "31f1b9cd4fbc049a6d605e179997643403e7600f8a0ee6bb234f299b494bdf9d",
+        "Proofs/Prediction.lean": "3c74e1715ce42a25a610d4671c29407bce9a3b0072637174fb3030846bc7a263",
+        "Statements/Prediction.lean": "b3acf0333670082cd0d3147ac92d65cd0e61041535a87255ecc6d8ee5b154db0",
+        "lake-manifest.json": "0a160c5b861bfb9b89740d158320d6cd4b4f69b9354e4e1b6f83d82fd9cf0da8",
+        "lakefile.toml": "9b69cd5ee84d9b9a864d377382b505bc37d7da62ec18989871d5050e8d60b806",
+        "lean-toolchain": "d55ca0039a5479db5b38919d005b2c427b89b3be4f0184a20f2f4eae931f5bdb"
+      },
+      "run_log": "evidence/lem-tensor.log",
+      "closure": {
+        "audit": "evidence/lem-tensor.json",
+        "package": ".",
+        "expected": "RestlessMatchings.Prediction.PredictionAndMatching",
+        "declaration": "RestlessMatchings.Prediction.prediction_and_matching",
+        "correspondence": "Finite nonempty state spaces. The contraction hypothesis is a bound on the pairwise TV distances between candidate transition rows. TV is tested against [0,1]-valued functions. Taking the uniform error at the maximum row TV gives the manuscript bounds. Enumerating a matching supplies the list of selected edges; mapping its product observation law gives the next label. The power bound includes age zero."
+      }
     },
     "lem:transfer": {
       "status": "drafted",
       "summary": "Bound the cost of deploying the fitted model?s optimal selector in the true model by summing its one-step Bellman errors.",
-      "step": "Lean source drafted.",
-      "next": "Check the declaration, its axioms and its correspondence to the manuscript.",
-      "updated": "2026-11-29",
+      "step": "Compare optimal gains and telescope the fitted ACOE along the actual finite-horizon recursion.",
+      "next": "Check the proof against its independent statement and complete the outstanding paper obligations.",
+      "updated": "2026-11-30",
       "lean": "Proofs/Planning.lean",
       "lean_sources": [
         "Statements/Planning.lean"
@@ -101,34 +118,144 @@
     "lem:gmsthreshold": {
       "status": "drafted",
       "summary": "Use positive flow and dual tightness to find a threshold for each state, with threshold one at negative potential drift.",
-      "step": "Lean source drafted.",
-      "next": "Check the declaration, its axioms and its correspondence to the manuscript.",
-      "updated": "2026-11-29",
-      "lean": "Proofs/Planning.lean",
+      "step": "Propagate strictly slack states using strong connectivity; establish the tight integer threshold at every state.",
+      "next": "Check the proof against its independent statement and complete the outstanding paper obligations.",
+      "updated": "2026-11-30",
+      "lean": "Proofs/Thresholds.lean",
       "lean_sources": [
-        "Statements/Planning.lean"
+        "Statements/Thresholds.lean"
       ]
     },
     "thm:gmsmatching": {
       "status": "drafted",
       "summary": "Price both endpoints of each edge and use a maximal matching to certify a one-third average-reward guarantee.",
-      "step": "Lean source drafted.",
-      "next": "Check the declaration, its axioms and its correspondence to the manuscript.",
-      "updated": "2026-11-29",
+      "step": "Account for covered vertices and potential increments, then connect the one-slot credits to long-run reward. The end-to-end approximation and computational complexity remain open.",
+      "next": "Check the proof against its independent statement and complete the outstanding paper obligations.",
+      "updated": "2026-11-30",
       "lean": "Proofs/Planning.lean",
       "lean_sources": [
         "Statements/Planning.lean"
       ]
     },
     "prop:character": {
-      "status": "drafted",
+      "status": "closed",
       "summary": "Determine exactly which strictly positive finite Markov matrices have monotone separable off-diagonal powers at every positive age.",
-      "step": "Lean source drafted.",
-      "next": "Check the declaration, its axioms and its correspondence to the manuscript.",
-      "updated": "2026-11-29",
+      "step": "Recover the shared redraw distribution and the persistence coefficient from separable transition powers, and prove the converse by matrix multiplication.",
+      "next": "Compare the statement and definitions in the review view.",
+      "updated": "2026-11-30",
       "lean": "Proofs/Redraw.lean",
       "lean_sources": [
         "Statements/Redraw.lean"
+      ],
+      "scope": "The paper assumes at least two states per edge. The theorem quantifies over every strictly positive row-stochastic matrix on a finite nontrivial type. Age a+1 begins at one. It proves both directions, including ?=0 and excluding ?=1; the switching factors have no finite-breakpoint restriction.",
+      "checked_inputs": {
+        "Contracts/Redraw.lean": "447d88938fa1e3799adb65973fa3b2a92c342aa4d75ddf63de38b21fc63e8a16",
+        "Proofs/Redraw.lean": "dd6e0c2c4995c496436837faafc1c864fcd32e33b23f5dc26f0dbeb7e16bdf3e",
+        "Statements/Redraw.lean": "4ab40b1871070cb07ef8efe597ea1d00cc1fcbef167ddb3ab8a297b77fbaee67",
+        "lake-manifest.json": "0a160c5b861bfb9b89740d158320d6cd4b4f69b9354e4e1b6f83d82fd9cf0da8",
+        "lakefile.toml": "9b69cd5ee84d9b9a864d377382b505bc37d7da62ec18989871d5050e8d60b806",
+        "lean-toolchain": "d55ca0039a5479db5b38919d005b2c427b89b3be4f0184a20f2f4eae931f5bdb"
+      },
+      "run_log": "evidence/prop-character.log",
+      "closure": {
+        "audit": "evidence/prop-character.json",
+        "package": ".",
+        "expected": "RestlessMatchings.PaperRedrawCharacterization",
+        "declaration": "RestlessMatchings.paperRedrawCharacterization",
+        "correspondence": "The paper assumes at least two states per edge. The theorem quantifies over every strictly positive row-stochastic matrix on a finite nontrivial type. Age a+1 begins at one. It proves both directions, including ?=0 and excluding ?=1; the switching factors have no finite-breakpoint restriction."
+      }
+    },
+    "lem:estimate": {
+      "status": "drafted",
+      "summary": "Bound the worst estimated transition row using the cyclic cover, a lower bound on state visits, and concentration at the observed departure count.",
+      "step": "Form empirical rows from consecutive plays and control all destination subsets, then transfer the bound to the nearest feasible model.",
+      "next": "Check the proof against its independent statement and complete the outstanding paper obligations.",
+      "updated": "2026-11-30",
+      "lean": "Proofs/UniformEstimation.lean",
+      "lean_sources": [
+        "Statements/UniformEstimation.lean"
+      ]
+    },
+    "lem:span": {
+      "status": "drafted",
+      "summary": "Couple trajectories from different information labels to bound the bias span, then pass to the average-reward Bellman equation.",
+      "step": "Pass to a diagonal subsequence of normalized discounted Bellman solutions and derive the finite-horizon bridge. The uniform discounted oscillation bounds still require a proof for the matching process.",
+      "next": "Check the proof against its independent statement and complete the outstanding paper obligations.",
+      "updated": "2026-11-30",
+      "lean": "Proofs/Discount.lean",
+      "lean_sources": [
+        "Statements/Discount.lean",
+        "Proofs/Horizon.lean"
+      ]
+    },
+    "lem:biaspert": {
+      "status": "drafted",
+      "summary": "Change one selected-edge observation distribution at a time and use the bias change allowed for that coordinate.",
+      "step": "Bound the change of a test on product observations one coordinate at a time, then apply the prediction bound to both biases.",
+      "next": "Check the proof against its independent statement and complete the outstanding paper obligations.",
+      "updated": "2026-11-30",
+      "lean": "Proofs/BiasPerturbation.lean",
+      "lean_sources": [
+        "Statements/BiasPerturbation.lean"
+      ]
+    },
+    "thm:main": {
+      "status": "drafted",
+      "summary": "Compare the learning policy with the optimal policy that sees the same feedback. Balance exploration and estimation to obtain the finite-horizon regret bound.",
+      "step": "Verify the cyclic partition and combine exploration, good-event exploitation loss, and bad-event probability. The end-to-end CCM instantiation and optimized rate remain open.",
+      "next": "Check the proof against its independent statement and complete the outstanding paper obligations.",
+      "updated": "2026-11-30",
+      "lean": "Proofs/Regret.lean",
+      "lean_sources": [
+        "Statements/Regret.lean"
+      ]
+    },
+    "cor:finite": {
+      "status": "drafted",
+      "summary": "Cap the remembered age of each edge and compare the resulting finite-horizon Bellman recursions.",
+      "step": "Induct on the number of remaining decisions for both the optimal and deployed policy recursions. Age capping and the edgewise oscillation of the fitted continuation still need integration.",
+      "next": "Check the proof against its independent statement and complete the outstanding paper obligations.",
+      "updated": "2026-11-30",
+      "lean": "Proofs/Horizon.lean",
+      "lean_sources": [
+        "Statements/Horizon.lean"
+      ]
+    },
+    "lem:certificate": {
+      "status": "drafted",
+      "summary": "Transfer a reward-plus-drift certificate from the approximate planner to the true process.",
+      "step": "Transfer reward and continuation through product observations and bound the reset potential span. The planner occupation relaxation and the initialization link remain open.",
+      "next": "Check the proof against its independent statement and complete the outstanding paper obligations.",
+      "updated": "2026-11-30",
+      "lean": "Proofs/Certificate.lean",
+      "lean_sources": [
+        "Statements/Certificate.lean"
+      ]
+    },
+    "thm:redraw": {
+      "status": "drafted",
+      "summary": "Fit and cap persistent-redraw channels, bound the planning and estimation error, and track the computational cost.",
+      "step": "Bound age truncation, rational powers, numerical accuracy, and price iteration. The learning algorithm, LP implementation and full complexity bound remain open.",
+      "next": "Check the proof against its independent statement and complete the outstanding paper obligations.",
+      "updated": "2026-11-30",
+      "lean": "Proofs/RedrawApprox.lean",
+      "lean_sources": [
+        "Statements/RedrawApprox.lean",
+        "Proofs/RedrawCutoff.lean",
+        "Proofs/BalanceExistence.lean",
+        "Proofs/Balance.lean",
+        "Proofs/ExcessValue.lean"
+      ]
+    },
+    "prop:planning": {
+      "status": "drafted",
+      "summary": "Bound the loss from using a stationary approximate planner through its Poisson bias and gain error.",
+      "step": "Compare the true gain with the fitted policy gain using the reward, kernel and Poisson-bias terms.",
+      "next": "Check the proof against its independent statement and complete the outstanding paper obligations.",
+      "updated": "2026-11-30",
+      "lean": "Proofs/Planning.lean",
+      "lean_sources": [
+        "Statements/Planning.lean"
       ]
     }
   }

@@ -182,7 +182,7 @@ def SelectedCreditStatement : Prop :=
   ∀ (f : ℕ → ℝ) (c w r d : ℝ) (t y : ℕ), Monotone f → 1 ≤ t →
     c + (t : ℝ) * w = r + f t * d →
     ((d < 0 ∧ t = 1 ∧ y = 1) ∨ (0 ≤ d ∧ t ≤ y)) →
-    c + w ≤ r + f y * d - w * ((min y t : ℕ) - (1 : ℝ))
+    c + w ≤ r + f y * d - w * (((min y t : ℕ) : ℝ) - 1)
 
 def vertexPrice {E X : Type} [Fintype E] [DecidableEq X]
     (f : E → X) (w : E → ℝ) (v : X) : ℝ :=

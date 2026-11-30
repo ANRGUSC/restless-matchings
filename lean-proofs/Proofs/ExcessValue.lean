@@ -70,7 +70,9 @@ theorem excessValueProperties : ExcessValueProperties := by
     calc
       _ = u * f x a + v * f x b := by
         dsimp only [f]
-        linear_combination (1 - (u+v)) * 0 - rewardRate r x * huv
+        calc
+          _ = (u+v) * rewardRate r x - (u*a + v*b) * playMass x := by rw [huv, one_mul]
+          _ = _ := by ring
       _ ≤ _ := add_le_add h₁ h₂
 
 #print axioms excessValueProperties

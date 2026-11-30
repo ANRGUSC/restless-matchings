@@ -88,20 +88,20 @@ private theorem incidence_energy {V E : Type*} [Fintype V] [Fintype E]
 private theorem price_secants {V E : Type} [Fintype V] [Fintype E] (M : V → E → ℝ)
     (F : E → ℝ → ℝ) (hM : ∀ v e, 0 ≤ M v e)
     (hF : ∀ e a b, 0 ≤ a → a ≤ b → 0 ≤ F e a - F e b ∧ F e a - F e b ≤ b-a)
-    (λv μv : V → ℝ) (hλ : ∀ v, 0 ≤ λv v) (hμ : ∀ v, 0 ≤ μv v) :
+    (prices otherPrices : V → ℝ) (hλ : ∀ v, 0 ≤ prices v) (hμ : ∀ v, 0 ≤ otherPrices v) :
     ∃ s : E → ℝ, (∀ e, 0 ≤ s e) ∧ (∀ e, s e ≤ 1) ∧
-      ∀ v, localBudget M F λv v - localBudget M F μv v =
-        -(∑ e, M v e * (s e * endpointPrice M (fun u => λv u - μv u) e)) := by
-  let x := fun v => λv v - μv v
+      ∀ v, localBudget M F prices v - localBudget M F otherPrices v =
+        -(∑ e, M v e * (s e * endpointPrice M (fun u => prices u - otherPrices u) e)) := by
+  let x := fun v => prices v - otherPrices v
   let y := endpointPrice M x
   have hn (p : V → ℝ) (hp : ∀ v, 0 ≤ p v) (e : E) : 0 ≤ endpointPrice M p e :=
     Finset.sum_nonneg fun v _ => mul_nonneg (hM v e) (hp v)
-  choose s hs hs' hslope using fun e => secant (F e) (hF e) (endpointPrice M λv e)
-    (endpointPrice M μv e) (hn λv hλ e) (hn μv hμ e)
+  choose s hs hs' hslope using fun e => secant (F e) (hF e) (endpointPrice M prices e)
+    (endpointPrice M otherPrices e) (hn prices hλ e) (hn otherPrices hμ e)
   let z := fun v => ∑ e, M v e * (s e * y e)
-  have hy (e : E) : endpointPrice M λv e - endpointPrice M μv e = y e := by
+  have hy (e : E) : endpointPrice M prices e - endpointPrice M otherPrices e = y e := by
     simp [y,x,endpointPrice,mul_sub,Finset.sum_sub_distrib]
-  have hz (v : V) : localBudget M F λv v - localBudget M F μv v = -z v := by
+  have hz (v : V) : localBudget M F prices v - localBudget M F otherPrices v = -z v := by
     unfold localBudget
     rw [← Finset.sum_sub_distrib]
     dsimp only [z]
@@ -113,14 +113,14 @@ private theorem price_secants {V E : Type} [Fintype V] [Fintype E] (M : V → E 
   exact ⟨s,hs,hs',hz⟩
 
 theorem balancedPriceContraction : BalancedPriceContraction := by
-  intro V E _ _ M F Δ hΔ hM hrow hcol hF λv μv hλ hμ
+  intro V E _ _ M F Δ hΔ hM hrow hcol hF prices otherPrices hλ hμ
   let L := 1 + 2*Δ
   have hL : 0 < L := by dsimp [L]; linarith
-  let x := fun v => λv v - μv v
+  let x := fun v => prices v - otherPrices v
   let y := endpointPrice M x
-  obtain ⟨s,hs,hs',hz⟩ := price_secants M F hM hF λv μv hλ hμ
+  obtain ⟨s,hs,hs',hz⟩ := price_secants M F hM hF prices otherPrices hλ hμ
   let z := fun v => ∑ e, M v e * (s e * y e)
-  change ∀ v, localBudget M F λv v - localBudget M F μv v = -z v at hz
+  change ∀ v, localBudget M F prices v - localBudget M F otherPrices v = -z v at hz
   obtain ⟨henergy, hsq⟩ := incidence_energy M s x Δ hΔ hM hrow hcol hs hs'
   change (∑ v, x v * z v) = ∑ e, s e * (y e)^2 at henergy
   change (∑ v, (z v)^2) ≤ 2 * Δ * ∑ e, s e * (y e)^2 at hsq
@@ -134,14 +134,14 @@ theorem balancedPriceContraction : BalancedPriceContraction := by
     simp_rw [he, Finset.sum_add_distrib, Finset.sum_sub_distrib, ← Finset.mul_sum]
     rw [henergy, hC]
     nlinarith [mul_nonneg hΔ henergypos]
-  have hpoint (v : V) : (priceStep M F L λv v - priceStep M F L μv v)^2 ≤
+  have hpoint (v : V) : (priceStep M F L prices v - priceStep M F L otherPrices v)^2 ≤
       (C * x v - z v)^2 / L^2 := by
-    let a := λv v - (λv v - localBudget M F λv v) / L
-    let b := μv v - (μv v - localBudget M F μv v) / L
+    let a := prices v - (prices v - localBudget M F prices v) / L
+    let b := otherPrices v - (otherPrices v - localBudget M F otherPrices v) / L
     have hdiff : a - b = (C * x v - z v)/L := by
-      change (λv v - (λv v - localBudget M F λv v) / L) -
-        (μv v - (μv v - localBudget M F μv v) / L) =
-        ((L-1) * (λv v - μv v) - z v)/L
+      change (prices v - (prices v - localBudget M F prices v) / L) -
+        (otherPrices v - (otherPrices v - localBudget M F otherPrices v) / L) =
+        ((L-1) * (prices v - otherPrices v) - z v)/L
       field_simp [hL.ne']
       linarith [hz v]
     change (max a 0 - max b 0)^2 ≤ _
@@ -150,7 +150,7 @@ theorem balancedPriceContraction : BalancedPriceContraction := by
       _ ≤ (a-b)^2 := by simpa only [sq_abs] using
         (sq_le_sq₀ (abs_nonneg _) (abs_nonneg _)).mpr h
       _ = _ := by rw [hdiff, div_pow]
-  have htotal : (∑ v, (priceStep M F L λv v - priceStep M F L μv v)^2) ≤
+  have htotal : (∑ v, (priceStep M F L prices v - priceStep M F L otherPrices v)^2) ≤
       (C/L)^2 * ∑ v, (x v)^2 := by
     calc
       _ ≤ ∑ v, (C * x v - z v)^2 / L^2 := Finset.sum_le_sum fun v _ => hpoint v
@@ -168,13 +168,13 @@ theorem balancedPriceContraction : BalancedPriceContraction := by
 #print axioms balancedPriceContraction
 
 theorem balancedPriceRegularity : BalancedPriceRegularity := by
-  intro V E _ _ M F Δ hΔ hM hrow hcol hF λv μv hλ hμ
-  let x := fun v => λv v - μv v
+  intro V E _ _ M F Δ hΔ hM hrow hcol hF prices otherPrices hλ hμ
+  let x := fun v => prices v - otherPrices v
   let y := endpointPrice M x
   let r := fun (p : V → ℝ) v => p v - localBudget M F p v
-  obtain ⟨s,hs,hs',hz⟩ := price_secants M F hM hF λv μv hλ hμ
+  obtain ⟨s,hs,hs',hz⟩ := price_secants M F hM hF prices otherPrices hλ hμ
   let z := fun v => ∑ e, M v e * (s e * y e)
-  change ∀ v, localBudget M F λv v - localBudget M F μv v = -z v at hz
+  change ∀ v, localBudget M F prices v - localBudget M F otherPrices v = -z v at hz
   obtain ⟨hdot, hsq⟩ := incidence_energy M s x Δ hΔ hM hrow hcol hs hs'
   let B := ∑ e, s e * (y e)^2
   change (∑ v, x v * z v) = B at hdot
@@ -194,17 +194,17 @@ theorem balancedPriceRegularity : BalancedPriceRegularity := by
         (Finset.sum_le_sum fun v _ => mul_le_mul_of_nonneg_right (hrow v) (sq_nonneg _))
         (by norm_num)
       _ = _ := by rw [← Finset.mul_sum]; ring
-  have hr (v : V) : r λv v - r μv v = x v + z v := by
+  have hr (v : V) : r prices v - r otherPrices v = x v + z v := by
     dsimp only [r,x]
     linarith [hz v]
-  change (∑ v, (x v)^2) ≤ ∑ v, x v * (r λv v - r μv v) ∧
-    priceDistance (r λv) (r μv) ≤ (1+2*Δ) * priceDistance λv μv
+  change (∑ v, (x v)^2) ≤ ∑ v, x v * (r prices v - r otherPrices v) ∧
+    priceDistance (r prices) (r otherPrices) ≤ (1+2*Δ) * priceDistance prices otherPrices
   constructor
   · simp_rw [hr, mul_add, ← sq, Finset.sum_add_distrib, hdot]
     linarith
-  · have hid (v : V) : (r λv v - r μv v)^2 =
+  · have hid (v : V) : (r prices v - r otherPrices v)^2 =
         (x v)^2 + 2*(x v * z v) + (z v)^2 := by rw [hr]; ring
-    have hnorm : (∑ v, (r λv v - r μv v)^2) ≤
+    have hnorm : (∑ v, (r prices v - r otherPrices v)^2) ≤
         (1+2*Δ)^2 * ∑ v, (x v)^2 := by
       simp_rw [hid,Finset.sum_add_distrib, ← Finset.mul_sum, hdot]
       nlinarith [mul_le_mul_of_nonneg_left hupper hΔ]

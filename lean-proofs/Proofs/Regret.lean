@@ -10,7 +10,8 @@ theorem cyclicPartition : CyclicPartition := by
   constructor
   · intro c i j eqn
     apply Fin.ext
-    exact congrArg Fin.val (add_right_cancel (show i.castLE h + c = j.castLE h + c from eqn))
+    have same : i.castLE h = j.castLE h := add_right_cancel eqn
+    exact congrArg (fun a : Fin n => a.val) same
   · intro i j
     refine ⟨j - i.castLE h, ?_, ?_⟩
     · simp [channel, add_comm]
@@ -45,7 +46,7 @@ theorem regretDecomposition : RegretDecomposition := by
   rw [law.constant, law.add earn, law.add (fun _ => D), law.constant, law.scale] at mean
   have p := mul_le_mul_of_nonneg_left hp (show 0 ≤ H*(T:ℝ) by positivity)
   change H*T*law.mean fail ≤ _ at p
-  dsimp only [D, K, τ, Nat.cast_mul, Nat.cast_add, Nat.cast_one] at mean
+  simp only [D, K, τ, Nat.cast_mul, Nat.cast_add, Nat.cast_one] at mean
   linarith
 
 #print axioms cyclicPartition

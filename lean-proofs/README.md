@@ -1,0 +1,27 @@
+# Restless Matchings proof atlas
+
+The [reader](https://anrgusc.github.io/restless-matchings/) maps the 13 numbered results in the long manuscript to source passages, dependencies and Lean files. The [dashboard](https://anrgusc.github.io/restless-matchings/progress.html) distinguishes completed paper contracts, checked parts and work in progress. The site also hosts the [short paper](https://anrgusc.github.io/restless-matchings/short.pdf) and the [long paper](https://anrgusc.github.io/restless-matchings/manuscript.pdf).
+
+## Check the Lean source
+
+Run these commands from this directory with Elan installed. The toolchain file selects Lean 4.27.0 and the Lake manifest pins Mathlib and its dependencies.
+
+```sh
+lake exe cache get
+lake build
+```
+
+The modules in `Statements/` define the propositions. Modules in `Proofs/` derive them. The small files in `Contracts/` import individual proof modules for independent type and transitive-axiom audits. The [verification runs](https://github.com/ANRGUSC/restless-matchings/actions/workflows/verify-lean.yml) retain a compiler transcript and a separate receipt for each contract that passes. Each published claim has an explicit correspondence note identifying the definitions and assumptions it uses.
+
+## Render the site
+
+From the repository root, use the renderer revision pinned in the Pages workflow.
+
+```sh
+git clone https://github.com/ANRGUSC/proof-atlas.git tmp/proof-atlas
+git -C tmp/proof-atlas checkout ed1f562a7e90e03683f0df5b0d28914e7e4ac72f
+python lean-proofs/build_site.py tmp/proof-atlas
+python -m http.server --bind 127.0.0.1 --directory lean-proofs/dist
+```
+
+The manuscript files in this directory bind the atlas to the November 29, 2026 edition. The renderer checks the source hashes in `project.json`. For a new edition, review the claim inventory, page numbers and affected proofs before updating those hashes. CI applies `atlas-lean427.patch` to the pinned renderer's metadata inspector to recognize theorem declarations using Lean 4.27's constructor.

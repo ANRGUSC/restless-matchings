@@ -4,8 +4,13 @@ on:
     branches: [main]
     paths: ['lean-proofs/**', '.github/workflows/pages.yml']
   workflow_dispatch:
+  workflow_run:
+    workflows: [Verify Lean proofs]
+    types: [completed]
+    branches: [main]
 permissions:
   contents: read
+  actions: read
 concurrency:
   group: proof-atlas-pages
   cancel-in-progress: false
@@ -20,7 +25,22 @@ jobs:
           repository: ANRGUSC/proof-atlas
           ref: ed1f562a7e90e03683f0df5b0d28914e7e4ac72f
           path: tmp/proof-atlas
-      - run: python3 lean-proofs/build_site.py tmp/proof-atlas
+      - name: Render with the independently checked receipts for this revision
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERIFY_RUN: ${{ github.event.workflow_run.id }}
+          VERIFY_SHA: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          args=()
+          if [[ -n "$VERIFY_RUN" && "$VERIFY_SHA" == "$GITHUB_SHA" ]]; then
+            gh run download "$VERIFY_RUN" --name "lean-build-$GITHUB_SHA" --dir "$RUNNER_TEMP/proof-check" || true
+            receipt="$RUNNER_TEMP/proof-check/lean-verification.json"
+            if [[ -s "$receipt" ]]; then
+              artifact=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$VERIFY_RUN/artifacts" --jq ".artifacts[] | select(.name==\"lean-build-$GITHUB_SHA\") | .id")
+              args=(--ci-receipt "$receipt" --commit "$GITHUB_SHA" --artifact-id "$artifact")
+            fi
+          fi
+          python3 lean-proofs/build_site.py tmp/proof-atlas "${args[@]}"
       - uses: actions/upload-pages-artifact@v3
         with:
           path: lean-proofs/dist
@@ -35,7 +55,5 @@ jobs:
       url: ${{ steps.publish.outputs.page_url }}
     steps:
       - uses: actions/configure-pages@v5
-        with:
-          enablement: true
       - id: publish
         uses: actions/deploy-pages@v4

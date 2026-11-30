@@ -73,7 +73,9 @@ private theorem selected_mgf {S : Type} (P : S → Law S) (a s : S) (F : S → P
   classical
   by_cases ha : s = a
   · subst s
-    simp only [indicator, if_pos rfl, one_mul, mul_one] at *
+    have hai : indicator (· = a) a = 1 := by simp [indicator]
+    rw [hai]
+    simp only [one_mul, mul_one]
     change (P a).mean (fun y => Real.exp (t * (indicator F y - probability (P a) F) - 2*t^2)) ≤ 1
     have h := bernoulli_mgf (P a) F ht ht'
     calc
@@ -149,7 +151,7 @@ private theorem visit_one_step {S : Type} (μ : Law S) (a : S) (p₀ : ℝ)
     by_cases h : y = a <;> simp [indicator, h] <;> ring
   calc
     μ.mean (fun y => Real.exp (-indicator (· = a) y)) =
-      1 + (Real.exp (-1) - 1) * p := by rw [hpoint, μ.add, μ.constant, μ.scale]
+      1 + (Real.exp (-1) - 1) * p := by rw [hpoint, μ.add, μ.constant, μ.scale]; rfl
     _ ≤ 1 + (-5/8)*p := add_le_add (le_refl 1)
       (mul_le_mul_of_nonneg_right (by linarith) hn)
     _ ≤ 1 + (-5*p₀/8) := by change p₀ ≤ p at hp; linarith

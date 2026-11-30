@@ -161,3 +161,45 @@ private theorem tight_at_optimum [Nonempty S] (c w : ℝ) (v : S → ℝ)
   linarith
 
 end RestlessMatchings.Planning.ThresholdData
+
+namespace RestlessMatchings.Planning
+
+open scoped BigOperators
+
+theorem local_thresholds : LocalThresholdStatement := by
+  intro S D _ _ _ K c w _ hw hmin
+  classical
+  obtain ⟨v, hfeas⟩ := hmin.1.2
+  obtain ⟨m, _, hm⟩ := Finset.exists_min_image Finset.univ v Finset.univ_nonempty
+  let u := fun i => v i - v m
+  have hshift (i : S) : K.drift u i = K.drift v i := by
+    unfold ThresholdData.drift
+    apply Finset.sum_congr rfl
+    intro j _
+    dsimp only [u]
+    ring
+  have hfeas' : K.Feasible c w u := by
+    intro i n hn
+    simpa only [ThresholdData.slack, hshift] using hfeas i n hn
+  refine ⟨u, fun j => sub_nonneg.mpr (hm j (Finset.mem_univ _)), ⟨m, sub_self _⟩, hfeas', ?_⟩
+  intro i
+  obtain ⟨d₀, hd₀⟩ := ThresholdData.tight_at_optimum K c w u hw hmin hfeas' i
+  have hex : ∃ n : ℕ, ∃ t : D, K.age t = n ∧ K.slack c w u i (K.age t) = 0 :=
+    ⟨K.age d₀, d₀, rfl, hd₀⟩
+  obtain ⟨t, ht, he⟩ := Nat.find_spec hex
+  refine ⟨t, he, ?_, ?_⟩
+  · intro d hd
+    rw [ht]
+    exact Nat.find_min' hex ⟨d, rfl, hd⟩
+  · intro hneg
+    by_contra hn
+    have ha := K.age_pos t
+    have hlt : (1 : ℝ) < K.age t := by exact_mod_cast (show 1 < K.age t by omega)
+    have htime := mul_lt_mul_of_pos_right hlt hw
+    have hfactor := mul_le_mul_of_nonpos_right (K.factor_mono i (by simp) ha ha) hneg.le
+    have hone := hfeas' i 1 (by decide)
+    dsimp only [ThresholdData.slack] at hone he
+    norm_num at hone
+    linarith
+
+end RestlessMatchings.Planning

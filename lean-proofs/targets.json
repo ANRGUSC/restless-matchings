@@ -1,5 +1,6 @@
 {
   "lem:estimate": ["UniformEstimation", "Estimation.UniformTransitionEstimation", "Estimation.uniform_transition_estimation"],
+  "lem:gmsthreshold": ["Thresholds", "Planning.LocalThresholdStatement", "Planning.local_thresholds"],
   "lem:tensor": ["Prediction", "Prediction.PredictionAndMatching", "Prediction.prediction_and_matching"],
   "lem:biaspert": ["BiasPerturbation", "BiasPerturbation.ComponentwiseBiasPerturbation", "BiasPerturbation.componentwise_bias_perturbation"],
   "lem:transfer": ["Planning", "Planning.TransferStatement", "Planning.transfer"],

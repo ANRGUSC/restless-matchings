@@ -20,8 +20,8 @@ structure ThresholdData (S D : Type) [Fintype S] where
   weight : S → S → ℝ
   weight_nonneg : ∀ i j, 0 ≤ weight i j
   connected : ∀ i j, Relation.ReflTransGen (fun k l => 0 < weight k l) i j
-  endpoints : ∀ i n, 1 ≤ n → ∃ l u : D, ∃ θ : ℝ, 0 ≤ θ ∧ θ ≤ 1 ∧
-    (1 - θ) * age l + θ * age u ≤ n ∧
+  endpoints : ∀ (i : S) (n : ℕ), 1 ≤ n → ∃ l u : D, ∃ θ : ℝ, 0 ≤ θ ∧ θ ≤ 1 ∧
+    (1 - θ) * age l + θ * age u ≤ (n : ℝ) ∧
     factor i n = (1 - θ) * factor i (age l) + θ * factor i (age u)
 
 namespace ThresholdData

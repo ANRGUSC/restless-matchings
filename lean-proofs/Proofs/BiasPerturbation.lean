@@ -99,10 +99,10 @@ theorem componentwise_bias_perturbation : ComponentwiseBiasPerturbation := by
   · have hprod := product_mean_difference p q _ hpq Λ hΛ A _
         (nextLabel_oscillation base record h hh A)
     rw [hsum] at hprod
-    exact hprod.trans (le_of_eq (by dsimp only; ring))
+    exact hprod.trans (le_of_eq (by change Λ * (Λ * (A.map ε).sum) = Λ ^ 2 * (A.map ε).sum; ring))
   · have hs := matching_score_difference p q (Λ * Δ) (mul_nonneg hΛ hΔ) hmax base record
         h Λ hΛ hh r hr A H hA
-    exact hs.trans (le_of_eq (by dsimp only; ring))
+    exact hs.trans (le_of_eq (by change H * (1 + Λ) * (Λ * Δ) = H * (Λ + Λ^2) * Δ; ring))
 
 #print axioms componentwise_bias_perturbation
 

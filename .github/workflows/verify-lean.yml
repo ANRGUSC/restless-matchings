@@ -58,6 +58,10 @@ jobs:
       - name: Audit each independent paper contract
         if: ${{ !cancelled() && steps.prepare.outcome == 'success' }}
         run: python3 lean-proofs/audit_targets.py tmp/proof-atlas "$RUNNER_TEMP/evidence"
+      - name: Recheck the published proof receipts at this commit
+        if: ${{ !cancelled() && steps.prepare.outcome == 'success' }}
+        working-directory: lean-proofs
+        run: python3 ../tmp/proof-atlas/build-proof-atlas/scripts/verify_ci.py "$RUNNER_TEMP/evidence/lean-verification.json"
       - if: always()
         uses: actions/upload-artifact@v4
         with:

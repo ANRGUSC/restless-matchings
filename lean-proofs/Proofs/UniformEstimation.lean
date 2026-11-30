@@ -86,7 +86,7 @@ private theorem prob_union {Ω I : Type} [Fintype I] (μ : Law Ω) (A : I → Ω
     | @insert i L h ih =>
       rw [Finset.sum_insert h]
       refine (prob_mono μ (B := fun x => A i x ∨ ∃ j ∈ L, A j x) ?_).trans
-        ((prob_or μ _ _).trans (add_le_add_left ih _))
+        ((prob_or μ _ _).trans (add_le_add (le_refl _) ih))
       rintro x ⟨j,hj,hA⟩
       rcases Finset.mem_insert.mp hj with rfl | hL
       · exact Or.inl hA
@@ -319,8 +319,10 @@ theorem uniform_transition_estimation : UniformTransitionEstimation := by
   let a₀ : S e₀ := Classical.choice inferInstance
   have hp1 : p₀ ≤ 1 := (hpRow e₀ a₀ a₀).trans
     (mean_unit _ (indicator_unit (· = a₀))).2
-  have hE : 1 ≤ (Fintype.card E : ℝ) := by exact_mod_cast Fintype.card_pos (α := E)
-  have hD1 : 1 ≤ (D : ℝ) := by exact_mod_cast (Fintype.card_pos (α := S e₀)).trans_le (hD e₀)
+  have hE : 1 ≤ (Fintype.card E : ℝ) := by
+    exact_mod_cast (show 1 ≤ Fintype.card E from Fintype.card_pos)
+  have hD1 : 1 ≤ (D : ℝ) := by
+    exact_mod_cast (show 1 ≤ D from (Fintype.card_pos (α := S e₀)).trans_le (hD e₀))
   have hA1 : 1 ≤ A := by dsimp [A]; nlinarith [mul_le_mul_of_nonneg_right hE (zero_le_one.trans hD1)]
   have hA : 0 < A := lt_of_lt_of_le zero_lt_one hA1
   have harg : 0 < 4*A/δ := by positivity
@@ -342,7 +344,7 @@ theorem uniform_transition_estimation : UniformTransitionEstimation := by
   | zero => omega
   | succ n =>
     have hn : 0 < n := by omega
-    have hnr : 1 ≤ (n : ℝ) := by exact_mod_cast hn
+    have hnr : 1 ≤ (n : ℝ) := by exact_mod_cast (show 1 ≤ n from hn)
     let truth : RowValues S := fun e a F => probability (P e a) (· ∈ F)
     let raw : Ω → RowValues S := fun ω e a F =>
       empirical a (· ∈ F) (obs e ω).1 (n+1) (obs e ω).2

@@ -3,6 +3,7 @@ import Proofs.BiasPerturbation
 import Proofs.Certificate
 import Proofs.Discount
 import Proofs.Estimation
+import Proofs.ExcessValue
 import Proofs.Horizon
 import Proofs.Planning
 import Proofs.RedrawApprox

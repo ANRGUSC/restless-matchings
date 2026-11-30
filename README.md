@@ -2,6 +2,8 @@
 
 LaTeX source for *Learning Restless Matchings: Dynamic-Oracle Regret and Efficient Approximation* by Bhaskar Krishnamachari.
 
+The [public Proof Atlas](https://anrgusc.github.io/restless-matchings/) links all 13 numbered results to their manuscript pages. Open the [verification dashboard](https://anrgusc.github.io/restless-matchings/progress.html) for the status and evidence for each result. The [Lean project](lean-proofs/) contains the independent statements, proofs and reproducible checks.
+
 | Edition | Entry point | Contents |
 | --- | --- | --- |
 | Short | [main.tex](wiopt2027/main.tex) | Conference paper |
