@@ -1,0 +1,107 @@
+{
+  "declaration": "RestlessMatchings.Padding.actualPlayPaddingWitness",
+  "contract": "Contracts/Padding.lean",
+  "expected": "RestlessMatchings.Padding.ActualPlayPaddingWitness",
+  "toolchain": "leanprover/lean4:v4.27.0",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "targets": [
+    "Proofs.Padding"
+  ],
+  "input_scope": "module-closure",
+  "checked_inputs": {
+    "Contracts/Padding.lean": "847d3d882ea5a50b574a40d70d2ef96d4126fc3eec0993cc0a2ab1188d960b5a",
+    "Proofs/Padding.lean": "b521b73e4dff4808135181d76dc6b50e71303917f7daf5835ee5e5f65ec3f68f",
+    "Statements/Padding.lean": "238e823bc66e2ef7a8c14268a1122de476dc2d720918122e55d949c21a9000e4",
+    "Statements/Prediction.lean": "b3acf0333670082cd0d3147ac92d65cd0e61041535a87255ecc6d8ee5b154db0",
+    "lake-manifest.json": "0a160c5b861bfb9b89740d158320d6cd4b4f69b9354e4e1b6f83d82fd9cf0da8",
+    "lakefile.toml": "9b69cd5ee84d9b9a864d377382b505bc37d7da62ec18989871d5050e8d60b806",
+    "lean-toolchain": "d55ca0039a5479db5b38919d005b2c427b89b3be4f0184a20f2f4eae931f5bdb"
+  },
+  "statements": [
+    "Statements"
+  ],
+  "lean_output": "'RestlessMatchings.Padding.actualPlayPaddingWitness' depends on axioms: [propext, Classical.choice, Quot.sound]",
+  "statement": {
+    "expected": "RestlessMatchings.Padding.ActualPlayPaddingWitness",
+    "sha256": "1cba9a21f850bf0927a2dbe71b96bcb2782d4a1e0d07b41f36d286bab22660e7",
+    "constants": [
+      {
+        "name": "RestlessMatchings.Padding.ActualPlayPaddingWitness",
+        "file": "Statements/Padding.lean",
+        "lines": [
+          21,
+          31
+        ],
+        "sha256": "32e9311c0d7f187e59e8c6968405b200703117489c0500922b448d78500c8eee"
+      },
+      {
+        "name": "RestlessMatchings.Padding.ActualPlayPaddingWitness._proof_1",
+        "file": "Statements/Padding.lean",
+        "lines": null,
+        "sha256": "1be39c33099ce68484a70d738d98155e34663f8e827b3f2842da68a8e4ed03b1"
+      },
+      {
+        "name": "RestlessMatchings.Padding.ActualPlayPaddingWitness._proof_2",
+        "file": "Statements/Padding.lean",
+        "lines": null,
+        "sha256": "b544ac65de6ead4362b021f8600db09b44772bb5b753f4b43f9051691a04eb18"
+      },
+      {
+        "name": "RestlessMatchings.Padding.goodProb",
+        "file": "Statements/Padding.lean",
+        "lines": [
+          17,
+          19
+        ],
+        "sha256": "afb76bda557059ea602ccfd2985da2313ce72dbf2382f6505372fd8a0e30aa74"
+      },
+      {
+        "name": "RestlessMatchings.Padding.goodProb.match_1",
+        "file": "Statements/Padding.lean",
+        "lines": null,
+        "sha256": "6f5d759bb94354ae9d882c98d85922a0c69bc5343f3646804a8bb2a20a503e9c"
+      },
+      {
+        "name": "RestlessMatchings.Padding.next",
+        "file": "Statements/Padding.lean",
+        "lines": [
+          12,
+          15
+        ],
+        "sha256": "6b4a17d588d1251e99cb6444eaffbe26f69418f205ca55c3ebab354d69c97983"
+      },
+      {
+        "name": "RestlessMatchings.Padding.switch",
+        "file": "Statements/Padding.lean",
+        "lines": [
+          7,
+          10
+        ],
+        "sha256": "e13460b1ed7b11b2a6f86aa72b35dc1dfb459d9c7680be89b69912f620655b4b"
+      },
+      {
+        "name": "RestlessMatchings.Padding.switch._proof_1",
+        "file": "Statements/Padding.lean",
+        "lines": null,
+        "sha256": "b6e681ba76a28d6c4fb4dfbd8b24466e8fa54cf840292093071a62a9e0ffa1a7"
+      },
+      {
+        "name": "RestlessMatchings.Padding.switch._proof_2",
+        "file": "Statements/Padding.lean",
+        "lines": null,
+        "sha256": "ede2361f56bbefb8336307b08f8f3248a1abe104ec0c5be6cd0f52471cf86ab6"
+      },
+      {
+        "name": "RestlessMatchings.Padding.switch._proof_3",
+        "file": "Statements/Padding.lean",
+        "lines": null,
+        "sha256": "e946873dfcabca3495d250c8f174795ad55901a9fadffdf6eba0d31641fead14"
+      }
+    ]
+  },
+  "defaults": []
+}

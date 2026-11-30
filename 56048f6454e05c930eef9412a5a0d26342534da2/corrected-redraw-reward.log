@@ -1,0 +1,549 @@
+$ /home/runner/.elan/bin/elan run leanprover/lean4:v4.27.0 lake --no-cache build Proofs.CorrectedRedrawReal
+⚠ [1886/2117] Replayed Statements.UniformEstimation
+warning: Statements/UniformEstimation.lean:28:38: unused variable `hD`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Statements/UniformEstimation.lean:52:15: unused variable `hD`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [1971/2117] Replayed Statements.BPMScheduler
+warning: Statements/BPMScheduler.lean:66:8: automatically included section variable(s) unused in theorem `_private.Statements.BPMScheduler.0.RestlessMatchings.Planning.BPM.Schedule.update_cases`:
+  [Fintype E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [1974/2117] Replayed Statements.RedrawInitialization
+warning: Statements/RedrawInitialization.lean:88:48: This simp argument is unused:
+  if_true
+
+Hint: Omit it from the simp argument list.
+  simp only [if_pos h̵,̵d̵e̵c̵i̵d̵e̵_̵e̵q̵_̵t̵r̵u̵e̵_̵e̵q̵,̵i̵f̵_̵t̵r̵u̵e̵]̵h̲,̲ ̲d̲e̲c̲i̲d̲e̲_̲e̲q̲_̲t̲r̲u̲e̲_̲e̲q̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [1978/2117] Replayed Statements.RedrawFit
+warning: Statements/RedrawFit.lean:48:5: unused variable `reg`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [1988/2117] Replayed Proofs.RationalLP
+warning: Proofs/RationalLP.lean:37:0: automatically included section variable(s) unused in theorem `RestlessMatchings.RedrawFit.Elimination.ev_cons`:
+  [LinearOrder K]
+  [IsStrictOrderedRing K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [LinearOrder K] [IsStrictOrderedRing K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Proofs/RationalLP.lean:59:8: automatically included section variable(s) unused in theorem `_private.Proofs.RationalLP.0.RestlessMatchings.RedrawFit.Elimination.between`:
+  [IsStrictOrderedRing K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsStrictOrderedRing K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+info: Proofs/RationalLP.lean:264:0: 'RestlessMatchings.RedrawFit.rationalLPOptima' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [1991/2117] Replayed Proofs.Regret
+warning: Proofs/Regret.lean:17:21: This simp argument is unused:
+  add_comm
+
+Hint: Omit it from the simp argument list.
+  simp [channel,̵ ̵a̵d̵d̵_̵c̵o̵m̵m̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+info: Proofs/Regret.lean:52:0: 'RestlessMatchings.Regret.cyclicPartition' depends on axioms: [propext, Quot.sound]
+info: Proofs/Regret.lean:53:0: 'RestlessMatchings.Regret.regretDecomposition' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [1992/2117] Replayed Proofs.Horizon
+info: Proofs/Horizon.lean:62:0: 'RestlessMatchings.Horizon.finitePlanningComparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proofs/Horizon.lean:63:0: 'RestlessMatchings.Horizon.biasBridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [1993/2117] Replayed Proofs.Prediction
+warning: Proofs/Prediction.lean:31:14: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Proofs/Prediction.lean:62:35: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Proofs/Prediction.lean:67:73: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Proofs/Prediction.lean:80:15: unused variable `hρ`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Proofs/Prediction.lean:92:33: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Proofs/Prediction.lean:121:16: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Proofs/Prediction.lean:137:16: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+info: Proofs/Prediction.lean:157:0: 'RestlessMatchings.Prediction.prediction_and_matching' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [1994/2117] Replayed Proofs.BiasPerturbation
+warning: Proofs/BiasPerturbation.lean:51:16: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Proofs/BiasPerturbation.lean:75:28: This simp argument is unused:
+  ih
+
+Hint: Omit it from the simp argument list.
+  simp [i̵h̵,̵ ̵add_mul, add_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+info: Proofs/BiasPerturbation.lean:107:0: 'RestlessMatchings.BiasPerturbation.componentwise_bias_perturbation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [1995/2117] Replayed Proofs.Planning
+info: Proofs/Planning.lean:381:0: 'RestlessMatchings.Planning.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proofs/Planning.lean:382:0: 'RestlessMatchings.Planning.approximate_planning' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proofs/Planning.lean:383:0: 'RestlessMatchings.Planning.local_thresholds_from_optima' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proofs/Planning.lean:384:0: 'RestlessMatchings.Planning.selected_credit' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proofs/Planning.lean:385:0: 'RestlessMatchings.Planning.slot_drift' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proofs/Planning.lean:386:0: 'RestlessMatchings.Planning.approximation_from_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [1996/2117] Replayed Proofs.CCM
+info: Proofs/CCM.lean:36:0: 'RestlessMatchings.CCM.finiteRegret' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [2180/2560] Replayed Proofs.Estimation
+warning: Proofs/Estimation.lean:85:58: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Proofs/Estimation.lean:136:20: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Proofs/Estimation.lean:151:51: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Proofs/Estimation.lean:151:51: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Proofs/Estimation.lean:215:20: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+info: Proofs/Estimation.lean:221:0: 'RestlessMatchings.Estimation.row_concentration' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [2181/2560] Replayed Proofs.UniformEstimation
+warning: Proofs/UniformEstimation.lean:140:25: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Proofs/UniformEstimation.lean:140:25: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Proofs/UniformEstimation.lean:182:72: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Proofs/UniformEstimation.lean:252:23: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Proofs/UniformEstimation.lean:252:37: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+info: Proofs/UniformEstimation.lean:254:0: 'RestlessMatchings.Estimation.projected_estimation_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+warning: Proofs/UniformEstimation.lean:290:15: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Proofs/UniformEstimation.lean:304:47: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Proofs/UniformEstimation.lean:333:61: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+info: Proofs/UniformEstimation.lean:395:0: 'RestlessMatchings.Estimation.uniform_transition_estimation' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [2182/2560] Replayed Proofs.MainRegret
+warning: Proofs/MainRegret.lean:28:36: This simp argument is unused:
+  add_comm
+
+Hint: Omit it from the simp argument list.
+  simp [̵R̵e̵g̵r̵e̵t̵.̵c̵h̵a̵n̵n̵e̵l̵,̵c̵o̵v̵e̵r̵I̵n̵d̵e̵x̵,̵a̵d̵d̵_̵c̵o̵m̵m̵]̵[̲R̲e̲g̲r̲e̲t̲.̲c̲h̲a̲n̲n̲e̲l̲,̲ ̲c̲o̲v̲e̲r̲I̲n̲d̲e̲x̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+info: Proofs/MainRegret.lean:137:0: 'RestlessMatchings.MainRegret.strongRegret' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proofs/MainRegret.lean:190:0: 'RestlessMatchings.MainRegret.explorationOptimization' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proofs/MainRegret.lean:243:0: 'RestlessMatchings.MainRegret.optimizedStrongRegret' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proofs/MainRegret.lean:247:0: 'RestlessMatchings.MainRegret.strongRegretBounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2183/2560] Replayed Proofs.Capping
+info: Proofs/Capping.lean:44:0: 'RestlessMatchings.Capping.predictionError' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2185/2560] Replayed Proofs.Certificate
+info: Proofs/Certificate.lean:127:0: 'RestlessMatchings.Planning.upper_gain_of_dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proofs/Certificate.lean:128:0: 'RestlessMatchings.Planning.reset_span_from_feasible_dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proofs/Certificate.lean:129:0: 'RestlessMatchings.Planning.certificate_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2186/2560] Replayed Proofs.BPMCertificate
+info: Proofs/BPMCertificate.lean:170:0: 'RestlessMatchings.Planning.designated_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proofs/BPMCertificate.lean:171:0: 'RestlessMatchings.Planning.floor_le_optimal_average' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proofs/BPMCertificate.lean:172:0: 'RestlessMatchings.Planning.minimum_potential_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proofs/BPMCertificate.lean:173:0: 'RestlessMatchings.Planning.bpm_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [2187/2560] Replayed Proofs.RedrawRegret
+warning: Proofs/RedrawRegret.lean:74:31: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+info: Proofs/RedrawRegret.lean:227:0: 'RestlessMatchings.RedrawRegret.expected_initialization' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proofs/RedrawRegret.lean:228:0: 'RestlessMatchings.RedrawRegret.learnedBlockRegret' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proofs/RedrawRegret.lean:274:0: 'RestlessMatchings.RedrawRegret.tunedRedrawBudget' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proofs/RedrawRegret.lean:275:0: 'RestlessMatchings.RedrawRegret.tested_hazard' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2188/2560] Replayed Proofs.BPMFactor
+info: Proofs/BPMFactor.lean:128:0: 'RestlessMatchings.Planning.residual_budgets' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proofs/BPMFactor.lean:129:0: 'RestlessMatchings.Planning.certified_bpm_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [2189/2560] Replayed Proofs.BPMModel
+warning: Proofs/BPMModel.lean:30:69: This simp argument is unused:
+  Function.update_of_ne hi
+
+Hint: Omit it from the simp argument list.
+  simp [productLaw, Law.bind, Law.map, Law.point, nextLabel, hi, F̵u̵n̵c̵t̵i̵o̵n̵.̵u̵p̵d̵a̵t̵e̵_̵o̵f̵_̵n̵e̵ ̵h̵i̵,̵ih, Law.constant]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Proofs/BPMModel.lean:56:8: automatically included section variable(s) unused in theorem `_private.Proofs.BPMModel.0.RestlessMatchings.Planning.BPM.mean_upper_reset`:
+  [DecidableEq E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+info: Proofs/BPMModel.lean:108:0: 'RestlessMatchings.Planning.BPM.additive_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proofs/BPMModel.lean:109:0: 'RestlessMatchings.Planning.BPM.matching_dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [2190/2560] Replayed Proofs.BPMScheduler
+warning: Proofs/BPMScheduler.lean:84:29: This simp argument is unused:
+  aged
+
+Hint: Omit it from the simp argument list.
+  simp [Prices.lowerLocal, a̵g̵e̵d̵,̵ ̵hw]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Proofs/BPMScheduler.lean:86:0: automatically included section variable(s) unused in theorem `RestlessMatchings.Planning.BPM.mean_bounds`:
+  [Fintype E]
+  [DecidableEq E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype E] [DecidableEq E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+info: Proofs/BPMScheduler.lean:162:0: 'RestlessMatchings.Planning.BPM.scheduler_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2191/2560] Replayed Proofs.BPMTrueSlot
+info: Proofs/BPMTrueSlot.lean:122:0: 'RestlessMatchings.Planning.BPM.true_slot' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2192/2560] Replayed Proofs.RedrawScheduleRegret
+info: Proofs/RedrawScheduleRegret.lean:190:0: 'RestlessMatchings.RedrawRegret.scheduledRedrawRegret' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [2196/2560] Replayed Statements.AverageSpan
+warning: Statements/AverageSpan.lean:10:62: unused variable `hn`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [2197/2560] Replayed Proofs.Span
+warning: Proofs/Span.lean:167:46: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Proofs/Span.lean:175:0: automatically included section variable(s) unused in theorem `RestlessMatchings.Span.global_span`:
+  [(i : E) → Fintype (S i)]
+  [∀ (i : E), Nonempty (S i)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [(i : E) → Fintype (S i)] [∀ (i : E), Nonempty (S i)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+info: Proofs/Span.lean:218:0: 'RestlessMatchings.Span.finiteValueSpan' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2202/2560] Replayed Proofs.Discount
+info: Proofs/Discount.lean:46:0: 'RestlessMatchings.Discount.vanishingDiscount' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [2203/2560] Replayed Proofs.FinitePlanner
+warning: Proofs/FinitePlanner.lean:108:42: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+info: Proofs/FinitePlanner.lean:118:0: 'RestlessMatchings.FinitePlanner.cappedBlockComparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [2204/2560] Replayed Proofs.AverageSpan
+warning: Proofs/AverageSpan.lean:15:8: automatically included section variable(s) unused in theorem `_private.Proofs.AverageSpan.0.RestlessMatchings.Span.finite_obs`:
+  [DecidableEq E]
+  [∀ (e : E), Nonempty (S e)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq E] [∀ (e : E), Nonempty (S e)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Proofs/AverageSpan.lean:20:8: automatically included section variable(s) unused in theorem `_private.Proofs.AverageSpan.0.RestlessMatchings.Span.next_cont`:
+  [Fintype A]
+  [Nonempty A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype A] [Nonempty A] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Proofs/AverageSpan.lean:45:8: automatically included section variable(s) unused in theorem `_private.Proofs.AverageSpan.0.RestlessMatchings.Span.reward_range`:
+  [(e : E) → Fintype (S e)]
+  [∀ (e : E), Nonempty (S e)]
+  [Fintype A]
+  [Nonempty A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [(e : E) → Fintype (S e)] [∀ (e : E), Nonempty (S e)] [Fintype A] [Nonempty A] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Proofs/AverageSpan.lean:56:8: automatically included section variable(s) unused in theorem `_private.Proofs.AverageSpan.0.RestlessMatchings.Span.step_mono`:
+  [(e : E) → Fintype (S e)]
+  [∀ (e : E), Nonempty (S e)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [(e : E) → Fintype (S e)] [∀ (e : E), Nonempty (S e)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Proofs/AverageSpan.lean:124:8: automatically included section variable(s) unused in theorem `_private.Proofs.AverageSpan.0.RestlessMatchings.Span.step_shift`:
+  [(e : E) → Fintype (S e)]
+  [∀ (e : E), Nonempty (S e)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [(e : E) → Fintype (S e)] [∀ (e : E), Nonempty (S e)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Proofs/AverageSpan.lean:212:8: automatically included section variable(s) unused in theorem `_private.Proofs.AverageSpan.0.RestlessMatchings.Span.stationary_bound`:
+  [(e : E) → Fintype (S e)]
+  [∀ (e : E), Nonempty (S e)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [(e : E) → Fintype (S e)] [∀ (e : E), Nonempty (S e)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+info: Proofs/AverageSpan.lean:257:0: 'RestlessMatchings.Span.observationIndexedBiasSpan' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2205/2560] Replayed Proofs.OracleRegret
+info: Proofs/OracleRegret.lean:83:0: 'RestlessMatchings.MainRegret.oracleRegretBounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2207/2560] Replayed Proofs.RedrawCutoff
+info: Proofs/RedrawCutoff.lean:37:0: 'RestlessMatchings.redrawCutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2208/2560] Replayed Proofs.RedrawInitialization
+info: Proofs/RedrawInitialization.lean:64:0: 'RestlessMatchings.RedrawRegret.initializedRedrawRegret' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proofs/RedrawInitialization.lean:99:0: 'RestlessMatchings.RedrawRegret.optimizedRedrawRegret' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proofs/RedrawInitialization.lean:104:0: 'RestlessMatchings.RedrawRegret.redrawLearningBounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [2209/2560] Replayed Proofs.RedrawLP
+warning: Proofs/RedrawLP.lean:21:16: automatically included section variable(s) unused in theorem `_private.Proofs.RedrawLP.0.RestlessMatchings.RedrawFit.eval_neg`:
+  [DecidableEq S]
+  [LinearOrder K]
+  [IsStrictOrderedRing K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq S] [LinearOrder K] [IsStrictOrderedRing K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Proofs/RedrawLP.lean:24:16: automatically included section variable(s) unused in theorem `_private.Proofs.RedrawLP.0.RestlessMatchings.RedrawFit.eval_add`:
+  [DecidableEq S]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq S] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Proofs/RedrawLP.lean:28:16: automatically included section variable(s) unused in theorem `_private.Proofs.RedrawLP.0.RestlessMatchings.RedrawFit.eval_sub`:
+  [DecidableEq S]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq S] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Proofs/RedrawLP.lean:32:16: automatically included section variable(s) unused in theorem `_private.Proofs.RedrawLP.0.RestlessMatchings.RedrawFit.eval_sum`:
+  [DecidableEq S]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq S] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Proofs/RedrawLP.lean:101:0: automatically included section variable(s) unused in theorem `RestlessMatchings.RedrawFit.coordinates`:
+  [Fintype S]
+  [DecidableEq S]
+  [Field K]
+  [LinearOrder K]
+  [IsStrictOrderedRing K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype S] [DecidableEq S] [Field K] [LinearOrder K] [IsStrictOrderedRing K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+info: Proofs/RedrawLP.lean:145:0: 'RestlessMatchings.RedrawFit.redrawLP' depends on axioms: [propext, Classical.choice, Quot.sound]
+warning: Proofs/RedrawLP.lean:147:8: automatically included section variable(s) unused in theorem `_private.Proofs.RedrawLP.0.RestlessMatchings.RedrawFit.kernelEntry`:
+  [Fintype S]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype S] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Proofs/RedrawLP.lean:149:48: This simp argument is unused:
+  Matrix.one_apply
+
+Hint: Omit it from the simp argument list.
+  simp [̵r̵e̵d̵r̵a̵w̵K̵e̵r̵n̵e̵l̵,̵e̵n̵t̵r̵y̵,̵M̵a̵t̵r̵i̵x̵.̵o̵n̵e̵_̵a̵p̵p̵l̵y̵,̵h̵]̵[̲r̲e̲d̲r̲a̲w̲K̲e̲r̲n̲e̲l̲,̲ ̲e̲n̲t̲r̲y̲,̲ ̲h̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+info: Proofs/RedrawLP.lean:175:0: 'RestlessMatchings.RedrawFit.redrawParameterization' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proofs/RedrawLP.lean:211:0: 'RestlessMatchings.RedrawFit.coefficientEncoding' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [2210/2560] Replayed Proofs.RedrawFit
+warning: Proofs/RedrawFit.lean:9:8: automatically included section variable(s) unused in theorem `_private.Proofs.RedrawFit.0.RestlessMatchings.RedrawFit.count_sum`:
+  [Fintype S]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype S] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Proofs/RedrawFit.lean:52:0: automatically included section variable(s) unused in theorem `RestlessMatchings.RedrawFit.probability_subset`:
+  [Fintype S]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype S] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Proofs/RedrawFit.lean:80:40: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+info: Proofs/RedrawFit.lean:179:0: 'RestlessMatchings.RedrawFit.redrawNearestFit' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [2211/2560] Replayed Statements.RedrawPlanner
+warning: Statements/RedrawPlanner.lean:11:37: unused variable `hmn`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+ℹ [2212/2560] Replayed Proofs.LocalOptimum
+info: Proofs/LocalOptimum.lean:105:0: 'RestlessMatchings.Planning.local_optimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [2213/2560] Replayed Proofs.Thresholds
+warning: Proofs/Thresholds.lean:21:8: automatically included section variable(s) unused in theorem `_private.Proofs.Thresholds.0.RestlessMatchings.Planning.ThresholdData.extend_endpoints`:
+  [Fintype D]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype D] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Proofs/Thresholds.lean:41:8: automatically included section variable(s) unused in theorem `_private.Proofs.Thresholds.0.RestlessMatchings.Planning.ThresholdData.drift_lowered`:
+  [Fintype D]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype D] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Proofs/Thresholds.lean:52:51: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+info: Proofs/Thresholds.lean:205:0: 'RestlessMatchings.Planning.local_thresholds' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2214/2560] Replayed Proofs.BPMGreedy
+info: Proofs/BPMGreedy.lean:125:0: 'RestlessMatchings.Planning.BPM.greedy_completion' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proofs/BPMGreedy.lean:126:0: 'RestlessMatchings.Planning.BPM.complete_padding' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2215/2560] Replayed Proofs.PlannerConstruction
+info: Proofs/PlannerConstruction.lean:93:0: 'RestlessMatchings.Planning.BPM.local_rules_exist' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [2218/2560] Replayed Proofs.Balance
+warning: Proofs/Balance.lean:23:26: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+info: Proofs/Balance.lean:168:0: 'RestlessMatchings.balancedPriceContraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proofs/Balance.lean:215:0: 'RestlessMatchings.balancedPriceRegularity' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2540/2560] Replayed Proofs.BalanceExistence
+info: Proofs/BalanceExistence.lean:76:0: 'RestlessMatchings.balancedPriceExistence' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [2541/2560] Replayed Proofs.GreedyFactor
+warning: Proofs/GreedyFactor.lean:55:4: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+info: Proofs/GreedyFactor.lean:88:0: 'RestlessMatchings.Planning.BPM.balanced_planner' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proofs/GreedyFactor.lean:89:0: 'RestlessMatchings.Planning.BPM.greedy_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proofs/GreedyFactor.lean:101:0: 'RestlessMatchings.Planning.BPM.greedy_approximation' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [2544/2560] Replayed Proofs.Redraw
+warning: Proofs/Redraw.lean:31:17: This simp argument is unused:
+  smul_smul
+
+Hint: Omit it from the simp argument list.
+  simp only [add_mul, mul_add, smul_mul_assoc, mul_smul_comm, one_mul,
+  ̵  ̵ ̵ ̵mul_one, hJ,̵ ̵s̵m̵u̵l̵_̵s̵m̵u̵l̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Proofs/Redraw.lean:57:24: This simp argument is unused:
+  Matrix.one_apply
+
+Hint: Omit it from the simp argument list.
+  simp [redrawKernel, M̵a̵t̵r̵i̵x̵.̵o̵n̵e̵_̵a̵p̵p̵l̵y̵,̵ ̵hij]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Proofs/Redraw.lean:61:8: automatically included section variable(s) unused in theorem `_private.Proofs.Redraw.0.RestlessMatchings.weighted_constant`:
+  [DecidableEq S]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq S] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Proofs/Redraw.lean:118:12: This simp argument is unused:
+  Matrix.one_apply
+
+Hint: Omit it from the simp argument list.
+  simp [M̵a̵t̵r̵i̵x̵.̵o̵n̵e̵_̵a̵p̵p̵l̵y̵,̵ ̵hij]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Proofs/Redraw.lean:144:19: This simp argument is unused:
+  Matrix.one_apply
+
+Hint: Omit it from the simp argument list.
+  simp [A, M̵a̵t̵r̵i̵x̵.̵o̵n̵e̵_̵a̵p̵p̵l̵y̵,̵ ̵hk]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Proofs/Redraw.lean:156:15: This simp argument is unused:
+  Matrix.diagonal_apply
+
+Hint: Omit it from the simp argument list.
+  simp [D, M̵a̵t̵r̵i̵x̵.̵d̵i̵a̵g̵o̵n̵a̵l̵_̵a̵p̵p̵l̵y̵,̵ ̵Matrix.one_apply, h]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Proofs/Redraw.lean:156:38: This simp argument is unused:
+  Matrix.one_apply
+
+Hint: Omit it from the simp argument list.
+  simp [D, Matrix.diagonal_apply, M̵a̵t̵r̵i̵x̵.̵o̵n̵e̵_̵a̵p̵p̵l̵y̵,̵ ̵h]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Proofs/Redraw.lean:178:58: This simp argument is unused:
+  ← Finset.mul_sum
+
+Hint: Omit it from the simp argument list.
+  simp [ω, R, Matrix.one_apply, Finset.sum_sub_distrib, ←̵ ̵F̵i̵n̵s̵e̵t̵.̵m̵u̵l̵_̵s̵u̵m̵,̵ ̵hrow]
+
+Note: Simp arguments with `←` have the additional effect of removing the other direction from the simp set, even if the simp argument itself is unused. If the hint above does not work, try replacing `←` with `-` to only get that effect and silence this warning.
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Proofs/Redraw.lean:119:6: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Proofs/Redraw.lean:145:10: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Proofs/Redraw.lean:204:4: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+info: Proofs/Redraw.lean:217:0: 'RestlessMatchings.paperRedrawCharacterization' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [2545/2560] Replayed Proofs.RedrawApprox
+warning: Proofs/RedrawApprox.lean:101:37: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Proofs/RedrawApprox.lean:105:42: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Proofs/RedrawApprox.lean:80:69: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Proofs/RedrawApprox.lean:101:37: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Proofs/RedrawApprox.lean:105:42: 'ring' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+info: Proofs/RedrawApprox.lean:122:0: 'RestlessMatchings.redrawAgeTruncation' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proofs/RedrawApprox.lean:123:0: 'RestlessMatchings.redrawPowerCoefficients' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proofs/RedrawApprox.lean:124:0: 'RestlessMatchings.redrawRoundingBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proofs/RedrawApprox.lean:125:0: 'RestlessMatchings.redrawCoordinateNorms' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [2546/2560] Replayed Proofs.RoundedPrices
+warning: Proofs/RoundedPrices.lean:39:25: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+info: Proofs/RoundedPrices.lean:103:0: 'RestlessMatchings.roundedPriceResidual' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2547/2560] Replayed Proofs.DyadicPrices
+info: Proofs/DyadicPrices.lean:51:0: 'RestlessMatchings.dyadicPrices' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [2548/2560] Replayed Proofs.DyadicSchedule
+warning: Proofs/DyadicSchedule.lean:45:4: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+info: Proofs/DyadicSchedule.lean:81:0: 'RestlessMatchings.RedrawRegret.dyadic_schedule' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [2549/2560] Replayed Proofs.RedrawPlanner
+warning: Proofs/RedrawPlanner.lean:48:8: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: Proofs/RedrawPlanner.lean:83:18: This simp argument is unused:
+  min_eq_left age
+
+Hint: Omit it from the simp argument list.
+  simp [̵K̵,̵f̵a̵c̵,̵t̵,̵m̵i̵n̵_̵e̵q̵_̵l̵e̵f̵t̵ ̵a̵g̵e̵]̵[̲K̲,̲ ̲f̲a̲c̲,̲ ̲t̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Proofs/RedrawPlanner.lean:59:75: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+info: Proofs/RedrawPlanner.lean:94:0: 'RestlessMatchings.RedrawRegret.dyadic_fitted_schedule' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2550/2560] Replayed Proofs.RedrawLearning
+info: Proofs/RedrawLearning.lean:51:0: 'RestlessMatchings.RedrawRegret.learning_from_price_constructor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Proofs/RedrawLearning.lean:56:0: 'RestlessMatchings.RedrawRegret.persistentRedrawLearning' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2551/2560] Replayed Proofs.StatisticalRedraw
+info: Proofs/StatisticalRedraw.lean:12:0: 'RestlessMatchings.RedrawRegret.statisticalRedrawRegret' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2552/2560] Replayed Proofs.UniformRedraw
+info: Proofs/UniformRedraw.lean:48:0: 'RestlessMatchings.RedrawRegret.uniformPersistentRedraw' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2554/2560] Replayed Proofs.RedrawAsymptotics
+info: Proofs/RedrawAsymptotics.lean:140:0: 'RestlessMatchings.RedrawRegret.persistentRedrawStatisticalTheorem' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [2555/2560] Replayed Proofs.CorrectedRedrawCover
+info: Proofs/CorrectedRedrawCover.lean:94:0: 'RestlessMatchings.RedrawRegret.cubicCover_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proofs/CorrectedRedrawCover.lean:95:0: 'RestlessMatchings.RedrawRegret.cubicCover_estimates' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2556/2560] Replayed Proofs.CorrectedRedrawRate
+info: Proofs/CorrectedRedrawRate.lean:131:0: 'RestlessMatchings.RedrawRegret.correctedBudget' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2557/2560] Replayed Proofs.CorrectedRedrawRows
+info: Proofs/CorrectedRedrawRows.lean:151:0: 'RestlessMatchings.RedrawRegret.uniform_rows_on_event' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proofs/CorrectedRedrawRows.lean:152:0: 'RestlessMatchings.RedrawRegret.compareRowPolicies' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2559/2560] Replayed Proofs.CorrectedRedraw
+info: Proofs/CorrectedRedraw.lean:185:0: 'RestlessMatchings.RedrawRegret.correctedImplementedReward' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proofs/CorrectedRedraw.lean:186:0: 'RestlessMatchings.RedrawRegret.correctedRedrawStatistical' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2560/2560] Replayed Proofs.CorrectedRedrawReal
+info: Proofs/CorrectedRedrawReal.lean:30:0: 'RestlessMatchings.RedrawRegret.correctedRedrawLearning' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (2560 jobs).
+Warning: no --witness was given, so nothing shows that the hypotheses of the expected proposition can hold. See 'Show the hypotheses can hold' in SKILL.md.

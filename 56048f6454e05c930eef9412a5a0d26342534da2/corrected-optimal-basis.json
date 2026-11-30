@@ -1,0 +1,119 @@
+{
+  "declaration": "RestlessMatchings.CorrectedPricing.correctedPricingBasis",
+  "contract": "Contracts/CorrectedPricingBasis.lean",
+  "expected": "RestlessMatchings.CorrectedPricing.CorrectedPricingBasis",
+  "toolchain": "leanprover/lean4:v4.27.0",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "targets": [
+    "Proofs.CorrectedPricingBasis"
+  ],
+  "input_scope": "module-closure",
+  "checked_inputs": {
+    "Contracts/CorrectedPricingBasis.lean": "e13b89cda8489ca572fc679e0ca02fa86998c2ac61bfef0ca0c925391a0254eb",
+    "Proofs/CorrectedPricing.lean": "50e42fcf3557d6ea8fca277ea63baabb2ebd7bc51a637ba677beda119f4fb23a",
+    "Proofs/CorrectedPricingBasis.lean": "e6695080798289262d5e2e451a6181b2e01d6a8a4a20fee352499b233cef699b",
+    "Statements/CorrectedPricing.lean": "ed245b88b16fe39f2442a13cb3dc2b62d8c4f02e1f77de53cd81bce1273c3e21",
+    "Statements/CorrectedPricingBasis.lean": "351adfc717c7009d1530419f50abf64b505a746e8ba6e7fd99b14ba0f1234845",
+    "lake-manifest.json": "0a160c5b861bfb9b89740d158320d6cd4b4f69b9354e4e1b6f83d82fd9cf0da8",
+    "lakefile.toml": "9b69cd5ee84d9b9a864d377382b505bc37d7da62ec18989871d5050e8d60b806",
+    "lean-toolchain": "d55ca0039a5479db5b38919d005b2c427b89b3be4f0184a20f2f4eae931f5bdb"
+  },
+  "statements": [
+    "Statements"
+  ],
+  "lean_output": "'RestlessMatchings.CorrectedPricing.correctedPricingBasis' depends on axioms: [propext, Classical.choice, Quot.sound]",
+  "statement": {
+    "expected": "RestlessMatchings.CorrectedPricing.CorrectedPricingBasis",
+    "sha256": "70fbb287eb1c79f26829cfd92213b74e68aa30f637911da88908f223f68b7a9b",
+    "constants": [
+      {
+        "name": "RestlessMatchings.CorrectedPricing.BoundedRationalProgram",
+        "file": "Statements/CorrectedPricingBasis.lean",
+        "lines": [
+          51,
+          68
+        ],
+        "sha256": "2481acbe3ef0827aa98eebcbda7f0caf187bf545bc3a20b1b813c1b51fe82e4d"
+      },
+      {
+        "name": "RestlessMatchings.CorrectedPricing.CorrectedPricingBasis",
+        "file": "Statements/CorrectedPricingBasis.lean",
+        "lines": [
+          70,
+          70
+        ],
+        "sha256": "7251760eb8ce6447c2bf63960c5d70f1121341bf5f5ef12ac8b36f825b7ca23f"
+      },
+      {
+        "name": "RestlessMatchings.CorrectedPricing.MinimumSupportColumns",
+        "file": "Statements/CorrectedPricingBasis.lean",
+        "lines": [
+          17,
+          27
+        ],
+        "sha256": "b991f935851d57fe71dccb2e086b426b111d36a2b9cfd16ccc493929771983c7"
+      },
+      {
+        "name": "RestlessMatchings.CorrectedPricing.OptimalBasicMinor",
+        "file": "Statements/CorrectedPricingBasis.lean",
+        "lines": [
+          29,
+          44
+        ],
+        "sha256": "9cfb891b7f5b33cbc76dbd43e8e49530f5e9445f4a6a3723cd1141a6e87b29e8"
+      },
+      {
+        "name": "RestlessMatchings.CorrectedPricing.clearCoeff",
+        "file": "Statements/CorrectedPricingBasis.lean",
+        "lines": [
+          49,
+          49
+        ],
+        "sha256": "9321d52a34e67274ca3a4a668ace51e67cdd69532eea06af38ba04c71683f24a"
+      },
+      {
+        "name": "RestlessMatchings.CorrectedPricing.positiveCoordinates",
+        "file": "Statements/CorrectedPricingBasis.lean",
+        "lines": [
+          9,
+          10
+        ],
+        "sha256": "4a099de89c7b063a1784a1170c64e410cb689798445b7e24e49254208e0bb5df"
+      },
+      {
+        "name": "RestlessMatchings.CorrectedPricing.rowDen",
+        "file": "Statements/CorrectedPricingBasis.lean",
+        "lines": [
+          46,
+          47
+        ],
+        "sha256": "0dd97bcbbebc7d6ce328d6227345b1804103d3dceae76d011e95183c203991be"
+      },
+      {
+        "name": "RestlessMatchings.CorrectedPricing.standardOptimal",
+        "file": "Statements/CorrectedPricingBasis.lean",
+        "lines": [
+          12,
+          15
+        ],
+        "sha256": "e2afbd6efdc660fd6631655fffd993284562fea10f37c91376579ba457f072db"
+      }
+    ]
+  },
+  "defaults": [
+    {
+      "constant": "RestlessMatchings.CorrectedPricing.clearCoeff",
+      "file": "Statements/CorrectedPricingBasis.lean",
+      "lines": [
+        49,
+        49
+      ],
+      "construct": "HDiv.hDiv",
+      "type": "\u2115"
+    }
+  ]
+}

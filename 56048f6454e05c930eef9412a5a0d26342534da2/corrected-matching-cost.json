@@ -1,0 +1,134 @@
+{
+  "declaration": "RestlessMatchings.MatchingCost.scanCost",
+  "contract": "Contracts/MatchingCost.lean",
+  "expected": "RestlessMatchings.MatchingCost.ScanCost",
+  "toolchain": "leanprover/lean4:v4.27.0",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "targets": [
+    "Proofs.MatchingCost"
+  ],
+  "input_scope": "module-closure",
+  "checked_inputs": {
+    "Contracts/MatchingCost.lean": "89b3658901dc587a6163cf951fed2d82db64f1f729f0b4d48329c57449a16844",
+    "Proofs/MatchingCost.lean": "456108a1e83807810bd82050ff5e120cc4225060f0da04ae526e23a5b5f70907",
+    "Statements/BPMCertificate.lean": "94f1b73323980304e64e18528fce103a6ec979de076d35b582157e56359a832d",
+    "Statements/BPMFactor.lean": "1940f1f573cc574b4130ece1e4d6feb72f83048c4f040fd4953c533e9ff0d398",
+    "Statements/BPMGreedy.lean": "7e2ef43661c5fe1bc362083804fbb6a88a0cf37d6b3f4fe6374548905a757165",
+    "Statements/BPMModel.lean": "edf1ea274396938bd5ec2f4a6bfc675f6bbad7fdc2d8746fb13db3be11ab233e",
+    "Statements/BPMScheduler.lean": "4e6e1323798d008512a69e4eafb9b76662756d0fb1d533ce4f4696f8676ba0fa",
+    "Statements/BiasPerturbation.lean": "c480e7827ce691eeeb88198f58f97aa25b8a6dad6c589a922d858e560f804358",
+    "Statements/Certificate.lean": "7e11e2f82dc0d5b12c2b40e76c09b41aeaaab7bb76bd83f33e80047937ea55d7",
+    "Statements/MatchingCost.lean": "285c16df67f5825333e9d82ad3b9e4bc0dfd755555a512e59c54c9caa3009f69",
+    "Statements/Planning.lean": "8b32143fb11214ded0a9a0f8e309ad306ff5eed23adad7dd9f9a99b615fba2a9",
+    "Statements/Prediction.lean": "b3acf0333670082cd0d3147ac92d65cd0e61041535a87255ecc6d8ee5b154db0",
+    "Statements/Thresholds.lean": "3dd405ea0746b83d35cd43cdcf577f27521213e122df38069ef696f26958bfe1",
+    "lake-manifest.json": "0a160c5b861bfb9b89740d158320d6cd4b4f69b9354e4e1b6f83d82fd9cf0da8",
+    "lakefile.toml": "9b69cd5ee84d9b9a864d377382b505bc37d7da62ec18989871d5050e8d60b806",
+    "lean-toolchain": "d55ca0039a5479db5b38919d005b2c427b89b3be4f0184a20f2f4eae931f5bdb"
+  },
+  "statements": [
+    "Statements"
+  ],
+  "lean_output": "'RestlessMatchings.MatchingCost.scanCost' depends on axioms: [propext, Classical.choice, Quot.sound]",
+  "statement": {
+    "expected": "RestlessMatchings.MatchingCost.ScanCost",
+    "sha256": "106edf91f702e1479446cfe7099411f23eada0b9a2320db7731364fc60b7faaf",
+    "constants": [
+      {
+        "name": "RestlessMatchings.MatchingCost.Edge",
+        "file": "Statements/MatchingCost.lean",
+        "lines": [
+          5,
+          7
+        ],
+        "sha256": "71264f4933772d9d4b2a75adce54d816fc223d7d7bb21dd0e73ac2a4700a373e"
+      },
+      {
+        "name": "RestlessMatchings.MatchingCost.ScanCost",
+        "file": "Statements/MatchingCost.lean",
+        "lines": [
+          37,
+          46
+        ],
+        "sha256": "c71b5a7f00b3dd3080180c5a00cf58efae5c12f8aca3d63c18af6c60bce39486"
+      },
+      {
+        "name": "RestlessMatchings.MatchingCost.equalBits",
+        "file": "Statements/MatchingCost.lean",
+        "lines": [
+          9,
+          17
+        ],
+        "sha256": "96f47150a9a57893ac1f23a0567ee294020114d0a294c3bb9ce618c77882fe78"
+      },
+      {
+        "name": "RestlessMatchings.MatchingCost.equalBits.match_1",
+        "file": "Statements/MatchingCost.lean",
+        "lines": null,
+        "sha256": "496e9a92bbb85adb6167a8c179a6c65c5b45628ecff8141d67760a888ffb54e2"
+      },
+      {
+        "name": "RestlessMatchings.MatchingCost.equalBits.match_3",
+        "file": "Statements/MatchingCost.lean",
+        "lines": null,
+        "sha256": "3837b69864edce1dd09b4fe5401912553283cbec9410946a5bf8e581d7993527"
+      },
+      {
+        "name": "RestlessMatchings.MatchingCost.occupied",
+        "file": "Statements/MatchingCost.lean",
+        "lines": [
+          19,
+          28
+        ],
+        "sha256": "b60a9e8460b067c2881d4cb2917e6168931507da1edb516c58f4dddde6cfd71c"
+      },
+      {
+        "name": "RestlessMatchings.MatchingCost.occupied.match_1",
+        "file": "Statements/MatchingCost.lean",
+        "lines": null,
+        "sha256": "a4128934b54b6d000d6663270ecee4ffd2406f9218f201125499796f43d7f1e6"
+      },
+      {
+        "name": "RestlessMatchings.MatchingCost.scan",
+        "file": "Statements/MatchingCost.lean",
+        "lines": [
+          30,
+          35
+        ],
+        "sha256": "73df2d38138e2928e936e67327790ead1ebd10a3a5ab9ee1b7da1ee36001b65d"
+      },
+      {
+        "name": "RestlessMatchings.MatchingCost.scan.match_1",
+        "file": "Statements/MatchingCost.lean",
+        "lines": null,
+        "sha256": "cc7978ca725f4a5454c7b8ada9600eb0ea3c456da22d2b09cfbec0558f3ca040"
+      },
+      {
+        "name": "RestlessMatchings.MatchingCost.scan.match_3",
+        "file": "Statements/MatchingCost.lean",
+        "lines": null,
+        "sha256": "4dbee82ed479743e9439d0f57eaa5e823b158cb1c2c79efc7f4e8066def4e9d9"
+      },
+      {
+        "name": "RestlessMatchings.Planning.BPM.greedy",
+        "file": "Statements/BPMGreedy.lean",
+        "lines": [
+          8,
+          13
+        ],
+        "sha256": "4f0ee5fc8944e60f6df67ff33e3ebd414144bbe830f9cefb3f86f32f6dd910c9"
+      },
+      {
+        "name": "RestlessMatchings.Planning.BPM.greedy.match_1",
+        "file": "Statements/BPMGreedy.lean",
+        "lines": null,
+        "sha256": "f2a63a7a86e8f39b261728d51fbd4ce0d78585925c5bebdc7a2f1d4e35ec2fd7"
+      }
+    ]
+  },
+  "defaults": []
+}
