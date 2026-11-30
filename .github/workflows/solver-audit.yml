@@ -1,0 +1,71 @@
+name: Verify rational LP solver
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/solver-audit.yml'
+      - 'lean-proofs/solver-audit/**'
+      - 'lean-proofs/Proofs/CostedLPBridge.lean'
+      - 'lean-proofs/Statements/CostedLPBridge.lean'
+
+permissions:
+  contents: read
+
+jobs:
+  solver:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    env:
+      MATHLIB_NO_CACHE_ON_UPDATE: '1'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - name: Reserve space on the disposable hosted runner
+        run: |
+          free_kb=$(df -Pk "$RUNNER_TEMP" | awk 'NR == 2 {print $4}')
+          if (( free_kb < 32 * 1024 * 1024 )); then
+            sudo rm -rf /usr/local/lib/android/sdk /opt/ghc
+          fi
+          df -h "$RUNNER_TEMP"
+      - name: Install Elan 4.4.0
+        working-directory: ${{ runner.temp }}
+        run: |
+          curl -fsSL --retry 3 https://github.com/leanprover/elan/releases/download/v4.4.0/elan-x86_64-unknown-linux-gnu.tar.gz -o elan.tar.gz
+          echo '0e8250aa2be86c7af929ade68db617af9edc8b9ccf6eaf5ece228250d0d032e2  elan.tar.gz' | sha256sum --check
+          tar xzf elan.tar.gz elan-init
+          ./elan-init -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Prepare the pinned solver and paper application
+        run: python3 lean-proofs/solver-audit/prepare.py "$RUNNER_TEMP/lp-audit"
+      - name: Fetch the matching Mathlib cache
+        working-directory: ${{ runner.temp }}/lp-audit
+        run: lake exe cache get Mathlib
+      - name: Restore compiled upstream solver modules
+        id: upstream
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          key: lp-solver-linux-x64-${{ hashFiles('lean-proofs/solver-audit/prepare.py', 'lean-proofs/solver-audit/lean-toolchain', 'lean-proofs/solver-audit/lakefile.toml') }}
+          path: |
+            ${{ runner.temp }}/lp-audit/.lake/build/lib/lean/OAI
+            ${{ runner.temp }}/lp-audit/.lake/build/ir/OAI
+            ${{ runner.temp }}/lp-audit/.lake/packages/Hex*/.lake/build
+      - name: Build solver and verify application axioms
+        run: |
+          set -o pipefail
+          python3 -u lean-proofs/solver-audit/check.py "$RUNNER_TEMP/lp-audit" 2>&1 | tee "$RUNNER_TEMP/solver-audit.log"
+      - name: Save checked solver modules
+        if: success() && steps.upstream.outputs.cache-hit != 'true'
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          key: ${{ steps.upstream.outputs.cache-primary-key }}
+          path: |
+            ${{ runner.temp }}/lp-audit/.lake/build/lib/lean/OAI
+            ${{ runner.temp }}/lp-audit/.lake/build/ir/OAI
+            ${{ runner.temp }}/lp-audit/.lake/packages/Hex*/.lake/build
+      - name: Archive the build and axiom trace
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: solver-audit-${{ github.sha }}
+          path: ${{ runner.temp }}/solver-audit.log
+          if-no-files-found: ignore

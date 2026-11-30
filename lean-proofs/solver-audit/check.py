@@ -1,0 +1,38 @@
+"""Build the solver and verify the axiom reports for both audit declarations."""
+
+import argparse
+import re
+import subprocess
+from pathlib import Path
+
+
+SOLVER = "OAI.Optimization.LinearProgramming.strongly_polynomial_optimization"
+APPLICATION = "RestlessMatchings.NativeSolver.pricingAndFittingSolver"
+ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
+
+
+def main(build):
+    subprocess.run(
+        ["lake", "build", "OAI.Optimization.LinearProgramming.Optimization",
+         "SolverAudit.Applications"],
+        cwd=build, check=True,
+    )
+    result = subprocess.run(
+        ["lake", "env", "lean", "Audit.lean"], cwd=build, check=True,
+        capture_output=True, text=True,
+    )
+    print(result.stdout, end="")
+    for name in [SOLVER, APPLICATION]:
+        pattern = rf"'{re.escape(name)}' depends on axioms:\s*\[([^\]]*)\]"
+        match = re.search(pattern, result.stdout)
+        if not match:
+            raise RuntimeError(f"No axiom report for {name}")
+        axioms = {axiom.strip() for axiom in match.group(1).split(",") if axiom.strip()}
+        if not axioms <= ALLOWED:
+            raise RuntimeError(f"{name} uses additional axioms: {sorted(axioms - ALLOWED)}")
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("build_dir", type=Path)
+    main(parser.parse_args().build_dir.resolve())
