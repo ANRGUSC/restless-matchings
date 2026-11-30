@@ -96,7 +96,10 @@ def returns {m d : ℕ} (p : Program) (C e B E : ℕ) (rows : I ≃ Fin m) (cols
     Trace p (start [m,d] input) k t ∧ k ≤ polyBound C e (m+d) ∧
     (∀ i, scalarBound (polyBound B E (totalBits input)) (t i)) ∧
     (∀ i j, (t i).index j ≤ programAddressBound p + m + d + i.val) ∧
-    (t (Fin.last k)).output = some 1 ∧ good (readVector (t (Fin.last k)) 0 d ∘ cols)
+    (t (Fin.last k)).output = some 1 ∧
+    OptimalOutput A b c (readVector (t (Fin.last k)) 0 d ∘ cols)
+      (readVector (t (Fin.last k)) d m ∘ rows) ∧
+    good (readVector (t (Fin.last k)) 0 d ∘ cols)
 
 private theorem useRun {p : Program} {C e B E : ℕ}
     (solve : ∀ m d, 0 < m → 0 < d → ∀ (A : Matrix (Fin m) (Fin d) ℚ) b obj,
@@ -111,7 +114,8 @@ private theorem useRun {p : Program} {C e B E : ℕ}
   obtain ⟨k,t,run,time,space,out⟩ := solve m d hm hd (A.submatrix rows.symm cols.symm)
     (b ∘ rows.symm) (c ∘ cols.symm)
   obtain ⟨tag,cert⟩ := finiteRealOutput _ _ _ _ (domain_reindex rows cols valid) out
-  exact ⟨k,t,run,time,space,addressBound run,tag,decode _ _ (cert.decode rows cols)⟩
+  have full := cert.decode rows cols
+  exact ⟨k,t,run,time,space,addressBound run,tag,full,decode _ _ full⟩
 
 private theorem priceDomain {S D : Type} [Fintype S] [Fintype D] [DecidableEq S]
     (m : Planning.LocalLP.Input S D) (c : ℚ) (age : ∀ d, 1 ≤ m.age d)

@@ -1,5 +1,5 @@
 import OAI.Optimization.LinearProgramming.Optimization
-import SolverAudit.Applications
+import SolverAudit.BinarySolver
 
 namespace RestlessMatchings.NativeSolver
 
@@ -9,6 +9,12 @@ namespace RestlessMatchings.NativeSolver
 theorem pricingAndFittingSolver : PricingAndFittingRuns :=
   applications OAI.Optimization.LinearProgramming.strongly_polynomial_optimization
 
+/-- One binary machine solves both paper LPs and serializes the actual
+    optimal primal and dual vectors within one input-bit polynomial. -/
+theorem binaryPricingAndFittingSolver : Binary.BinaryPricingAndFitting :=
+  Binary.binaryApplications pricingAndFittingSolver
+
 #print axioms OAI.Optimization.LinearProgramming.strongly_polynomial_optimization
 #print axioms pricingAndFittingSolver
+#print axioms binaryPricingAndFittingSolver
 end RestlessMatchings.NativeSolver

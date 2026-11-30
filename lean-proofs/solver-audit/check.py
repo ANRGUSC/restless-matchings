@@ -1,4 +1,4 @@
-"""Build the solver and verify the axiom reports for both audit declarations."""
+"""Build the solver and verify the axiom reports for the RAM and binary executions."""
 
 import argparse
 import re
@@ -8,13 +8,14 @@ from pathlib import Path
 
 SOLVER = "OAI.Optimization.LinearProgramming.strongly_polynomial_optimization"
 APPLICATION = "RestlessMatchings.NativeSolver.pricingAndFittingSolver"
+BINARY = "RestlessMatchings.NativeSolver.binaryPricingAndFittingSolver"
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
 
 
 def main(build):
     subprocess.run(
         ["lake", "build", "OAI.Optimization.LinearProgramming.Optimization",
-         "SolverAudit.Applications"],
+         "SolverAudit.BinarySolver"],
         cwd=build, check=True,
     )
     result = subprocess.run(
@@ -22,7 +23,7 @@ def main(build):
         capture_output=True, text=True,
     )
     print(result.stdout, end="")
-    for name in [SOLVER, APPLICATION]:
+    for name in [SOLVER, APPLICATION, BINARY]:
         pattern = rf"'{re.escape(name)}' depends on axioms:\s*\[([^\]]*)\]"
         match = re.search(pattern, result.stdout)
         if not match:

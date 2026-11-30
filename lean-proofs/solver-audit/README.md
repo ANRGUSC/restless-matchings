@@ -10,9 +10,12 @@ the empirical redraw-fitting LP. For positive candidate ages, rewards at
 most one and a nonnegative charge, it returns an optimal edge value and
 attaining state potentials. For a nonempty state space and a true regular
 real redraw model, it returns a fit optimal among all regular real
-alternatives. The execution bounds cover instruction counts, the size of
-every stored rational and every indirect address. Binary simulation and the
-cost of the surrounding planners require further proofs.
+alternatives. A finite Boolean-stack machine simulates every RAM instruction,
+including indirect memory access, exact rational arithmetic and comparisons.
+It initializes both register banks and serializes the optimal primal and
+dual vectors. One polynomial in the row count, column count and total rational
+input bits bounds the number of Boolean-stack steps on either LP.
+[Binary runtime theorem](SolverAudit/BinarySolver.lean)
 
 To reproduce on Linux, install Git, Python 3 and Elan, then choose an empty
 build directory on a drive with room for the Mathlib cache. From the
@@ -27,6 +30,6 @@ python3 lean-proofs/solver-audit/check.py "$build_dir"
 
 Setup retrieves the solver from its pinned source revision and uses the
 corresponding Mathlib revision, Hex dependencies and HexBareiss compatibility
-patch. The final check builds the implementation and the two application
-proofs, then checks the transitive axiom reports of the optimizer and the
-application theorem. [Pinned optimizer](https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/Optimization/LinearProgramming/Optimization.lean) · [Paper application theorem](Audit.lean)
+patch. The final check builds the implementation and checks the transitive
+axiom reports for the optimizer, its applications to the paper and the
+binary machine. [Pinned optimizer](https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/Optimization/LinearProgramming/Optimization.lean) · [Paper application theorems](Audit.lean)
