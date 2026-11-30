@@ -1,0 +1,173 @@
+$ /home/runner/.elan/bin/elan run leanprover/lean4:v4.27.0 lake --no-cache build Proofs.PhysicalSchedule
+⚠ [1887/1982] Replayed Statements.UniformEstimation
+warning: Statements/UniformEstimation.lean:28:38: unused variable `hD`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Statements/UniformEstimation.lean:52:15: unused variable `hD`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [1969/1982] Replayed Statements.BPMScheduler
+warning: Statements/BPMScheduler.lean:66:8: automatically included section variable(s) unused in theorem `_private.Statements.BPMScheduler.0.RestlessMatchings.Planning.BPM.Schedule.update_cases`:
+  [Fintype E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [1971/1982] Replayed Proofs.PhysicalPadding
+warning: Proofs/PhysicalPadding.lean:13:0: automatically included section variable(s) unused in theorem `RestlessMatchings.PhysicalPadding.filter_event`:
+  [(e : E) → Fintype (S e)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [(e : E) → Fintype (S e)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Proofs/PhysicalPadding.lean:35:8: automatically included section variable(s) unused in theorem `_private.Proofs.PhysicalPadding.0.RestlessMatchings.PhysicalPadding.tick_joint`:
+  [(e : E) → DecidableEq (S e)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [(e : E) → DecidableEq (S e)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Proofs/PhysicalPadding.lean:61:8: automatically included section variable(s) unused in theorem `_private.Proofs.PhysicalPadding.0.RestlessMatchings.PhysicalPadding.marginal`:
+  [(e : E) → DecidableEq (S e)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [(e : E) → DecidableEq (S e)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Proofs/PhysicalPadding.lean:87:8: automatically included section variable(s) unused in theorem `_private.Proofs.PhysicalPadding.0.RestlessMatchings.PhysicalPadding.next_mass`:
+  [Fintype E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Proofs/PhysicalPadding.lean:124:8: automatically included section variable(s) unused in theorem `_private.Proofs.PhysicalPadding.0.RestlessMatchings.PhysicalPadding.physical_reward_le`:
+  [(e : E) → DecidableEq (S e)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [(e : E) → DecidableEq (S e)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+info: Proofs/PhysicalPadding.lean:146:0: 'RestlessMatchings.PhysicalPadding.physicalPaddingEquivalence' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+warning: Proofs/PhysicalPadding.lean:150:0: automatically included section variable(s) unused in theorem `RestlessMatchings.PhysicalPadding.tick_ageBeliefs`:
+  [Fintype E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+info: Proofs/PhysicalPadding.lean:163:0: 'RestlessMatchings.PhysicalPadding.tick_ageBeliefs' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [1973/1982] Replayed Proofs.Prediction
+warning: Proofs/Prediction.lean:31:14: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Proofs/Prediction.lean:62:35: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Proofs/Prediction.lean:67:73: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Proofs/Prediction.lean:80:15: unused variable `hρ`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Proofs/Prediction.lean:92:33: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Proofs/Prediction.lean:121:16: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Proofs/Prediction.lean:137:16: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+info: Proofs/Prediction.lean:157:0: 'RestlessMatchings.Prediction.prediction_and_matching' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [1974/1982] Replayed Proofs.BiasPerturbation
+warning: Proofs/BiasPerturbation.lean:51:16: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Proofs/BiasPerturbation.lean:75:28: This simp argument is unused:
+  ih
+
+Hint: Omit it from the simp argument list.
+  simp [i̵h̵,̵ ̵add_mul, add_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+info: Proofs/BiasPerturbation.lean:107:0: 'RestlessMatchings.BiasPerturbation.componentwise_bias_perturbation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [1977/1982] Replayed Proofs.Planning
+info: Proofs/Planning.lean:381:0: 'RestlessMatchings.Planning.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proofs/Planning.lean:382:0: 'RestlessMatchings.Planning.approximate_planning' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proofs/Planning.lean:383:0: 'RestlessMatchings.Planning.local_thresholds_from_optima' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proofs/Planning.lean:384:0: 'RestlessMatchings.Planning.selected_credit' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proofs/Planning.lean:385:0: 'RestlessMatchings.Planning.slot_drift' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proofs/Planning.lean:386:0: 'RestlessMatchings.Planning.approximation_from_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [1978/1982] Replayed Proofs.Certificate
+info: Proofs/Certificate.lean:127:0: 'RestlessMatchings.Planning.upper_gain_of_dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proofs/Certificate.lean:128:0: 'RestlessMatchings.Planning.reset_span_from_feasible_dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proofs/Certificate.lean:129:0: 'RestlessMatchings.Planning.certificate_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [1979/1982] Replayed Proofs.BPMCertificate
+info: Proofs/BPMCertificate.lean:170:0: 'RestlessMatchings.Planning.designated_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proofs/BPMCertificate.lean:171:0: 'RestlessMatchings.Planning.floor_le_optimal_average' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proofs/BPMCertificate.lean:172:0: 'RestlessMatchings.Planning.minimum_potential_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proofs/BPMCertificate.lean:173:0: 'RestlessMatchings.Planning.bpm_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [1980/1982] Replayed Proofs.BPMFactor
+info: Proofs/BPMFactor.lean:128:0: 'RestlessMatchings.Planning.residual_budgets' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proofs/BPMFactor.lean:129:0: 'RestlessMatchings.Planning.certified_bpm_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [1981/1982] Replayed Proofs.BPMModel
+warning: Proofs/BPMModel.lean:30:69: This simp argument is unused:
+  Function.update_of_ne hi
+
+Hint: Omit it from the simp argument list.
+  simp [productLaw, Law.bind, Law.map, Law.point, nextLabel, hi, F̵u̵n̵c̵t̵i̵o̵n̵.̵u̵p̵d̵a̵t̵e̵_̵o̵f̵_̵n̵e̵ ̵h̵i̵,̵ih, Law.constant]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Proofs/BPMModel.lean:56:8: automatically included section variable(s) unused in theorem `_private.Proofs.BPMModel.0.RestlessMatchings.Planning.BPM.mean_upper_reset`:
+  [DecidableEq E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+info: Proofs/BPMModel.lean:108:0: 'RestlessMatchings.Planning.BPM.additive_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proofs/BPMModel.lean:109:0: 'RestlessMatchings.Planning.BPM.matching_dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [1982/1982] Replayed Proofs.PhysicalSchedule
+warning: Proofs/PhysicalSchedule.lean:12:8: automatically included section variable(s) unused in theorem `_private.Proofs.PhysicalSchedule.0.RestlessMatchings.PhysicalPadding.read_agrees`:
+  [Fintype E]
+  [DecidableEq E]
+  [(e : E) → Fintype (S e)]
+  [(e : E) → DecidableEq (S e)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype E] [DecidableEq E] [(e : E) → Fintype (S e)] [(e : E) → DecidableEq (S e)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Proofs/PhysicalSchedule.lean:39:77: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: Proofs/PhysicalSchedule.lean:50:8: automatically included section variable(s) unused in theorem `_private.Proofs.PhysicalSchedule.0.RestlessMatchings.PhysicalPadding.product_atom`:
+  [Fintype E]
+  [DecidableEq E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype E] [DecidableEq E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Proofs/PhysicalSchedule.lean:98:8: automatically included section variable(s) unused in theorem `_private.Proofs.PhysicalSchedule.0.RestlessMatchings.PhysicalPadding.recorded`:
+  [Fintype E]
+  [(e : E) → Fintype (S e)]
+  [(e : E) → DecidableEq (S e)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype E] [(e : E) → Fintype (S e)] [(e : E) → DecidableEq (S e)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Proofs/PhysicalSchedule.lean:102:27: This simp argument is unused:
+  listRead
+
+Hint: Omit it from the simp argument list.
+  simp [nextLabel,̵l̵i̵s̵t̵R̵e̵a̵d̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Proofs/PhysicalSchedule.lean:106:31: This simp argument is unused:
+  Function.update_of_ne he
+
+Hint: Omit it from the simp argument list.
+  simp [̵n̵e̵x̵t̵L̵a̵b̵e̵l̵,̵l̵i̵s̵t̵R̵e̵a̵d̵,̵F̵u̵n̵c̵t̵i̵o̵n̵.̵u̵p̵d̵a̵t̵e̵_̵o̵f̵_̵n̵e̵ ̵h̵e̵,̵h̵e̵,̵i̵h̵]̵[̲n̲e̲x̲t̲L̲a̲b̲e̲l̲,̲ ̲l̲i̲s̲t̲R̲e̲a̲d̲,̲ ̲h̲e̲,̲ ̲i̲h̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+info: Proofs/PhysicalSchedule.lean:154:0: 'RestlessMatchings.PhysicalPadding.physicalScheduleReward' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (1982 jobs).
+Warning: no --witness was given, so nothing shows that the hypotheses of the expected proposition can hold. See 'Show the hypotheses can hold' in SKILL.md.
