@@ -5,11 +5,9 @@ namespace RestlessMatchings.RedrawRegret
 open MainRegret Prediction Planning BPM Estimation RedrawFit
 noncomputable section
 
-/-- Statistical conclusion of the persistent-redraw theorem. The finite
-rational LP optimizer is explicit and optimizes over all real feasible
-vectors. Running-time analysis of an LP implementation is separate. -/
-def PersistentRedrawLearning : Prop :=
-  RationalLPOptima →
+/-- Statistical conclusion of the persistent-redraw theorem for rational
+regularity bounds and a real-valued underlying transition law. -/
+def StatisticalRedrawRegret : Prop :=
   ∀ (m n : ℕ) [NeZero m] [NeZero n] (hmn : m ≤ n)
     (S : Edge m n → Type) [∀ e, Fintype (S e)] [∀ e, Nonempty (S e)]
     [∀ e, DecidableEq (S e)] (D T : ℕ), (∀ e, Fintype.card (S e) ≤ D) → 1 < T →
@@ -43,6 +41,10 @@ def PersistentRedrawLearning : Prop :=
                 (T-n*(q+1)) (initState hmn (f ω).price q ω)) ≤
           2*(a*b^2)^(1/3 : ℝ)*(T:ℝ)^(2/3 : ℝ)+a*(qmin+2)+m*C+4/3+
           (E*Λ+m*E/(p₀:ℝ))/3+E*(2+2/(p₀:ℝ))+m)
+
+/-- The same conclusion exposed as a reduction to finite rational LP
+attainment. The separate elimination module proves this prerequisite. -/
+def PersistentRedrawLearning : Prop := RationalLPOptima → StatisticalRedrawRegret
 
 end
 end RestlessMatchings.RedrawRegret

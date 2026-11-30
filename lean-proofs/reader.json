@@ -70,7 +70,7 @@
     "thm:redraw": {
       "reference": "Theorem 3",
       "page": 7,
-      "summary": "Fit and cap persistent-redraw channels, bound the planning and estimation error, and track the computational cost.",
+      "summary": "A data-only learner achieves the statistical regret bound against one third of the optimum. Its full polynomial bit-operation bound is open.",
       "source_url": "https://github.com/ANRGUSC/restless-matchings/blob/ee48a96a5c4626ff641882546934ab22d3e45c0c/wiopt2027/main.tex#L490"
     },
     "prop:planning": {

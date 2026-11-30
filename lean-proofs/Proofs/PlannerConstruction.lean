@@ -31,7 +31,7 @@ private theorem normalized_rows {S D : Type} [Fintype S] [Fintype D] [Nonempty S
       ⟨m, sub_self _⟩, fun i n hi => by simpa only [ThresholdData.slack,hd] using hv i n hi,
       fun _ hp => (hw hp).elim⟩
 
-private theorem represented_drift {E : Type} {S D : E → Type} [∀ e, Fintype (S e)]
+theorem represented_drift {E : Type} {S D : E → Type} [∀ e, Fintype (S e)]
     [∀ e, DecidableEq (S e)] {K : (e : E) → ThresholdData (S e) (D e)}
     {ch : Channels E S} (H : Represents K ch) (e : E) (i : S e) (n : ℕ) (hn : 1 ≤ n)
     (v : S e → ℝ) :

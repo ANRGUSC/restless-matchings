@@ -67,6 +67,28 @@ private theorem dual_history_bound {Z A : Type} (q : Model Z A) (π : HistoryPol
     simpa only [historyReward, Law.constant] using
       (π hist z).mono _ (fun _ => (n + 1 : ℕ) * g + ψ z - lo) each
 
+theorem optimal_average_upper {Z A : Type} (q : Model Z A) (gdual cap lo : ℝ)
+    (ψ : Z → ℝ) (hlo : ∀ z, lo ≤ ψ z) (hdual : ∀ z a, score q ψ z a ≤ gdual + ψ z)
+    (hcap : gdual ≤ cap) (hn : 0 ≤ cap) (z : Z) : optimalAverage q z ≤ cap := by
+  by_cases hex : (attainableRates q z).Nonempty
+  · apply csSup_le hex
+    rintro g ⟨policy, hpolicy⟩
+    apply le_trans _ hcap
+    by_contra! h
+    let d := (g - gdual) / 2
+    have hd : 0 < d := by dsimp [d]; linarith
+    obtain ⟨N,hN⟩ := hpolicy d hd
+    obtain ⟨k,hk⟩ := exists_nat_gt ((ψ z - lo) / d)
+    let n := max k N
+    have hlarge := (div_lt_iff₀ hd).mp (hk.trans_le (Nat.cast_le.mpr (le_max_left k N)))
+    have hblock := (hN n (le_max_right k N)).trans
+      (dual_history_bound q policy gdual lo ψ hlo hdual n [] z)
+    change ψ z - lo < (n : ℝ) * d at hlarge
+    dsimp only [d] at hblock hlarge
+    linarith
+  · have hempty := Set.not_nonempty_iff_eq_empty.mp hex
+    simpa only [optimalAverage,hempty,Real.sSup_empty] using hn
+
 theorem certified_bpm_factor : CertifiedBPMFactor := by
   intro U V E Z A Y D _ _ _ _ _ _ left right w pL pR q bpm π eligible M credit ψ φ
     lo hi cap ε η hw hm hs hr hi' hlo hdual hb hslot hcap hε hη hnorm z y
@@ -79,26 +101,8 @@ theorem certified_bpm_factor : CertifiedBPMFactor := by
   have budgets (t : Y) := residual_budgets left right w (credit t) pL pR (eligible t) (M t)
     hw (hm t) (hs t) (hr t) (hi' t)
   have hgb : gdual ≤ 3 * B + ξ := (budgets y).1
-  have upper : optimalAverage q z ≤ 3 * B + ξ := by
-    by_cases hex : (attainableRates q z).Nonempty
-    · apply csSup_le hex
-      rintro g ⟨policy, hpolicy⟩
-      apply le_trans _ hgb
-      by_contra! h
-      let d := (g - gdual) / 2
-      have hd : 0 < d := by dsimp [d]; linarith
-      obtain ⟨N,hN⟩ := hpolicy d hd
-      obtain ⟨k,hk⟩ := exists_nat_gt ((ψ z - lo) / d)
-      let n := max k N
-      have hlarge := (div_lt_iff₀ hd).mp (hk.trans_le (Nat.cast_le.mpr (le_max_left k N)))
-      have hblock := (hN n (le_max_right k N)).trans
-        (dual_history_bound q policy gdual lo ψ hlo hdual n [] z)
-      change ψ z - lo < (n : ℝ) * d at hlarge
-      dsimp only [d] at hblock hlarge
-      linarith
-    · have hempty := Set.not_nonempty_iff_eq_empty.mp hex
-      simp only [optimalAverage, hempty, Real.sSup_empty]
-      linarith
+  have upper : optimalAverage q z ≤ 3 * B + ξ :=
+    optimal_average_upper q gdual _ lo ψ hlo hdual hgb (by linarith) z
   have lower : B - ξ ≤ selectorAverage bpm π y := by
     apply le_csSup
     · refine ⟨cap, ?_⟩

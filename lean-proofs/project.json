@@ -57,7 +57,7 @@
   "proof_work": {
     "mode": "paper"
   },
-  "focus": "prop:character",
+  "focus": "thm:gmsmatching",
   "folio": {
     "short_title": "Learning Restless Matchings",
     "featured_claim": "thm:main",
@@ -169,16 +169,17 @@
     },
     "thm:gmsmatching": {
       "status": "drafted",
-      "summary": "The author specified the relative residual as the sum of absolute vertex imbalances divided by total edge price B. The Lean inequality is ∑ᵥ |rᵥ| ≤ η B, which also specifies the condition when B = 0. Under an actual-play reset, arbitrary real padding does not preserve this guarantee. On one user and two channels a permitted filler choice earns 1/13 while alternating earns 1/4. The scheduler proof uses partial matchings or padding that leaves the virtual kernel unchanged.",
+      "summary": "The author specified the relative residual as the sum of absolute vertex imbalances divided by total edge price B. The Lean inequality is ∑ᵥ |rᵥ| ≤ η B, which also specifies the condition when B = 0. Under an actual-play reset, arbitrary real padding does not preserve this guarantee. On one user and two channels a permitted filler choice earns 1/13 while alternating earns 1/4. The scheduler proof uses partial matchings or padding that leaves the virtual kernel unchanged. The whole-run bound includes initialization from arbitrary labels. For autonomous Markov channels, physical padding gives the same post-clearing reward at every horizon.",
       "step": "Compare the retained-edge scheduler to the dual upper bound; check both interpretations of padding.",
       "next": "The unrestricted real-edge padding instruction fails under an actual-play reset. The scheduler bound uses partial matchings or padding that preserves the retained-edge kernel. A complete bit-complexity proof also needs a polynomial-time rational LP solver.",
       "updated": "2026-11-30",
-      "lean": "Proofs/BPMScheduler.lean",
+      "lean": "Proofs/InitializedBPM.lean",
       "lean_sources": [
-        "Statements/BPMScheduler.lean",
+        "Statements/InitializedBPM.lean",
         "Proofs/BalanceExistence.lean",
         "Proofs/BPMFactor.lean",
         "Proofs/BPMModel.lean",
+        "Proofs/BPMScheduler.lean",
         "Proofs/Clearing.lean",
         "Proofs/Padding.lean",
         "Proofs/BPMGreedy.lean",
@@ -187,7 +188,11 @@
         "Proofs/LocalOptimum.lean",
         "Proofs/PlannerConstruction.lean",
         "Proofs/GreedyFactor.lean",
-        "Proofs/PaddingPrices.lean"
+        "Proofs/PaddingPrices.lean",
+        "Proofs/QueueClearing.lean",
+        "Proofs/ClearedReward.lean",
+        "Proofs/PhysicalPadding.lean",
+        "Proofs/PhysicalSchedule.lean"
       ],
       "subproofs": [
         {
@@ -271,6 +276,41 @@
           "declaration": "RestlessMatchings.Padding.counterexamplePrices"
         },
         {
+          "title": "Queue clearing on age-dependent observation laws",
+          "status": "checked",
+          "declaration": "RestlessMatchings.Planning.BPM.queue_clearing"
+        },
+        {
+          "title": "Reward throughout initialization and deployment",
+          "status": "checked",
+          "declaration": "RestlessMatchings.Planning.BPM.cleared_reward"
+        },
+        {
+          "title": "Whole-run factor three from arbitrary starting labels",
+          "status": "checked",
+          "declaration": "RestlessMatchings.Planning.BPM.initialized_exact_bpm"
+        },
+        {
+          "title": "Whole-run approximate factor from arbitrary starting labels",
+          "status": "checked",
+          "declaration": "RestlessMatchings.Planning.BPM.initialized_bpm"
+        },
+        {
+          "title": "Filtering with adaptive retained and physical actions on Markov channels",
+          "status": "checked",
+          "declaration": "RestlessMatchings.PhysicalPadding.physicalPaddingEquivalence"
+        },
+        {
+          "title": "Last-observed states and ages encode Markov beliefs",
+          "status": "checked",
+          "declaration": "RestlessMatchings.PhysicalPadding.tick_ageBeliefs"
+        },
+        {
+          "title": "Physically padded Markov rewards equal the BPM schedule reward",
+          "status": "checked",
+          "declaration": "RestlessMatchings.PhysicalPadding.physicalScheduleReward"
+        },
+        {
           "title": "The unrestricted real-edge padding instruction fails under an actual-play reset. The scheduler bound uses partial matchings or padding that preserves the retained-edge kernel. A complete bit-complexity proof also needs a polynomial-time rational LP solver.",
           "status": "open"
         }
@@ -279,7 +319,7 @@
         "Proofs/BalanceExistence.lean": "d1cdecd8b960ba791ad1fba6472900d96eae167b015c531fb53eb40461b5a806",
         "Proofs/Balance.lean": "8f9dec772695d23b838ab0ee674e2ee1f18d17581a52f2ead34a1a4108498659",
         "Statements/Balance.lean": "c16a47be96cc023f746053d586c4edaf1f3a47a790c469b5550dfbfbf87dcb54",
-        "Proofs/BPMFactor.lean": "a3b4af112068a4a4390169e3edc11a2f485fc97e9c85e7d292343613c4b089b9",
+        "Proofs/BPMFactor.lean": "e48c3cc7f3b0bb03ca7df14ecd69b8a87d23931b321f6ea8d9ebc2a6967c0b89",
         "Statements/BPMFactor.lean": "1940f1f573cc574b4130ece1e4d6feb72f83048c4f040fd4953c533e9ff0d398",
         "Statements/BPMCertificate.lean": "45b6e34b28397e615dbb690d9c8f861cfa6f61f7b7329f77e3d2fea55c209a0d",
         "Statements/Certificate.lean": "7e11e2f82dc0d5b12c2b40e76c09b41aeaaab7bb76bd83f33e80047937ea55d7",
@@ -316,19 +356,35 @@
         "Statements/RedrawCutoff.lean": "631f5e5dd10327314fbe598df44ce11523ecf73bce087dc680ce030c3f26c630",
         "Proofs/LocalOptimum.lean": "bce5dfdb5ddeec14d974a32285f8b81ce213456458a25b1cb255d50b8bc10a03",
         "Statements/LocalOptimum.lean": "8a51360013d5ac36f99dccc8f149f6e6d2df805d1902b892622cf84725968db9",
-        "Proofs/PlannerConstruction.lean": "f6eb23770006dcbf75ca0adfaf635077a622def0443ef3c0177df28d9751f13f",
+        "Proofs/PlannerConstruction.lean": "4cb31984720586cbc89fa343ea4af9d389772b101a55c4df5dcf8718362c1cd9",
         "Statements/PlannerConstruction.lean": "a53683e8375c086ba97d5e6b44f16f14e2d5c3fa0c6944aa9dca5280e876428c",
         "Proofs/Thresholds.lean": "f773e099af079e1f6070478112d188c2912d463a8d0f24bf635f13cbd92cb167",
         "Proofs/GreedyFactor.lean": "e94f822ceeeba8dd0ccb67ddf5cbac6edca54cbe67a70a7ea529130e2bc8808f",
         "Statements/GreedyFactor.lean": "ed4c9de64f8f1cdd92345f79fcc01dccefe04cf46e7f0a29740616465042cd6d",
         "Proofs/PaddingPrices.lean": "6fa2ed8e3ba59c901565ce6abe6ac0f244834691bcfd5c3ad49b662b621dab9b",
         "Statements/PaddingPrices.lean": "3e212adb9217d8028a9ba7432be331ac3501753efd753976ccdb6a6aa106ace5",
+        "Proofs/QueueClearing.lean": "f443266bdfeb37e6af6503832decef13d1d41fc72ec8017a83a079f900076762",
+        "Statements/QueueClearing.lean": "f482439f78be20f7ebd78a8896f60491c948ea30ca0662e400ba753271f03cda",
+        "Proofs/ClearedReward.lean": "98c72a9ad57ce69637be91818392259812ae3f2c04bbfb0ca033952ca256b70b",
+        "Statements/ClearedReward.lean": "ba25c4f93ae0bf184c202dac01683512647aa4a75a1a6abbcb7cb047503b81fd",
+        "Proofs/InitializedBPM.lean": "df03f824142f350cf9c2d513f45d7336851e1f7b2a682ab9496c3e5e1acce193",
+        "Statements/InitializedBPM.lean": "83f087413971c11e2b02996bb76a93767e9f2864f6a6425c286a1cb29bda18be",
+        "Proofs/PhysicalPadding.lean": "5bfa1c1e9083357cc0b8bd53dede9053d4808eb2d321bd97f1f4695790a15e1b",
+        "Statements/PhysicalPadding.lean": "011be4ced580958ea1c507e8023670fcc7df9765a463b35c48f61e614b232a9b",
+        "Statements/MainRegret.lean": "13c456ed368b46c88bcffe87bd350fdba5528b78c774733c255cb520e3d0a69b",
+        "Statements/CCM.lean": "5b6acf7e08c1968509c3999419f207c6f8e27988bf94631a609da4e677228f95",
+        "Statements/Horizon.lean": "73ecfc605ed5d334cd398bb2b4ca59865a711741c196c51836a096f543c99ce1",
+        "Statements/UniformEstimation.lean": "20a31c5238cd14d5bac525a053c018f7a07960d712b38f9164544b7618d3c83b",
+        "Statements/Estimation.lean": "e0ee5e4c1041521b709fabc464b38e0f62a6b4a41702228d458987619f9fb35c",
+        "Statements/Regret.lean": "2c58720776f89d694e00a4f96e15d1c9cb98d3740b499e3cba5b853cfd9c02b9",
+        "Proofs/PhysicalSchedule.lean": "8a4d15c014e58861e3d685ea287f50a1cba6be7ce4d592507f3cfda405559d01",
+        "Statements/PhysicalSchedule.lean": "811c756de5901031a653000931749453e66bd0a541c8a1d340b63a899adc0143",
         "lean-toolchain": "d55ca0039a5479db5b38919d005b2c427b89b3be4f0184a20f2f4eae931f5bdb",
         "lakefile.toml": "9b69cd5ee84d9b9a864d377382b505bc37d7da62ec18989871d5050e8d60b806",
         "lake-manifest.json": "0a160c5b861bfb9b89740d158320d6cd4b4f69b9354e4e1b6f83d82fd9cf0da8"
       },
-      "run_log": "evidence/package-local-94638b85.log",
-      "scope": "The author specified the relative residual as the sum of absolute vertex imbalances divided by total edge price B. The Lean inequality is ∑ᵥ |rᵥ| ≤ η B, which also specifies the condition when B = 0. Under an actual-play reset, arbitrary real padding does not preserve this guarantee. On one user and two channels a permitted filler choice earns 1/13 while alternating earns 1/4. The scheduler proof uses partial matchings or padding that leaves the virtual kernel unchanged."
+      "run_log": "evidence/package-local-7b2896c1.log",
+      "scope": "The author specified the relative residual as the sum of absolute vertex imbalances divided by total edge price B. The Lean inequality is ∑ᵥ |rᵥ| ≤ η B, which also specifies the condition when B = 0. Under an actual-play reset, arbitrary real padding does not preserve this guarantee. On one user and two channels a permitted filler choice earns 1/13 while alternating earns 1/4. The scheduler proof uses partial matchings or padding that leaves the virtual kernel unchanged. The whole-run bound includes initialization from arbitrary labels. For autonomous Markov channels, physical padding gives the same post-clearing reward at every horizon."
     },
     "prop:character": {
       "status": "closed",
@@ -615,13 +671,13 @@
     },
     "thm:redraw": {
       "status": "drafted",
-      "summary": "Fit and cap persistent-redraw channels, bound the planning and estimation error, and track the computational cost.",
+      "summary": "A single data-only learner achieves the finite-horizon bound against one third of the optimum for every compatible redraw model. For fixed graph and regularity parameters its regret is O(T^(2/3)(log T)^(1/3)). The remaining claim concerns the polynomial bit-operation cost of the complete rational implementation.",
       "step": "Combine redraw fitting, capped predictions, rounded prices and the transferred BPM certificate.",
-      "next": "Close the full computation from rational inputs, including LP solution and bit complexity, and verify every interface between fitting, initialization and the planner.",
+      "next": "Prove a polynomial bound on the bit operations of the complete implementation, including rational LP solution, normalized potentials and scheduler construction.",
       "updated": "2026-11-30",
-      "lean": "Proofs/RedrawLearning.lean",
+      "lean": "Proofs/RedrawAsymptotics.lean",
       "lean_sources": [
-        "Statements/RedrawLearning.lean",
+        "Statements/RedrawAsymptotics.lean",
         "Proofs/RedrawApprox.lean",
         "Proofs/RedrawCutoff.lean",
         "Proofs/BalanceExistence.lean",
@@ -635,7 +691,12 @@
         "Proofs/RedrawScheduleRegret.lean",
         "Proofs/RedrawFit.lean",
         "Proofs/RedrawInitialization.lean",
-        "Proofs/RedrawPlanner.lean"
+        "Proofs/RedrawLearning.lean",
+        "Proofs/RedrawPlanner.lean",
+        "Proofs/RationalLP.lean",
+        "Proofs/StatisticalRedraw.lean",
+        "Proofs/UniformRedraw.lean",
+        "Proofs/RedrawBits.lean"
       ],
       "subproofs": [
         {
@@ -729,7 +790,32 @@
           "declaration": "RestlessMatchings.RedrawRegret.dyadic_fitted_schedule"
         },
         {
-          "title": "Close the full computation from rational inputs, including LP solution and bit complexity, and verify every interface between fitting, initialization and the planner.",
+          "title": "Rational optimum against all real feasible points",
+          "status": "checked",
+          "declaration": "RestlessMatchings.RedrawFit.rationalLPOptima"
+        },
+        {
+          "title": "Statistical regret without an assumed LP optimizer",
+          "status": "checked",
+          "declaration": "RestlessMatchings.RedrawRegret.statisticalRedrawRegret"
+        },
+        {
+          "title": "Data-only learner for every compatible true model",
+          "status": "checked",
+          "declaration": "RestlessMatchings.RedrawRegret.uniformPersistentRedraw"
+        },
+        {
+          "title": "Eventual feasibility and the asymptotic statistical regret rate",
+          "status": "checked",
+          "declaration": "RestlessMatchings.RedrawRegret.persistentRedrawStatisticalTheorem"
+        },
+        {
+          "title": "Binary representation bounds for projected local LP coefficients",
+          "status": "checked",
+          "declaration": "RestlessMatchings.RedrawBits.localCoefficientBits"
+        },
+        {
+          "title": "Prove a polynomial bound on the bit operations of the complete implementation, including rational LP solution, normalized potentials and scheduler construction.",
           "status": "open"
         }
       ],
@@ -766,7 +852,7 @@
         "Statements/BPMTrueSlot.lean": "2ee5342e9cdd05a3da1f0d8f8118c57650713c6c9dff90991830b0d63811a083",
         "Proofs/BPMScheduler.lean": "bfee840152725da84ffdbf85838aeae9ff3aae80fca0b2fb99adfaf34fb22e67",
         "Proofs/BPMModel.lean": "cb0ca6e0b74948a6c24c24c9f3fe36f83043ad006e61f2b68d74da59972f70be",
-        "Proofs/BPMFactor.lean": "a3b4af112068a4a4390169e3edc11a2f485fc97e9c85e7d292343613c4b089b9",
+        "Proofs/BPMFactor.lean": "e48c3cc7f3b0bb03ca7df14ecd69b8a87d23931b321f6ea8d9ebc2a6967c0b89",
         "Proofs/BPMCertificate.lean": "0d54150f398a9dc342917c54584ec49b684e1ff7a8ae42ea19b7a898c54cef93",
         "Proofs/Certificate.lean": "e05b65e3a9539be8444056825ca10a0ef3c2c2d1318397459e9f7017b2694c53",
         "Proofs/Planning.lean": "83e0a187bd82e31e1ed3175e33565c4a611c13c1b3a10e9e182224bd083f8318",
@@ -790,7 +876,7 @@
         "Proofs/Capping.lean": "294500e305ce5e02232869df79e38a05d7713f1b381247d417b639bec37db2d1",
         "Proofs/RedrawScheduleRegret.lean": "954c8887d1a45e25b669755151c507f2170fb917837be2f0095102c2b7d0032f",
         "Statements/RedrawScheduleRegret.lean": "ad79a2dee6b90f1ffd66329c1a1c35f19ee77fcef21db894fd2cc1550b8edc32",
-        "Proofs/RedrawFit.lean": "fb9b1346575546777511f3fcd2642594d07f92d3e2818f30fb269f8dacdce609",
+        "Proofs/RedrawFit.lean": "5d29067364d6b2174a9fee36c9da1ab099aa07f617ef7f42b608bc3c971abfaf",
         "Statements/RedrawFit.lean": "d7dff437b72675ad2734e474f1dfedcd064cf6556fa7633deb81b323d189564b",
         "Proofs/RedrawInitialization.lean": "037768f5b08af6f17a9a4e304bcaef647bc7445967fb0c9b561cb71d400fc2f8",
         "Statements/RedrawInitialization.lean": "17708cf0a7ea8f88a359035308102222be4976a99f48250a87855069d93632fb",
@@ -805,7 +891,7 @@
         "Statements/Discount.lean": "356b7d820175af806b9653bab28df4afae508f8be73739708fefa99e0bd9d38d",
         "Proofs/FinitePlanner.lean": "22ee5339e327cc4d706929489ccd73fc06aae6e38806254e26eb4d6019554062",
         "Proofs/RedrawLearning.lean": "4a31a2d46896b7db059589c87641e0ef438dcb285e67fd0a6a15ad33bab5d150",
-        "Statements/RedrawLearning.lean": "63d795176d6d2ba9581e9b08b66d77651b8d9a23104599cc94ccb2dbbd162d60",
+        "Statements/RedrawLearning.lean": "cd92ebcd20b1c121fe0a1fdf134d5c9ebcbe6e81962d1b92c784715a28e519b3",
         "Proofs/RedrawPlanner.lean": "0035ea1e2c1badfa572883ab741639b9798e7f577e502fc298a3ef556ef1d11a",
         "Statements/RedrawPlanner.lean": "e0d48b075de8953661bdb43c5b3341dc50519127a38d2fed2287f0ec2c005a79",
         "Proofs/DyadicSchedule.lean": "f13f01422888daea3b65aa5de634fd6792ea42dd02b5066baf5eded477cb5af0",
@@ -814,15 +900,24 @@
         "Statements/PlannerConstruction.lean": "a53683e8375c086ba97d5e6b44f16f14e2d5c3fa0c6944aa9dca5280e876428c",
         "Statements/LocalOptimum.lean": "8a51360013d5ac36f99dccc8f149f6e6d2df805d1902b892622cf84725968db9",
         "Statements/BPMGreedy.lean": "7e2ef43661c5fe1bc362083804fbb6a88a0cf37d6b3f4fe6374548905a757165",
-        "Proofs/PlannerConstruction.lean": "f6eb23770006dcbf75ca0adfaf635077a622def0443ef3c0177df28d9751f13f",
+        "Proofs/PlannerConstruction.lean": "4cb31984720586cbc89fa343ea4af9d389772b101a55c4df5dcf8718362c1cd9",
         "Proofs/LocalOptimum.lean": "bce5dfdb5ddeec14d974a32285f8b81ce213456458a25b1cb255d50b8bc10a03",
         "Proofs/Thresholds.lean": "f773e099af079e1f6070478112d188c2912d463a8d0f24bf635f13cbd92cb167",
         "Proofs/BPMGreedy.lean": "e2f6c744e3dc50c118826a37f9c2926f1c74e0984c295ab10c56764ae5567400",
+        "Proofs/RationalLP.lean": "230175ca3e3099e66b831d5549cb0299373824e2269913a2b8d8dfcc8fda2ec7",
+        "Proofs/StatisticalRedraw.lean": "96c7ed92ea8b5c8308fbd1e12cd2d64f38924bd2db6adf89cdbed330ecd3bdb9",
+        "Proofs/UniformRedraw.lean": "eef9b74443b9a40ca643e7e8543587508a1d207943dd4f4254e31f9211d122fb",
+        "Statements/UniformRedraw.lean": "f3792af9070eae4ef45dd7a672c5c357215ec7af025b3054f2916dd732e3145a",
+        "Proofs/RedrawAsymptotics.lean": "0dc066143883595c26926b34bec488aa82c98cdbf170a216094b070de3f21ca9",
+        "Statements/RedrawAsymptotics.lean": "77d36f4f03221a466cfba32dfc73cbc91ff801945b708985648c80a547c728ee",
+        "Proofs/RedrawBits.lean": "571b6343698f50cb02450fdc423c4215379baeda9838ea74d4cfee98774aa4c7",
+        "Statements/RedrawBits.lean": "c8caf9831f595493196953c1828a53ed54c8603824f4556657ed43d2ea3c66ee",
         "lean-toolchain": "d55ca0039a5479db5b38919d005b2c427b89b3be4f0184a20f2f4eae931f5bdb",
         "lakefile.toml": "9b69cd5ee84d9b9a864d377382b505bc37d7da62ec18989871d5050e8d60b806",
         "lake-manifest.json": "0a160c5b861bfb9b89740d158320d6cd4b4f69b9354e4e1b6f83d82fd9cf0da8"
       },
-      "run_log": "evidence/package-local-94638b85.log"
+      "run_log": "evidence/package-local-7b2896c1.log",
+      "scope": "A single data-only learner achieves the finite-horizon bound against one third of the optimum for every compatible redraw model. For fixed graph and regularity parameters its regret is O(T^(2/3)(log T)^(1/3)). The remaining claim concerns the polynomial bit-operation cost of the complete rational implementation."
     },
     "prop:planning": {
       "status": "closed",

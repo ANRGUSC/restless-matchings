@@ -1,6 +1,6 @@
 # Restless Matchings proof atlas
 
-The [reader](https://anrgusc.github.io/restless-matchings/) maps the 13 numbered results in the long manuscript to source passages, dependencies and Lean files. The [dashboard](https://anrgusc.github.io/restless-matchings/progress.html) distinguishes completed paper contracts, checked parts and work in progress. The site also hosts the [short paper](https://anrgusc.github.io/restless-matchings/short.pdf) and the [long paper](https://anrgusc.github.io/restless-matchings/manuscript.pdf).
+The [reader](https://anrgusc.github.io/restless-matchings/) maps the 13 numbered results in the long manuscript to source passages, dependencies and Lean files. The [dashboard](https://anrgusc.github.io/restless-matchings/progress.html) distinguishes completed paper contracts, checked parts and work in progress. The site hosts the latest [short paper](https://anrgusc.github.io/restless-matchings/latest/short.pdf) and [long paper](https://anrgusc.github.io/restless-matchings/latest/long.pdf). Page references inside the reader open the edition used to check the proofs.
 
 ## Check the Lean source
 

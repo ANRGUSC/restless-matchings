@@ -141,7 +141,7 @@ theorem rationalFit [Nonempty S] (solver : RationalLPOptima) (data : S → S →
   obtain ⟨hreg,_,nearest⟩ := decodeOptimal data ρ p₀ y opt
   exact ⟨⟨x theta,fun j => x (weight j),hreg⟩,nearest⟩
 
-private theorem max_iff_sets [Nonempty S] (s : S) (q : ℕ) (ys : Steps S q)
+theorem max_iff_sets [Nonempty S] (s : S) (q : ℕ) (ys : Steps S q)
     (ρ p₀ : ℚ) (t : ℝ) (w : S → ℝ) (reg : Regular ρ p₀ t w) (b : ℝ) :
     maxTV (empiricalMatrix s q ys) t w ≤ b ↔
     ∀ i (F : Finset S), |empirical i (· ∈ F) s q ys - ∑ j ∈ F, entry t w i j| ≤ b := by

@@ -1,12 +1,14 @@
 # What is checked about computation
 
-The persistent-redraw theorem states both a regret bound and a polynomial running-time bound for rational inputs. The formalization tracks the obligations for the two conclusions separately.
+Lean verifies the statistical conclusion of Theorem 3. A single learner chosen before the true model is known satisfies the finite-horizon bound against one third of the optimum. With the graph, state-size bound, and regularity parameters fixed, exploration eventually fits the horizon and additive regret is $O(T^{2/3}(\log T)^{1/3})$. The polynomial bit-operation cost of the complete learner remains open. [Statistical theorem](Statements/RedrawAsymptotics.lean) · [Proof](Proofs/RedrawAsymptotics.lean) · [Data-only learner](Statements/UniformRedraw.lean)
 
 | Component | Checked statement |
 | --- | --- |
 | Transition fitting | For an edge with $s$ states, the maximum-row-TV fit is a rational LP with $s^2+s+2$ variables and $3s^2+2s+4$ inequalities. Its coefficient entries belong to $\{-2,-1,0,1,2\}$. [Reduction](Proofs/RedrawLP.lean) |
+| LP attainment | Fourier–Motzkin elimination yields a rational optimizer for a feasible rational LP with objective bounded below, relative to all real feasible solutions. This discharges the optimizer assumption used in constructing the learner. [Elimination and attainment](Proofs/RationalLP.lean) |
 | Age truncation | The least positive cutoff with $\rho^D\le 1/T$ obeys $D\le 1+\Lambda\log T$. Rational powers through age $D$ have integer numerator and denominator representations with bit length linear in $D$ and the input parameter size. [Cutoff](Proofs/RedrawCutoff.lean) · [Coefficient bound](Proofs/RedrawApprox.lean) |
 | Local price evaluation | With $s$ states and $d$ candidate ages, the rational program has $s+1$ variables and $sd+1$ inequalities. Its minimum agrees with the dual using all positive integer ages. [Local LP](Proofs/LocalPriceLP.lean) |
+| Local coefficient encoding | For specified bit budgets on fitted parameters, rewards and dyadic prices, the proof bounds numerator and denominator sizes for the redraw mass, its complement and age powers, the switching terms, and the absolute price–reward difference. [Statement](Statements/RedrawBits.lean) · [Proof](Proofs/RedrawBits.lean) |
 | Price iteration | A rounded projected iteration achieves the requested total absolute residual. The proof bounds its iteration count, constructs the dyadic denominator, and bounds every stored price numerator by the maximum degree times that denominator. [Iteration](Proofs/RoundedPrices.lean) · [Dyadic storage](Proofs/DyadicPrices.lean) |
 | Scheduling | Greedy extension gives a maximal matching containing the required good edges. On a complete assignment graph it also constructs a padding matching covering every user. [Greedy algorithm](Proofs/BPMGreedy.lean) |
 
