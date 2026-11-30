@@ -24,7 +24,7 @@ def bitReturns {f : Input → Solution} (machine : P inputCode solutionCode f) (
       (singletonStore machine.output (solutionCode result)) ticks ∧
     result.1.length=d ∧ result.2.length=m ∧ OptimalOutput A b c x y ∧ good x
 
-private noncomputable def bitBound {f : Input → Solution} (mach : P inputCode solutionCode f) :
+noncomputable def bitBound {f : Input → Solution} (mach : P inputCode solutionCode f) :
     Polynomial ℕ := mach.bound.comp (C 12*(X+1))
 
 theorem binaryRun {p : OAI.Optimization.LinearProgramming.RAM.Program} {C e B E m d : ℕ}
@@ -66,6 +66,31 @@ theorem binaryRun {p : OAI.Optimization.LinearProgramming.RAM.Program} {C e B E 
   · simp [solve,readVectorList]
   · exact primal.symm ▸ dual.symm ▸ cert
   · exact primal.symm ▸ goodx
+
+/-- Canonical bit width of each actual returned primal coordinate. The
+    bound uses only the input LP's rational data. -/
+theorem binaryRunCoordinateWidth {p : OAI.Optimization.LinearProgramming.RAM.Program} {C e B E m d : ℕ}
+    (rows : I ≃ Fin m) (cols : V ≃ Fin d) (A : Matrix I V ℚ) (b : I → ℚ) (c : V → ℚ)
+    (good : (V → ℚ) → Prop) (h : returns p C e B E rows cols A b c good) :
+    let tape := lpInput (A.submatrix rows.symm cols.symm) (b ∘ rows.symm) ++ List.ofFn (c ∘ cols.symm)
+    ∀ j, OAI.Optimization.LinearProgramming.RAM.ratBits
+      (readTable 0 (solve p C e B E (m,d,tape)).1 (cols j)) ≤
+      OAI.Optimization.LinearProgramming.RAM.polyBound B E (totalBits tape) := by
+  let tape := lpInput (A.submatrix rows.symm cols.symm) (b ∘ rows.symm) ++ List.ofFn (c ∘ cols.symm)
+  let n := (inputCode (m,d,tape)).length
+  obtain ⟨k,t,trace,time,width,_,halt,_,_⟩ := h
+  have fin := compute_correct trace time width halt
+  dsimp only
+  intro j
+  have hn : m+d≤n := (inputWidths m d tape).1
+  have hj := (cols j).isLt
+  change OAI.Optimization.LinearProgramming.RAM.ratBits
+    (readTable 0 (readVectorList (compute p C e B E (m,d,tape)) 0 d) (cols j)) ≤ _
+  rw [readVectorList_at,fin,snapData]
+  · exact width _ _
+  · change 0+(cols j).val < (capacityPoly p C e).eval n
+    rw [capacity_eval]
+    omega
 
 /-- One fixed polynomial-time binary machine for both LP families.
     On every admitted instance it returns optimal primal and dual vectors. -/
