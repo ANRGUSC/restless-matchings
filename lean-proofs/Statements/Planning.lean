@@ -1,16 +1,14 @@
-import Mathlib
+import Mathlib.Algebra.BigOperators.Ring.Finset
+import Mathlib.Algebra.BigOperators.Group.Finset.Piecewise
+import Statements.BiasPerturbation
+import Mathlib.Logic.Relation
 
 namespace RestlessMatchings.Planning
 
-/-- A finite distribution on successors. The information-label type itself may be infinite. -/
-structure Law (Z : Type) where
-  support : Finset Z
-  mass : Z → ℝ
-  nonneg : ∀ z ∈ support, 0 ≤ mass z
-  total : ∑ z ∈ support, mass z = 1
+open scoped BigOperators
+noncomputable section
 
-def Law.expect {Z : Type} (p : Law Z) (h : Z → ℝ) : ℝ :=
-  ∑ y ∈ p.support, p.mass y * h y
+open RestlessMatchings.Prediction RestlessMatchings.BiasPerturbation
 
 /-- `Z` represents pre-action labels and `A` represents feasible matchings. -/
 structure Model (Z A : Type) where
@@ -18,7 +16,7 @@ structure Model (Z A : Type) where
   next : Z → A → Law Z
 
 def score {Z A : Type} (m : Model Z A) (h : Z → ℝ) (z : Z) (a : A) : ℝ :=
-  m.reward z a + (m.next z a).expect h
+  m.reward z a + (m.next z a).mean h
 
 /-- The average-reward Bellman equation, with an attaining stationary selector. -/
 structure Solution {Z A : Type} (m : Model Z A) where
@@ -31,7 +29,7 @@ structure Solution {Z A : Type} (m : Model Z A) where
 /-- An upper bound for the reward plus bias-kernel error in `c♯(P,Q)`. -/
 def Within {Z A : Type} (p q : Model Z A) (h : Z → ℝ) (c : ℝ) : Prop :=
   ∀ z a, |p.reward z a - q.reward z a| +
-    |(p.next z a).expect h - (q.next z a).expect h| ≤ c
+    |(p.next z a).mean h - (q.next z a).mean h| ≤ c
 
 def SpanAtMost {Z : Type} (h : Z → ℝ) (B : ℝ) : Prop :=
   ∀ x y, h x - h y ≤ B
@@ -49,11 +47,76 @@ def TransferStatement : Prop :=
     Within p q sp.bias c → Within p q sq.bias c → ∀ (L : ℕ) (z : Z),
       L * sp.gain - blockReward p sq.select L z ≤ 2 * L * c + B
 
+/-- Exploitation-block statement from the appendix. The two `Within` premises
+are the optimal-bias and policy-bias bounds obtained by substituting the
+selected observation laws one at a time. -/
+def ApproximateBlockStatement : Prop :=
+  ∀ {Z A : Type} (p q : Model Z A) (sp : Solution p) (sq : Solution q)
+    (π : Z → A) (gπ : ℝ) (u : Z → ℝ) (B ε H Λ b δ : ℝ),
+    SpanAtMost sp.bias B → SpanAtMost sq.bias B → SpanAtMost u B →
+    sq.gain - ε ≤ gπ → (∀ z, gπ + u z = score q u z (π z)) →
+    Within p q sp.bias (H * Λ * (1 + Λ) * δ) →
+    Within p q u (H * Λ * (1 + b) * δ) →
+    ∀ (L : ℕ) (z : Z), L * sp.gain - blockReward p π L z ≤
+      B + L * ε + L * H * Λ * (2 + Λ + b) * δ
+
+/-- Data shared by the true and fitted information-state models. `selected`
+enumerates the edges of a feasible matching. `ageBase` applies deterministic
+aging, and `record` converts a new observation to its fresh edge coordinate. -/
+structure InformationDesign (E A : Type) (S T : E → Type) where
+  selected : A → List E
+  start : ((e : E) → T e) → (e : E) → Law (S e)
+  age : ((e : E) → T e) → E → ℕ
+  reward : (e : E) → S e → ℝ
+  ageBase : ((e : E) → T e) → (e : E) → T e
+  record : (e : E) → S e → T e
+
+def informationModel {E A : Type} [DecidableEq E] {S T : E → Type}
+    (design : InformationDesign E A S T) (P : (e : E) → S e → Law (S e)) :
+    Model ((e : E) → T e) A where
+  reward z a := Prediction.reward (fun e => predict (P e) (design.start z e) (design.age z e))
+    design.reward (design.selected a)
+  next z a := (productLaw (fun e => predict (P e) (design.start z e) (design.age z e))
+    (design.selected a)).map (nextLabel (design.ageBase z) design.record (design.selected a))
+
+/-- Appendix proposition, using the paper's matching observation law and
+maximum row-TV bound. The optimal ACOE solutions and their oscillation
+estimates are the conclusions used from the bias-span lemma. -/
+def ApproximatePlanningStatement : Prop :=
+  ∀ {E A : Type} [DecidableEq E] {S T : E → Type} [∀ e, Fintype (S e)] [∀ e, Nonempty (S e)]
+    (design : InformationDesign E A S T) (P Q : (e : E) → S e → Law (S e))
+    (H : ℕ) (ρ δ : ℝ), 0 ≤ ρ → ρ < 1 → 0 ≤ δ →
+    (∀ e x y, TVLe (Q e x) (Q e y) ρ) → (∀ e x, TVLe (P e x) (Q e x) δ) →
+    (∀ e, UnitTest (design.reward e)) → (∀ a, (design.selected a).length ≤ H) →
+    let p := informationModel design P
+    let q := informationModel design Q
+    let Λ := (1 - ρ)⁻¹
+    ∀ (sp : Solution p) (sq : Solution q) (π : ((e : E) → T e) → A)
+      (gπ : ℝ) (u : ((e : E) → T e) → ℝ) (B ε b : ℝ),
+      SpanAtMost sp.bias B → LabelOscillation sp.bias Λ → SpanAtMost sq.bias B →
+      SpanAtMost u B → 0 ≤ b → LabelOscillation u b →
+      sq.gain - ε ≤ gπ → (∀ z, gπ + u z = score q u z (π z)) →
+      ∀ (L : ℕ) (z : (e : E) → T e),
+        L * sp.gain - blockReward p π L z ≤ B + L * ε + L * H * Λ * (2 + Λ + b) * δ
+
 /-- The negative-drift clause of the local thresholds lemma, given a tight integer age. -/
 def NegativeThresholdStatement : Prop :=
   ∀ (f : ℕ → ℝ) (w c r drift : ℝ) (t : ℕ), Monotone f →
     0 < w → drift < 0 → 1 ≤ t → r + f 1 * drift ≤ c + w →
     c + t * w = r + f t * drift → t = 1
+
+/-- Support propagation for the finite-endpoint local occupation LP. An
+optimal primal/dual pair supplies the positive primal objective and zero
+weighted complementary slack. Strong connectivity is expressed by paths of
+arcs whose transition probability is positive at every candidate age. -/
+def TightStateStatement : Prop :=
+  ∀ {S D : Type} [Fintype S] [Fintype D] (x slack : S → D → ℝ)
+    (K : S → D → S → ℝ) (r : S → ℝ) (c : ℝ),
+    (∀ k t, 0 ≤ x k t) → (∀ k t j, 0 ≤ K k t j) → (∀ k t, 0 ≤ slack k t) →
+    (∀ j, (∑ t, x j t) = ∑ i, ∑ t, x i t * K i t j) →
+    (∀ i j, Relation.ReflTransGen (fun k l => ∀ t, 0 < K k t l) i j) →
+    0 < (∑ k, ∑ t, (r k - c) * x k t) → (∑ k, ∑ t, x k t * slack k t) = 0 →
+    ∀ k, ∃ t, 0 < x k t ∧ slack k t = 0
 
 /-- The maximum allowed relative balance residual in the known-model theorem. -/
 def ResidualFactorStatement : Prop :=
@@ -67,4 +130,26 @@ def EndpointAccountingStatement : Prop :=
     (∑ u : U, ∑ e : E, if left e = u then w e else 0) +
     (∑ v : V, ∑ e : E, if right e = v then w e else 0) = 2 * ∑ e : E, w e
 
+def DistinctEndpoints {E X : Type} (f : E → X) (M : Finset E) : Prop :=
+  ∀ x ∈ M, ∀ y ∈ M, f x = f y → x = y
+
+def Matching {U V E : Type} (left : E → U) (right : E → V) (M : Finset E) : Prop :=
+  DistinctEndpoints left M ∧ DistinctEndpoints right M
+
+/-- Local maximality among eligible edges, stated in terms of adding a single edge. -/
+def MaximalMatching {U V E : Type} [DecidableEq E]
+    (left : E → U) (right : E → V) (eligible M : Finset E) : Prop :=
+  M ⊆ eligible ∧ Matching left right M ∧
+    ∀ e ∈ eligible, e ∉ M → ¬ Matching left right (insert e M)
+
+/-- With balanced prices the covered endpoints pay for every good-or-ready edge. -/
+def CoveredPriceStatement : Prop :=
+  ∀ {U V E : Type} [Fintype E] [DecidableEq U] [DecidableEq V] [DecidableEq E]
+    (left : E → U) (right : E → V) (w : E → ℝ) (eligible M : Finset E),
+    (∀ e, 0 ≤ w e) → MaximalMatching left right eligible M →
+    (∑ e ∈ eligible, w e) ≤
+      (∑ u ∈ M.image left, ∑ e : E, if left e = u then w e else 0) +
+      (∑ v ∈ M.image right, ∑ e : E, if right e = v then w e else 0)
+
+end
 end RestlessMatchings.Planning

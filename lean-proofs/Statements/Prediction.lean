@@ -1,9 +1,12 @@
-import Mathlib
+import Mathlib.Algebra.Order.BigOperators.Ring.Finset
+import Mathlib.Data.Real.Basic
 
 /-! A finite distribution is used through its expectation. `Law.ofWeights`
 embeds an ordinary nonnegative row of total mass one. Using expectations also
 lets us push a finite observation law onto a possibly infinite label space. -/
 namespace RestlessMatchings.Prediction
+
+open scoped BigOperators
 
 structure Law (α : Type) where
   mean : (α → ℝ) → ℝ
@@ -20,7 +23,7 @@ noncomputable def ofWeights {α : Type} [Fintype α] (w : α → ℝ)
   constant c := by rw [← Finset.sum_mul, hs, one_mul]
   mono _ _ h := Finset.sum_le_sum fun x _ => mul_le_mul_of_nonneg_left (h x) (hw x)
   add _ _ := by simp only [mul_add, Finset.sum_add_distrib]
-  scale c f := by simpa only [Finset.mul_sum, mul_left_comm] 
+  scale c f := by simp only [Finset.mul_sum, mul_left_comm]
 
 def point {α : Type} (x : α) : Law α where
   mean f := f x
@@ -75,10 +78,10 @@ including the maximum row distance. At a label, `start` is a point mass at
 the last observation or the common initial distribution of an unseen edge.
 `update` is the deterministic label update for that label and action. -/
 def PredictionAndMatching : Prop :=
-  ∀ (E : Type) (S : E → Type) [∀ e, Fintype (S e)]
+  ∀ (E : Type) (S : E → Type) [∀ e, Fintype (S e)] [∀ e, Nonempty (S e)]
     (P Q : (e : E) → S e → Law (S e)) (ρ Δ : ℝ),
     0 ≤ ρ → ρ < 1 → 0 ≤ Δ →
-    (∀ e, Contracts (Q e) ρ) → (∀ e x, TVLe (P e x) (Q e x) Δ) →
+    (∀ e x y, TVLe (Q e x) (Q e y) ρ) → (∀ e x, TVLe (P e x) (Q e x) Δ) →
     (∀ e x d, TVLe (predict (P e) (Law.point x) d)
       (predict (Q e) (Law.point x) d) ((1 - ρ)⁻¹ * Δ)) ∧
     ∀ (start : (e : E) → Law (S e)) (age : E → ℕ)

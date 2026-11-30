@@ -1,32 +1,45 @@
 import Statements.Planning
+import Proofs.BiasPerturbation
+import Mathlib.Algebra.Order.BigOperators.Group.Finset
+import Mathlib.Data.Real.Archimedean
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.Tauto
 
 namespace RestlessMatchings.Planning
+
+open scoped BigOperators
+open RestlessMatchings.Prediction
+open RestlessMatchings.BiasPerturbation
 
 variable {Z A : Type}
 
 private theorem expect_mono (p : Law Z) {f g : Z → ℝ} (h : ∀ x, f x ≤ g x) :
-    p.expect f ≤ p.expect g :=
-  Finset.sum_le_sum fun x hx => mul_le_mul_of_nonneg_left (h x) (p.nonneg x hx)
+    p.mean f ≤ p.mean g :=
+  p.mono f g h
 
 private theorem expect_const (p : Law Z) (b : ℝ) :
-    p.expect (fun _ => b) = b := by
-  simp only [Law.expect, ← Finset.sum_mul, p.total, one_mul]
+    p.mean (fun _ => b) = b :=
+  p.constant b
 
 private theorem expect_shift (p : Law Z) (b : ℝ) (f : Z → ℝ) :
-    p.expect (fun y => b + f y) = b + p.expect f := by
-  simp only [Law.expect, mul_add, Finset.sum_add_distrib, ← Finset.sum_mul, p.total, one_mul]
+    p.mean (fun y => b + f y) = b + p.mean f := by
+  rw [p.add (fun _ => b) f, p.constant]
 
 private theorem expect_sub (p : Law Z) (f g : Z → ℝ) :
-    p.expect (fun y => f y - g y) = p.expect f - p.expect g := by
-  simp only [Law.expect, mul_sub, Finset.sum_sub_distrib]
+    p.mean (fun y => f y - g y) = p.mean f - p.mean g := by
+  calc
+    _ = p.mean (fun y => f y + (-1) * g y) := by simp [sub_eq_add_neg]
+    _ = p.mean f + (-1) * p.mean g := by rw [p.add f (fun y => (-1) * g y), p.scale]
+    _ = _ := by simp [sub_eq_add_neg]
 
 private theorem score_close {p q : Model Z A} {h : Z → ℝ} {c : ℝ}
     (hc : Within p q h c) (z : Z) (a : A) :
     score p h z a ≤ score q h z a + c ∧ score q h z a ≤ score p h z a + c := by
   have h₁ := le_abs_self (p.reward z a - q.reward z a)
   have h₂ := neg_le_abs (p.reward z a - q.reward z a)
-  have h₃ := le_abs_self ((p.next z a).expect h - (q.next z a).expect h)
-  have h₄ := neg_le_abs ((p.next z a).expect h - (q.next z a).expect h)
+  have h₃ := le_abs_self ((p.next z a).mean h - (q.next z a).mean h)
+  have h₄ := neg_le_abs ((p.next z a).mean h - (q.next z a).mean h)
   have h₅ := hc z a
   unfold score
   constructor <;> linarith
@@ -34,7 +47,7 @@ private theorem score_close {p q : Model Z A} {h : Z → ℝ} {c : ℝ}
 /-- Iterating a uniformly positive drift would violate the upper bound on the bias.
 This argument works even when the bias does not attain its supremum. -/
 private theorem no_positive_drift (next : Z → Law Z) (h : Z → ℝ) (g b : ℝ)
-    (z₀ : Z) (hb : ∀ z, h z ≤ b) (hd : ∀ z, g + h z ≤ (next z).expect h) : g ≤ 0 := by
+    (z₀ : Z) (hb : ∀ z, h z ≤ b) (hd : ∀ z, g + h z ≤ (next z).mean h) : g ≤ 0 := by
   have bound (n : ℕ) : ∀ z, h z ≤ b - (n : ℝ) * g := by
     induction n with
     | zero => simpa using hb
@@ -101,6 +114,57 @@ theorem transfer : TransferStatement := by
       linarith) L z
   linarith
 
+/-- A stationary planner may be suboptimal and have its own Poisson bias. -/
+theorem approximate_block : ApproximateBlockStatement := by
+  intro Z A p q sp sq π gπ u B ε H Λ b δ hp hq hu hπgain hπeq hcP hcπ L z
+  let cOpt := H * Λ * (1 + Λ) * δ
+  let cπ := H * Λ * (1 + b) * δ
+  have hgain : sp.gain ≤ sq.gain + cOpt := gain_comparison p q sp sq cOpt B hp hq hcP z
+  have htotal : sp.gain ≤ gπ + ε + cOpt := by linarith
+  have hscaled := mul_le_mul_of_nonneg_left htotal (show 0 ≤ (L : ℝ) by positivity)
+  have hblock := block_lower p π u (gπ - cπ) (u z + B)
+    (fun y => by linarith [hu y z]) (fun y => by
+      have hc : score q u y (π y) ≤ score p u y (π y) + cπ :=
+        (score_close hcπ y (π y)).2
+      linarith [hπeq y]) L z
+  dsimp [cOpt, cπ] at hscaled hblock
+  linarith
+
+/-- Approximate planning decomposition (extended edition, Proposition
+`prop:planning`), with the two perturbation bounds derived from edge kernels. -/
+theorem approximate_planning : ApproximatePlanningStatement := by
+  intro E A _ S T _ _ design P Q H ρ δ hρ hρ' hδ hrow herr hr hlen
+  dsimp only
+  intro sp sq π gπ u B ε b hsp hoscP hsq hu hb hosc hgain heq
+  let Λ := (1 - ρ)⁻¹
+  have hΛ : 0 ≤ Λ := inv_nonneg.mpr (sub_nonneg.mpr hρ'.le)
+  have error_bound (v : ((e : E) → T e) → ℝ) (c : ℝ) (hc : 0 ≤ c)
+      (hv : LabelOscillation v c) :
+      Within (informationModel design P) (informationModel design Q) v (H * Λ * (1 + c) * δ) := by
+    intro z a
+    let p := fun e => predict (P e) (design.start z e) (design.age z e)
+    let q := fun e => predict (Q e) (design.start z e) (design.age z e)
+    have he (e : E) : TVLe (p e) (q e) (Λ * δ) :=
+      prediction_power _ _ _ hρ hρ' hδ (contracts_of_row_diameter _ _ hρ (hrow e)) (herr e) _
+    have hs := matching_score_difference p q (Λ * δ) (mul_nonneg hΛ hδ) he
+      (design.ageBase z) design.record v c hc hv design.reward hr (design.selected a) H (hlen a)
+    exact hs.trans (le_of_eq (by ring))
+  exact approximate_block _ _ sp sq π gπ u B ε H Λ b δ hsp hsq hu hgain heq
+    (error_bound sp.bias Λ hΛ hoscP) (error_bound u b hb hosc)
+
+/-- A global bias-span bound also bounds a change in one edge label. -/
+theorem absolute_of_span (u : Z → ℝ) (B : ℝ) (hu : SpanAtMost u B) (z z' : Z) :
+    |u z - u z'| ≤ B := by
+  apply abs_le.mpr
+  constructor <;> linarith [hu z z', hu z' z]
+
+/-- Specialization of the coefficient when the policy bias has the optimal coordinate bound. -/
+theorem exact_coefficient (H Λ b δ : ℝ) (hH : 0 ≤ H) (hΛ : 0 ≤ Λ) (hδ : 0 ≤ δ)
+    (hb : b ≤ Λ) :
+    H * Λ * (2 + Λ + b) * δ ≤ 2 * H * (Λ + Λ ^ 2) * δ := by
+  have h := mul_le_mul_of_nonneg_right hb (mul_nonneg (mul_nonneg hH hΛ) hδ)
+  linarith
+
 theorem negative_threshold : NegativeThresholdStatement := by
   intro f w c r d t hf hw hd ht hfeas htight
   by_contra h
@@ -108,6 +172,42 @@ theorem negative_threshold : NegativeThresholdStatement := by
   have hstep := mul_lt_mul_of_pos_right ht' hw
   have hchange := mul_le_mul_of_nonpos_right (hf ht) hd.le
   linarith
+
+/-- Every state carries positive play mass, hence has a tight dual
+constraint, once finite LP duality supplies the paired optima. -/
+theorem tight_state : TightStateStatement := by
+  intro S D _ _ x slack K r c hx hK hs hflow hconnect hobj hslack
+  classical
+  have seed : ∃ k t, 0 < x k t := by
+    by_contra! h
+    have hz (k : S) (t : D) : x k t = 0 := le_antisymm (h k t) (hx k t)
+    simp [hz] at hobj
+  obtain ⟨k₀, t₀, ht₀⟩ := seed
+  have spread {i j : S} (arc : ∀ t, 0 < K i t j) (hi : ∃ t, 0 < x i t) :
+      ∃ t, 0 < x j t := by
+    obtain ⟨t, ht⟩ := hi
+    have inner : x i t * K i t j ≤ ∑ d, x i d * K i d j :=
+      Finset.single_le_sum (fun d _ => mul_nonneg (hx i d) (hK i d j)) (Finset.mem_univ t)
+    have outer : (∑ d, x i d * K i d j) ≤ ∑ l, ∑ d, x l d * K l d j :=
+      Finset.single_le_sum (fun l _ => Finset.sum_nonneg
+        (fun d _ => mul_nonneg (hx l d) (hK l d j))) (Finset.mem_univ i)
+    have hj := (mul_pos ht (arc t)).trans_le (inner.trans outer)
+    rw [← hflow j] at hj
+    obtain ⟨d, _, hd⟩ := (Finset.sum_pos_iff_of_nonneg (fun d _ => hx j d)).mp hj
+    exact ⟨d, hd⟩
+  have support (k : S) : ∃ t, 0 < x k t := by
+    have path := hconnect k₀ k
+    induction path with
+    | refl => exact ⟨t₀, ht₀⟩
+    | tail _ arc ih => exact spread arc ih
+  intro k
+  obtain ⟨t, ht⟩ := support k
+  have rowzero := (Finset.sum_eq_zero_iff_of_nonneg
+    (fun i _ => Finset.sum_nonneg (fun d _ => mul_nonneg (hx i d) (hs i d)))).mp hslack
+  have entryzero := (Finset.sum_eq_zero_iff_of_nonneg
+    (fun d _ => mul_nonneg (hx k d) (hs k d))).mp (rowzero k (Finset.mem_univ k)) t
+      (Finset.mem_univ t)
+  exact ⟨t, ht, (mul_eq_zero.mp entryzero).resolve_left ht.ne'⟩
 
 theorem residual_factor : ResidualFactorStatement := by
   intro ε η hε hη
@@ -124,5 +224,48 @@ theorem endpoint_accounting : EndpointAccountingStatement := by
     rw [Finset.sum_comm]
     simp
   rw [side left, side right, two_mul]
+
+private theorem distinct_insert {E X : Type} [DecidableEq E] [DecidableEq X]
+    (f : E → X) (M : Finset E) (e : E) (hm : DistinctEndpoints f M)
+    (hf : f e ∉ M.image f) : DistinctEndpoints f (insert e M) := by
+  intro x hx y hy hxy
+  rcases Finset.mem_insert.mp hx with rfl | hx
+  · rcases Finset.mem_insert.mp hy with rfl | hy
+    · rfl
+    · exact False.elim (hf (hxy.symm ▸ Finset.mem_image_of_mem f hy))
+  · rcases Finset.mem_insert.mp hy with rfl | hy
+    · exact False.elim (hf (hxy ▸ Finset.mem_image_of_mem f hx))
+    · exact hm x hx y hy hxy
+
+theorem covered_price : CoveredPriceStatement := by
+  intro U V E _ _ _ _ left right w eligible M hw hmax
+  have covered (e : E) (he : e ∈ eligible) :
+      left e ∈ M.image left ∨ right e ∈ M.image right := by
+    by_contra! hn
+    have hnot : e ∉ M := fun hem => hn.1 (Finset.mem_image_of_mem left hem)
+    exact hmax.2.2 e he hnot
+      ⟨distinct_insert left M e hmax.2.1.1 hn.1,
+       distinct_insert right M e hmax.2.1.2 hn.2⟩
+  have side {X : Type} [DecidableEq X] (f : E → X) :
+      (∑ x ∈ M.image f, ∑ e : E, if f e = x then w e else 0) =
+        ∑ e : E, if f e ∈ M.image f then w e else 0 := by
+    rw [Finset.sum_comm]
+    simp
+  rw [side left, side right, ← Finset.sum_add_distrib]
+  let credit := fun e : E =>
+    (if left e ∈ M.image left then w e else 0) +
+    (if right e ∈ M.image right then w e else 0)
+  calc
+    ∑ e ∈ eligible, w e ≤ ∑ e ∈ eligible, credit e := by
+      apply Finset.sum_le_sum
+      intro e he
+      have h := covered e he
+      dsimp only [credit]
+      split_ifs <;> first | linarith [hw e] | tauto
+    _ ≤ ∑ e : E, credit e := by
+      apply Finset.sum_le_univ_sum_of_nonneg
+      intro e
+      dsimp only [credit]
+      split_ifs <;> linarith [hw e]
 
 end RestlessMatchings.Planning

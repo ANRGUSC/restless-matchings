@@ -1,0 +1,135 @@
+{
+  "schema_version": 1,
+  "title": "Learning Restless Matchings: Dynamic-Oracle Regret and Efficient Approximation",
+  "authors": [
+    "Bhaskar Krishnamachari"
+  ],
+  "paper_overview": "A scheduler assigns users to Markov channels and observes only the channels it selects. The paper asks how quickly it can learn to compete with a scheduler that knows the transition laws but receives the same feedback.",
+  "edition": "WiOpt 2027 manuscript, long edition",
+  "citation_details": "29 November 2026",
+  "revision": "ee48a96a5c4626ff641882546934ab22d3e45c0c",
+  "tex": [
+    {
+      "path": "manuscript/extended.tex",
+      "sha256": "257fc30d325d64662af99a8b8f7424b9bffe74a5991e1a64c27f5de46e64f5ff"
+    },
+    {
+      "path": "manuscript/main.tex",
+      "sha256": "6b2c8ba455b187ab4ed9b8f11a84fb5a79f641ce0bcb95145f298171a0220eab"
+    },
+    {
+      "path": "manuscript/additional.tex",
+      "sha256": "76273076995b98b4500319f137cc6725b85579927030c3101c3929e851495533"
+    }
+  ],
+  "pdf": {
+    "path": "manuscript/extended.pdf",
+    "sha256": "44e978906c221e9c4a6923c67d01b6473434f1608b5a987ea8356862090768eb"
+  },
+  "short_pdf": {
+    "path": "manuscript/main.pdf",
+    "sha256": "5bb40c127768b7357d658a096abd7a588f13265461f260af5554b06da79a114f"
+  },
+  "environments": [
+    "claim",
+    "conjecture",
+    "corollary",
+    "lemma",
+    "proposition",
+    "theorem"
+  ],
+  "claim_order": [
+    "lem:estimate",
+    "lem:tensor",
+    "lem:span",
+    "lem:biaspert",
+    "lem:transfer",
+    "thm:main",
+    "cor:finite",
+    "lem:gmsthreshold",
+    "thm:gmsmatching",
+    "lem:certificate",
+    "prop:character",
+    "thm:redraw",
+    "prop:planning"
+  ],
+  "reader": "reader.json",
+  "proof_work": {
+    "mode": "paper"
+  },
+  "focus": "prop:character",
+  "folio": {
+    "short_title": "Learning Restless Matchings",
+    "featured_claim": "thm:main",
+    "figure": {
+      "path": "manuscript/regret.png",
+      "page": 9,
+      "alt": "Simulated CCM regret versus horizon on two bipartite graphs",
+      "caption": "Figure 2. Strong regret of CCM with finite-horizon exact planning."
+    }
+  },
+  "hosting": {
+    "decision": "github",
+    "repository": "https://github.com/ANRGUSC/restless-matchings",
+    "visibility": "public",
+    "site": "https://anrgusc.github.io/restless-matchings/",
+    "lean_ci": "enabled"
+  },
+  "work": {
+    "lem:tensor": {
+      "status": "drafted",
+      "summary": "Control how much a transition error can change future beliefs, the expected matching reward, and the law of the next observation.",
+      "step": "Lean source drafted.",
+      "next": "Check the declaration, its axioms and its correspondence to the manuscript.",
+      "updated": "2026-11-29",
+      "lean": "Proofs/Prediction.lean",
+      "lean_sources": [
+        "Statements/Prediction.lean"
+      ]
+    },
+    "lem:transfer": {
+      "status": "drafted",
+      "summary": "Bound the cost of deploying the fitted model?s optimal selector in the true model by summing its one-step Bellman errors.",
+      "step": "Lean source drafted.",
+      "next": "Check the declaration, its axioms and its correspondence to the manuscript.",
+      "updated": "2026-11-29",
+      "lean": "Proofs/Planning.lean",
+      "lean_sources": [
+        "Statements/Planning.lean"
+      ]
+    },
+    "lem:gmsthreshold": {
+      "status": "drafted",
+      "summary": "Use positive flow and dual tightness to find a threshold for each state, with threshold one at negative potential drift.",
+      "step": "Lean source drafted.",
+      "next": "Check the declaration, its axioms and its correspondence to the manuscript.",
+      "updated": "2026-11-29",
+      "lean": "Proofs/Planning.lean",
+      "lean_sources": [
+        "Statements/Planning.lean"
+      ]
+    },
+    "thm:gmsmatching": {
+      "status": "drafted",
+      "summary": "Price both endpoints of each edge and use a maximal matching to certify a one-third average-reward guarantee.",
+      "step": "Lean source drafted.",
+      "next": "Check the declaration, its axioms and its correspondence to the manuscript.",
+      "updated": "2026-11-29",
+      "lean": "Proofs/Planning.lean",
+      "lean_sources": [
+        "Statements/Planning.lean"
+      ]
+    },
+    "prop:character": {
+      "status": "drafted",
+      "summary": "Determine exactly which strictly positive finite Markov matrices have monotone separable off-diagonal powers at every positive age.",
+      "step": "Lean source drafted.",
+      "next": "Check the declaration, its axioms and its correspondence to the manuscript.",
+      "updated": "2026-11-29",
+      "lean": "Proofs/Redraw.lean",
+      "lean_sources": [
+        "Statements/Redraw.lean"
+      ]
+    }
+  }
+}

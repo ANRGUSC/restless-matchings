@@ -1,4 +1,8 @@
 import Statements.Prediction
+import Mathlib.Data.Finset.Max
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Ring
 
 namespace RestlessMatchings.Prediction
 
@@ -8,7 +12,7 @@ private theorem mean_unit {α : Type} (μ : Law α) {f : α → ℝ} (hf : UnitT
   · simpa only [μ.constant] using μ.mono (fun _ => 0) f (fun x => (hf x).1)
   · simpa only [μ.constant] using μ.mono f (fun _ => 1) (fun x => (hf x).2)
 
-private theorem mean_close {α : Type} (μ : Law α) (f g : α → ℝ) (d : ℝ)
+theorem mean_close {α : Type} (μ : Law α) (f g : α → ℝ) (d : ℝ)
     (h : ∀ x, |f x - g x| ≤ d) : |μ.mean f - μ.mean g| ≤ d := by
   have upper (u v : α → ℝ) (huv : ∀ x, u x ≤ v x + d) : μ.mean u ≤ μ.mean v + d := by
     simpa only [μ.add, μ.constant] using μ.mono u (fun x => v x + d) huv
@@ -32,6 +36,46 @@ private theorem row_change {α β : Type} (μ : Law α) {P Q : α → Law β}
     {Δ : ℝ} (h : ∀ x, TVLe (P x) (Q x) Δ) : TVLe (μ.bind P) (μ.bind Q) Δ := by
   intro f hf
   exact mean_close μ _ _ Δ (fun x => h x f hf)
+
+/-- TV bounds an expectation difference by the oscillation of the test. -/
+theorem tv_test_span {α : Type} [Fintype α] [Nonempty α] (μ ν : Law α)
+    {d ρ : ℝ} (h : TVLe μ ν d) (hρ : 0 ≤ ρ) (g : α → ℝ)
+    (hosc : ∀ x y, |g x - g y| ≤ ρ) : |μ.mean g - ν.mean g| ≤ ρ * d := by
+  classical
+  obtain ⟨m, _, hm⟩ := Finset.exists_min_image Finset.univ g Finset.univ_nonempty
+  have hlo (x : α) : g m ≤ g x := hm x (Finset.mem_univ _)
+  have hhi (x : α) : g x - g m ≤ ρ := (abs_le.mp (hosc x m)).2
+  rcases eq_or_lt_of_le hρ with hzero | hpos
+  · have hg : g = fun _ => g m := by
+      funext x
+      exact le_antisymm (by have := hhi x; linarith) (hlo x)
+    calc
+      _ = 0 := by rw [hg, μ.constant, ν.constant, sub_self, abs_zero]
+      _ ≤ _ := by rw [← hzero, zero_mul]
+  · let t := fun x => (g x - g m) / ρ
+    have ht : UnitTest t := by
+      intro x
+      exact ⟨div_nonneg (sub_nonneg.mpr (hlo x)) hρ,
+        (div_le_one hpos).mpr (hhi x)⟩
+    have repr (w : Law α) : w.mean g = ρ * w.mean t + g m := by
+      have hg : g = fun x => ρ * t x + g m := by
+        funext x
+        dsimp [t]
+        field_simp [ne_of_gt hpos] <;> ring
+      calc
+        w.mean g = w.mean (fun x => ρ * t x + g m) := congrArg w.mean hg
+        _ = _ := by rw [w.add, w.scale, w.constant]
+    calc
+      _ = |ρ * (μ.mean t - ν.mean t)| := by rw [repr μ, repr ν]; congr 1 <;> ring
+      _ = ρ * |μ.mean t - ν.mean t| := by rw [abs_mul, abs_of_nonneg hρ]
+      _ ≤ ρ * d := mul_le_mul_of_nonneg_left (h t ht) hρ
+
+/-- The maximum pairwise row-TV bound implies contraction of all input laws. -/
+theorem contracts_of_row_diameter {α : Type} [Fintype α] [Nonempty α]
+    (K : α → Law α) (ρ : ℝ) (hρ : 0 ≤ ρ)
+    (hrow : ∀ x y, TVLe (K x) (K y) ρ) : Contracts K ρ := by
+  intro μ ν d h f hf
+  exact tv_test_span μ ν h hρ _ (fun x y => hrow x y f hf)
 
 /-- Predictive laws from any common initial law have a horizon-uniform TV bound. -/
 theorem prediction_power {α : Type} (P Q : α → Law α) (μ : Law α)
@@ -100,7 +144,8 @@ theorem reward_difference {E : Type} {S : E → Type} (p q : (e : E) → Law (S 
 
 /-- Lemma "Prediction and matching tensorization" (`lem:tensor`). -/
 theorem prediction_and_matching : PredictionAndMatching := by
-  intro E S _ P Q ρ Δ hρ hρ' hΔ hc he
+  intro E S _ _ P Q ρ Δ hρ hρ' hΔ hrow he
+  have hc (e : E) := contracts_of_row_diameter (Q e) ρ hρ (hrow e)
   constructor
   · intro e x d
     exact prediction_power _ _ _ hρ hρ' hΔ (hc e) (he e) d
@@ -110,5 +155,7 @@ theorem prediction_and_matching : PredictionAndMatching := by
     have hpq (e : E) : TVLe (p e) (q e) ((1 - ρ)⁻¹ * Δ) :=
       prediction_power _ _ _ hρ hρ' hΔ (hc e) (he e) _
     exact ⟨reward_difference p q r hr _ hpq A, tv_map (tv_product p q _ hpq A) update⟩
+
+#print axioms prediction_and_matching
 
 end RestlessMatchings.Prediction

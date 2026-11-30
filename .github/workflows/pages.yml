@@ -1,0 +1,41 @@
+name: Publish Proof Atlas
+on:
+  push:
+    branches: [main]
+    paths: ['lean-proofs/**', '.github/workflows/pages.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: proof-atlas-pages
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check out the pinned ANRGUSC Proof Atlas renderer
+        uses: actions/checkout@v4
+        with:
+          repository: ANRGUSC/proof-atlas
+          ref: ed1f562a7e90e03683f0df5b0d28914e7e4ac72f
+          path: tmp/proof-atlas
+      - run: python3 lean-proofs/build_site.py tmp/proof-atlas
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: lean-proofs/dist
+  deploy:
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    steps:
+      - uses: actions/configure-pages@v5
+        with:
+          enablement: true
+      - id: publish
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,185 @@
+{
+  "schema_version": 1,
+  "claims": {
+    "lem:estimate": {
+      "reference": "Lemma 1",
+      "page": 3,
+      "summary": "Bound the worst estimated transition row using the cyclic cover, a lower bound on state visits, and concentration at the observed departure count.",
+      "source_url": "https://github.com/ANRGUSC/restless-matchings/blob/ee48a96a5c4626ff641882546934ab22d3e45c0c/wiopt2027/main.tex#L198"
+    },
+    "lem:tensor": {
+      "reference": "Lemma 2",
+      "page": 4,
+      "summary": "Control how much a transition error can change future beliefs, the expected matching reward, and the law of the next observation.",
+      "source_url": "https://github.com/ANRGUSC/restless-matchings/blob/ee48a96a5c4626ff641882546934ab22d3e45c0c/wiopt2027/main.tex#L218"
+    },
+    "lem:span": {
+      "reference": "Lemma 3",
+      "page": 4,
+      "summary": "Couple trajectories from different information labels to bound the bias span, then pass to the average-reward Bellman equation.",
+      "source_url": "https://github.com/ANRGUSC/restless-matchings/blob/ee48a96a5c4626ff641882546934ab22d3e45c0c/wiopt2027/main.tex#L239"
+    },
+    "lem:biaspert": {
+      "reference": "Lemma 4",
+      "page": 4,
+      "summary": "Change one selected-edge observation distribution at a time and use the bias change allowed for that coordinate.",
+      "source_url": "https://github.com/ANRGUSC/restless-matchings/blob/ee48a96a5c4626ff641882546934ab22d3e45c0c/wiopt2027/main.tex#L263"
+    },
+    "lem:transfer": {
+      "reference": "Lemma 5",
+      "page": 5,
+      "summary": "Bound the cost of deploying the fitted model?s optimal selector in the true model by summing its one-step Bellman errors.",
+      "source_url": "https://github.com/ANRGUSC/restless-matchings/blob/ee48a96a5c4626ff641882546934ab22d3e45c0c/wiopt2027/main.tex#L284"
+    },
+    "thm:main": {
+      "reference": "Theorem 1",
+      "page": 5,
+      "summary": "Compare the learning policy with the optimal policy that sees the same feedback. Balance exploration and estimation to obtain the finite-horizon regret bound.",
+      "source_url": "https://github.com/ANRGUSC/restless-matchings/blob/ee48a96a5c4626ff641882546934ab22d3e45c0c/wiopt2027/main.tex#L298"
+    },
+    "cor:finite": {
+      "reference": "Corollary 1",
+      "page": 5,
+      "summary": "Cap the remembered age of each edge and compare the resulting finite-horizon Bellman recursions.",
+      "source_url": "https://github.com/ANRGUSC/restless-matchings/blob/ee48a96a5c4626ff641882546934ab22d3e45c0c/wiopt2027/main.tex#L319"
+    },
+    "lem:gmsthreshold": {
+      "reference": "Lemma 6",
+      "page": 6,
+      "summary": "Use positive flow and dual tightness to find a threshold for each state, with threshold one at negative potential drift.",
+      "source_url": "https://github.com/ANRGUSC/restless-matchings/blob/ee48a96a5c4626ff641882546934ab22d3e45c0c/wiopt2027/main.tex#L384"
+    },
+    "thm:gmsmatching": {
+      "reference": "Theorem 2",
+      "page": 6,
+      "summary": "Price both endpoints of each edge and use a maximal matching to certify a one-third average-reward guarantee.",
+      "source_url": "https://github.com/ANRGUSC/restless-matchings/blob/ee48a96a5c4626ff641882546934ab22d3e45c0c/wiopt2027/main.tex#L424"
+    },
+    "lem:certificate": {
+      "reference": "Lemma 7",
+      "page": 7,
+      "summary": "Transfer a reward-plus-drift certificate from the approximate planner to the true process.",
+      "source_url": "https://github.com/ANRGUSC/restless-matchings/blob/ee48a96a5c4626ff641882546934ab22d3e45c0c/wiopt2027/main.tex#L463"
+    },
+    "prop:character": {
+      "reference": "Proposition 1",
+      "page": 7,
+      "summary": "Determine exactly which strictly positive finite Markov matrices have monotone separable off-diagonal powers at every positive age.",
+      "source_url": "https://github.com/ANRGUSC/restless-matchings/blob/ee48a96a5c4626ff641882546934ab22d3e45c0c/wiopt2027/main.tex#L481"
+    },
+    "thm:redraw": {
+      "reference": "Theorem 3",
+      "page": 7,
+      "summary": "Fit and cap persistent-redraw channels, bound the planning and estimation error, and track the computational cost.",
+      "source_url": "https://github.com/ANRGUSC/restless-matchings/blob/ee48a96a5c4626ff641882546934ab22d3e45c0c/wiopt2027/main.tex#L490"
+    },
+    "prop:planning": {
+      "reference": "Proposition 2",
+      "page": 10,
+      "summary": "Bound the loss from using a stationary approximate planner through its Poisson bias and gain error.",
+      "source_url": "https://github.com/ANRGUSC/restless-matchings/blob/ee48a96a5c4626ff641882546934ab22d3e45c0c/wiopt2027/additional.tex#L2"
+    }
+  },
+  "dependencies": [
+    {
+      "claim": "lem:biaspert",
+      "prerequisite": "lem:span",
+      "reason": "Couple trajectories from different information labels to bound the bias span, then pass to the average-reward Bellman equation."
+    },
+    {
+      "claim": "lem:biaspert",
+      "prerequisite": "lem:tensor",
+      "reason": "Control how much a transition error can change future beliefs, the expected matching reward, and the law of the next observation."
+    },
+    {
+      "claim": "lem:transfer",
+      "prerequisite": "lem:span",
+      "reason": "Couple trajectories from different information labels to bound the bias span, then pass to the average-reward Bellman equation."
+    },
+    {
+      "claim": "lem:transfer",
+      "prerequisite": "lem:biaspert",
+      "reason": "Change one selected-edge observation distribution at a time and use the bias change allowed for that coordinate."
+    },
+    {
+      "claim": "thm:main",
+      "prerequisite": "lem:estimate",
+      "reason": "Bound the worst estimated transition row using the cyclic cover, a lower bound on state visits, and concentration at the observed departure count."
+    },
+    {
+      "claim": "thm:main",
+      "prerequisite": "lem:span",
+      "reason": "Couple trajectories from different information labels to bound the bias span, then pass to the average-reward Bellman equation."
+    },
+    {
+      "claim": "thm:main",
+      "prerequisite": "lem:biaspert",
+      "reason": "Change one selected-edge observation distribution at a time and use the bias change allowed for that coordinate."
+    },
+    {
+      "claim": "thm:main",
+      "prerequisite": "lem:transfer",
+      "reason": "Bound the cost of deploying the fitted model?s optimal selector in the true model by summing its one-step Bellman errors."
+    },
+    {
+      "claim": "cor:finite",
+      "prerequisite": "lem:tensor",
+      "reason": "Control how much a transition error can change future beliefs, the expected matching reward, and the law of the next observation."
+    },
+    {
+      "claim": "cor:finite",
+      "prerequisite": "lem:span",
+      "reason": "Couple trajectories from different information labels to bound the bias span, then pass to the average-reward Bellman equation."
+    },
+    {
+      "claim": "cor:finite",
+      "prerequisite": "lem:estimate",
+      "reason": "Bound the worst estimated transition row using the cyclic cover, a lower bound on state visits, and concentration at the observed departure count."
+    },
+    {
+      "claim": "thm:gmsmatching",
+      "prerequisite": "lem:gmsthreshold",
+      "reason": "Use positive flow and dual tightness to find a threshold for each state, with threshold one at negative potential drift."
+    },
+    {
+      "claim": "lem:certificate",
+      "prerequisite": "lem:span",
+      "reason": "Couple trajectories from different information labels to bound the bias span, then pass to the average-reward Bellman equation."
+    },
+    {
+      "claim": "thm:redraw",
+      "prerequisite": "lem:estimate",
+      "reason": "Bound the worst estimated transition row using the cyclic cover, a lower bound on state visits, and concentration at the observed departure count."
+    },
+    {
+      "claim": "thm:redraw",
+      "prerequisite": "lem:tensor",
+      "reason": "Control how much a transition error can change future beliefs, the expected matching reward, and the law of the next observation."
+    },
+    {
+      "claim": "thm:redraw",
+      "prerequisite": "thm:gmsmatching",
+      "reason": "Price both endpoints of each edge and use a maximal matching to certify a one-third average-reward guarantee."
+    },
+    {
+      "claim": "thm:redraw",
+      "prerequisite": "lem:certificate",
+      "reason": "Transfer a reward-plus-drift certificate from the approximate planner to the true process."
+    },
+    {
+      "claim": "thm:redraw",
+      "prerequisite": "thm:main",
+      "reason": "Compare the learning policy with the optimal policy that sees the same feedback. Balance exploration and estimation to obtain the finite-horizon regret bound."
+    },
+    {
+      "claim": "prop:planning",
+      "prerequisite": "lem:tensor",
+      "reason": "Control how much a transition error can change future beliefs, the expected matching reward, and the law of the next observation."
+    },
+    {
+      "claim": "prop:planning",
+      "prerequisite": "lem:transfer",
+      "reason": "Bound the cost of deploying the fitted model?s optimal selector in the true model by summing its one-step Bellman errors."
+    }
+  ]
+}

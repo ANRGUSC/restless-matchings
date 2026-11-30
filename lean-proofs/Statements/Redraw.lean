@@ -1,5 +1,5 @@
 import Mathlib.Data.Matrix.Basic
-import Mathlib.Tactic
+import Mathlib.Data.Real.Basic
 
 namespace RestlessMatchings
 
@@ -18,7 +18,7 @@ def MonotoneSeparable (P : Matrix S S ℝ) : Prop :=
 
 /-- The row obtained by retaining the current state with probability θ
     and otherwise sampling a common distribution π. -/
-def redrawKernel (θ : ℝ) (π : S → ℝ) : Matrix S S ℝ :=
+noncomputable def redrawKernel (θ : ℝ) (π : S → ℝ) : Matrix S S ℝ :=
   θ • (1 : Matrix S S ℝ) + (1 - θ) • Matrix.of (fun _ j => π j)
 
 def PersistentRedraw (P : Matrix S S ℝ) : Prop :=
@@ -30,5 +30,10 @@ def PersistentRedraw (P : Matrix S S ℝ) : Prop :=
 def RedrawCharacterization (S : Type*) [Fintype S] [DecidableEq S] [Nontrivial S] : Prop :=
   ∀ P : Matrix S S ℝ, (∀ i j, 0 < P i j) → (∀ i, ∑ j, P i j = 1) →
     (MonotoneSeparable P ↔ PersistentRedraw P)
+
+/-- Closed contract for the theorem's independent type audit. Every finite
+    state space admits an equivalent indexing in this universe. -/
+def PaperRedrawCharacterization : Prop :=
+  ∀ (S : Type) [Fintype S] [DecidableEq S] [Nontrivial S], RedrawCharacterization S
 
 end RestlessMatchings

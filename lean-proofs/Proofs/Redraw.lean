@@ -1,4 +1,11 @@
 import Statements.Redraw
+import Mathlib.Algebra.BigOperators.Field
+import Mathlib.Algebra.Order.BigOperators.Group.Finset
+import Mathlib.Data.Finset.Max
+import Mathlib.Tactic.Abel
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Ring
 
 namespace RestlessMatchings
 
@@ -63,7 +70,8 @@ private theorem weighted_constant [Nonempty S] (W : S → S → ℝ)
       rw [← h m]
       exact Finset.single_le_sum (f := fun j => W m j * (f m - f j))
         (fun j _ => mul_nonneg (hw m j).le (sub_nonneg.mpr (hmax j))) (Finset.mem_univ k)
-    nlinarith [hw m k, hmax k]
+    by_contra hne
+    exact (not_lt_of_ge hz) (mul_pos (hw m k) (sub_pos.mpr ((hmax k).lt_of_ne hne)))
   exact fun i j => (heq i).trans (heq j).symm
 
 /-- A matrix with zero row sums is determined by its off-diagonal entries. -/
@@ -119,7 +127,12 @@ private theorem persistentRedraw_of_two_ages (P : Matrix S S ℝ)
   have hdiff (i : S) : ∑ k, (P i k * P k i) * (d i - d k) = 0 := by
     have he := congrArg (fun M : Matrix S S ℝ => M i i) hmid
     have he' : (∑ k, P i k * (d k * A k i)) = d i * ∑ k, P i k * A k i := by
-      simpa only [D, Matrix.diagonal_mul, Matrix.mul_apply] using he
+      change (P * (Matrix.diagonal d * A)) i i =
+        (Matrix.diagonal d * (P * A)) i i at he
+      rw [Matrix.diagonal_mul] at he
+      change (∑ k, P i k * ((Matrix.diagonal d * A) k i)) =
+        d i * ∑ k, P i k * A k i at he
+      simpa only [Matrix.diagonal_mul] using he
     rw [Finset.mul_sum] at he'
     calc
       _ = ∑ k, (d i * (P i k * A k i) - P i k * (d k * A k i)) := by
@@ -147,8 +160,9 @@ private theorem persistentRedraw_of_two_ages (P : Matrix S S ℝ)
       simpa [A, hD, mul_sub, smul_mul_assoc, smul_sub] using hPA
     change P * (P - θ • 1) = P - θ • 1
     rw [mul_sub, mul_smul_comm, mul_one]
-    abel_nf at hp ⊢
-    exact sub_eq_sub_iff_add_eq_add.mp (by abel_nf; exact hp)
+    calc
+      _ = ((P * P - P) - θ • P) + P := by abel
+      _ = _ := by rw [hp]; abel
   have hcol (j : S) (i k : S) : R i j = R k j := by
     apply weighted_constant P hpos (fun l => R l j) _ i k
     intro l
@@ -162,15 +176,18 @@ private theorem persistentRedraw_of_two_ages (P : Matrix S S ℝ)
     simpa [R, Matrix.one_apply, hi] using hpos i j
   have hsum : ∑ j, ω j = 1 - θ := by
     simp [ω, R, Matrix.one_apply, Finset.sum_sub_distrib, ← Finset.mul_sum, hrow]
-  have hmass : 0 < 1 - θ := hsum ▸ Finset.sum_pos (fun j _ => hω j) Finset.univ_nonempty
+  have hmass : 0 < 1 - θ := by
+    rw [← hsum]
+    exact Finset.sum_pos (fun j _ => hω j) Finset.univ_nonempty
   refine ⟨θ, fun j => ω j / (1 - θ), hd o, by linarith, fun j => (div_pos (hω j) hmass).le,
     ?_, ?_⟩
   · rw [← Finset.sum_div, hsum, div_self hmass.ne']
   · ext i j
     have he : P i j - θ * (1 : Matrix S S ℝ) i j = ω j := hcol j i o
     change P i j = θ * (1 : Matrix S S ℝ) i j + (1 - θ) * (ω j / (1 - θ))
-    field_simp [hmass.ne']
-    nlinarith [he]
+    have hc : (1 - θ) * (ω j / (1 - θ)) = ω j := by field_simp [hmass.ne']
+    rw [hc]
+    linarith
 
 theorem persistentRedraw_of_monotoneSeparable (P : Matrix S S ℝ)
     (hpos : ∀ i j, 0 < P i j) (hrow : ∀ i, ∑ j, P i j = 1)
@@ -192,4 +209,11 @@ theorem redrawCharacterization : RedrawCharacterization S := by
     monotoneSeparable_of_persistentRedraw⟩
 
 end Forward
+
+theorem paperRedrawCharacterization : PaperRedrawCharacterization := by
+  intro S _ _ _
+  exact redrawCharacterization
+
+#print axioms paperRedrawCharacterization
+
 end RestlessMatchings
