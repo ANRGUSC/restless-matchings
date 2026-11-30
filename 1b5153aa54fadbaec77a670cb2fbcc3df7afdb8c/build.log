@@ -1,0 +1,193 @@
+✔ [2074/2096] Built Statements.Prediction (1.8s)
+✔ [2077/2096] Built Statements.Redraw (1.6s)
+✔ [2078/2096] Built Statements.Horizon (1.7s)
+✔ [2079/2096] Built Statements.Estimation (2.2s)
+✔ [2080/2096] Built Statements.BiasPerturbation (1.7s)
+✖ [2082/2096] Building Proofs.Prediction (2.5s)
+trace: .> LEAN_PATH=/home/runner/work/restless-matchings/restless-matchings/lean-proofs/.lake/packages/Cli/.lake/build/lib/lean:/home/runner/work/restless-matchings/restless-matchings/lean-proofs/.lake/packages/batteries/.lake/build/lib/lean:/home/runner/work/restless-matchings/restless-matchings/lean-proofs/.lake/packages/Qq/.lake/build/lib/lean:/home/runner/work/restless-matchings/restless-matchings/lean-proofs/.lake/packages/aesop/.lake/build/lib/lean:/home/runner/work/restless-matchings/restless-matchings/lean-proofs/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/runner/work/restless-matchings/restless-matchings/lean-proofs/.lake/packages/importGraph/.lake/build/lib/lean:/home/runner/work/restless-matchings/restless-matchings/lean-proofs/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/runner/work/restless-matchings/restless-matchings/lean-proofs/.lake/packages/plausible/.lake/build/lib/lean:/home/runner/work/restless-matchings/restless-matchings/lean-proofs/.lake/packages/mathlib/.lake/build/lib/lean:/home/runner/work/restless-matchings/restless-matchings/lean-proofs/.lake/build/lib/lean /home/runner/.elan/toolchains/leanprover--lean4---v4.27.0/bin/lean /home/runner/work/restless-matchings/restless-matchings/lean-proofs/Proofs/Prediction.lean -o /home/runner/work/restless-matchings/restless-matchings/lean-proofs/.lake/build/lib/lean/Proofs/Prediction.olean -i /home/runner/work/restless-matchings/restless-matchings/lean-proofs/.lake/build/lib/lean/Proofs/Prediction.ilean -c /home/runner/work/restless-matchings/restless-matchings/lean-proofs/.lake/build/ir/Proofs/Prediction.c --setup /home/runner/work/restless-matchings/restless-matchings/lean-proofs/.lake/build/ir/Proofs/Prediction.setup.json --json
+warning: Proofs/Prediction.lean:31:14: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+error: Proofs/Prediction.lean:53:22: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  g
+in the target expression
+  ?m.132 = 0
+
+α : Type
+inst✝¹ : Fintype α
+inst✝ : Nonempty α
+μ ν : Law α
+d ρ : ℝ
+h : TVLe μ ν d
+hρ : 0 ≤ ρ
+g : α → ℝ
+hosc : ∀ (x y : α), |g x - g y| ≤ ρ
+m : α
+left✝ : m ∈ Finset.univ
+hm : ∀ x' ∈ Finset.univ, g m ≤ g x'
+hlo : ∀ (x : α), g m ≤ g x
+hhi : ∀ (x : α), g x - g m ≤ ρ
+hzero : 0 = ρ
+hg : g = fun x => g m
+⊢ ?m.132 = 0
+error: Proofs/Prediction.lean:54:22: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ρ
+in the target expression
+  0 ≤ ?m.140
+
+α : Type
+inst✝¹ : Fintype α
+inst✝ : Nonempty α
+μ ν : Law α
+d ρ : ℝ
+h : TVLe μ ν d
+hρ : 0 ≤ ρ
+g : α → ℝ
+hosc : ∀ (x y : α), |g x - g y| ≤ ρ
+m : α
+left✝ : m ∈ Finset.univ
+hm : ∀ x' ∈ Finset.univ, g m ≤ g x'
+hlo : ∀ (x : α), g m ≤ g x
+hhi : ∀ (x : α), g x - g m ≤ ρ
+hzero : 0 = ρ
+hg : g = fun x => g m
+⊢ 0 ≤ ?m.140
+error: Proofs/Prediction.lean:52:4: 'calc' expression has type
+  ?m.132 ≤ ?m.140
+but is expected to have type
+  |μ.mean g - ν.mean g| ≤ ρ * d
+warning: Proofs/Prediction.lean:82:15: unused variable `hρ`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Proofs/Prediction.lean:94:33: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Proofs/Prediction.lean:123:16: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Proofs/Prediction.lean:139:16: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+info: Proofs/Prediction.lean:159:0: 'RestlessMatchings.Prediction.prediction_and_matching' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+error: Lean exited with code 1
+✔ [2083/2096] Built Statements.RedrawCutoff (2.3s)
+✔ [2084/2096] Built Statements.RedrawApprox (1.9s)
+⚠ [2085/2096] Built Proofs.Redraw (3.7s)
+warning: Proofs/Redraw.lean:31:17: This simp argument is unused:
+  smul_smul
+
+Hint: Omit it from the simp argument list.
+  simp only [add_mul, mul_add, smul_mul_assoc, mul_smul_comm, one_mul,
+  ̵  ̵ ̵ ̵mul_one, hJ,̵ ̵s̵m̵u̵l̵_̵s̵m̵u̵l̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Proofs/Redraw.lean:57:24: This simp argument is unused:
+  Matrix.one_apply
+
+Hint: Omit it from the simp argument list.
+  simp [redrawKernel, M̵a̵t̵r̵i̵x̵.̵o̵n̵e̵_̵a̵p̵p̵l̵y̵,̵ ̵hij]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Proofs/Redraw.lean:61:8: automatically included section variable(s) unused in theorem `_private.Proofs.Redraw.0.RestlessMatchings.weighted_constant`:
+  [DecidableEq S]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq S] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Proofs/Redraw.lean:118:12: This simp argument is unused:
+  Matrix.one_apply
+
+Hint: Omit it from the simp argument list.
+  simp [M̵a̵t̵r̵i̵x̵.̵o̵n̵e̵_̵a̵p̵p̵l̵y̵,̵ ̵hij]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Proofs/Redraw.lean:144:19: This simp argument is unused:
+  Matrix.one_apply
+
+Hint: Omit it from the simp argument list.
+  simp [A, M̵a̵t̵r̵i̵x̵.̵o̵n̵e̵_̵a̵p̵p̵l̵y̵,̵ ̵hk]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Proofs/Redraw.lean:156:15: This simp argument is unused:
+  Matrix.diagonal_apply
+
+Hint: Omit it from the simp argument list.
+  simp [D, M̵a̵t̵r̵i̵x̵.̵d̵i̵a̵g̵o̵n̵a̵l̵_̵a̵p̵p̵l̵y̵,̵ ̵Matrix.one_apply, h]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Proofs/Redraw.lean:156:38: This simp argument is unused:
+  Matrix.one_apply
+
+Hint: Omit it from the simp argument list.
+  simp [D, Matrix.diagonal_apply, M̵a̵t̵r̵i̵x̵.̵o̵n̵e̵_̵a̵p̵p̵l̵y̵,̵ ̵h]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Proofs/Redraw.lean:178:58: This simp argument is unused:
+  ← Finset.mul_sum
+
+Hint: Omit it from the simp argument list.
+  simp [ω, R, Matrix.one_apply, Finset.sum_sub_distrib, ←̵ ̵F̵i̵n̵s̵e̵t̵.̵m̵u̵l̵_̵s̵u̵m̵,̵ ̵hrow]
+
+Note: Simp arguments with `←` have the additional effect of removing the other direction from the simp set, even if the simp argument itself is unused. If the hint above does not work, try replacing `←` with `-` to only get that effect and silence this warning.
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Proofs/Redraw.lean:119:6: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Proofs/Redraw.lean:145:10: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Proofs/Redraw.lean:204:4: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+info: Proofs/Redraw.lean:217:0: 'RestlessMatchings.paperRedrawCharacterization' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2088/2096] Built Proofs.Horizon (2.7s)
+info: Proofs/Horizon.lean:62:0: 'RestlessMatchings.Horizon.finitePlanningComparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proofs/Horizon.lean:63:0: 'RestlessMatchings.Horizon.biasBridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [2089/2096] Built Statements.Planning (1.0s)
+ℹ [2093/2096] Built Proofs.RedrawCutoff (3.2s)
+info: Proofs/RedrawCutoff.lean:37:0: 'RestlessMatchings.redrawCutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+✖ [2094/2096] Building Proofs.RedrawApprox (3.2s)
+trace: .> LEAN_PATH=/home/runner/work/restless-matchings/restless-matchings/lean-proofs/.lake/packages/Cli/.lake/build/lib/lean:/home/runner/work/restless-matchings/restless-matchings/lean-proofs/.lake/packages/batteries/.lake/build/lib/lean:/home/runner/work/restless-matchings/restless-matchings/lean-proofs/.lake/packages/Qq/.lake/build/lib/lean:/home/runner/work/restless-matchings/restless-matchings/lean-proofs/.lake/packages/aesop/.lake/build/lib/lean:/home/runner/work/restless-matchings/restless-matchings/lean-proofs/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/runner/work/restless-matchings/restless-matchings/lean-proofs/.lake/packages/importGraph/.lake/build/lib/lean:/home/runner/work/restless-matchings/restless-matchings/lean-proofs/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/runner/work/restless-matchings/restless-matchings/lean-proofs/.lake/packages/plausible/.lake/build/lib/lean:/home/runner/work/restless-matchings/restless-matchings/lean-proofs/.lake/packages/mathlib/.lake/build/lib/lean:/home/runner/work/restless-matchings/restless-matchings/lean-proofs/.lake/build/lib/lean /home/runner/.elan/toolchains/leanprover--lean4---v4.27.0/bin/lean /home/runner/work/restless-matchings/restless-matchings/lean-proofs/Proofs/RedrawApprox.lean -o /home/runner/work/restless-matchings/restless-matchings/lean-proofs/.lake/build/lib/lean/Proofs/RedrawApprox.olean -i /home/runner/work/restless-matchings/restless-matchings/lean-proofs/.lake/build/lib/lean/Proofs/RedrawApprox.ilean -c /home/runner/work/restless-matchings/restless-matchings/lean-proofs/.lake/build/ir/Proofs/RedrawApprox.c --setup /home/runner/work/restless-matchings/restless-matchings/lean-proofs/.lake/build/ir/Proofs/RedrawApprox.setup.json --json
+info: Proofs/RedrawApprox.lean:89:42: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+error: Proofs/RedrawApprox.lean:89:39: unsolved goals
+N : ℕ
+L Δ ξ e : ℝ
+x : ℕ → ℝ
+hN : 0 < N
+hL : 1 ≤ L
+he : 0 ≤ e
+hx : x 0 ≤ √↑N * Δ
+hstep : ∀ (k : ℕ), x (k + 1) ≤ (1 - 1 / L) * x k + e
+hL' : 0 < L
+hr : 0 ≤ 1 - 1 / L
+herr : (1 - 1 / L) * (L * e) + e = L * e
+k : ℕ
+ih : x k ≤ (1 - 1 / L) ^ k * √↑N * Δ + L * e
+hi : e + (1 - 1 / L) * x k ≤ e + (1 - 1 / L) * ((1 - 1 / L) ^ k * √↑N * Δ + L * e)
+⊢ ?m.208 = -(L * L⁻¹ * e) + (L * e - L⁻¹ * √↑N * Δ * (1 - L⁻¹) ^ k) + √↑N * Δ * (1 - L⁻¹) ^ k + e
+error: Proofs/RedrawApprox.lean:87:33: Application type mismatch: The argument
+  hi
+has type
+  e + (1 - 1 / L) * x k ≤ e + (1 - 1 / L) * ((1 - 1 / L) ^ k * √↑N * Δ + L * e)
+but is expected to have type
+  (1 - 1 / L) * x k + e ≤ ?m.208
+in the application
+  LE.le.trans (hstep k) hi
+info: Proofs/RedrawApprox.lean:122:0: 'RestlessMatchings.redrawAgeTruncation' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proofs/RedrawApprox.lean:123:0: 'RestlessMatchings.redrawPowerCoefficients' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proofs/RedrawApprox.lean:124:0: 'RestlessMatchings.redrawRoundingBound' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+info: Proofs/RedrawApprox.lean:125:0: 'RestlessMatchings.redrawCoordinateNorms' depends on axioms: [propext, Classical.choice, Quot.sound]
+error: Lean exited with code 1
+Some required targets logged failures:
+- Proofs.Prediction
+- Proofs.RedrawApprox
+error: build failed
