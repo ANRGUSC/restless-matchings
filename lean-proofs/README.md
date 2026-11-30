@@ -4,6 +4,8 @@ The [reader](https://anrgusc.github.io/restless-matchings/) maps the 13 numbered
 
 ## Check the Lean source
 
+For Theorem 2, the author specified that total vertex imbalance is measured relative to total edge price. Writing the vertex residuals as `rᵥ` and total edge price as `B`, the proof uses `∑ᵥ |rᵥ| ≤ η B`. At zero total price this requires every vertex residual to vanish.
+
 Run these commands from this directory with Elan installed. The toolchain file selects Lean 4.27.0 and the Lake manifest pins Mathlib and its dependencies.
 
 ```sh

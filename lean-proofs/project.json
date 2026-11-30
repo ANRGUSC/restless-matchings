@@ -105,37 +105,120 @@
       }
     },
     "lem:transfer": {
-      "status": "drafted",
-      "summary": "Bound the cost of deploying the fitted model?s optimal selector in the true model by summing its one-step Bellman errors.",
+      "status": "closed",
+      "summary": "Bound the cost of deploying the fitted model’s optimal selector in the true model by summing its one-step Bellman errors.",
       "step": "Compare optimal gains and telescope the fitted ACOE along the actual finite-horizon recursion.",
-      "next": "Check the proof against its independent statement and complete the outstanding paper obligations.",
+      "next": "Compare the checked statement with the cited manuscript passage.",
       "updated": "2026-11-30",
       "lean": "Proofs/Planning.lean",
       "lean_sources": [
         "Statements/Planning.lean"
-      ]
+      ],
+      "scope": "The optimal gains and selectors solve their respective average-cost optimality equations. Given the bias spans and one-step error bounds in the lemma, the proof compares the gains and telescopes the deployment loss under the true kernel for every block length and starting label.",
+      "checked_inputs": {
+        "Contracts/Planning.lean": "3a54846cb6ae528cae3378ad6176629c1161f73edd6021f0bf94da206017c734",
+        "Proofs/BiasPerturbation.lean": "986085dcbd5aaca4317f9475fbfceef74abcac4339cfe3ec4a19568733a00df4",
+        "Proofs/Planning.lean": "83e0a187bd82e31e1ed3175e33565c4a611c13c1b3a10e9e182224bd083f8318",
+        "Proofs/Prediction.lean": "3c74e1715ce42a25a610d4671c29407bce9a3b0072637174fb3030846bc7a263",
+        "Statements/BiasPerturbation.lean": "c480e7827ce691eeeb88198f58f97aa25b8a6dad6c589a922d858e560f804358",
+        "Statements/Planning.lean": "8b32143fb11214ded0a9a0f8e309ad306ff5eed23adad7dd9f9a99b615fba2a9",
+        "Statements/Prediction.lean": "b3acf0333670082cd0d3147ac92d65cd0e61041535a87255ecc6d8ee5b154db0",
+        "lake-manifest.json": "0a160c5b861bfb9b89740d158320d6cd4b4f69b9354e4e1b6f83d82fd9cf0da8",
+        "lakefile.toml": "9b69cd5ee84d9b9a864d377382b505bc37d7da62ec18989871d5050e8d60b806",
+        "lean-toolchain": "d55ca0039a5479db5b38919d005b2c427b89b3be4f0184a20f2f4eae931f5bdb"
+      },
+      "run_log": "evidence/lem-transfer.log",
+      "closure": {
+        "audit": "evidence/lem-transfer.json",
+        "package": ".",
+        "expected": "RestlessMatchings.Planning.TransferStatement",
+        "declaration": "RestlessMatchings.Planning.transfer",
+        "correspondence": "The optimal gains and selectors solve their respective average-cost optimality equations. Given the bias spans and one-step error bounds in the lemma, the proof compares the gains and telescopes the deployment loss under the true kernel for every block length and starting label."
+      }
     },
     "lem:gmsthreshold": {
-      "status": "drafted",
+      "status": "closed",
       "summary": "Use positive flow and dual tightness to find a threshold for each state, with threshold one at negative potential drift.",
       "step": "Propagate strictly slack states using strong connectivity; establish the tight integer threshold at every state.",
-      "next": "Check the proof against its independent statement and complete the outstanding paper obligations.",
+      "next": "Compare the checked statement with the cited manuscript passage.",
       "updated": "2026-11-30",
       "lean": "Proofs/Thresholds.lean",
       "lean_sources": [
         "Statements/Thresholds.lean"
-      ]
+      ],
+      "scope": "For a minimizing dual price and a normalized potential minimizing the sum of coordinates, the proof establishes tightness at every state, the least tight positive integer age, and tightness at age one when drift is negative. The finite-candidate hypothesis expresses the piecewise-linear and constant-tail reduction.",
+      "checked_inputs": {
+        "Contracts/Thresholds.lean": "13cc2ea78f9a90c971ef855a1e1041004173680eb4b886d203d3100a92188df7",
+        "Proofs/Thresholds.lean": "f773e099af079e1f6070478112d188c2912d463a8d0f24bf635f13cbd92cb167",
+        "Statements/BiasPerturbation.lean": "c480e7827ce691eeeb88198f58f97aa25b8a6dad6c589a922d858e560f804358",
+        "Statements/Planning.lean": "8b32143fb11214ded0a9a0f8e309ad306ff5eed23adad7dd9f9a99b615fba2a9",
+        "Statements/Prediction.lean": "b3acf0333670082cd0d3147ac92d65cd0e61041535a87255ecc6d8ee5b154db0",
+        "Statements/Thresholds.lean": "3dd405ea0746b83d35cd43cdcf577f27521213e122df38069ef696f26958bfe1",
+        "lake-manifest.json": "0a160c5b861bfb9b89740d158320d6cd4b4f69b9354e4e1b6f83d82fd9cf0da8",
+        "lakefile.toml": "9b69cd5ee84d9b9a864d377382b505bc37d7da62ec18989871d5050e8d60b806",
+        "lean-toolchain": "d55ca0039a5479db5b38919d005b2c427b89b3be4f0184a20f2f4eae931f5bdb"
+      },
+      "run_log": "evidence/lem-gmsthreshold.log",
+      "closure": {
+        "audit": "evidence/lem-gmsthreshold.json",
+        "package": ".",
+        "expected": "RestlessMatchings.Planning.LocalThresholdStatement",
+        "declaration": "RestlessMatchings.Planning.local_thresholds",
+        "correspondence": "For a minimizing dual price and a normalized potential minimizing the sum of coordinates, the proof establishes tightness at every state, the least tight positive integer age, and tightness at age one when drift is negative. The finite-candidate hypothesis expresses the piecewise-linear and constant-tail reduction."
+      }
     },
     "thm:gmsmatching": {
       "status": "drafted",
       "summary": "Price both endpoints of each edge and use a maximal matching to certify a one-third average-reward guarantee.",
       "step": "Account for covered vertices and potential increments, then connect the one-slot credits to long-run reward. The end-to-end approximation and computational complexity remain open.",
-      "next": "Check the proof against its independent statement and complete the outstanding paper obligations.",
+      "next": "Connect the actual BPM scheduler, gain bounds, residual computation and polynomial-time implementation.",
       "updated": "2026-11-30",
       "lean": "Proofs/Planning.lean",
       "lean_sources": [
         "Statements/Planning.lean"
-      ]
+      ],
+      "subproofs": [
+        {
+          "title": "Existence of balanced prices",
+          "status": "checked",
+          "declaration": "RestlessMatchings.balancedPriceExistence"
+        },
+        {
+          "title": "Matching credit for covered vertices",
+          "status": "checked",
+          "declaration": "RestlessMatchings.Planning.selected_credit"
+        },
+        {
+          "title": "One-slot drift",
+          "status": "checked",
+          "declaration": "RestlessMatchings.Planning.slot_drift"
+        },
+        {
+          "title": "Approximation factor for nonzero residual",
+          "status": "checked",
+          "declaration": "RestlessMatchings.Planning.approximation_from_residual"
+        },
+        {
+          "title": "Connect the actual BPM scheduler, gain bounds, residual computation and polynomial-time implementation.",
+          "status": "open"
+        }
+      ],
+      "checked_inputs": {
+        "lean-toolchain": "d55ca0039a5479db5b38919d005b2c427b89b3be4f0184a20f2f4eae931f5bdb",
+        "lakefile.toml": "9b69cd5ee84d9b9a864d377382b505bc37d7da62ec18989871d5050e8d60b806",
+        "lake-manifest.json": "0a160c5b861bfb9b89740d158320d6cd4b4f69b9354e4e1b6f83d82fd9cf0da8",
+        "Proofs/BalanceExistence.lean": "d1cdecd8b960ba791ad1fba6472900d96eae167b015c531fb53eb40461b5a806",
+        "Proofs/Balance.lean": "8f9dec772695d23b838ab0ee674e2ee1f18d17581a52f2ead34a1a4108498659",
+        "Statements/Balance.lean": "c16a47be96cc023f746053d586c4edaf1f3a47a790c469b5550dfbfbf87dcb54",
+        "Proofs/Planning.lean": "83e0a187bd82e31e1ed3175e33565c4a611c13c1b3a10e9e182224bd083f8318",
+        "Statements/Planning.lean": "8b32143fb11214ded0a9a0f8e309ad306ff5eed23adad7dd9f9a99b615fba2a9",
+        "Statements/BiasPerturbation.lean": "c480e7827ce691eeeb88198f58f97aa25b8a6dad6c589a922d858e560f804358",
+        "Statements/Prediction.lean": "b3acf0333670082cd0d3147ac92d65cd0e61041535a87255ecc6d8ee5b154db0",
+        "Proofs/BiasPerturbation.lean": "986085dcbd5aaca4317f9475fbfceef74abcac4339cfe3ec4a19568733a00df4",
+        "Proofs/Prediction.lean": "3c74e1715ce42a25a610d4671c29407bce9a3b0072637174fb3030846bc7a263"
+      },
+      "run_log": "evidence/package-5065007.log",
+      "scope": "The author specified the relative residual as the sum of absolute vertex imbalances divided by total edge price B. The Lean inequality is ∑ᵥ |rᵥ| ≤ η B, which also specifies the condition when B = 0."
     },
     "prop:character": {
       "status": "closed",
@@ -147,7 +230,7 @@
       "lean_sources": [
         "Statements/Redraw.lean"
       ],
-      "scope": "The paper assumes at least two states per edge. The theorem quantifies over every strictly positive row-stochastic matrix on a finite nontrivial type. Age a+1 begins at one. It proves both directions, including ?=0 and excluding ?=1; the switching factors have no finite-breakpoint restriction.",
+      "scope": "The paper assumes at least two states per edge. The theorem quantifies over every strictly positive row-stochastic matrix on a finite nontrivial type. Age a+1 begins at one. It proves both directions, including θ=0 and excluding θ=1; the switching factors have no finite-breakpoint restriction.",
       "checked_inputs": {
         "Contracts/Redraw.lean": "447d88938fa1e3799adb65973fa3b2a92c342aa4d75ddf63de38b21fc63e8a16",
         "Proofs/Redraw.lean": "dd6e0c2c4995c496436837faafc1c864fcd32e33b23f5dc26f0dbeb7e16bdf3e",
@@ -162,81 +245,245 @@
         "package": ".",
         "expected": "RestlessMatchings.PaperRedrawCharacterization",
         "declaration": "RestlessMatchings.paperRedrawCharacterization",
-        "correspondence": "The paper assumes at least two states per edge. The theorem quantifies over every strictly positive row-stochastic matrix on a finite nontrivial type. Age a+1 begins at one. It proves both directions, including ?=0 and excluding ?=1; the switching factors have no finite-breakpoint restriction."
+        "correspondence": "The paper assumes at least two states per edge. The theorem quantifies over every strictly positive row-stochastic matrix on a finite nontrivial type. Age a+1 begins at one. It proves both directions, including θ=0 and excluding θ=1; the switching factors have no finite-breakpoint restriction."
       }
     },
     "lem:estimate": {
-      "status": "drafted",
+      "status": "closed",
       "summary": "Bound the worst estimated transition row using the cyclic cover, a lower bound on state visits, and concentration at the observed departure count.",
       "step": "Form empirical rows from consecutive plays and control all destination subsets, then transfer the bound to the nearest feasible model.",
-      "next": "Check the proof against its independent statement and complete the outstanding paper obligations.",
+      "next": "Compare the checked statement with the cited manuscript passage.",
       "updated": "2026-11-30",
       "lean": "Proofs/UniformEstimation.lean",
       "lean_sources": [
         "Statements/UniformEstimation.lean"
-      ]
+      ],
+      "scope": "Each edge supplies q consecutive transitions from a finite Markov chain with a common entry lower bound. The joint sampling law supplies those block marginals. Distances are uniform over destination subsets and all rows. The fitted rows satisfy the nearest-feasible projection inequality. The proof establishes the claimed confidence bound with explicit constants 12, 32 and 4.",
+      "checked_inputs": {
+        "Contracts/UniformEstimation.lean": "e46282c7557f3e76f9a6417931c0f370619f75084676bcab1b445a8854d9491c",
+        "Proofs/Estimation.lean": "a0e7523b2c8fc28bea35d531103cbd40070bce695718f54b884118c8998f2878",
+        "Proofs/Prediction.lean": "3c74e1715ce42a25a610d4671c29407bce9a3b0072637174fb3030846bc7a263",
+        "Proofs/UniformEstimation.lean": "3f4ad87efe0b802bc37c1e5198782c9467913143f149d8962fded758642d9b1b",
+        "Statements/Estimation.lean": "e0ee5e4c1041521b709fabc464b38e0f62a6b4a41702228d458987619f9fb35c",
+        "Statements/Prediction.lean": "b3acf0333670082cd0d3147ac92d65cd0e61041535a87255ecc6d8ee5b154db0",
+        "Statements/UniformEstimation.lean": "20a31c5238cd14d5bac525a053c018f7a07960d712b38f9164544b7618d3c83b",
+        "lake-manifest.json": "0a160c5b861bfb9b89740d158320d6cd4b4f69b9354e4e1b6f83d82fd9cf0da8",
+        "lakefile.toml": "9b69cd5ee84d9b9a864d377382b505bc37d7da62ec18989871d5050e8d60b806",
+        "lean-toolchain": "d55ca0039a5479db5b38919d005b2c427b89b3be4f0184a20f2f4eae931f5bdb"
+      },
+      "run_log": "evidence/lem-estimate.log",
+      "closure": {
+        "audit": "evidence/lem-estimate.json",
+        "package": ".",
+        "expected": "RestlessMatchings.Estimation.UniformTransitionEstimation",
+        "declaration": "RestlessMatchings.Estimation.uniform_transition_estimation",
+        "correspondence": "Each edge supplies q consecutive transitions from a finite Markov chain with a common entry lower bound. The joint sampling law supplies those block marginals. Distances are uniform over destination subsets and all rows. The fitted rows satisfy the nearest-feasible projection inequality. The proof establishes the claimed confidence bound with explicit constants 12, 32 and 4."
+      }
     },
     "lem:span": {
       "status": "drafted",
       "summary": "Couple trajectories from different information labels to bound the bias span, then pass to the average-reward Bellman equation.",
       "step": "Pass to a diagonal subsequence of normalized discounted Bellman solutions and derive the finite-horizon bridge. The uniform discounted oscillation bounds still require a proof for the matching process.",
-      "next": "Check the proof against its independent statement and complete the outstanding paper obligations.",
+      "next": "Construct a discounted bias with the observation-indexed span, and pass its Bellman equation to the limit.",
       "updated": "2026-11-30",
       "lean": "Proofs/Discount.lean",
       "lean_sources": [
         "Statements/Discount.lean",
         "Proofs/Horizon.lean"
-      ]
+      ],
+      "subproofs": [
+        {
+          "title": "Countable-label vanishing-discount subsequence",
+          "status": "checked",
+          "declaration": "RestlessMatchings.Discount.vanishingDiscount"
+        },
+        {
+          "title": "Finite-horizon bound from a bounded bias",
+          "status": "checked",
+          "declaration": "RestlessMatchings.Horizon.biasBridge"
+        },
+        {
+          "title": "Construct a discounted bias with the observation-indexed span, and pass its Bellman equation to the limit.",
+          "status": "open"
+        }
+      ],
+      "checked_inputs": {
+        "lean-toolchain": "d55ca0039a5479db5b38919d005b2c427b89b3be4f0184a20f2f4eae931f5bdb",
+        "lakefile.toml": "9b69cd5ee84d9b9a864d377382b505bc37d7da62ec18989871d5050e8d60b806",
+        "lake-manifest.json": "0a160c5b861bfb9b89740d158320d6cd4b4f69b9354e4e1b6f83d82fd9cf0da8",
+        "Proofs/Discount.lean": "1e2d264975043e208b1bef66f48adc10b4e0354b18f314db00f6990539728ed0",
+        "Statements/Discount.lean": "356b7d820175af806b9653bab28df4afae508f8be73739708fefa99e0bd9d38d",
+        "Proofs/Horizon.lean": "2004f1bc9125ca00623026b7e1d6fd7e9c98c26632f288f7a44efd624b9c9942",
+        "Statements/Horizon.lean": "73ecfc605ed5d334cd398bb2b4ca59865a711741c196c51836a096f543c99ce1",
+        "Statements/Prediction.lean": "b3acf0333670082cd0d3147ac92d65cd0e61041535a87255ecc6d8ee5b154db0"
+      },
+      "run_log": "evidence/package-5065007.log"
     },
     "lem:biaspert": {
-      "status": "drafted",
+      "status": "closed",
       "summary": "Change one selected-edge observation distribution at a time and use the bias change allowed for that coordinate.",
       "step": "Bound the change of a test on product observations one coordinate at a time, then apply the prediction bound to both biases.",
-      "next": "Check the proof against its independent statement and complete the outstanding paper obligations.",
+      "next": "Compare the checked statement with the cited manuscript passage.",
       "updated": "2026-11-30",
       "lean": "Proofs/BiasPerturbation.lean",
       "lean_sources": [
         "Statements/BiasPerturbation.lean"
-      ]
+      ],
+      "scope": "Given the single-edge bias oscillation from the span lemma, the product-law calculation bounds the next-label bias discrepancy by the selected sum of per-edge errors times Λ². The reward and bias errors together are at most H(Λ+Λ²)Δ for each label and matching.",
+      "checked_inputs": {
+        "Contracts/BiasPerturbation.lean": "eb11cc8b027c4dfba44aec324579eaf65b7cf0dbe8537ffd7ec71c4966686324",
+        "Proofs/BiasPerturbation.lean": "986085dcbd5aaca4317f9475fbfceef74abcac4339cfe3ec4a19568733a00df4",
+        "Proofs/Prediction.lean": "3c74e1715ce42a25a610d4671c29407bce9a3b0072637174fb3030846bc7a263",
+        "Statements/BiasPerturbation.lean": "c480e7827ce691eeeb88198f58f97aa25b8a6dad6c589a922d858e560f804358",
+        "Statements/Prediction.lean": "b3acf0333670082cd0d3147ac92d65cd0e61041535a87255ecc6d8ee5b154db0",
+        "lake-manifest.json": "0a160c5b861bfb9b89740d158320d6cd4b4f69b9354e4e1b6f83d82fd9cf0da8",
+        "lakefile.toml": "9b69cd5ee84d9b9a864d377382b505bc37d7da62ec18989871d5050e8d60b806",
+        "lean-toolchain": "d55ca0039a5479db5b38919d005b2c427b89b3be4f0184a20f2f4eae931f5bdb"
+      },
+      "run_log": "evidence/lem-biaspert.log",
+      "closure": {
+        "audit": "evidence/lem-biaspert.json",
+        "package": ".",
+        "expected": "RestlessMatchings.BiasPerturbation.ComponentwiseBiasPerturbation",
+        "declaration": "RestlessMatchings.BiasPerturbation.componentwise_bias_perturbation",
+        "correspondence": "Given the single-edge bias oscillation from the span lemma, the product-law calculation bounds the next-label bias discrepancy by the selected sum of per-edge errors times Λ². The reward and bias errors together are at most H(Λ+Λ²)Δ for each label and matching."
+      }
     },
     "thm:main": {
       "status": "drafted",
       "summary": "Compare the learning policy with the optimal policy that sees the same feedback. Balance exploration and estimation to obtain the finite-horizon regret bound.",
       "step": "Verify the cyclic partition and combine exploration, good-event exploitation loss, and bad-event probability. The end-to-end CCM instantiation and optimized rate remain open.",
-      "next": "Check the proof against its independent statement and complete the outstanding paper obligations.",
+      "next": "Integrate the observation law, estimator, span prerequisites and optimized exploration length.",
       "updated": "2026-11-30",
       "lean": "Proofs/Regret.lean",
       "lean_sources": [
         "Statements/Regret.lean"
-      ]
+      ],
+      "subproofs": [
+        {
+          "title": "Cyclic exploration covers every edge exactly once",
+          "status": "checked",
+          "declaration": "RestlessMatchings.Regret.cyclicPartition"
+        },
+        {
+          "title": "Finite-horizon regret accounting for the fitted selector",
+          "status": "checked",
+          "declaration": "RestlessMatchings.CCM.finiteRegret"
+        },
+        {
+          "title": "Integrate the observation law, estimator, span prerequisites and optimized exploration length.",
+          "status": "open"
+        }
+      ],
+      "checked_inputs": {
+        "lean-toolchain": "d55ca0039a5479db5b38919d005b2c427b89b3be4f0184a20f2f4eae931f5bdb",
+        "lakefile.toml": "9b69cd5ee84d9b9a864d377382b505bc37d7da62ec18989871d5050e8d60b806",
+        "lake-manifest.json": "0a160c5b861bfb9b89740d158320d6cd4b4f69b9354e4e1b6f83d82fd9cf0da8",
+        "Proofs/Regret.lean": "4726c6e4e7b423e895ee37a4ade91012f3fb21c4ed60fa12b5b550a9fb6bfa82",
+        "Statements/Regret.lean": "2c58720776f89d694e00a4f96e15d1c9cb98d3740b499e3cba5b853cfd9c02b9",
+        "Statements/Prediction.lean": "b3acf0333670082cd0d3147ac92d65cd0e61041535a87255ecc6d8ee5b154db0",
+        "Proofs/CCM.lean": "2433ee9ff769a40e8eb11ec548dedc92a5c1ce28f1a8dc181b8f75cbcdb6c76c",
+        "Statements/CCM.lean": "5b6acf7e08c1968509c3999419f207c6f8e27988bf94631a609da4e677228f95",
+        "Statements/Planning.lean": "8b32143fb11214ded0a9a0f8e309ad306ff5eed23adad7dd9f9a99b615fba2a9",
+        "Statements/BiasPerturbation.lean": "c480e7827ce691eeeb88198f58f97aa25b8a6dad6c589a922d858e560f804358",
+        "Statements/Horizon.lean": "73ecfc605ed5d334cd398bb2b4ca59865a711741c196c51836a096f543c99ce1",
+        "Proofs/Horizon.lean": "2004f1bc9125ca00623026b7e1d6fd7e9c98c26632f288f7a44efd624b9c9942",
+        "Proofs/Planning.lean": "83e0a187bd82e31e1ed3175e33565c4a611c13c1b3a10e9e182224bd083f8318",
+        "Proofs/BiasPerturbation.lean": "986085dcbd5aaca4317f9475fbfceef74abcac4339cfe3ec4a19568733a00df4",
+        "Proofs/Prediction.lean": "3c74e1715ce42a25a610d4671c29407bce9a3b0072637174fb3030846bc7a263"
+      },
+      "run_log": "evidence/package-5065007.log"
     },
     "cor:finite": {
       "status": "drafted",
       "summary": "Cap the remembered age of each edge and compare the resulting finite-horizon Bellman recursions.",
       "step": "Induct on the number of remaining decisions for both the optimal and deployed policy recursions. Age capping and the edgewise oscillation of the fitted continuation still need integration.",
-      "next": "Check the proof against its independent statement and complete the outstanding paper obligations.",
+      "next": "Derive the capped optimal continuation span and insert the resulting error in the full regret bound.",
       "updated": "2026-11-30",
       "lean": "Proofs/Horizon.lean",
       "lean_sources": [
         "Statements/Horizon.lean"
-      ]
+      ],
+      "subproofs": [
+        {
+          "title": "Capped prediction from the fitted transition row",
+          "status": "checked",
+          "declaration": "RestlessMatchings.Capping.predictionError"
+        },
+        {
+          "title": "Backward induction for the deployed selector",
+          "status": "checked",
+          "declaration": "RestlessMatchings.Horizon.finitePlanningComparison"
+        },
+        {
+          "title": "Derive the capped optimal continuation span and insert the resulting error in the full regret bound.",
+          "status": "open"
+        }
+      ],
+      "checked_inputs": {
+        "lean-toolchain": "d55ca0039a5479db5b38919d005b2c427b89b3be4f0184a20f2f4eae931f5bdb",
+        "lakefile.toml": "9b69cd5ee84d9b9a864d377382b505bc37d7da62ec18989871d5050e8d60b806",
+        "lake-manifest.json": "0a160c5b861bfb9b89740d158320d6cd4b4f69b9354e4e1b6f83d82fd9cf0da8",
+        "Proofs/Capping.lean": "294500e305ce5e02232869df79e38a05d7713f1b381247d417b639bec37db2d1",
+        "Statements/Capping.lean": "a7117aefe3e3c6e45b219ec9c63f0a09e14edb41b44890bea98b823937093f08",
+        "Statements/Prediction.lean": "b3acf0333670082cd0d3147ac92d65cd0e61041535a87255ecc6d8ee5b154db0",
+        "Proofs/Prediction.lean": "3c74e1715ce42a25a610d4671c29407bce9a3b0072637174fb3030846bc7a263",
+        "Proofs/Horizon.lean": "2004f1bc9125ca00623026b7e1d6fd7e9c98c26632f288f7a44efd624b9c9942",
+        "Statements/Horizon.lean": "73ecfc605ed5d334cd398bb2b4ca59865a711741c196c51836a096f543c99ce1"
+      },
+      "run_log": "evidence/package-5065007.log"
     },
     "lem:certificate": {
       "status": "drafted",
       "summary": "Transfer a reward-plus-drift certificate from the approximate planner to the true process.",
       "step": "Transfer reward and continuation through product observations and bound the reset potential span. The planner occupation relaxation and the initialization link remain open.",
-      "next": "Check the proof against its independent statement and complete the outstanding paper obligations.",
+      "next": "Derive both premises for the finite-breakpoint planner and the true history-dependent benchmark.",
       "updated": "2026-11-30",
       "lean": "Proofs/Certificate.lean",
       "lean_sources": [
         "Statements/Certificate.lean"
-      ]
+      ],
+      "subproofs": [
+        {
+          "title": "Gain upper bound from a feasible dual",
+          "status": "checked",
+          "declaration": "RestlessMatchings.Planning.upper_gain_of_dual"
+        },
+        {
+          "title": "Age-one span from a feasible dual",
+          "status": "checked",
+          "declaration": "RestlessMatchings.Planning.reset_span_from_feasible_dual"
+        },
+        {
+          "title": "Certificate transfer with reset-span and gain premises",
+          "status": "checked",
+          "declaration": "RestlessMatchings.Planning.certificate_transfer"
+        },
+        {
+          "title": "Derive both premises for the finite-breakpoint planner and the true history-dependent benchmark.",
+          "status": "open"
+        }
+      ],
+      "checked_inputs": {
+        "lean-toolchain": "d55ca0039a5479db5b38919d005b2c427b89b3be4f0184a20f2f4eae931f5bdb",
+        "lakefile.toml": "9b69cd5ee84d9b9a864d377382b505bc37d7da62ec18989871d5050e8d60b806",
+        "lake-manifest.json": "0a160c5b861bfb9b89740d158320d6cd4b4f69b9354e4e1b6f83d82fd9cf0da8",
+        "Proofs/Certificate.lean": "e05b65e3a9539be8444056825ca10a0ef3c2c2d1318397459e9f7017b2694c53",
+        "Statements/Certificate.lean": "7e11e2f82dc0d5b12c2b40e76c09b41aeaaab7bb76bd83f33e80047937ea55d7",
+        "Statements/Planning.lean": "8b32143fb11214ded0a9a0f8e309ad306ff5eed23adad7dd9f9a99b615fba2a9",
+        "Statements/BiasPerturbation.lean": "c480e7827ce691eeeb88198f58f97aa25b8a6dad6c589a922d858e560f804358",
+        "Statements/Prediction.lean": "b3acf0333670082cd0d3147ac92d65cd0e61041535a87255ecc6d8ee5b154db0",
+        "Proofs/Planning.lean": "83e0a187bd82e31e1ed3175e33565c4a611c13c1b3a10e9e182224bd083f8318",
+        "Proofs/BiasPerturbation.lean": "986085dcbd5aaca4317f9475fbfceef74abcac4339cfe3ec4a19568733a00df4",
+        "Proofs/Prediction.lean": "3c74e1715ce42a25a610d4671c29407bce9a3b0072637174fb3030846bc7a263"
+      },
+      "run_log": "evidence/package-5065007.log"
     },
     "thm:redraw": {
       "status": "drafted",
       "summary": "Fit and cap persistent-redraw channels, bound the planning and estimation error, and track the computational cost.",
       "step": "Bound age truncation, rational powers, numerical accuracy, and price iteration. The learning algorithm, LP implementation and full complexity bound remain open.",
-      "next": "Check the proof against its independent statement and complete the outstanding paper obligations.",
+      "next": "Connect the fitted redraw planner, BPM certificates, exploration, approximation regret and bit complexity.",
       "updated": "2026-11-30",
       "lean": "Proofs/RedrawApprox.lean",
       "lean_sources": [
@@ -245,18 +492,77 @@
         "Proofs/BalanceExistence.lean",
         "Proofs/Balance.lean",
         "Proofs/ExcessValue.lean"
-      ]
+      ],
+      "subproofs": [
+        {
+          "title": "Coordinate norm conversion",
+          "status": "checked",
+          "declaration": "RestlessMatchings.redrawCoordinateNorms"
+        },
+        {
+          "title": "Rounding error in the estimated parameters",
+          "status": "checked",
+          "declaration": "RestlessMatchings.redrawRoundingBound"
+        },
+        {
+          "title": "Explicit cutoff and age truncation",
+          "status": "checked",
+          "declaration": "RestlessMatchings.redrawAgeTruncation"
+        },
+        {
+          "title": "Contraction of the balanced-price map",
+          "status": "checked",
+          "declaration": "RestlessMatchings.balancedPriceContraction"
+        },
+        {
+          "title": "Connect the fitted redraw planner, BPM certificates, exploration, approximation regret and bit complexity.",
+          "status": "open"
+        }
+      ],
+      "checked_inputs": {
+        "lean-toolchain": "d55ca0039a5479db5b38919d005b2c427b89b3be4f0184a20f2f4eae931f5bdb",
+        "lakefile.toml": "9b69cd5ee84d9b9a864d377382b505bc37d7da62ec18989871d5050e8d60b806",
+        "lake-manifest.json": "0a160c5b861bfb9b89740d158320d6cd4b4f69b9354e4e1b6f83d82fd9cf0da8",
+        "Proofs/RedrawApprox.lean": "debbd66fd35866bf076cbf31d6378ab2061da49f32fae7a7c2492b746c446c0d",
+        "Statements/RedrawApprox.lean": "cb1703ce6c03fc9117526a3acc898b4d53510388e3507277e78dbcb49def8d66",
+        "Statements/Redraw.lean": "4ab40b1871070cb07ef8efe597ea1d00cc1fcbef167ddb3ab8a297b77fbaee67",
+        "Proofs/Redraw.lean": "dd6e0c2c4995c496436837faafc1c864fcd32e33b23f5dc26f0dbeb7e16bdf3e",
+        "Proofs/Balance.lean": "8f9dec772695d23b838ab0ee674e2ee1f18d17581a52f2ead34a1a4108498659",
+        "Statements/Balance.lean": "c16a47be96cc023f746053d586c4edaf1f3a47a790c469b5550dfbfbf87dcb54"
+      },
+      "run_log": "evidence/package-5065007.log"
     },
     "prop:planning": {
-      "status": "drafted",
+      "status": "closed",
       "summary": "Bound the loss from using a stationary approximate planner through its Poisson bias and gain error.",
       "step": "Compare the true gain with the fitted policy gain using the reward, kernel and Poisson-bias terms.",
-      "next": "Check the proof against its independent statement and complete the outstanding paper obligations.",
+      "next": "Compare the checked statement with the cited manuscript passage.",
       "updated": "2026-11-30",
       "lean": "Proofs/Planning.lean",
       "lean_sources": [
         "Statements/Planning.lean"
-      ]
+      ],
+      "scope": "The true and fitted models have optimality equations and bounded biases. The fitted policy has a Poisson bias with the stated global and coordinate spans. Given its fitted-model shortfall, the proof bounds the true finite-block shortfall of that same policy, including the endpoint and row-estimation terms.",
+      "checked_inputs": {
+        "Contracts/Planning.lean": "3a54846cb6ae528cae3378ad6176629c1161f73edd6021f0bf94da206017c734",
+        "Proofs/BiasPerturbation.lean": "986085dcbd5aaca4317f9475fbfceef74abcac4339cfe3ec4a19568733a00df4",
+        "Proofs/Planning.lean": "83e0a187bd82e31e1ed3175e33565c4a611c13c1b3a10e9e182224bd083f8318",
+        "Proofs/Prediction.lean": "3c74e1715ce42a25a610d4671c29407bce9a3b0072637174fb3030846bc7a263",
+        "Statements/BiasPerturbation.lean": "c480e7827ce691eeeb88198f58f97aa25b8a6dad6c589a922d858e560f804358",
+        "Statements/Planning.lean": "8b32143fb11214ded0a9a0f8e309ad306ff5eed23adad7dd9f9a99b615fba2a9",
+        "Statements/Prediction.lean": "b3acf0333670082cd0d3147ac92d65cd0e61041535a87255ecc6d8ee5b154db0",
+        "lake-manifest.json": "0a160c5b861bfb9b89740d158320d6cd4b4f69b9354e4e1b6f83d82fd9cf0da8",
+        "lakefile.toml": "9b69cd5ee84d9b9a864d377382b505bc37d7da62ec18989871d5050e8d60b806",
+        "lean-toolchain": "d55ca0039a5479db5b38919d005b2c427b89b3be4f0184a20f2f4eae931f5bdb"
+      },
+      "run_log": "evidence/prop-planning.log",
+      "closure": {
+        "audit": "evidence/prop-planning.json",
+        "package": ".",
+        "expected": "RestlessMatchings.Planning.ApproximatePlanningStatement",
+        "declaration": "RestlessMatchings.Planning.approximate_planning",
+        "correspondence": "The true and fitted models have optimality equations and bounded biases. The fitted policy has a Poisson bias with the stated global and coordinate spans. Given its fitted-model shortfall, the proof bounds the true finite-block shortfall of that same policy, including the endpoint and row-estimation terms."
+      }
     }
   }
 }

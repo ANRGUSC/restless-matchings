@@ -1,4 +1,6 @@
 {
+  "lem:certificate": ["BPMCertificate", "Planning.BPMCertificateStatement", "Planning.bpm_certificate"],
+  "thm:main": ["MainRegret", "MainRegret.StrongRegretBounds", "MainRegret.strongRegretBounds"],
   "lem:estimate": ["UniformEstimation", "Estimation.UniformTransitionEstimation", "Estimation.uniform_transition_estimation"],
   "lem:gmsthreshold": ["Thresholds", "Planning.LocalThresholdStatement", "Planning.local_thresholds"],
   "lem:tensor": ["Prediction", "Prediction.PredictionAndMatching", "Prediction.prediction_and_matching"],

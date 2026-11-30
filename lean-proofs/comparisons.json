@@ -1,0 +1,241 @@
+{
+  "lem:tensor": {
+    "bindings": {
+      "paper": "0d874670ebcea0143af9839aabee019fc6f1e6c5ae42c906b6ac08cfea337845",
+      "statement": "8205786819e7a6ee2ca6279c8f963b24aa0f16d7e84b09035c112b531f62388b",
+      "expected": "RestlessMatchings.Prediction.PredictionAndMatching",
+      "toolchain": "leanprover/lean4:v4.27.0",
+      "manifest": "0a160c5b861bfb9b89740d158320d6cd4b4f69b9354e4e1b6f83d82fd9cf0da8"
+    },
+    "paper_reading": "Propagating an edge's last observation or prior under two possible transition kernels costs at most ΛΔ in total variation. Summing over at most H selected edges bounds both the reward difference and the next-label discrepancy.",
+    "lean_reading": "The theorem compares Markov powers from an arbitrary initial law. Positive normalized expectation operators represent rows. It bounds a sum of edge utilities and a mapped product of observations for every finite list of selected edges.",
+    "paper_refs": "manuscript/main.tex — lem:tensor",
+    "lean_refs": "Statements/Prediction.lean — RestlessMatchings.Prediction.PredictionAndMatching",
+    "result": "match",
+    "analysis": {
+      "summary": "Any matching can be enumerated as a list. The actual next label is the deterministic image of the product observations. On a finite set, the test-function and subset definitions of total variation agree.",
+      "scope": "Finite nonempty state spaces. The contraction hypothesis is a bound on the pairwise TV distances between candidate transition rows. TV is tested against [0,1]-valued functions. Taking the uniform error at the maximum row TV gives the manuscript bounds. Enumerating a matching supplies the list of selected edges; mapping its product observation law gives the next label. The power bound includes age zero.",
+      "advice": "Review the correspondence for matching and label representation and the cited assumptions before recording author approval.",
+      "cases": [
+        {
+          "case": "Matching and label representation",
+          "kind": "other form",
+          "paper": "Propagating an edge's last observation or prior under two possible transition kernels costs at most ΛΔ in total variation. Summing over at most H selected edges bounds both the reward difference and the next-label discrepancy.",
+          "lean": "The theorem compares Markov powers from an arbitrary initial law. Positive normalized expectation operators represent rows. It bounds a sum of edge utilities and a mapped product of observations for every finite list of selected edges.",
+          "why": "Any matching can be enumerated as a list. The actual next label is the deterministic image of the product observations. On a finite set, the test-function and subset definitions of total variation agree."
+        }
+      ],
+      "default_assessments": {
+        "a94ad095310159ec4c828a3a02e9bd50ced877912b93e93af75bd7d0234b10ad": {
+          "status": "justified",
+          "explanation": "The hypothesis ρ < 1 gives a strictly positive denominator 1−ρ."
+        }
+      }
+    }
+  },
+  "lem:estimate": {
+    "bindings": {
+      "paper": "99e0f5e4f321e94ca8e4d214fc040dbe4db1a01b38f6ce5876c50b4e80216b23",
+      "statement": "fe86001a928834e655eaf36b219a075a75b802e71e6155f90f14260108527a71",
+      "expected": "RestlessMatchings.Estimation.UniformTransitionEstimation",
+      "toolchain": "leanprover/lean4:v4.27.0",
+      "manifest": "0a160c5b861bfb9b89740d158320d6cd4b4f69b9354e4e1b6f83d82fd9cf0da8"
+    },
+    "paper_reading": "The nearest feasible transition estimate from consecutive observations has a uniform row-TV confidence bound once the cover length exceeds the stated logarithmic threshold.",
+    "lean_reading": "The tail estimate applies simultaneously to every edge, origin and subset of destinations. Its sampling assumption is the marginal Markov block law for each edge. It uses the nearest-feasible estimator's comparison with the true row collection.",
+    "paper_refs": "manuscript/main.tex — lem:estimate",
+    "lean_refs": "Statements/UniformEstimation.lean — RestlessMatchings.Estimation.UniformTransitionEstimation",
+    "result": "match",
+    "analysis": {
+      "summary": "The true model is feasible, so a nearest feasible projection cannot be farther from the empirical rows than the true model. The cyclic cover produces the required q-transition block on each edge.",
+      "scope": "Each edge supplies q consecutive transitions from a finite Markov chain with a common entry lower bound. The joint sampling law supplies those block marginals. Distances are uniform over destination subsets and all rows. The fitted rows satisfy the nearest-feasible projection inequality. The proof establishes the claimed confidence bound with explicit constants 12, 32 and 4.",
+      "advice": "Review the correspondence for estimator and block sampling and the cited assumptions before recording author approval.",
+      "cases": [
+        {
+          "case": "Estimator and block sampling",
+          "kind": "other form",
+          "paper": "The nearest feasible transition estimate from consecutive observations has a uniform row-TV confidence bound once the cover length exceeds the stated logarithmic threshold.",
+          "lean": "The tail estimate applies simultaneously to every edge, origin and subset of destinations. Its sampling assumption is the marginal Markov block law for each edge. It uses the nearest-feasible estimator's comparison with the true row collection.",
+          "why": "The true model is feasible, so a nearest feasible projection cannot be farther from the empirical rows than the true model. The cyclic cover produces the required q-transition block on each edge."
+        }
+      ],
+      "default_assessments": {
+        "045006e12d25a7dc3507b56b5a8977ef165d0f4a7c8f866fd5df720cb71d9521": {
+          "status": "justified",
+          "explanation": "The confidence level δ is positive. The positive logarithmic threshold forces q > 0, and p₀ > 0. Both divisions in the confidence estimate have positive denominators."
+        },
+        "a990940750b8b5f9a2df5965c8cea2a9ffb9e6fe122c147bc7e5c6b4e4e742b9": {
+          "status": "justified",
+          "explanation": "The hypothesis p₀ > 0 makes the inverse well-defined."
+        },
+        "0ef1e606df21766d48abbec9769a01bcbb8abe4d04f86f7dec855e35fa345359": {
+          "status": "justified",
+          "explanation": "There is at least one edge and destination state, and 0 < δ < 1. The confidence logarithm has strictly positive argument greater than one."
+        },
+        "fe2ae2929f6c4c909aeb0a348aa0bec6aa44237fe8232c8f74d2cb69b68b14eb": {
+          "status": "justified",
+          "explanation": "The state bound plus confidence logarithm is positive, and the sample threshold implies p₀ q > 0. The radicand is positive."
+        },
+        "cd0699902df019d57523079446afd699edc47e651c27db3f5393e72e902e15c4": {
+          "status": "justified",
+          "explanation": "The definition tests the departure count first and specifies a point mass when no departure was observed. Division is evaluated only in the other branch."
+        }
+      }
+    }
+  },
+  "lem:biaspert": {
+    "bindings": {
+      "paper": "558a05ddc180e79a450db60ebfac69117993d8f911e1cb1c130ea0d620a20e02",
+      "statement": "82e2198e50103aa62374b74524fa6bb6a15a2c9e4972e5f7c3f436583ee51a83",
+      "expected": "RestlessMatchings.BiasPerturbation.ComponentwiseBiasPerturbation",
+      "toolchain": "leanprover/lean4:v4.27.0",
+      "manifest": "0a160c5b861bfb9b89740d158320d6cd4b4f69b9354e4e1b6f83d82fd9cf0da8"
+    },
+    "paper_reading": "For either model's bias, model error on selected edges contributes at most Λ² times the sum of their individual errors. Including immediate reward gives the uniform H(Λ+Λ²)Δ bound.",
+    "lean_reading": "The product-expectation difference is bounded for any bias with the single-coordinate oscillation supplied by the span lemma, under the true and fitted product laws and a common label update.",
+    "paper_refs": "manuscript/main.tex — lem:biaspert",
+    "lean_refs": "Statements/BiasPerturbation.lean — RestlessMatchings.BiasPerturbation.ComponentwiseBiasPerturbation",
+    "result": "match",
+    "analysis": {
+      "summary": "Substitution of either average-reward bias from the preceding span lemma gives both manuscript inequalities.",
+      "scope": "Given the single-edge bias oscillation from the span lemma, the product-law calculation bounds the next-label bias discrepancy by the selected sum of per-edge errors times Λ². The reward and bias errors together are at most H(Λ+Λ²)Δ for each label and matching.",
+      "advice": "Review the correspondence for prerequisite on the bias and the cited assumptions before recording author approval.",
+      "cases": [
+        {
+          "case": "Prerequisite on the bias",
+          "kind": "agrees",
+          "paper": "For either model's bias, model error on selected edges contributes at most Λ² times the sum of their individual errors. Including immediate reward gives the uniform H(Λ+Λ²)Δ bound.",
+          "lean": "The product-expectation difference is bounded for any bias with the single-coordinate oscillation supplied by the span lemma, under the true and fitted product laws and a common label update.",
+          "why": "Substitution of either average-reward bias from the preceding span lemma gives both manuscript inequalities."
+        }
+      ],
+      "default_assessments": {
+        "c98994937b84ff8bcca68057300a4ee37b2010b70ab5adcac37f881bb77cb06e": {
+          "status": "justified",
+          "explanation": "The hypothesis ρ < 1 gives a strictly positive denominator 1−ρ."
+        }
+      }
+    }
+  },
+  "lem:transfer": {
+    "bindings": {
+      "paper": "441da41c00b879d28b7576464e63e35f96a1b5ca5da69f8344ee4c58cb4acea9",
+      "statement": "083dec06ceae0ee1d0fa5d4ce6c06bed05fc0847876d7f72b3b288a8a5c153d7",
+      "expected": "RestlessMatchings.Planning.TransferStatement",
+      "toolchain": "leanprover/lean4:v4.27.0",
+      "manifest": "0a160c5b861bfb9b89740d158320d6cd4b4f69b9354e4e1b6f83d82fd9cf0da8"
+    },
+    "paper_reading": "Deploying a fitted maximizing selector under the true law loses at most twice the one-step model error per slot and an endpoint bias span per block.",
+    "lean_reading": "Given two ACOE solutions, the theorem compares their gains and bounds the expected accumulated reward of the fitted selector under the true kernel from any initial label.",
+    "paper_refs": "manuscript/main.tex — lem:transfer",
+    "lean_refs": "Statements/Planning.lean — RestlessMatchings.Planning.TransferStatement",
+    "result": "match",
+    "analysis": {
+      "summary": "Both arguments telescope the fitted bias along the true process. Its endpoint difference costs one span bound even for a nonstationary starting distribution concentrated at one label.",
+      "scope": "The optimal gains and selectors solve their respective average-cost optimality equations. Given the bias spans and one-step error bounds in the lemma, the proof compares the gains and telescopes the deployment loss under the true kernel for every block length and starting label.",
+      "advice": "Review the correspondence for block length and initial label and the cited assumptions before recording author approval.",
+      "cases": [
+        {
+          "case": "Block length and initial label",
+          "kind": "agrees",
+          "paper": "Deploying a fitted maximizing selector under the true law loses at most twice the one-step model error per slot and an endpoint bias span per block.",
+          "lean": "Given two ACOE solutions, the theorem compares their gains and bounds the expected accumulated reward of the fitted selector under the true kernel from any initial label.",
+          "why": "Both arguments telescope the fitted bias along the true process. Its endpoint difference costs one span bound even for a nonstationary starting distribution concentrated at one label."
+        }
+      ],
+      "default_assessments": {}
+    }
+  },
+  "lem:gmsthreshold": {
+    "bindings": {
+      "paper": "71d27e391257a0d5794ae35aa7106bba0f4a219425a983419f7ff317f5a0a0d0",
+      "statement": "98d566bef909a753b0163556967f12d6444d7da43f1a62e20ac002ab64759cdc",
+      "expected": "RestlessMatchings.Planning.LocalThresholdStatement",
+      "toolchain": "leanprover/lean4:v4.27.0",
+      "manifest": "0a160c5b861bfb9b89740d158320d6cd4b4f69b9354e4e1b6f83d82fd9cf0da8"
+    },
+    "paper_reading": "At a minimum-sum normalized optimal local potential each state has a least tight integer threshold. If its potential drift is negative the threshold is one.",
+    "lean_reading": "Feasible endpoint values, age interpolation and a minimum-price dual potential imply statewise tightness and a least tight age. The negative-drift case forces tightness at age one.",
+    "paper_refs": "manuscript/main.tex — lem:gmsthreshold",
+    "lean_refs": "Statements/Thresholds.lean — RestlessMatchings.Planning.LocalThresholdStatement",
+    "result": "match",
+    "analysis": {
+      "summary": "The finite candidates encode the manuscript's positive integer breakpoints and constant tail. Linear interpolation transports the endpoint constraints to each intermediate age.",
+      "scope": "For a minimizing dual price and a normalized potential minimizing the sum of coordinates, the proof establishes tightness at every state, the least tight positive integer age, and tightness at age one when drift is negative. The finite-candidate hypothesis expresses the piecewise-linear and constant-tail reduction.",
+      "advice": "Review the correspondence for breakpoint and tail encoding and the cited assumptions before recording author approval.",
+      "cases": [
+        {
+          "case": "Breakpoint and tail encoding",
+          "kind": "other form",
+          "paper": "At a minimum-sum normalized optimal local potential each state has a least tight integer threshold. If its potential drift is negative the threshold is one.",
+          "lean": "Feasible endpoint values, age interpolation and a minimum-price dual potential imply statewise tightness and a least tight age. The negative-drift case forces tightness at age one.",
+          "why": "The finite candidates encode the manuscript's positive integer breakpoints and constant tail. Linear interpolation transports the endpoint constraints to each intermediate age."
+        }
+      ],
+      "default_assessments": {}
+    }
+  },
+  "prop:character": {
+    "bindings": {
+      "paper": "92fd92a2c5d65ecaadb41cda678e30aa2f948ca5a869467299a20fef7e97e9ff",
+      "statement": "4289e9c04e55532ba4681a570898ba465261588abfca88f5ee00c7c48886b014",
+      "expected": "RestlessMatchings.PaperRedrawCharacterization",
+      "toolchain": "leanprover/lean4:v4.27.0",
+      "manifest": "0a160c5b861bfb9b89740d158320d6cd4b4f69b9354e4e1b6f83d82fd9cf0da8"
+    },
+    "paper_reading": "Strict positivity, stationarity of the transition matrix and monotone separable off-diagonal powers force a common redraw law with persistence between zero inclusive and one exclusive, and conversely.",
+    "lean_reading": "For every positive row-stochastic matrix on a finite type with at least two elements, the powers at ages one and above are monotone separable exactly when the matrix is a persistent redraw.",
+    "paper_refs": "manuscript/main.tex — prop:character",
+    "lean_refs": "Statements/Redraw.lean — RestlessMatchings.PaperRedrawCharacterization",
+    "result": "match",
+    "analysis": {
+      "summary": "The natural-number index a+1 covers every positive age. The strict positivity and nontrivial state space exclude persistence one and permit persistence zero.",
+      "scope": "The paper assumes at least two states per edge. The theorem quantifies over every strictly positive row-stochastic matrix on a finite nontrivial type. Age a+1 begins at one. It proves both directions, including θ=0 and excluding θ=1; the switching factors have no finite-breakpoint restriction.",
+      "advice": "Review the correspondence for first age and endpoint cases and the cited assumptions before recording author approval.",
+      "cases": [
+        {
+          "case": "First age and endpoint cases",
+          "kind": "agrees",
+          "paper": "Strict positivity, stationarity of the transition matrix and monotone separable off-diagonal powers force a common redraw law with persistence between zero inclusive and one exclusive, and conversely.",
+          "lean": "For every positive row-stochastic matrix on a finite type with at least two elements, the powers at ages one and above are monotone separable exactly when the matrix is a persistent redraw.",
+          "why": "The natural-number index a+1 covers every positive age. The strict positivity and nontrivial state space exclude persistence one and permit persistence zero."
+        }
+      ],
+      "default_assessments": {}
+    }
+  },
+  "prop:planning": {
+    "bindings": {
+      "paper": "f67cbb1b8cad9e2d49e12726c39512e1c623c56c1df1dd27bd5070d5ddadecf1",
+      "statement": "295e0e20edfd864baa061371786aef9deb3ff545b69d913557cd7c95a908a1e5",
+      "expected": "RestlessMatchings.Planning.ApproximatePlanningStatement",
+      "toolchain": "leanprover/lean4:v4.27.0",
+      "manifest": "0a160c5b861bfb9b89740d158320d6cd4b4f69b9354e4e1b6f83d82fd9cf0da8"
+    },
+    "paper_reading": "A fitted approximate policy with a bounded Poisson bias incurs a true finite-block shortfall controlled by its fitted suboptimality, the model error and an endpoint span.",
+    "lean_reading": "The proposition quantifies a true and a fitted model, their ACOE solutions, and the fixed policy's fitted Poisson equation. It bounds the same policy's expected reward under the true transitions for each block and start.",
+    "paper_refs": "manuscript/additional.tex — prop:planning",
+    "lean_refs": "Statements/Planning.lean — RestlessMatchings.Planning.ApproximatePlanningStatement",
+    "result": "match",
+    "analysis": {
+      "summary": "The fitted policy's Poisson equation gives the block telescope. The two span bounds are the global endpoint and the one-edge term used in the paper.",
+      "scope": "The true and fitted models have optimality equations and bounded biases. The fitted policy has a Poisson bias with the stated global and coordinate spans. Given its fitted-model shortfall, the proof bounds the true finite-block shortfall of that same policy, including the endpoint and row-estimation terms.",
+      "advice": "Review the correspondence for policy and bias assumptions and the cited assumptions before recording author approval.",
+      "cases": [
+        {
+          "case": "Policy and bias assumptions",
+          "kind": "agrees",
+          "paper": "A fitted approximate policy with a bounded Poisson bias incurs a true finite-block shortfall controlled by its fitted suboptimality, the model error and an endpoint span.",
+          "lean": "The proposition quantifies a true and a fitted model, their ACOE solutions, and the fixed policy's fitted Poisson equation. It bounds the same policy's expected reward under the true transitions for each block and start.",
+          "why": "The fitted policy's Poisson equation gives the block telescope. The two span bounds are the global endpoint and the one-edge term used in the paper."
+        }
+      ],
+      "default_assessments": {
+        "85f2250b367e4473db4b5d598bd61110474a5fc7f1545790818c9092c77ee804": {
+          "status": "justified",
+          "explanation": "The hypothesis ρ < 1 gives a strictly positive denominator 1−ρ."
+        }
+      }
+    }
+  }
+}
