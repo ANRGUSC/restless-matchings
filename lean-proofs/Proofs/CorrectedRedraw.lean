@@ -124,7 +124,7 @@ theorem correctedImplementedReward : CorrectedImplementedReward := by
     let p := informationModel d P
     have hrange (z) (a : Assignment m n) : p.reward z a ≤ m := by
       have h := total_reward_bounds (fun e => predict (P e) (d.start z e) (d.age z e)) r hr (d.selected a)
-      simpa [d,design] using h.2
+      exact h.2.trans_eq (by simp [d,design])
     have vmax : v.value T (fun _ => .unseen 0) ≤ (T:ℝ)*m := by
       simpa using Horizon.biasBridge (CCM.horizonModel p) v m 0 (fun _ => 0)
         (fun z a => by simpa [Horizon.backup,CCM.horizonModel,Law.constant] using hrange z a)
