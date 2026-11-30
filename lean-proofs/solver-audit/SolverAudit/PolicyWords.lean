@@ -13,7 +13,7 @@ private def padded : ℕ → List Bool → List Bool
   | 0,_ => []
   | w+1,s => s.headD false :: padded w s.tail
 
-private theorem padded_length (w : ℕ) (s : List Bool) : (padded w s).length=w := by
+private theorem padded_length (w : ℕ) (s : List Bool) : (padded w s).length = w := by
   induction w generalizing s with
   | zero => rfl
   | succ w ih => simp [padded,ih]
@@ -41,7 +41,8 @@ private abbrev Buffer := List Bool × List Bool
 private def bufferCode : Buffer → List Bool := prodCode id id
 private def shift (s : Buffer) : Buffer := (s.1.tail,s.1.headD false :: s.2)
 private theorem shift_iterate (i : ℕ) (s : Buffer) :
-    (shift^[i] s).2=(padded i s.1).reverse++s.2 ∧ (shift^[i] s).1.length≤s.1.length := by
+    (shift^[i] s).2 = (padded i s.1).reverse ++ s.2 ∧
+      (shift^[i] s).1.length ≤ s.1.length := by
   induction i generalizing s with
   | zero => simp [padded]
   | succ i ih =>
@@ -71,7 +72,7 @@ noncomputable def wordProgram : P (prodCode unaryCode Nat.bits) id
   let initial := w.pair (raw.pair (Procedure.constant _ (id : List Bool → List Bool) []))
   exact (Procedure.reverse.comp (acc.comp (loop.comp initial))).congrFun (by
     intro x
-    change (shift^[x.1] (x.2.bits,[])).2.reverse=_
+    change (shift^[x.1] (x.2.bits,[])).2.reverse = _
     rw [(shift_iterate ..).1]
     simp [padded_eq,binaryValue_bits])
 

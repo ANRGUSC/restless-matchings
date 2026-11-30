@@ -1,5 +1,5 @@
 import OAI.Optimization.LinearProgramming.Optimization
-import SolverAudit.PolicyWords
+import SolverAudit.MatrixTape
 
 namespace RestlessMatchings.NativeSolver
 
@@ -24,4 +24,5 @@ theorem paperEngine_calls : paperEngine.Calls := Binary.fixedEngine_calls pricin
 #print axioms binaryPricingAndFittingSolver
 #print axioms paperEngine_calls
 #print axioms Binary.wordTicks_spec
+#print axioms Binary.rawWordTicks_spec
 end RestlessMatchings.NativeSolver
