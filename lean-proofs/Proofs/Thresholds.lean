@@ -121,7 +121,7 @@ private theorem along_path (c w : ℝ) {i s : S}
     obtain ⟨v₂, hf₂, keep₂, advance⟩ := K.move_slack c w v₁ _ hf₁ hj
     exact ⟨v₂, hf₂, advance _ arc, fun k hk => keep₂ k (keep₁ k hk)⟩
 
-private theorem tight_at_optimum [Nonempty S] (c w : ℝ) (v : S → ℝ)
+theorem tight_at_optimum [Nonempty S] (c w : ℝ) (v : S → ℝ)
     (hw : 0 < w) (hopt : K.Minimizes c w) (hfeas : K.Feasible c w v) (s : S) :
     ∃ d, K.slack c w v s (K.age d) = 0 := by
   classical

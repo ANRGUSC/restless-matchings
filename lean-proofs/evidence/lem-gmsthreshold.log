@@ -1,4 +1,4 @@
-$ /home/runner/.elan/bin/elan run leanprover/lean4:v4.27.0 lake --no-cache build Proofs.Thresholds
+$ /var/tmp/restless-matchings-lean-427/elan/bin/elan run leanprover/lean4:v4.27.0 lake --no-cache build Proofs.Thresholds
 ⚠ [978/978] Replayed Proofs.Thresholds
 warning: Proofs/Thresholds.lean:21:8: automatically included section variable(s) unused in theorem `_private.Proofs.Thresholds.0.RestlessMatchings.Planning.ThresholdData.extend_endpoints`:
   [Fintype D]

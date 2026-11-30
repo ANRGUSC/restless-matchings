@@ -1,4 +1,5 @@
 import Proofs.CorrectedRedrawRows
+import Statements.RedrawRuntimePolicy
 
 namespace RestlessMatchings.RedrawRegret
 open Filter MainRegret Prediction Planning BPM Estimation RedrawFit
@@ -34,7 +35,7 @@ private theorem totalEarned_nonneg {Y W : Type} (clear : Clearing Y W) (post : M
       rw [Law.constant] at hz
       exact add_nonneg (hc y) hz
 
-theorem correctedRedrawStatistical : CorrectedRedrawStatistical := by
+theorem correctedImplementedReward : CorrectedImplementedReward := by
   classical
   intro m n _ _ hmn D p₀ ρ hDpos hp hρ hρ'
   have hm := Nat.pos_of_ne_zero (NeZero.ne m)
@@ -53,28 +54,19 @@ theorem correctedRedrawStatistical : CorrectedRedrawStatistical := by
   have hEx : 0≤excess := by dsimp only [excess]; positivity
   have excess_eq : excess*g₁ = (m:ℝ)*N+E := by dsimp only [excess]; field_simp
   refine ⟨K+excess,by linarith,?_⟩
-  intro S _ _ _ hD nonempty r hr T hT
+  intro S _ _ _ hD r hr T hT c htail routines
   let q := cubicCover n T
   let δ := (T:ℝ)⁻¹
   have ht' : (0:ℝ)<T := Nat.cast_pos.mpr hT
   have hδ : 0<δ := inv_pos.mpr ht'
-  obtain ⟨c,hc,htail,hmin,hlog⟩ := redrawCutoff ρ T hρr hρr' hT
-  simp only [one_div] at htail hmin
-  choose θ₀ w₀ h₀ using nonempty
-  choose fitAt best using fun e (matrix : S e → S e → ℚ) =>
-    rationalFit rationalLPOptima matrix ρ p₀ (θ₀ e) (w₀ e) (h₀ e)
+  let fitAt := routines.fitAt
+  have best := routines.nearest
   let ref := fun (ω : Data S q) e => fitAt e (empiricalMatrix (ω e).1 q (ω e).2)
-  let fit := fun (ω : Data S q) e => fitAt e (uniformEmpirical (ω e).1 q (ω e).2)
-  choose prelim hfac using fun (u : (e : Edge m n) → Fit (S e) ρ p₀) =>
-    dyadic_fitted_schedule m n hmn S u r hr c hc hρ' hp δ hδ
-  have hcard : Fintype.card (Fin m) ≤ Fintype.card (Fin n) := by simpa using hmn
-  let make := fun u => { prelim u with selector := greedySchedule (prelim u).price hcard }
+  let fit := routines.fitRows (q:=q)
+  let make := routines.schedule
+  have hfac := routines.ageOne
   let f := fun ω => make (fit ω)
-  have implements (ω) : ImplementsGreedy (f ω).selector := by
-    intro z
-    exact ⟨rfl,rfl,(complete_padding hcard ((f ω).selector.choose z) ((f ω).selector.maximal z).2.1).2.2⟩
-  refine ⟨(cubicCover_spec n T hn).1,(cubicCover_spec n T hn).2,c,hc,hlog,hmin,htail,fit,f,
-    fun ω e => best e (uniformEmpirical (ω e).1 q (ω e).2),implements,?_⟩
+  dsimp only
   intro P θ w reg truth prior v
   have near (ω : Data S q) (b : ℝ) (h : RowsWithin (rawRows q ω) (rowProb P) b) :
       RowsWithin (rawRows q ω) (rowProb (fun e => (ref ω e).law)) b := by
@@ -163,6 +155,34 @@ theorem correctedRedrawStatistical : CorrectedRedrawStatistical := by
     nlinarith only [vmax,earned,hlinear,mul_nonneg ht'.le (Nat.cast_nonneg (α:=ℝ) m),
       mul_nonneg hK.le (hg₁.le.trans hg)]
 
+theorem correctedRedrawStatistical : CorrectedRedrawStatistical := by
+  classical
+  intro m n _ _ hmn D p₀ ρ hDpos hp hρ hρ'
+  obtain ⟨C,hC,perform⟩ := correctedImplementedReward m n hmn D p₀ ρ hDpos hp hρ hρ'
+  refine ⟨C,hC,?_⟩
+  intro S _ _ _ size regular r hr T hT
+  let q := cubicCover n T
+  have hn := Nat.pos_of_ne_zero (NeZero.ne n)
+  obtain ⟨c,hc,tail,least,logBound⟩ := redrawCutoff ρ T (by exact_mod_cast hρ) (by exact_mod_cast hρ') hT
+  simp only [one_div] at tail least
+  choose θ₀ w₀ h₀ using regular
+  choose fitAt nearest using fun e (matrix : S e → S e → ℚ) =>
+    rationalFit rationalLPOptima matrix ρ p₀ (θ₀ e) (w₀ e) (h₀ e)
+  choose initial ageOne using fun (u : (e : Edge m n) → Fit (S e) ρ p₀) =>
+    dyadic_fitted_schedule m n hmn S u r hr c hc hρ' hp (T:ℝ)⁻¹
+      (inv_pos.mpr (Nat.cast_pos.mpr hT))
+  have hcard : Fintype.card (Fin m) ≤ Fintype.card (Fin n) := by simpa using hmn
+  let make := fun u => { initial u with selector := greedySchedule (initial u).price hcard }
+  let routines : LearnerRoutines S ρ p₀ r hr c T := {
+    fitAt := fitAt, nearest := nearest, schedule := make, ageOne := ageOne,
+    greedy := fun u z => ⟨rfl,rfl,(complete_padding hcard ((make u).selector.choose z)
+      ((make u).selector.maximal z).2.1).2.2⟩ }
+  exact ⟨(cubicCover_spec n T hn).1,(cubicCover_spec n T hn).2,c,hc,logBound,least,tail,
+    routines.fitRows,fun ω => routines.schedule (routines.fitRows ω),
+    fun ω e => routines.nearest e (uniformEmpirical (ω e).1 q (ω e).2),
+    fun ω => routines.greedy (routines.fitRows ω),perform S size r hr T hT c tail routines⟩
+
+#print axioms correctedImplementedReward
 #print axioms correctedRedrawStatistical
 end
 end RestlessMatchings.RedrawRegret

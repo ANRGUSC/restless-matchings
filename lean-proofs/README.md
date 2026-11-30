@@ -8,7 +8,7 @@ For Theorem 2, the author specified that total vertex imbalance is measured rela
 
 The corrected edition requires a full completion to preserve the conditional law of the designated observations. The [two-edge example](padding.md) explains why this hypothesis matters and links the proof for autonomous Markov channels.
 
-The [computational proof status](complexity.md) records the corrected paper’s rational LP reductions, basic solutions, exact price recovery, cubic cover search, and which bit-operation costs remain to be verified.
+The [computational proof status](complexity.md) records the executable pricing, threshold and learning routines, the costs checked for each one, and the remaining work on the two end-to-end runtime guarantees.
 
 Run these commands from this directory with Elan installed. The toolchain file selects Lean 4.27.0 and the Lake manifest pins Mathlib and its dependencies.
 

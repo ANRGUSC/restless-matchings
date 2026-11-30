@@ -58,20 +58,26 @@ private theorem scan (left : E → U) (right : E → V) (es : List E) (seed : Fi
         · exact Or.inl (Finset.mem_image_of_mem _ (hs (Finset.mem_insert_self _ _)))
         · exact hcov e h
 
-theorem greedy_completion : GreedyCompletionStatement := by
-  intro U V E _ _ _ left right eligible seed hm hseed
-  let M := greedy left right eligible.toList seed
-  obtain ⟨hs,hmatch,hfrom,hcov⟩ := scan left right eligible.toList seed hm
-  refine ⟨hs, fun e he => (hfrom e he).elim (fun h => hseed h) (fun h => by simpa using h),
+theorem greedy_completion_in_order (left : E → U) (right : E → V) (eligible seed : Finset E)
+    (es : List E) (order : ∀ e, e ∈ es ↔ e ∈ eligible)
+    (hm : Matching left right seed) (hseed : seed ⊆ eligible) :
+    seed ⊆ greedy left right es seed ∧ MaximalMatching left right eligible (greedy left right es seed) := by
+  let M := greedy left right es seed
+  obtain ⟨hs,hmatch,hfrom,hcov⟩ := scan left right es seed hm
+  refine ⟨hs, fun e he => (hfrom e he).elim (fun h => hseed h) (order e).mp,
     hmatch, ?_⟩
   intro e he hn hplus
-  rcases hcov e (by simpa using he) with hl | hr
+  rcases hcov e ((order e).mpr he) with hl | hr
   · obtain ⟨f,hf,h⟩ := Finset.mem_image.mp hl
     have heq := hplus.1 f (Finset.mem_insert_of_mem hf) e (Finset.mem_insert_self _ _) h
     exact hn (heq ▸ hf)
   · obtain ⟨f,hf,h⟩ := Finset.mem_image.mp hr
     have heq := hplus.2 f (Finset.mem_insert_of_mem hf) e (Finset.mem_insert_self _ _) h
     exact hn (heq ▸ hf)
+
+theorem greedy_completion : GreedyCompletionStatement := by
+  intro U V E _ _ _ left right eligible seed hm hseed
+  exact greedy_completion_in_order left right eligible seed eligible.toList (by simp) hm hseed
 
 theorem complete_padding : CompletePaddingStatement := by
   intro U V _ _ _ _ hcard seed hseed

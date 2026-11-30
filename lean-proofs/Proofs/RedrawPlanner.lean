@@ -5,12 +5,15 @@ namespace RestlessMatchings.RedrawRegret
 open MainRegret Prediction Planning BPM
 open scoped BigOperators
 
-private theorem capped_representation {S : Type} [Fintype S] [DecidableEq S]
+theorem capped_representation_data {S : Type} [Fintype S] [DecidableEq S]
     {ρ p₀ : ℚ} (fit : RedrawFit.Fit S ρ p₀) (r : S → ℝ) (c : ℕ)
     (hc : 1 ≤ c) (hρ : ρ < 1) (hp₀ : 0 < p₀) :
     ∃ K : ThresholdData S (Fin c), K.reward = r ∧
       (∀ i n f, (predict fit.law (Law.point i) (min n c)).mean f = ∑ j, plannerEntry K i n j*f j) ∧
-      ∀ i j, (p₀:ℝ) ≤ plannerEntry K i 1 j := by
+      (∀ i j, (p₀:ℝ) ≤ plannerEntry K i 1 j) ∧
+      K.age = (fun d => d.val+1) ∧
+      (∀ i d, K.factor i (K.age d) = ((1-fit.persistence^(d.val+1) : ℚ) : ℝ)) ∧
+      ∀ i j, K.weight i j = ((fit.weights j/(1-fit.persistence) : ℚ) : ℝ) := by
   classical
   let t : ℝ := fit.persistence
   let ω : S → ℝ := fun j => fit.weights j
@@ -67,7 +70,7 @@ private theorem capped_representation {S : Type} [Fintype S] [DecidableEq S]
       change (predict fit.law (Law.point i) n).mean (fun j => (fit.law j).mean f) = _
       simp only [onestep,Law.add,Law.scale,Law.constant,ih,pow_succ]
       ring
-  refine ⟨K,rfl,?_,?_⟩
+  refine ⟨K,rfl,?_,?_,rfl,?_,?_⟩
   · intro i n f
     rw [powers]
     simp only [entry,add_mul,Finset.sum_add_distrib,ite_mul,zero_mul,Finset.sum_ite_eq,
@@ -75,10 +78,15 @@ private theorem capped_representation {S : Type} [Fintype S] [DecidableEq S]
   · intro i j
     have h := fit.regular.2.2.2.2 i j
     simpa only [entry,min_eq_left hc,pow_one,weight,RedrawFit.entry] using h
+  · intro i d
+    have age : d.val+1 ≤ c := d.isLt
+    simp [K,fac,t,min_eq_left age]
+  · intro i j
+    simp [K,π,ω,t]
 
 theorem dyadic_fitted_schedule : FittedPlannerExistence := by
   intro m n _ _ hmn S _ _ _ ρ p₀ fit r hr c hc hρ hp ξ hξ
-  choose K hrew hrow floor using fun e => capped_representation (fit e) (r e) c hc hρ hp
+  choose K hrew hrow floor _ _ _ using fun e => capped_representation_data (fit e) (r e) c hc hρ hp
   let ch := fittedChannels (fun e => (fit e).law) r hr c
   exact dyadic_schedule hmn K ch ⟨fun e i => congrFun (hrew e) i,fun e i n _ => hrow e i n⟩
     p₀ ξ (by exact_mod_cast hp) hξ floor

@@ -513,7 +513,7 @@
     "analysis": {
       "summary": "The independently audited reward contract does not bound execution of a polynomial-time rational LP subroutine or the complete pricing computation.",
       "scope": "The liminf reward guarantee is checked for partial play and completions that preserve designated observations, including during clearing. Exact and approximate prices use the corrected total-imbalance condition. The polynomial execution cost of the rational planner remains open.",
-      "advice": "Retain the checked reward result and keep the bit-operation obligation open until the solver and implementation are audited.",
+      "advice": "Connect execution of the rational LP solver to the pricing loop and prove a composed binary cost bound for the same BPM policy.",
       "cases": [
         {
           "case": "Time average and comparator",
@@ -532,8 +532,8 @@
         {
           "case": "Bit operations",
           "paper": "The corrected appendix gives exact rational pricing and polynomial designated-matching cost with completion charged separately.",
-          "lean": "The reward contract proves the reward clauses. Additional checked declarations cover rational price reconstruction, coefficient sizes, iteration counts and comparison costs.",
-          "why": "The independently audited reward contract does not bound execution of a polynomial-time rational LP subroutine or the complete pricing computation.",
+          "lean": "The executable rational loop and decoder recover every balanced price with a correct edge evaluator. Lean also checks optimal LP output certificates, input-derived precision, and the binary threshold and matching routines.",
+          "why": "Connect execution of the rational LP solver to the pricing loop and prove a composed binary cost bound for the same BPM policy.",
           "kind": "restriction"
         }
       ],
@@ -573,7 +573,7 @@
     "analysis": {
       "summary": "The Lean development still needs an implementation and composed bit bounds for solving the rational LPs and constructing schedules.",
       "scope": "A single data-only learner with uniform empirical rows at unvisited origins attains the stated C₀ T^(2/3)(log(2T))^(1/3) bound against one third of the original full-assignment optimum for every positive horizon. A proof of the full bit-operation cost for fitting, preprocessing and each decision remains open.",
-      "advice": "Retain the checked reward result and keep the bit-operation obligation open until the solver and implementation are audited.",
+      "advice": "Connect the rational LP solver, preprocessing and per-slot policy to a single binary execution bound for the learner whose regret is proved.",
       "cases": [
         {
           "case": "Uniform learner and benchmark",
@@ -599,8 +599,8 @@
         {
           "case": "Bit operations",
           "paper": "The corrected appendix bounds fitting from counts, preprocessing, and each decision, polynomially in graph and state sizes, input bits, numerical Λ and log(2T).",
-          "lean": "The statistical theorem supplies fits and planners. Supplemental proofs bound LP sizes, precision for dyadic prices, age-dependent coefficients and matching comparisons.",
-          "why": "The Lean development still needs an implementation and composed bit bounds for solving the rational LPs and constructing schedules.",
+          "lean": "Lean checks the reward of the supplied fitting and scheduling routines plus executable binary stages for empirical counts, age truncation and fitted kernel construction. The fitting and price LPs have certified output adapters.",
+          "why": "Connect the rational LP solver, preprocessing and per-slot policy to a single binary execution bound for the learner whose regret is proved.",
           "kind": "restriction"
         }
       ],
