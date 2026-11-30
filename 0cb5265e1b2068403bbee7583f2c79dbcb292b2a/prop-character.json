@@ -1,0 +1,79 @@
+{
+  "declaration": "RestlessMatchings.paperRedrawCharacterization",
+  "contract": "Contracts/Redraw.lean",
+  "expected": "RestlessMatchings.PaperRedrawCharacterization",
+  "toolchain": "leanprover/lean4:v4.27.0",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "targets": [
+    "Proofs.Redraw"
+  ],
+  "input_scope": "module-closure",
+  "checked_inputs": {
+    "Contracts/Redraw.lean": "447d88938fa1e3799adb65973fa3b2a92c342aa4d75ddf63de38b21fc63e8a16",
+    "Proofs/Redraw.lean": "dd6e0c2c4995c496436837faafc1c864fcd32e33b23f5dc26f0dbeb7e16bdf3e",
+    "Statements/Redraw.lean": "4ab40b1871070cb07ef8efe597ea1d00cc1fcbef167ddb3ab8a297b77fbaee67",
+    "lake-manifest.json": "0a160c5b861bfb9b89740d158320d6cd4b4f69b9354e4e1b6f83d82fd9cf0da8",
+    "lakefile.toml": "9b69cd5ee84d9b9a864d377382b505bc37d7da62ec18989871d5050e8d60b806",
+    "lean-toolchain": "d55ca0039a5479db5b38919d005b2c427b89b3be4f0184a20f2f4eae931f5bdb"
+  },
+  "statements": [
+    "Statements"
+  ],
+  "lean_output": "'RestlessMatchings.paperRedrawCharacterization' depends on axioms: [propext, Classical.choice, Quot.sound]",
+  "statement": {
+    "expected": "RestlessMatchings.PaperRedrawCharacterization",
+    "sha256": "4289e9c04e55532ba4681a570898ba465261588abfca88f5ee00c7c48886b014",
+    "constants": [
+      {
+        "name": "RestlessMatchings.MonotoneSeparable",
+        "file": "Statements/Redraw.lean",
+        "lines": [
+          10,
+          17
+        ],
+        "sha256": "17305bf186f306300ab38dcc4f55a8906f1f459482f6c34662c976257d03b228"
+      },
+      {
+        "name": "RestlessMatchings.PaperRedrawCharacterization",
+        "file": "Statements/Redraw.lean",
+        "lines": [
+          34,
+          37
+        ],
+        "sha256": "8b111d9ea78c55ae5f3f4a00634b807ace0a28b4bbff7715a2dbbde868a06f28"
+      },
+      {
+        "name": "RestlessMatchings.PersistentRedraw",
+        "file": "Statements/Redraw.lean",
+        "lines": [
+          24,
+          26
+        ],
+        "sha256": "92b646894af9551799c30db269a8846847040f319fd22bec750119e183073631"
+      },
+      {
+        "name": "RestlessMatchings.RedrawCharacterization",
+        "file": "Statements/Redraw.lean",
+        "lines": [
+          28,
+          32
+        ],
+        "sha256": "525bb46b95ab9aec068eae8df6cb9fd8ea0d2befc6356ebfb79f1e8feb26d6f1"
+      },
+      {
+        "name": "RestlessMatchings.redrawKernel",
+        "file": "Statements/Redraw.lean",
+        "lines": [
+          19,
+          22
+        ],
+        "sha256": "db410ed0f6dcf76d02f9ac92c359aa4bc34f35454df8d300a398c9030beec4ac"
+      }
+    ]
+  },
+  "defaults": []
+}

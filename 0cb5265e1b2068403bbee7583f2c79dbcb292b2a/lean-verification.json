@@ -1,0 +1,151 @@
+{
+  "repository": "ANRGUSC/restless-matchings",
+  "commit": "0cb5265e1b2068403bbee7583f2c79dbcb292b2a",
+  "run_id": 46332549435,
+  "attempt": 1,
+  "claims": {
+    "lem:tensor": {
+      "audit_sha256": "db879fde2e73dd00e533e47f3595b133c307802b9791b8e91ea23befcf42c3f7",
+      "declaration": "RestlessMatchings.Prediction.prediction_and_matching",
+      "expected": "RestlessMatchings.Prediction.PredictionAndMatching",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "toolchain": "leanprover/lean4:v4.27.0",
+      "statement_sha256": "8205786819e7a6ee2ca6279c8f963b24aa0f16d7e84b09035c112b531f62388b",
+      "hypotheses": null
+    },
+    "lem:transfer": {
+      "audit_sha256": "9a7460141fc17c524d1adc7b8578c0833ad28bcdc7ed13943c9e45e171dba573",
+      "declaration": "RestlessMatchings.Planning.transfer",
+      "expected": "RestlessMatchings.Planning.TransferStatement",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "toolchain": "leanprover/lean4:v4.27.0",
+      "statement_sha256": "083dec06ceae0ee1d0fa5d4ce6c06bed05fc0847876d7f72b3b288a8a5c153d7",
+      "hypotheses": null
+    },
+    "lem:gmsthreshold": {
+      "audit_sha256": "d9736b2bc10a844517ef499c92b780b5a2c46485436089d998de694f5adfcc53",
+      "declaration": "RestlessMatchings.Planning.local_thresholds",
+      "expected": "RestlessMatchings.Planning.LocalThresholdStatement",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "toolchain": "leanprover/lean4:v4.27.0",
+      "statement_sha256": "98d566bef909a753b0163556967f12d6444d7da43f1a62e20ac002ab64759cdc",
+      "hypotheses": null
+    },
+    "prop:character": {
+      "audit_sha256": "d29730b986ec2d53ac2d3b5f7becfdbe090d2dddaedd9b769303794c50952d25",
+      "declaration": "RestlessMatchings.paperRedrawCharacterization",
+      "expected": "RestlessMatchings.PaperRedrawCharacterization",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "toolchain": "leanprover/lean4:v4.27.0",
+      "statement_sha256": "4289e9c04e55532ba4681a570898ba465261588abfca88f5ee00c7c48886b014",
+      "hypotheses": null
+    },
+    "lem:estimate": {
+      "audit_sha256": "41030c76c4e5560efe81d13899aa69fdc49619b94a4f5c258257dc086812ad69",
+      "declaration": "RestlessMatchings.Estimation.uniform_transition_estimation",
+      "expected": "RestlessMatchings.Estimation.UniformTransitionEstimation",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "toolchain": "leanprover/lean4:v4.27.0",
+      "statement_sha256": "fe86001a928834e655eaf36b219a075a75b802e71e6155f90f14260108527a71",
+      "hypotheses": null
+    },
+    "lem:span": {
+      "audit_sha256": "34ecce24dcdc502033c7b50b7a894dbd09ebf0835b007ac995f592e585cfcf1d",
+      "declaration": "RestlessMatchings.Span.observationIndexedBiasSpan",
+      "expected": "RestlessMatchings.Span.ObservationIndexedBiasSpan",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "toolchain": "leanprover/lean4:v4.27.0",
+      "statement_sha256": "fde00b0392e034e5c9a3f27280eb0f2390b7813b63c90828f250ad65a0ba4ad6",
+      "hypotheses": null
+    },
+    "lem:biaspert": {
+      "audit_sha256": "499319632ed6cce1229d146a7789207f2bd7bcd0d6937b2ccfb1f1d0fc0bd9d9",
+      "declaration": "RestlessMatchings.BiasPerturbation.componentwise_bias_perturbation",
+      "expected": "RestlessMatchings.BiasPerturbation.ComponentwiseBiasPerturbation",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "toolchain": "leanprover/lean4:v4.27.0",
+      "statement_sha256": "82e2198e50103aa62374b74524fa6bb6a15a2c9e4972e5f7c3f436583ee51a83",
+      "hypotheses": null
+    },
+    "thm:main": {
+      "audit_sha256": "216858409c45ab8b89385735d3df1d81591641fa0ac04e9b640171721acff13c",
+      "declaration": "RestlessMatchings.MainRegret.oracleRegretBounds",
+      "expected": "RestlessMatchings.MainRegret.OracleRegretBounds",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "toolchain": "leanprover/lean4:v4.27.0",
+      "statement_sha256": "65beba154cc0476bdad75f634568b9afdaa418398512281f9e13f0ddefb0da99",
+      "hypotheses": null
+    },
+    "cor:finite": {
+      "audit_sha256": "6967c2782e7475c1cce0ccbdbd5456a0dad45178acfa8db874823b12974fdca7",
+      "declaration": "RestlessMatchings.CappedRegret.finitePlannerCorollary",
+      "expected": "RestlessMatchings.CappedRegret.FinitePlannerCorollary",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "toolchain": "leanprover/lean4:v4.27.0",
+      "statement_sha256": "b1443a7126e8533b72067f736e3556656fa698d840e355970c2c7ed7df700288",
+      "hypotheses": null
+    },
+    "lem:certificate": {
+      "audit_sha256": "c42fa49b6e2c951b7ee4947823b216fe4b460f9cecef4db70d7f539538742e9c",
+      "declaration": "RestlessMatchings.Planning.bpm_certificate",
+      "expected": "RestlessMatchings.Planning.BPMCertificateStatement",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "toolchain": "leanprover/lean4:v4.27.0",
+      "statement_sha256": "15808fa73bce6769170e6c8f602548fc25ecf1e8b8a8a1d80652ef07a5aed745",
+      "hypotheses": null
+    },
+    "prop:planning": {
+      "audit_sha256": "74b54c64db8f90d0d05069733899298fd918711a4dcbe547430dfb81cbcc7590",
+      "declaration": "RestlessMatchings.Planning.approximate_planning",
+      "expected": "RestlessMatchings.Planning.ApproximatePlanningStatement",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "toolchain": "leanprover/lean4:v4.27.0",
+      "statement_sha256": "295e0e20edfd864baa061371786aef9deb3ff545b69d913557cd7c95a908a1e5",
+      "hypotheses": null
+    }
+  }
+}

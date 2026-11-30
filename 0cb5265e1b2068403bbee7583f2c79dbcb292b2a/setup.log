@@ -1,0 +1,18 @@
+info: downloading https://releases.lean-lang.org/lean4/v4.27.0/lean-4.27.0-linux.tar.zst
+info: installing /home/runner/.elan/toolchains/leanprover--lean4---v4.27.0
+Lake version 5.0.0-src+db93fe1 (Lean version 4.27.0)
+info: toolchain not updated; already up-to-date
+info: mathlib: running post-update hooks
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+100 1125k  100 1125k    0     0  4102k      0 --:--:-- --:--:-- --:--:-- 4102k
+
+installing leantar 0.1.16
+Current branch: HEAD
+Using cache (Azure) from origin: leanprover-community/mathlib4
+Attempting to download 2446 file(s) from leanprover-community/mathlib4 cache
+Downloaded: 1 file(s) [attempted 1/2446 = 0%, 65 KB/s]Downloaded: 16 file(s) [attempted 16/2446 = 0%, 61 KB/s]Downloaded: 231 file(s) [attempted 231/2446 = 9%, 1116 KB/s]Downloaded: 446 file(s) [attempted 446/2446 = 18%, 5139 KB/s]Downloaded: 717 file(s) [attempted 717/2446 = 29%, 8642 KB/s]Downloaded: 1013 file(s) [attempted 1013/2446 = 41%, 23639 KB/s]Downloaded: 1335 file(s) [attempted 1335/2446 = 54%, 5621 KB/s]Downloaded: 1643 file(s) [attempted 1643/2446 = 67%, 2247 KB/s]Downloaded: 1925 file(s) [attempted 1925/2446 = 78%, 6991 KB/s]Downloaded: 2199 file(s) [attempted 2199/2446 = 89%, 10619 KB/s]Downloaded: 2446 file(s) [attempted 2446/2446 = 100%, 12630 KB/s]Downloaded: 2446 file(s) [attempted 2446/2446 = 100%, 12630 KB/s]
+Decompressing 2446 file(s)
+Unpacked in 8822 ms
+Completed successfully!
