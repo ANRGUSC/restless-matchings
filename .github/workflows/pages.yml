@@ -2,7 +2,7 @@ name: Publish Proof Atlas
 on:
   push:
     branches: [main]
-    paths: ['lean-proofs/**', '.github/workflows/pages.yml']
+    paths: ['lean-proofs/**', 'cleansheet/**', '.github/workflows/pages.yml']
   workflow_dispatch:
   workflow_run:
     workflows: [Verify Lean proofs, Build paper PDFs]
@@ -20,6 +20,8 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - name: Check out the most recent published paper build
         uses: actions/checkout@v4
         with:
@@ -42,15 +44,26 @@ jobs:
             VERIFY_RUN=$(gh run list --workflow verify-lean.yml --branch main --commit "$GITHUB_SHA" --status success --limit 1 --json databaseId --jq '.[0].databaseId // empty')
             VERIFY_SHA="$GITHUB_SHA"
           fi
-          if [[ -n "$VERIFY_RUN" && "$VERIFY_SHA" == "$GITHUB_SHA" ]]; then
-            gh run download "$VERIFY_RUN" --name "lean-build-$GITHUB_SHA" --dir "$RUNNER_TEMP/proof-check" || true
+          # Preserve the exact checked paper revision across report-only publications.
+          if [[ -z "$VERIFY_RUN" ]]; then
+            inputs=(. ':(exclude)cleansheet/**' ':(exclude).github/workflows/pages.yml')
+            edition=$(git log --first-parent -1 --format=%H -- "${inputs[@]}")
+            if [[ -n "$edition" && "$edition" != "$GITHUB_SHA" ]] && git diff --quiet "$edition" HEAD -- "${inputs[@]}"; then
+              VERIFY_SHA="$edition"
+              VERIFY_RUN=$(gh run list --workflow verify-lean.yml --branch main --commit "$VERIFY_SHA" --status success --limit 1 --json databaseId --jq '.[0].databaseId // empty')
+            fi
+          fi
+          if [[ -n "$VERIFY_RUN" ]]; then
+            gh run download "$VERIFY_RUN" --name "lean-build-$VERIFY_SHA" --dir "$RUNNER_TEMP/proof-check" || true
             receipt="$RUNNER_TEMP/proof-check/lean-verification.json"
             if [[ -s "$receipt" ]]; then
-              artifact=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$VERIFY_RUN/artifacts" --jq ".artifacts[] | select(.name==\"lean-build-$GITHUB_SHA\") | .id")
-              args=(--ci-receipt "$receipt" --commit "$GITHUB_SHA" --artifact-id "$artifact")
+              artifact=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$VERIFY_RUN/artifacts" --jq ".artifacts[] | select(.name==\"lean-build-$VERIFY_SHA\") | .id")
+              args=(--ci-receipt "$receipt" --commit "$VERIFY_SHA" --artifact-id "$artifact")
             fi
           fi
           python3 lean-proofs/build_site.py tmp/proof-atlas --published-pdfs tmp/published-pdfs "${args[@]}"
+      - name: Add the cLEANsheet report and its original JSON files
+        run: python3 cleansheet/render.py lean-proofs/dist
       - uses: actions/upload-pages-artifact@v3
         with:
           path: lean-proofs/dist

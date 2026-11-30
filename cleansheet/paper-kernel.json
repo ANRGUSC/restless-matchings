@@ -1,0 +1,49 @@
+{
+  "schemaVersion": "cleansheet-dynamic.v2",
+  "verifierVersion": "2.0.0",
+  "executedAt": "2026-11-30T17:51:02Z",
+  "target": {
+    "owner": "ANRGUSC",
+    "repo": "restless-matchings",
+    "commitSha": "37f03671b5626a2cc8c57368b4540629687df29d",
+    "subdir": "lean-proofs"
+  },
+  "environment": {
+    "networkMode": "none",
+    "securityFlags": [
+      "--network=none",
+      "--user=65534:65534",
+      "--cap-drop=ALL",
+      "--security-opt=no-new-privileges:true",
+      "--read-only",
+      "--cpus=4",
+      "--memory=8g",
+      "--pids-limit=256"
+    ],
+    "leanToolchain": "leanprover/lean4:v4.27.0",
+    "sandboxImage": "ghcr.io/anrgusc/cleansheet-sandbox@sha256:42b23599e8725c55864527891dad8208b40f4614db6029cf302de7a6cc0e537b",
+    "runnerEnvironment": "local"
+  },
+  "build": {
+    "status": "pass",
+    "exitCode": 0,
+    "passed": true,
+    "wallTimeSec": 716.98
+  },
+  "axioms": {
+    "clean": true,
+    "targetModulesCount": 275,
+    "checkedTheorems": 552,
+    "standardAxiomsUsed": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "nonstandardAxiomsDetected": [],
+    "sorryAxDetected": false,
+    "ofReduceBoolDetected": false,
+    "trustCompilerDetected": false,
+    "unexpectedAxioms": [],
+    "wallTimeSec": 160.8
+  }
+}

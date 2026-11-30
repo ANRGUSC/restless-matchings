@@ -1,0 +1,223 @@
+{
+  "report": {
+    "schemaVersion": "cleansheet-report.v1",
+    "rubricVersion": "1.0.0",
+    "toolVersion": "2.1.0",
+    "generatedAt": "2026-11-30T16:22:51.566Z",
+    "target": {
+      "sourceKind": "github-public",
+      "owner": "ANRGUSC",
+      "repo": "restless-matchings",
+      "commitSha": "37f03671b5626a2cc8c57368b4540629687df29d",
+      "isBehindDefaultBranchHead": false,
+      "subdir": "lean-proofs/solver-audit",
+      "permalink": "https://anrgusc.github.io/cLEANsheet/?repo=ANRGUSC%2Frestless-matchings&ref=37f03671b5626a2cc8c57368b4540629687df29d&subdir=lean-proofs%2Fsolver-audit"
+    },
+    "summary": {
+      "tier": "Gold",
+      "verificationScope": "static",
+      "badgeLabel": "cLEANsheet Static Gold",
+      "incompleteScan": false,
+      "failedFetchCount": 0,
+      "goldEvidence": [
+        "CI: lake build",
+        "Script: #print axioms / collectAxioms"
+      ],
+      "leanToolchain": "leanprover/lean4:v4.34.1",
+      "authoringParadigm": "P1",
+      "operationalCoreModel": false,
+      "ownedLeanFiles": 67,
+      "ownedLoc": 6290,
+      "excludedLoc": 0,
+      "theoremCount": 223,
+      "defCount": 398
+    },
+    "categories": [
+      {
+        "id": 1,
+        "key": "soundness_tcb",
+        "title": "Soundness & TCB Hygiene",
+        "status": "Pass",
+        "surveyModes": [
+          "Layer B — Mode #6"
+        ],
+        "metrics": {
+          "sorryCount": 0,
+          "p4ChallengeStubCount": 0,
+          "sorryAxCount": 0,
+          "admitCount": 0,
+          "customAxiomCount": 0,
+          "nativeDecideCount": 0,
+          "printAxiomsCount": 64,
+          "hasAuditEvidence": true
+        },
+        "findings": []
+      },
+      {
+        "id": 2,
+        "key": "metaprogramming_spec",
+        "title": "Metaprogramming & Spec Integrity",
+        "status": "Pass",
+        "surveyModes": [
+          "Layer B — Modes #5 & #7"
+        ],
+        "metrics": {
+          "unsafeCount": 0,
+          "evalCount": 0,
+          "highRiskMetaprogCount": 0,
+          "benignNotationCount": 0,
+          "hasPinnedSpecPair": false,
+          "hasComparatorConfig": false
+        },
+        "findings": []
+      },
+      {
+        "id": 3,
+        "key": "build_packaging",
+        "title": "Build Reproducibility & Packaging",
+        "status": "Pass",
+        "surveyModes": [
+          "Layer C — Mode #12"
+        ],
+        "metrics": {
+          "hasLeanToolchain": true,
+          "leanToolchain": "leanprover/lean4:v4.34.1",
+          "hasLakefile": true,
+          "hasLakeManifest": true,
+          "lakeManifestWaivedZeroDep": false,
+          "escapingRelativeDepCount": 0,
+          "hasCiBuild": true,
+          "ciSignalCount": 2
+        },
+        "findings": []
+      },
+      {
+        "id": 4,
+        "key": "semantic_grounding",
+        "title": "Semantic Grounding & Authoring Paradigm",
+        "status": "Warn",
+        "surveyModes": [
+          "Layer A Proxies — Modes #1, #3, #4"
+        ],
+        "metrics": {
+          "mathlibImportFiles": 5,
+          "operationalCoreModel": false,
+          "theoremCount": 223,
+          "defCount": 398,
+          "nonVacuityWitnessCount": 0,
+          "authoringParadigm": "P1"
+        },
+        "findings": [
+          {
+            "ruleId": "missing_non_vacuity_witness",
+            "severity": "warn",
+            "message": "No explicit non-vacuity witness (`example ... ∃`) detected; add witnesses to guard against vacuous hypotheses (Mode #4)."
+          },
+          {
+            "ruleId": "post_hoc_paradigm_p1",
+            "severity": "warn",
+            "message": "Post-hoc formalization signals (Paradigm P1) detected; consider synchronized blueprints (P3) or pinned specs + comparator (P4)."
+          }
+        ]
+      },
+      {
+        "id": 5,
+        "key": "scale_modularity",
+        "title": "Scale, Modularity & Proof Bloat",
+        "status": "Pass",
+        "surveyModes": [
+          "Layer C — Mode #10"
+        ],
+        "metrics": {
+          "ownedLeanFiles": 67,
+          "ownedLoc": 6290,
+          "ownedCodeLoc": 6073,
+          "excludedLoc": 0,
+          "largestFileLoc": 261,
+          "avgLocPerTheorem": 28.2,
+          "hasCompactSpecModule": false
+        },
+        "findings": []
+      },
+      {
+        "id": 6,
+        "key": "provenance_alignment",
+        "title": "Provenance, Scope & Manuscript Alignment",
+        "status": "Warn",
+        "surveyModes": [
+          "Layer A/C — Modes #2 & #12"
+        ],
+        "metrics": {
+          "hasReadme": true,
+          "hasCorrespondenceTable": false,
+          "hasScopeNote": false,
+          "hasLicense": false,
+          "hasAiDisclosure": false,
+          "latexTheoremEnvs": null
+        },
+        "findings": [
+          {
+            "ruleId": "missing_correspondence_table",
+            "severity": "warn",
+            "message": "No theorem-to-Lean correspondence table detected in `README` (helps prevent Mode #2 scope downgrading)."
+          },
+          {
+            "ruleId": "missing_scope_note",
+            "severity": "info",
+            "message": "No explicit scope/limitations note detected in `README`."
+          },
+          {
+            "ruleId": "missing_license",
+            "severity": "warn",
+            "message": "No `LICENSE` file or recognized repository license detected."
+          },
+          {
+            "ruleId": "missing_ai_disclosure",
+            "severity": "warn",
+            "message": "No AI-assistance / authoring provenance disclosure detected in README or manuscript."
+          }
+        ]
+      }
+    ],
+    "remediation": [
+      {
+        "id": "add-non-vacuity-witness",
+        "priority": "P2",
+        "categoryId": 4,
+        "title": "Add compilable non-vacuity witnesses (`example : ∃ ...`)",
+        "summary": "Demonstrate that the hypotheses of your main theorems are jointly satisfiable on a concrete instance to rule out vacuous truth (Survey Mode #4).",
+        "template": {
+          "filename": "NonVacuity.lean",
+          "language": "lean",
+          "content": "import OAI\n\n-- Concrete witness showing theorem hypotheses are non-vacuous:\nexample : ∃ x : Nat, x = 0 := ⟨0, rfl⟩\n"
+        }
+      },
+      {
+        "id": "add-correspondence-table",
+        "priority": "P2",
+        "categoryId": 6,
+        "title": "Add a Theorem Correspondence Table to `README.md`",
+        "summary": "Map every numbered paper theorem/lemma to its exact Lean declaration and `file:line`, marking any unformalized claims explicitly (eliminates Mode #2 scope erasure).",
+        "template": {
+          "filename": "README.md",
+          "language": "markdown",
+          "content": "## Paper-to-Lean Correspondence\n\n| Manuscript Claim | Lean Declaration | File | Status |\n| :--- | :--- | :--- | :--- |\n| Theorem 1 | `pricingAndFittingSolver` | `OAI.lean` | Proved |\n| Theorem 2 | `binaryPricingAndFittingSolver` | `OAI.lean` | Proved |\n| Theorem 3 | `paperEngine_calls` | `OAI.lean` | Proved |\n| Theorem 4 | `literal_le` | `OAI.lean` | Proved |\n| Theorem 5 | `writeIndex` | `OAI.lean` | Proved |"
+        }
+      },
+      {
+        "id": "add-ai-disclosure",
+        "priority": "P2",
+        "categoryId": 6,
+        "title": "Add an AI-use & provenance disclosure note",
+        "summary": "Document any AI tools/models used during formalization and the scope of human theorem-statement auditing."
+      }
+    ]
+  },
+  "preGate": {
+    "eligible": true,
+    "reasons": [],
+    "exceedsCompactCeiling": false,
+    "ownedLoc": 6290,
+    "compactCeilingLoc": 15000
+  }
+}
