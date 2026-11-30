@@ -9,7 +9,7 @@ The [public Proof Atlas](https://anrgusc.github.io/restless-matchings/) links al
 | Short | [main.tex](wiopt2027/main.tex) | Conference paper |
 | Long | [extended.tex](wiopt2027/extended.tex) | Conference paper with additional proofs, replication details, and appendices |
 
-Read the [short PDF](https://github.com/ANRGUSC/restless-matchings/blob/pdfs/restless-matchings-short.pdf) or the [long PDF](https://github.com/ANRGUSC/restless-matchings/blob/pdfs/restless-matchings-long.pdf). A successful build of `main` updates both links.
+Read the latest [short PDF](https://anrgusc.github.io/restless-matchings/latest/short.pdf) or [long PDF](https://anrgusc.github.io/restless-matchings/latest/long.pdf) on the project site. A successful build of `main` publishes both files. The [PDF branch](https://github.com/ANRGUSC/restless-matchings/tree/pdfs) also retains the compiled editions.
 
 ## Compile locally
 

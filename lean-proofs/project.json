@@ -171,11 +171,14 @@
       "status": "drafted",
       "summary": "Price both endpoints of each edge and use a maximal matching to certify a one-third average-reward guarantee.",
       "step": "Account for covered vertices and potential increments, then connect the one-slot credits to long-run reward. The end-to-end approximation and computational complexity remain open.",
-      "next": "Connect the actual BPM scheduler, gain bounds, residual computation and polynomial-time implementation.",
+      "next": "Resolve the padding semantics for general observation kernels and verify the computational claim.",
       "updated": "2026-11-30",
       "lean": "Proofs/Planning.lean",
       "lean_sources": [
-        "Statements/Planning.lean"
+        "Statements/Planning.lean",
+        "Statements/BPMScheduler.lean",
+        "Proofs/BPMScheduler.lean",
+        "Proofs/Padding.lean"
       ],
       "subproofs": [
         {
@@ -218,7 +221,7 @@
         "Proofs/Prediction.lean": "3c74e1715ce42a25a610d4671c29407bce9a3b0072637174fb3030846bc7a263"
       },
       "run_log": "evidence/package-5065007.log",
-      "scope": "The author specified the relative residual as the sum of absolute vertex imbalances divided by total edge price B. The Lean inequality is ∑ᵥ |rᵥ| ≤ η B, which also specifies the condition when B = 0."
+      "scope": "The author specified the relative residual as the sum of absolute vertex imbalances divided by total edge price B. The Lean inequality is ∑ᵥ |rᵥ| ≤ η B, which also specifies the condition when B = 0. Under an actual-play reset, arbitrary real padding does not preserve this guarantee. On one user and two channels a permitted filler choice earns 1/13 while alternating earns 1/4. The scheduler proof uses partial matchings or padding that leaves the virtual kernel unchanged."
     },
     "prop:character": {
       "status": "closed",
@@ -434,50 +437,41 @@
       "run_log": "evidence/package-5065007.log"
     },
     "lem:certificate": {
-      "status": "drafted",
+      "status": "closed",
       "summary": "Transfer a reward-plus-drift certificate from the approximate planner to the true process.",
-      "step": "Transfer reward and continuation through product observations and bound the reset potential span. The planner occupation relaxation and the initialization link remain open.",
-      "next": "Derive both premises for the finite-breakpoint planner and the true history-dependent benchmark.",
+      "step": "The planner gain is the supremum of lower long-run expected rewards over randomized policies using their own observation history. From finite-breakpoint planner rows, age-one positivity and normalized minimizing dual potentials on the selected edges, a planner slot certificate transfers to truth. The checked loss is H u ((1+Λ)/α + 1/p₀) + κ, for each post-initialization slot. The true bias uses the span lemma.",
+      "next": "Review the assumptions and the exact checked statement.",
       "updated": "2026-11-30",
-      "lean": "Proofs/Certificate.lean",
+      "lean": "Proofs/BPMCertificate.lean",
       "lean_sources": [
-        "Statements/Certificate.lean"
-      ],
-      "subproofs": [
-        {
-          "title": "Gain upper bound from a feasible dual",
-          "status": "checked",
-          "declaration": "RestlessMatchings.Planning.upper_gain_of_dual"
-        },
-        {
-          "title": "Age-one span from a feasible dual",
-          "status": "checked",
-          "declaration": "RestlessMatchings.Planning.reset_span_from_feasible_dual"
-        },
-        {
-          "title": "Certificate transfer with reset-span and gain premises",
-          "status": "checked",
-          "declaration": "RestlessMatchings.Planning.certificate_transfer"
-        },
-        {
-          "title": "Derive both premises for the finite-breakpoint planner and the true history-dependent benchmark.",
-          "status": "open"
-        }
+        "Statements/BPMCertificate.lean"
       ],
       "checked_inputs": {
-        "lean-toolchain": "d55ca0039a5479db5b38919d005b2c427b89b3be4f0184a20f2f4eae931f5bdb",
-        "lakefile.toml": "9b69cd5ee84d9b9a864d377382b505bc37d7da62ec18989871d5050e8d60b806",
-        "lake-manifest.json": "0a160c5b861bfb9b89740d158320d6cd4b4f69b9354e4e1b6f83d82fd9cf0da8",
+        "Contracts/BPMCertificate.lean": "0f9a5f5d2d7832741d4c3ebe0f7dd2d4b7dc21acb18db605044fec36f1949034",
+        "Proofs/BPMCertificate.lean": "0d54150f398a9dc342917c54584ec49b684e1ff7a8ae42ea19b7a898c54cef93",
+        "Proofs/BiasPerturbation.lean": "986085dcbd5aaca4317f9475fbfceef74abcac4339cfe3ec4a19568733a00df4",
         "Proofs/Certificate.lean": "e05b65e3a9539be8444056825ca10a0ef3c2c2d1318397459e9f7017b2694c53",
+        "Proofs/Planning.lean": "83e0a187bd82e31e1ed3175e33565c4a611c13c1b3a10e9e182224bd083f8318",
+        "Proofs/Prediction.lean": "3c74e1715ce42a25a610d4671c29407bce9a3b0072637174fb3030846bc7a263",
+        "Statements/BPMCertificate.lean": "45b6e34b28397e615dbb690d9c8f861cfa6f61f7b7329f77e3d2fea55c209a0d",
+        "Statements/BiasPerturbation.lean": "c480e7827ce691eeeb88198f58f97aa25b8a6dad6c589a922d858e560f804358",
         "Statements/Certificate.lean": "7e11e2f82dc0d5b12c2b40e76c09b41aeaaab7bb76bd83f33e80047937ea55d7",
         "Statements/Planning.lean": "8b32143fb11214ded0a9a0f8e309ad306ff5eed23adad7dd9f9a99b615fba2a9",
-        "Statements/BiasPerturbation.lean": "c480e7827ce691eeeb88198f58f97aa25b8a6dad6c589a922d858e560f804358",
         "Statements/Prediction.lean": "b3acf0333670082cd0d3147ac92d65cd0e61041535a87255ecc6d8ee5b154db0",
-        "Proofs/Planning.lean": "83e0a187bd82e31e1ed3175e33565c4a611c13c1b3a10e9e182224bd083f8318",
-        "Proofs/BiasPerturbation.lean": "986085dcbd5aaca4317f9475fbfceef74abcac4339cfe3ec4a19568733a00df4",
-        "Proofs/Prediction.lean": "3c74e1715ce42a25a610d4671c29407bce9a3b0072637174fb3030846bc7a263"
+        "Statements/Thresholds.lean": "3dd405ea0746b83d35cd43cdcf577f27521213e122df38069ef696f26958bfe1",
+        "lake-manifest.json": "0a160c5b861bfb9b89740d158320d6cd4b4f69b9354e4e1b6f83d82fd9cf0da8",
+        "lakefile.toml": "9b69cd5ee84d9b9a864d377382b505bc37d7da62ec18989871d5050e8d60b806",
+        "lean-toolchain": "d55ca0039a5479db5b38919d005b2c427b89b3be4f0184a20f2f4eae931f5bdb"
       },
-      "run_log": "evidence/package-5065007.log"
+      "run_log": "evidence/lem-certificate.log",
+      "scope": "The planner gain is the supremum of lower long-run expected rewards over randomized policies using their own observation history. From finite-breakpoint planner rows, age-one positivity and normalized minimizing dual potentials on the selected edges, a planner slot certificate transfers to truth. The checked loss is H u ((1+Λ)/α + 1/p₀) + κ, for each post-initialization slot. The true bias uses the span lemma.",
+      "closure": {
+        "audit": "evidence/lem-certificate.json",
+        "package": ".",
+        "expected": "RestlessMatchings.Planning.BPMCertificateStatement",
+        "declaration": "RestlessMatchings.Planning.bpm_certificate",
+        "correspondence": "The planner gain is the supremum of lower long-run expected rewards over randomized policies using their own observation history. From finite-breakpoint planner rows, age-one positivity and normalized minimizing dual potentials on the selected edges, a planner slot certificate transfers to truth. The checked loss is H u ((1+Λ)/α + 1/p₀) + κ, for each post-initialization slot. The true bias uses the span lemma."
+      }
     },
     "thm:redraw": {
       "status": "drafted",

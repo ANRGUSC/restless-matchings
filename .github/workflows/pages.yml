@@ -5,7 +5,7 @@ on:
     paths: ['lean-proofs/**', '.github/workflows/pages.yml']
   workflow_dispatch:
   workflow_run:
-    workflows: [Verify Lean proofs]
+    workflows: [Verify Lean proofs, Build paper PDFs]
     types: [completed]
     branches: [main]
 permissions:
@@ -16,9 +16,15 @@ concurrency:
   cancel-in-progress: false
 jobs:
   build:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.event != 'pull_request'
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
+      - name: Check out the most recent published paper build
+        uses: actions/checkout@v4
+        with:
+          ref: pdfs
+          path: tmp/published-pdfs
       - name: Check out the pinned ANRGUSC Proof Atlas renderer
         uses: actions/checkout@v4
         with:
@@ -28,10 +34,14 @@ jobs:
       - name: Render with the independently checked receipts for this revision
         env:
           GH_TOKEN: ${{ github.token }}
-          VERIFY_RUN: ${{ github.event.workflow_run.id }}
-          VERIFY_SHA: ${{ github.event.workflow_run.head_sha }}
+          VERIFY_RUN: ${{ github.event.workflow_run.name == 'Verify Lean proofs' && github.event.workflow_run.id || '' }}
+          VERIFY_SHA: ${{ github.event.workflow_run.name == 'Verify Lean proofs' && github.event.workflow_run.head_sha || '' }}
         run: |
           args=()
+          if [[ -z "$VERIFY_RUN" || "$VERIFY_SHA" != "$GITHUB_SHA" ]]; then
+            VERIFY_RUN=$(gh run list --workflow verify-lean.yml --branch main --commit "$GITHUB_SHA" --status success --limit 1 --json databaseId --jq '.[0].databaseId // empty')
+            VERIFY_SHA="$GITHUB_SHA"
+          fi
           if [[ -n "$VERIFY_RUN" && "$VERIFY_SHA" == "$GITHUB_SHA" ]]; then
             gh run download "$VERIFY_RUN" --name "lean-build-$GITHUB_SHA" --dir "$RUNNER_TEMP/proof-check" || true
             receipt="$RUNNER_TEMP/proof-check/lean-verification.json"
@@ -40,7 +50,7 @@ jobs:
               args=(--ci-receipt "$receipt" --commit "$GITHUB_SHA" --artifact-id "$artifact")
             fi
           fi
-          python3 lean-proofs/build_site.py tmp/proof-atlas "${args[@]}"
+          python3 lean-proofs/build_site.py tmp/proof-atlas --published-pdfs tmp/published-pdfs "${args[@]}"
       - uses: actions/upload-pages-artifact@v3
         with:
           path: lean-proofs/dist

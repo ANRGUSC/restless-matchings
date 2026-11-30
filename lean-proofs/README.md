@@ -6,6 +6,8 @@ The [reader](https://anrgusc.github.io/restless-matchings/) maps the 13 numbered
 
 For Theorem 2, the author specified that total vertex imbalance is measured relative to total edge price. Writing the vertex residuals as `rᵥ` and total edge price as `B`, the proof uses `∑ᵥ |rᵥ| ≤ η B`. At zero total price this requires every vertex residual to vanish.
 
+The factor guarantee also depends on how real-edge padding acts on general age-dependent observation kernels. The [two-edge example](padding.md) gives the exact rewards under an actual-play reset and links the checked Markov composition identity.
+
 Run these commands from this directory with Elan installed. The toolchain file selects Lean 4.27.0 and the Lake manifest pins Mathlib and its dependencies.
 
 ```sh

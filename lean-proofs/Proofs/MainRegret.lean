@@ -33,7 +33,7 @@ theorem coverIndex_spec {m n : ℕ} [NeZero n] (hmn : m ≤ n) (e : Edge m n) (c
   · rintro rfl
     exact he
 
-private theorem gain_le {Z A : Type} (p : Model Z A) (sp : Solution p)
+theorem gain_le {Z A : Type} (p : Model Z A) (sp : Solution p)
     (H B : ℝ) (hs : SpanAtMost sp.bias B) (hr : ∀ z a, p.reward z a ≤ H) (z₀ : Z) :
     sp.gain ≤ H := by
   let M := sSup (Set.range sp.bias)
@@ -52,7 +52,7 @@ private theorem gain_le {Z A : Type} (p : Model Z A) (sp : Solution p)
     (by rintro _ ⟨z,rfl⟩; exact hu z)
   linarith
 
-private theorem total_reward_bounds {E : Type} {S : E → Type} (p : (e : E) → Law (S e))
+theorem total_reward_bounds {E : Type} {S : E → Type} (p : (e : E) → Law (S e))
     (r : (e : E) → S e → ℝ) (hr : ∀ e, UnitTest (r e)) (L : List E) :
     0 ≤ reward p r L ∧ reward p r L ≤ L.length := by
   induction L with
@@ -65,13 +65,30 @@ private theorem total_reward_bounds {E : Type} {S : E → Type} (p : (e : E) →
     simp only [List.length_cons,Nat.cast_add_one]
     constructor <;> linarith
 
-private theorem paid_nonneg {S : Type} (r : S → ℝ) (hr : UnitTest r) (q : ℕ) (s : S)
+theorem paid_nonneg {S : Type} (r : S → ℝ) (hr : UnitTest r) (q : ℕ) (s : S)
     (ys : Steps S q) : 0 ≤ paid r s q ys := by
   induction q generalizing s with
   | zero => exact (hr s).1
   | succ q ih =>
     rcases ys with ⟨y,ys⟩
     exact add_nonneg (hr s).1 (ih y ys)
+
+theorem exploration_marginal {m n : ℕ} [NeZero n] {S : Edge m n → Type}
+    [∀ e, Nonempty (S e)] (hmn : m ≤ n) (q : ℕ) (P : Kernel S)
+    (prior : (e : Edge m n) → Law (S e)) (e : Edge m n) (f : Block S q e → ℝ) :
+    (explorationLaw hmn q P prior).mean (fun ω => f (ω e)) =
+    (startLaw hmn q P prior e).mean (fun s => (paths (P e) s q).mean (fun ys => f (s,ys))) :=
+  independent_marginal _ _ Finset.univ.toList e (by simp) f
+
+theorem failure_of_confidence {Ω : Type} (law : Law Ω) (good : Ω → Prop) [DecidablePred good]
+    (δ : ℝ) (h : 1-δ ≤ probability law good) :
+    law.mean (fun ω => if good ω then (0:ℝ) else 1) ≤ δ := by
+  have hfun : (fun ω => if good ω then (0:ℝ) else 1) =
+      (fun ω => 1+(-1)*indicator good ω) := by
+    funext ω; by_cases h : good ω <;> simp [indicator,h]
+  rw [hfun,law.add,law.constant,law.scale]
+  unfold probability at h
+  linarith
 
 theorem strongRegret : StrongRegret := by
   classical
@@ -89,20 +106,11 @@ theorem strongRegret : StrongRegret := by
   have hΛ : 0 ≤ Λ := inv_nonneg.mpr (sub_nonneg.mpr hρ'.le)
   have hβ : 0 ≤ β := by dsimp [β]; positivity
   have hd (a : Assignment m n) : (d.selected a).length = m := by simp [d,design]
-  have hmarg (e : Edge m n) (f : Block S q e → ℝ) :
-      law.mean (fun ω => f (ω e)) =
-      (startLaw hmn q P prior e).mean (fun s => (paths (P e) s q).mean (fun ys => f (s,ys))) := by
-    exact independent_marginal _ _ Finset.univ.toList e (by simp) f
   have confidence : 1-δ ≤ probability law good :=
     uniform_transition_estimation (Edge m n) (Data S q) S D q hD P p₀ δ hp hrow hδ hδ'
-      hq law (startLaw hmn q P prior) (fun e ω => ω e) hmarg (fun ω => rowProb (fit ω)) hproj
-  have hfail : law.mean (fun ω => if good ω then (0:ℝ) else 1) ≤ δ := by
-    have hfun : (fun ω => if good ω then (0:ℝ) else 1) =
-        (fun ω => 1+(-1)*indicator good ω) := by
-      funext ω; by_cases h : good ω <;> simp [indicator,h]
-    rw [hfun,law.add,law.constant,law.scale]
-    unfold probability at confidence
-    linarith
+      hq law (startLaw hmn q P prior) (fun e ω => ω e) (exploration_marginal hmn q P prior)
+      (fun ω => rowProb (fit ω)) hproj
+  have hfail := failure_of_confidence law good δ confidence
   have hrange (z) (a) : 0 ≤ p.reward z a ∧ p.reward z a ≤ m := by
     have hx := total_reward_bounds (fun e => predict (P e) (d.start z e) (d.age z e)) r hr (d.selected a)
     rw [hd] at hx
