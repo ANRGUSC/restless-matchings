@@ -1,0 +1,242 @@
+{
+  "declaration": "RestlessMatchings.BiasPerturbation.componentwise_bias_perturbation",
+  "contract": "Contracts/BiasPerturbation.lean",
+  "expected": "RestlessMatchings.BiasPerturbation.ComponentwiseBiasPerturbation",
+  "toolchain": "leanprover/lean4:v4.27.0",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "targets": [
+    "Proofs.BiasPerturbation"
+  ],
+  "input_scope": "module-closure",
+  "checked_inputs": {
+    "Contracts/BiasPerturbation.lean": "eb11cc8b027c4dfba44aec324579eaf65b7cf0dbe8537ffd7ec71c4966686324",
+    "Proofs/BiasPerturbation.lean": "986085dcbd5aaca4317f9475fbfceef74abcac4339cfe3ec4a19568733a00df4",
+    "Proofs/Prediction.lean": "3c74e1715ce42a25a610d4671c29407bce9a3b0072637174fb3030846bc7a263",
+    "Statements/BiasPerturbation.lean": "c480e7827ce691eeeb88198f58f97aa25b8a6dad6c589a922d858e560f804358",
+    "Statements/Prediction.lean": "b3acf0333670082cd0d3147ac92d65cd0e61041535a87255ecc6d8ee5b154db0",
+    "lake-manifest.json": "0a160c5b861bfb9b89740d158320d6cd4b4f69b9354e4e1b6f83d82fd9cf0da8",
+    "lakefile.toml": "9b69cd5ee84d9b9a864d377382b505bc37d7da62ec18989871d5050e8d60b806",
+    "lean-toolchain": "d55ca0039a5479db5b38919d005b2c427b89b3be4f0184a20f2f4eae931f5bdb"
+  },
+  "statements": [
+    "Statements"
+  ],
+  "lean_output": "'RestlessMatchings.BiasPerturbation.componentwise_bias_perturbation' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]",
+  "statement": {
+    "expected": "RestlessMatchings.BiasPerturbation.ComponentwiseBiasPerturbation",
+    "sha256": "82e2198e50103aa62374b74524fa6bb6a15a2c9e4972e5f7c3f436583ee51a83",
+    "constants": [
+      {
+        "name": "RestlessMatchings.BiasPerturbation.ComponentwiseBiasPerturbation",
+        "file": "Statements/BiasPerturbation.lean",
+        "lines": [
+          27,
+          48
+        ],
+        "sha256": "79d9c1f31eeb872d08df4ec28ca6c1d8e9d9db849a7d0967ffd8d5692fc20281"
+      },
+      {
+        "name": "RestlessMatchings.BiasPerturbation.LabelOscillation",
+        "file": "Statements/BiasPerturbation.lean",
+        "lines": [
+          23,
+          25
+        ],
+        "sha256": "9e1aa0882a69850b085e9981763a989127bc1c12b4502a807c53016ab9969e8a"
+      },
+      {
+        "name": "RestlessMatchings.BiasPerturbation.nextLabel",
+        "file": "Statements/BiasPerturbation.lean",
+        "lines": [
+          15,
+          21
+        ],
+        "sha256": "9fdfab3f9f298f97a1ed439d7446b955fc609b30807e6955935608cbf7cee578"
+      },
+      {
+        "name": "RestlessMatchings.BiasPerturbation.nextLabel.match_1",
+        "file": "Statements/BiasPerturbation.lean",
+        "lines": null,
+        "sha256": "d84c39260fb8968584a54f0d69ecb17485b3b20c0b46a4140bcdce6bbd65ff3b"
+      },
+      {
+        "name": "RestlessMatchings.Prediction.Law",
+        "file": "Statements/Prediction.lean",
+        "lines": [
+          11,
+          16
+        ],
+        "sha256": "6e3342375033357595f6f42c137079e31cf1f69557ff6ab0fc983d84d6fabf70"
+      },
+      {
+        "name": "RestlessMatchings.Prediction.Law.bind",
+        "file": "Statements/Prediction.lean",
+        "lines": [
+          35,
+          40
+        ],
+        "sha256": "acf03914f488c991d56cfb848e45d0e47b88230722ffa35ced68ab1cd1d1c7bc"
+      },
+      {
+        "name": "RestlessMatchings.Prediction.Law.bind._proof_1",
+        "file": "Statements/Prediction.lean",
+        "lines": null,
+        "sha256": "1fcdf6fc3dab1a65533d0bc0a90e09c132134807d91b1fa6e0b359bfce7bfd04"
+      },
+      {
+        "name": "RestlessMatchings.Prediction.Law.bind._proof_2",
+        "file": "Statements/Prediction.lean",
+        "lines": null,
+        "sha256": "a6a64b265b3730182e970d3e5b8de1ab64a5148b68f58573c5bf2ebe07c225cb"
+      },
+      {
+        "name": "RestlessMatchings.Prediction.Law.bind._proof_3",
+        "file": "Statements/Prediction.lean",
+        "lines": null,
+        "sha256": "6a70b530a9840e04d4e9a37c4c37c626eaaaa28b20abf874fe8d77a1008acb0a"
+      },
+      {
+        "name": "RestlessMatchings.Prediction.Law.bind._proof_4",
+        "file": "Statements/Prediction.lean",
+        "lines": null,
+        "sha256": "dee2a210c929500e7417d99222d032a5998489150fc2e55716963d9411705ea7"
+      },
+      {
+        "name": "RestlessMatchings.Prediction.Law.map",
+        "file": "Statements/Prediction.lean",
+        "lines": [
+          42,
+          43
+        ],
+        "sha256": "e1f147cf6d285a444c1794ee8fa58ab08b4c2d20e7a67b18ff244c5301e5978c"
+      },
+      {
+        "name": "RestlessMatchings.Prediction.Law.mean",
+        "file": "Statements/Prediction.lean",
+        "lines": [
+          12,
+          12
+        ],
+        "sha256": "35caabd2fa81ccc5a86206316d7a55093d0a86f1b57f3367a162bdca6673f564"
+      },
+      {
+        "name": "RestlessMatchings.Prediction.Law.mk",
+        "file": "Statements/Prediction.lean",
+        "lines": [
+          11,
+          11
+        ],
+        "sha256": "61b4d5f1f43dfecfcb0f973dd9c9c0efa5002f7d38fed07e32f6e7dc1662e399"
+      },
+      {
+        "name": "RestlessMatchings.Prediction.Law.point",
+        "file": "Statements/Prediction.lean",
+        "lines": [
+          28,
+          33
+        ],
+        "sha256": "364e75ec28dd2c10b7485373eb04dbdfdd82d1d273c43bf713e78df7f1749496"
+      },
+      {
+        "name": "RestlessMatchings.Prediction.Law.point._proof_1",
+        "file": "Statements/Prediction.lean",
+        "lines": null,
+        "sha256": "cc6dad930f7354928d2436c8d9211a83e33775f1abbbbed460c59ef8232c32bc"
+      },
+      {
+        "name": "RestlessMatchings.Prediction.Law.point._proof_2",
+        "file": "Statements/Prediction.lean",
+        "lines": null,
+        "sha256": "cb25755dc86b181c87a8a72385269a3fd4a4641737cee0e5bb4c953de85e9266"
+      },
+      {
+        "name": "RestlessMatchings.Prediction.Law.point._proof_3",
+        "file": "Statements/Prediction.lean",
+        "lines": null,
+        "sha256": "f28e910ab3af002a60686a6af6f389b3e72947cd38b5840ddf9a8fd0e9707095"
+      },
+      {
+        "name": "RestlessMatchings.Prediction.Observations",
+        "file": "Statements/Prediction.lean",
+        "lines": [
+          61,
+          65
+        ],
+        "sha256": "5760ac3a6ce9b74551e5620a16f079a207a5a53e5b1faffdb5086a1071f84ae1"
+      },
+      {
+        "name": "RestlessMatchings.Prediction.Observations.match_1",
+        "file": "Statements/Prediction.lean",
+        "lines": null,
+        "sha256": "c7e7a0cbc2739e9fa6d5a503266252dc0514f5956436d5f2580f692f31d49d1e"
+      },
+      {
+        "name": "RestlessMatchings.Prediction.TVLe",
+        "file": "Statements/Prediction.lean",
+        "lines": [
+          49,
+          51
+        ],
+        "sha256": "64f0f62f548b29963b6c7bc9c034191465778f087d0bae41b0eb05d99d597ba0"
+      },
+      {
+        "name": "RestlessMatchings.Prediction.UnitTest",
+        "file": "Statements/Prediction.lean",
+        "lines": [
+          47,
+          47
+        ],
+        "sha256": "2aa5cf97785313d174f2c370926d92eba31c7b926aa0987104d25496131e3c06"
+      },
+      {
+        "name": "RestlessMatchings.Prediction.predict",
+        "file": "Statements/Prediction.lean",
+        "lines": [
+          57,
+          59
+        ],
+        "sha256": "77f4cebfad811bad2ba3f833ab602fb7d94169d2c0c97b30972dab1f97eddb92"
+      },
+      {
+        "name": "RestlessMatchings.Prediction.predict.match_1",
+        "file": "Statements/Prediction.lean",
+        "lines": null,
+        "sha256": "6f5d759bb94354ae9d882c98d85922a0c69bc5343f3646804a8bb2a20a503e9c"
+      },
+      {
+        "name": "RestlessMatchings.Prediction.productLaw",
+        "file": "Statements/Prediction.lean",
+        "lines": [
+          67,
+          70
+        ],
+        "sha256": "d0b2a2cd9d47d7e4b3ecbb0f92f6027c2de071a66fdefb84f3bfbb3aa1ed2912"
+      },
+      {
+        "name": "RestlessMatchings.Prediction.reward",
+        "file": "Statements/Prediction.lean",
+        "lines": [
+          72,
+          74
+        ],
+        "sha256": "271daaf1108899bc64ae1423525d581570ddffbf48d844c716933a9bd251f9e9"
+      }
+    ]
+  },
+  "defaults": [
+    {
+      "constant": "RestlessMatchings.BiasPerturbation.ComponentwiseBiasPerturbation",
+      "file": "Statements/BiasPerturbation.lean",
+      "lines": [
+        27,
+        48
+      ],
+      "construct": "Inv.inv",
+      "type": "\u211d"
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "repository": "ANRGUSC/restless-matchings",
+  "commit": "50650074d6a9787ae876efc8c2d18baae5d31e0f",
+  "run_id": 46328870230,
+  "attempt": 1,
+  "claims": {
+    "lem:tensor": {
+      "audit_sha256": "db879fde2e73dd00e533e47f3595b133c307802b9791b8e91ea23befcf42c3f7",
+      "declaration": "RestlessMatchings.Prediction.prediction_and_matching",
+      "expected": "RestlessMatchings.Prediction.PredictionAndMatching",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "toolchain": "leanprover/lean4:v4.27.0",
+      "statement_sha256": "8205786819e7a6ee2ca6279c8f963b24aa0f16d7e84b09035c112b531f62388b",
+      "hypotheses": null
+    },
+    "prop:character": {
+      "audit_sha256": "d29730b986ec2d53ac2d3b5f7becfdbe090d2dddaedd9b769303794c50952d25",
+      "declaration": "RestlessMatchings.paperRedrawCharacterization",
+      "expected": "RestlessMatchings.PaperRedrawCharacterization",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "toolchain": "leanprover/lean4:v4.27.0",
+      "statement_sha256": "4289e9c04e55532ba4681a570898ba465261588abfca88f5ee00c7c48886b014",
+      "hypotheses": null
+    }
+  }
+}
