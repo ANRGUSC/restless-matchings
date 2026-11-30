@@ -40,8 +40,8 @@ theorem indexedFitValue {n : ℕ} (result : Solution) (state : Option (Fin n)) :
 
 /-- Each lookup starts with the same serialized primal/dual output written by
     the fitting run, and returns the canonical rational consumed by loadScalar. -/
-theorem readObservedFit (g : Engine) (m n S R T : ℕ) (hn : 0<n)
-    (ρ p₀ : ℚ) (s : Edge m n → ℕ) (hs : ∀ e, s e+1≤S)
+theorem readObservedFit (g : Engine) (m n S R T : ℕ) (hn : 0 < n)
+    (ρ p₀ : ℚ) (s : Edge m n → ℕ) (hs : ∀ e, s e+1 ≤ S)
     (hist : Data (fun e => Fin (s e+1)) (executableCover n T).1) :
     let x := learnerInputSize m n S R T ρ p₀
     ∀ e (state : Option (Fin (s e+1))), let r := fieldRequest g ρ p₀ hist e state
@@ -53,24 +53,24 @@ theorem readObservedFit (g : Engine) (m n S R T : ℕ) (hn : 0<n)
   let src := historyInput ρ p₀ hist e
   let machine := execute g
   let out := historyOutput g ρ p₀ hist e
-  have dims : s e+1≤x ∧ 1+Nat.clog 2 (2*T)≤x ∧ scalarDigits ρ≤x ∧ scalarDigits p₀≤x := by
+  have dims : s e+1 ≤ x ∧ 1+Nat.clog 2 (2*T) ≤ x ∧ scalarDigits ρ ≤ x ∧ scalarDigits p₀ ≤ x := by
     have := hs e
     dsimp only [x,learnerInputSize]; omega
   obtain ⟨se,w,hr,hp⟩ := dims
   have source := observedSourceSize _ n T hn ρ p₀ (hist e).1 (hist e).2 x se w hr hp
-  change (srcCode src).length≤sourceBudget.eval x at source
+  change (srcCode src).length ≤ sourceBudget.eval x at source
   have fit := (observedFitRun g _ n T hn ρ p₀ (hist e).1 (hist e).2 x se w hr hp).2.1
   change ticks g src ≤ (fitWork g).eval x at fit
   have run := (observedFitsForHistory g m n S R T hn ρ p₀ s hs hist).2 e
   have len := run.length_le machine.output
-  change (singletonStore machine.output (solutionCode out) machine.output).length ≤
+  change (singletonStore machine.output (solutionCode out) machine.output).length ≤ 
     (singletonStore machine.input (srcCode src) machine.output).length+ticks g src at len
   have written : (solutionCode out).length ≤ sourceBudget.eval x+(fitWork g).eval x := by
     by_cases h : machine.output=machine.input
     · simp only [singletonStore,Function.update_self,h] at len; omega
     · simp only [singletonStore,Function.update_self,Function.update_of_ne h,List.length_nil] at len; omega
   have idx : state.elim 0 Fin.val ≤ x := by cases state <;> simp [Option.elim] <;> omega
-  have size : (fieldRequestCode r).length≤2*x+sourceBudget.eval x+(fitWork g).eval x+5 := by
+  have size : (fieldRequestCode r).length ≤ 2*x+sourceBudget.eval x+(fitWork g).eval x+5 := by
     change (fieldRequestCode (state.isSome,state.elim 0 Fin.val,out)).length ≤ _
     simp only [fieldRequestCode,prodCode,pairBits_length,Procedure.boolCode,unaryCode,
       List.length_cons,List.length_nil,List.length_replicate]
@@ -87,13 +87,13 @@ noncomputable def historyReadCost {m n q : ℕ} {s : Edge m n → ℕ} (g : Engi
   ∑ e, (fieldTicks (fieldRequest g ρ p₀ hist e none) +
     ∑ i : Fin (s e+1), fieldTicks (fieldRequest g ρ p₀ hist e (some i)))
 
-theorem historyReadCost_le (g : Engine) (m n S R T : ℕ) (hn : 0<n)
-    (ρ p₀ : ℚ) (s : Edge m n → ℕ) (hs : ∀ e, s e+1≤S)
+theorem historyReadCost_le (g : Engine) (m n S R T : ℕ) (hn : 0 < n)
+    (ρ p₀ : ℚ) (s : Edge m n → ℕ) (hs : ∀ e, s e+1 ≤ S)
     (hist : Data (fun e => Fin (s e+1)) (executableCover n T).1) :
     historyReadCost g ρ p₀ hist ≤ (allReadsPolynomial g).eval (learnerInputSize m n S R T ρ p₀) := by
   let x := learnerInputSize m n S R T ρ p₀
   let F := (readPolynomial g).eval x
-  have dims : m≤x ∧ n≤x ∧ S≤x := by dsimp only [x,learnerInputSize]; omega
+  have dims : m ≤ x ∧ n ≤ x ∧ S ≤ x := by dsimp only [x,learnerInputSize]; omega
   have cap (e z) : fieldTicks (fieldRequest g ρ p₀ hist e z) ≤ F :=
     (readObservedFit g m n S R T hn ρ p₀ s hs hist e z).1
   have each (e) : fieldTicks (fieldRequest g ρ p₀ hist e none)+

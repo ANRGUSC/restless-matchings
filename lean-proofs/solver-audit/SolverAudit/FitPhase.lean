@@ -20,8 +20,8 @@ noncomputable def historyOutput (g : Engine) {m n q : ℕ} {s : Edge m n → ℕ
 
 /-- The learner's initialization pays every fitting call once. Each such call
     writes the unique pair of register lists decoded by the fitted policy. -/
-theorem observedFitsForHistory (g : Engine) (m n S R T : ℕ) (hn : 0<n)
-    (ρ p₀ : ℚ) (s : Edge m n → ℕ) (hs : ∀ e, s e+1≤S)
+theorem observedFitsForHistory (g : Engine) (m n S R T : ℕ) (hn : 0 < n)
+    (ρ p₀ : ℚ) (s : Edge m n → ℕ) (hs : ∀ e, s e+1 ≤ S)
     (hist : Data (fun e => Fin (s e+1)) (executableCover n T).1) :
     let x := learnerInputSize m n S R T ρ p₀
     (∑ e, ticks g (historyInput ρ p₀ hist e)) ≤ (fitPhasePolynomial g).eval x ∧
@@ -29,7 +29,7 @@ theorem observedFitsForHistory (g : Engine) (m n S R T : ℕ) (hn : 0<n)
       Runs (execute g).program (singletonStore (execute g).input (srcCode src))
         (singletonStore (execute g).output (solutionCode (historyOutput g ρ p₀ hist e))) (ticks g src) := by
   intro x
-  have sizes : m≤x ∧ n≤x ∧ S≤x ∧ scalarDigits ρ≤x ∧ scalarDigits p₀≤x ∧ 1+Nat.clog 2 (2*T)≤x := by
+  have sizes : m ≤ x ∧ n ≤ x ∧ S ≤ x ∧ scalarDigits ρ ≤ x ∧ scalarDigits p₀ ≤ x ∧ 1+Nat.clog 2 (2*T) ≤ x := by
     dsimp only [x,learnerInputSize]; omega
   obtain ⟨hm,hN,hS,hr,hp,hw⟩ := sizes
   have individual (e : Edge m n) := (observedFitRun g (s e+1) n T hn ρ p₀

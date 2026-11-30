@@ -10,6 +10,7 @@ from atlas_package import for_audit
 TARGETS = {
     "native-learner-policy": ("NativeRedrawPolicy", "NativeBinaryRedraw", "nativeBinaryRedraw", "NativeRedraw"),
     "thm-gmsmatching": ("NativeBPM", "Binary.NativeBPMStatement", "nativeBPM", "NativeBPM"),
+    "thm-redraw": ("NativeLearner", "NativeLearner", "nativeLearner", "NativeLearner"),
 }
 
 

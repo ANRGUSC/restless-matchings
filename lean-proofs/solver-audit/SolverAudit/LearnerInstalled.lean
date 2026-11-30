@@ -1,4 +1,5 @@
 import SolverAudit.LearnerDeploy
+import SolverAudit.LearnerSlot
 import Proofs.RedrawRuntimeCover
 
 namespace RestlessMatchings.NativeSolver
@@ -37,7 +38,7 @@ noncomputable def InstalledPlan.work (i : InstalledPlan g calls s fit r hr plan 
 
 noncomputable def learnerLanePolynomial (g : Binary.Engine) : Polynomial ℕ :=
   let E := Binary.engineEnvelope g X
-  300*(3*X+4)^2+20*(X+1)^2*(E.residualLane+E.lane+1)^2+E.loopWork
+  300*(3*X+4)^2+20*(X+1)^2*(E.residualLane+E.lane+1)^2+E.loopWork+Binary.laneSizeClock E.outputWidth
 
 noncomputable def paddedFinalPolynomial (b B : Polynomial ℕ) : Polynomial ℕ :=
   let h : Polynomial ℕ := X
@@ -54,5 +55,16 @@ noncomputable def slotPolynomial (g : Binary.Engine) : Polynomial ℕ :=
   let E := Binary.engineEnvelope g X
   ((paddedFinalPolynomial E.queryWidth E.outputWidth).comp (Binary.finalQuerySize g X)).comp
     (learnerLayoutPolynomial g.B g.E)
+
+noncomputable def finalSizePolynomial (g : Binary.Engine) : Polynomial ℕ :=
+  (Binary.finalQuerySize g X).comp (learnerLayoutPolynomial g.B g.E)
+
+noncomputable def slotWidthPolynomial (g : Binary.Engine) : Polynomial ℕ :=
+  let E := Binary.engineEnvelope g X
+  let B := E.queryWidth+E.outputWidth
+  ((X+1)*(3*B+2)+5*B+4+X+2).comp (finalSizePolynomial g)
+
+noncomputable def feedbackPolynomial (g : Binary.Engine) : Polynomial ℕ :=
+  slotPolynomial g+Labels.registerPolynomial (slotWidthPolynomial g) (2*finalSizePolynomial g)
 
 end RestlessMatchings.NativeSolver
