@@ -161,6 +161,17 @@ C.~Tekin and M.~Liu, ``Approximately optimal adaptive learning in opportunistic
 H.~W. Kuhn, ``The hungarian method for the assignment problem,'' \emph{Naval
   Res. Logist. Quart.}, vol.~2, no. 1--2, pp. 83--97, 1955.
 
+\bibitem{schrijver1986}
+A.~Schrijver, \emph{Theory of Linear and Integer Programming}.\hskip 1em plus
+  0.5em minus 0.4em\relax Wiley, 1986.
+
+\bibitem{paddingatlas}
+\BIBentryALTinterwordspacing
+{ANRGUSC}, ``Real-edge padding in {Theorem 2},'' Restless Matchings proof
+  atlas, 2026, revision a98cfee. [Online]. Available:
+  \url{https://github.com/ANRGUSC/restless-matchings/blob/a98cfeed8517ceaadb35ffad6d3fbfa56c2ad403/lean-proofs/padding.md}
+\BIBentrySTDinterwordspacing
+
 \bibitem{ahmad2009single}
 S.~H.~A. Ahmad, M.~Liu, T.~Javidi, Q.~Zhao, and B.~Krishnamachari, ``Optimality
   of myopic sensing in multichannel opportunistic access,'' \emph{IEEE

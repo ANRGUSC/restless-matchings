@@ -161,4 +161,8 @@ C.~Tekin and M.~Liu, ``Approximately optimal adaptive learning in opportunistic
 H.~W. Kuhn, ``The hungarian method for the assignment problem,'' \emph{Naval
   Res. Logist. Quart.}, vol.~2, no. 1--2, pp. 83--97, 1955.
 
+\bibitem{schrijver1986}
+A.~Schrijver, \emph{Theory of Linear and Integer Programming}.\hskip 1em plus
+  0.5em minus 0.4em\relax Wiley, 1986.
+
 \end{thebibliography}

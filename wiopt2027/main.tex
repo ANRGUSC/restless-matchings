@@ -59,7 +59,7 @@ CLRMR already handles unknown Markov edge rewards in combinatorial problems, inc
 
 \begin{itemize}
 \item \emph{Cyclic-Cover Match (CCM) with exact planning.} On a complete $m$-by-$n$ graph, repeating each of $n$ cover matchings supplies one-step transition samples for all $mn$ edges. A coupling on observed edges bounds how their estimation errors affect future decisions. This gives $\widetilde O(T^{2/3})$ regret to the full dynamic optimum without a statistical factor counting the feasible assignments.
-\item \emph{Planning with a known model.} For the monotone class, we extend the balanced-price method of Guha, Munagala, and Shi~\cite{guha2010approx} to matching constraints. At balanced prices the planner earns at least one third of the optimal average reward.
+\item \emph{Planning with a known model.} For monotone observation kernels, we extend the balanced-price method of Guha, Munagala, and Shi~\cite{guha2010approx} to partial matchings and obtain one third of the optimal average reward. On autonomous channels the scheduler can fill every remaining assignment and preserve its predictions.
 \item \emph{Efficient learning under persistent redraw.} Theorem~\ref{thm:redraw} constructs both a model fit and a finite BPM planner with a one-third benchmark. Proposition~\ref{prop:character} characterizes precisely which positive Markov chains the result covers.
 \end{itemize}
 
@@ -332,7 +332,7 @@ For epoch length $L$, replace the comparator by $Lg_P+B_0$ and telescope the sel
 \fi
 
 \section{Polynomial-Time Approximation and Approximation Regret}\label{sec:indexmatching}
-The Balanced-Price Matching (BPM) planner keeps serving the edges classified as good at their last play. It then adds compatible edges that have waited long enough to be ready. Because an edge consumes capacity at both endpoints, its waiting threshold depends on two prices. We first derive the prices and scheduling rule for a known model, then bound the effect of using an estimated model.
+Balanced-Price Matching (BPM) designates the edges whose observations it will use. Each edge's waiting threshold depends on prices at its two endpoints.
 
 \begin{assumption}[Monotone model class]\label{ass:gmsclass}
 If edge $e$ was last observed in state $k$ and has age $t\ge1$, its next
@@ -340,13 +340,13 @@ observed state is $j\ne k$ with probability
 \begin{equation}
 g_e(k,j,t)=f_{e,k}(t)\nu_e(k,j).                                  \label{eq:monosep}
 \end{equation}
-The functions are nondecreasing, positive at one and have a bounded piecewise-linear rational breakpoint representation of polynomial size. Positive switching weights give a strongly connected graph. For known-model planning these are independent observation kernels indexed by last state and age; they need not be powers of a Markov matrix.
+The functions are nondecreasing, positive at one and have a bounded piecewise-linear rational breakpoint representation of polynomial size. Positive switching weights give a strongly connected graph. Write $K_e(t)$ for this stochastic matrix. Independent edges use the time since their last physical play. Rewards, switching weights and breakpoint data are explicit rationals for the complexity claims.
 \end{assumption}
 
 A bounded finite-piece linear age function is eventually constant. For genuine Markov powers this would force $P^D=P^{D+1}$ for some $D$. We use breakpoints as a planning representation and handle actual persistent Markov channels through approximation below. Charging the previously observed reward at each play changes an edge's cumulative reward by at most one.
 
 \ifdefined\fullpaper
-The local time constraint follows by telescoping consecutive inter-play gaps; an edge's first gap adds only its initial age. For a finite-breakpoint model, pool play ages beyond the last breakpoint there without changing the observation law. For real breakpoints use their integer floor and ceiling as candidates; within each integer segment rows interpolate between endpoint rows and the time constraint is affine. Conservation of the last-observed state gives incoming mass equal to outgoing mass after division by the horizon. Compactness of the resulting finite occupation vectors gives a feasible limit along every convergent subsequence, including for history-dependent policies. Rewards charged to the preceding observation differ from the observed rewards by one endpoint per edge. Thus the relaxation bounds the optimal gain.
+The local time constraint follows by telescoping consecutive inter-play gaps; an edge's first gap adds only its initial age. For a finite-breakpoint model, pool play ages beyond the last breakpoint there without changing the observation law. For real breakpoints use their integer floor and ceiling as candidates; within each integer segment rows interpolate between endpoint rows and the time constraint is affine. Conservation of the last-observed state gives incoming mass equal to outgoing mass after division by the horizon. Compactness of the resulting finite occupation vectors gives a feasible limit along every convergent subsequence, including for history-dependent policies. Rewards charged to the preceding observation differ from the observed rewards by one endpoint per edge. This also bounds $g_Q=\limsup_{L\to\infty}V^*_{Q,L}(z_1)/L$ by applying the argument to expected counts for horizon-$L$ optimal policies.
 \fi
 For an ergodic policy, let $x_{e,k,t}$ be the steady-state probability that
 edge $e$, last observed in $k$ at age $t$, is selected.  The matching Whittle
@@ -355,8 +355,7 @@ relaxation maximizes $\sum_{e,k,t}r_{e,k}x_{e,k,t}$ subject to
 \sum_{e\in\delta(v),k,t}x_{e,k,t}&\le1, &&v\in U\cup V,       \label{eq:mwvertex}\\
 \sum_{k,t}t x_{e,k,t}&\le1, &&e\in E,                         \label{eq:mwlocal}
 \end{align}
-and the component state-flow equalities.  It upper bounds the exact
-same-information gain $g_Q$.  Let $\lambda_v$ be vertex prices, $w_e$ local
+and the component state-flow equalities.  It upper bounds $g_Q$, the optimal same-information average reward over the allowed matchings.  Let $\lambda_v$ be vertex prices, $w_e$ local
 prices, and $v_{e,k}$ state potentials.  With
 \begin{equation}
 \begin{aligned}
@@ -378,7 +377,7 @@ F_e(c)=\min_{h\ge0,v}\{h:c+th\ge r_{e,k}+f_{e,k}(t)\Delta v_{e,k},
 It is continuous, convex, nonincreasing, $1$-Lipschitz, and polynomially
 evaluable by a finite LP.
 \ifdefined\fullpaper
-Indeed its local occupation dual is the maximum of affine objectives $\sum(r_k-c)x_{k,t}$. Their slopes lie in $[-1,0]$ because $\sum x\le\sum tx\le1$; zero occupation is feasible. This proves the asserted convexity, monotonicity, continuity and Lipschitz bound. Writing the unsigned incidence matrix as $M$, the gradient of the price objective is $\lambda-MF(M^\top\lambda)$ and $\|M\|_2^2\le2\Delta(G)$. Its Jacobian in each linear region is the identity plus a positive semidefinite incidence term. At a minimizing zero coordinate the gradient is both nonnegative by optimality and nonpositive by the formula, hence zero. This proves existence and uniqueness of balanced prices.
+Indeed its local occupation dual is the maximum of affine objectives $\sum(r_k-c)x_{k,t}$. Their slopes lie in $[-1,0]$ because $\sum x\le\sum tx\le1$; zero occupation is feasible. This proves the asserted convexity, monotonicity, continuity and Lipschitz bound. With unsigned incidence matrix $M_G$, the gradient of the price objective is $\lambda-M_GF(M_G^\top\lambda)$ and $\|M_G\|_2^2\le2\Delta(G)$. Its Jacobian in each linear region is the identity plus a positive semidefinite incidence term. At a minimizing zero coordinate the gradient is both nonnegative by optimality and nonpositive by the formula, hence zero. The objective is coercive since $F_e\le1$, and strong convexity gives uniqueness.
 \fi
 
 \begin{lemma}[Local thresholds]\label{lem:gmsthreshold}
@@ -403,54 +402,52 @@ The solution is the unique minimizer over $\lambda\ge0$ of
 \Psi(\lambda)=\frac12\sum_v\lambda_v^2-
 \sum_{e=(u,v)}\int_0^{\lambda_u+\lambda_v}F_e(s)\,ds,          \label{eq:pricepotential}
 \end{equation}
-a strongly convex potential with Lipschitz gradient.  Projected gradient and
-single-edge LP evaluations therefore compute approximate prices in polynomial
-time.
+a strongly convex potential. We use its gradient to compute prices.
 
-Discard edges with $w_e=0$.  Call state $k$ \emph{good} if
-$\Delta v_{e,k}<0$ and \emph{bad} otherwise; a bad edge is ready at age
-$y\ge t_{e,k}$.  The BPM policy continuously
-selects its current good edges and extends them to a maximal matching using
-compatible ready bad edges.  The good set remains a matching because newly
-observed good edges are a subset of the selected matching.  Greedy maximal
-completion suffices. On the complete graph pad with real edges to cover all users. Count their rewards but ignore their observations in the policy. To clear conflicting initial labels, select each retained edge until a bad state is reached; in the general observation model strong connectivity and positive age-one switching give finite expected hitting time under consecutive plays. Define
+Discard edges with $w_e=0$. On each remaining edge a state is \emph{good} if $\Delta v_{e,k}<0$ and \emph{bad} otherwise. A bad edge is ready at age $y\ge t_{e,k}$. To initialize, play each retained edge consecutively until it reaches a bad state. A minimum-potential state is bad and age-one irreducibility gives finite mean clearing time. Thereafter designate all good edges and greedily extend them to a maximal matching of good or ready edges. The next good edges form a subset of this matching.
+
+Unmatched users may idle or use private zero-reward dummies. Let $\mathcal F_t$ contain the designated history and the randomized choices through the current action. A real completion is admissible for BPM if the designated observation vector conditional on $\mathcal F_t$ has its partial-play law. The controller discards all filler feedback, including during clearing. Independent autonomous channels satisfy this condition because integrating out an ignored play gives $P_e^aP_e^b=P_e^{a+b}$.
+\ifdefined\fullpaper
+From a known last state, inserting a single ignored play between gaps $a$ and $b$ replaces $K_e(a+b)$ by $K_e(a)K_e(b)$. Thus arbitrary such insertions preserve all subsequent predictions precisely when these matrices agree for every $a,b\ge1$. In that case $K_e(t)=K_e(1)^t$. With compatible initial laws, the edge observations can be realized on independent autonomous paths. Given $\mathcal F_t$, which includes the private random choices and exploration history, the edge laws factor. Upon an observation, the designated marginals become point masses. One transition then propagates all marginals. This induction covers adaptive completions. For general physical-play kernels, using only discarded edges as fillers also suffices whenever such a completion exists.
+\fi
+The potential on the retained labels is
 \begin{equation}
 \Phi_e(k,y)=v_{e,k}+w_e(\min\{y,t_{e,k}\}-1),\qquad
-\Phi=\sum_e\Phi_e.                                             \label{eq:gmsphi}
+\Phi=\sum_{e:w_e>0}\Phi_e.                                             \label{eq:gmsphi}
 \end{equation}
 
-The factor three comes from counting resources. Write $B=\sum_ew_e$. The policy earns at least $B$ per slot on average. The dual upper bound allows $B$ for edges and another $2B$ for endpoints, since each edge touches two vertices.
-
 \begin{theorem}[Balanced-price matching with a known model]\label{thm:gmsmatching}
-Under Assumption~\ref{ass:gmsclass}, BPM is a polynomial-time factor-$3$
-approximation to the optimal same-information average reward for independent monotone observation kernels. Prices computed
-to relative residual $\eta\le\epsilon/(4+\epsilon)$ give factor $3+\epsilon$.
+Under Assumption~\ref{ass:gmsclass}, the limit inferior of BPM's expected average reward at balanced prices is at least $g_Q/3$ for partial matchings and for full assignments satisfying the completion condition above. For nonnegative prices let $w_e=F_e(c_e)$, $B=\sum_e w_e$ and $\xi=\sum_v|\lambda_v-\sum_{e\in\delta(v)}w_e|$. For $\epsilon>0$, factor $3+\epsilon$ holds if $\xi\le\eta B$ and $\eta\le\epsilon/(4+\epsilon)$. Exact pricing and designated matching have polynomial bit cost, plus the cost of completion for a full assignment.
 \end{theorem}
 \begin{proof}
-Let $B=\sum_ew_e$.  Summing~\eqref{eq:vectorbalance} over vertices gives
+Summing~\eqref{eq:vectorbalance} over vertices gives
 $\sum_v\lambda_v=2B$; dual feasibility therefore gives $g_Q\le3B$.
 For a selected good edge, $t_{e,k}=1$; for a selected ready bad edge,
 $y\ge t_{e,k}$ and $\Delta v_{e,k}\ge0$.  Tightness and monotonicity imply
 \begin{equation}
-r_{e,k}+\E[\Delta\Phi_e\mid\cH_t,e\text{ selected}]\ge c_e+w_e. \label{eq:gmsplaycredit}
+r_{e,k}+\E[\Delta\Phi_e\mid\mathcal F_t,e\text{ designated}]\ge c_e+w_e. \label{eq:gmsplaycredit}
 \end{equation}
-An unselected nonready bad edge gains $w_e$ potential; a ready bad edge has
-zero drift; and no good edge is unselected.  If $M$ is the selected matching,
-$V(M)$ its covered vertices, $\mathcal G$ the good-or-ready edges, and $N=E\setminus\mathcal G$,
-write $\widetilde Y_t$ for the reward charged to the previously observed states. Then
+Each nonready bad edge gains $w_e$ potential. Every good edge is designated, and an undesignated ready edge has zero drift. If $M$ is the designated matching,
+$V(M)$ its covered vertices, $\mathcal G$ the good-or-ready edges, and $N$ the nonready bad retained edges,
+write $\widetilde Y_t$ for the sum of previously observed rewards on $M$. Then
 \begin{align}
-\E[\widetilde Y_t+\Delta\Phi\mid\cH_t]
+\E[\widetilde Y_t+\Delta\Phi\mid\mathcal F_t]
 &\ge\sum_{v\in V(M)}\lambda_v+\sum_{e\in M}w_e+\sum_{e\in N}w_e\nonumber\\
 &\ge\sum_{e\in\mathcal G}w_e+\sum_{e\in N}w_e=B.                    \label{eq:gmsdrift3}
 \end{align}
 The last inequality follows because maximality gives each $e\in\mathcal G$ a covered
 endpoint and~\eqref{eq:vectorbalance} expands the covered price as
-$\sum_ew_e|e\cap V(M)|$.  Telescoping bounded $\Phi$ gives
-$g_Q^{\rm BPM}\ge B$, proving the factor three.  With price residual
-$r_v=\lambda_v-\sum_{e\in\delta(v)}w_e$, the same two inequalities give
-$(3+\eta)/(1-\eta)\le3+\epsilon$.
+$\sum_ew_e|e\cap V(M)|$. Telescoping and finite mean clearing time give average reward at least $B$. At inexact prices, any vertex subset has total residual of magnitude at most $\xi$. The bounds become $3B+\xi$ and $B-\xi$, giving $(3+\eta)/(1-\eta)\le3+\epsilon$ (zero upper bound if $B=0$ and $\xi\le\eta B$). Completion adds nonnegative reward. The relaxation bounds even a full-assignment oracle using all its observations.
+
+\emph{Exact prices.} Each $F_e$ has an active affine piece $a_e-b_ec$ at balance from a local occupation vertex. For incidence matrix $M_G$, the prices solve $(I+M_G\operatorname{diag}(b)M_G^\top)\lambda=M_Ga$, with $0\le b_e\le1$. This nonsingular system and the local bases give a computable denominator bound $J$ of polynomial bit length by Cramer's rule. Rounded gradient steps with exact rational edge LPs reach accuracy $1/(4J^2)$ in polynomial time. Continued fractions recover the exact prices~\cite{schrijver1986}. A final edge LP and tightness tests give each threshold.
+\ifdefined\fullpaper
+Appendix~\ref{app:pricebits} gives the bit and iteration bounds.
+\fi
 \end{proof}
 
+\ifdefined\fullpaper
+\paragraph{When a real filler changes the next observation} On $K_{1,2}$ let one binary edge pay one for good and zero for bad. The other edge has independent fair states and pays zero. On the rewarding edge, take $K(1)_{bg}=1/16$, $K(t)_{bg}=3/4$ for $t\ge2$, and $K(t)_{gb}=3/4$ at every age~\cite{paddingatlas}. These kernels satisfy Assumption~\ref{ass:gmsclass} by linear interpolation between ages one and two. The rewarding edge has $w=1/7$, its two endpoint prices are each $1/7$, and the other edge has $w=0$. Indeed $v_b=0$, $v_g=16/21$ attain equality in the good row at age one and the bad row at age two. At $c=2/7$ lowering $w$ would require both increasing $v_g-v_b$ in the good row and decreasing it in the bad row. Thus a bad edge first becomes ready at age two. If every physical play resets the kernel and BPM fills each empty slot with the rewarding edge, its stationary good probability solves $x=(1-x)/16+x/4$, giving reward $1/13$ per slot. Alternating the edges gives $x=3(1-x)/4+x/4=1/2$ at rewarding plays, hence $1/4$ per slot. Even three times the first reward is smaller than the second. The same instance permits a harmless completion by using the zero-reward edge as filler.
+\fi
 
 For $\alpha\ge1$, define approximation-regret by
 \begin{equation}
@@ -458,22 +455,22 @@ For $\alpha\ge1$, define approximation-regret by
 \E_P^\pi\!\left[\sum_{t=1}^T Y_t\right].                      \label{eq:alpharegret}
 \end{equation}
 
-Only the selected edges have random next potentials. Unselected edges age deterministically under either model. Bounding the error in each selected edge's expected next potential therefore transfers the known-model guarantee along the learner's actual history.
+For transfer to a physical channel, use the same designated history in both models. Only designated edges have random next potentials; all other retained edges age deterministically.
 
 \begin{lemma}[Transfer of a planning certificate]\label{lem:certificate}
-Suppose a finite-breakpoint monotone planner has age-one entries at least $p_0$ and per-edge predictive TV error at most $u$ relative to a true regular Markov model $P$. If BPM on this planner has a certified lower bound on charged reward plus expected drift of $g_{\rm plan}/\alpha-\kappa$, then after initialization its true per-slot lower bound is
+Suppose a finite-breakpoint monotone planner has age-one entries at least $p_0$ and per-edge predictive TV error at most $u$ relative to a true regular Markov model $P$. Write $g_{\rm plan}$ for the optimal average reward in the planner model over partial matchings. If BPM has a certified lower bound on charged reward plus expected drift of $g_{\rm plan}/\alpha-\kappa$, then after initialization its true per-slot lower bound is
 \[
 g_P/\alpha-Hu\big((1+\Lambda)/\alpha+1/p_0\big)-\kappa .
 \]
 \end{lemma}
-\noindent\emph{Argument.} The true optimal bias bounds the change of optimal gain by $H(1+\Lambda)u$. Each selected edge resets to age one, where the planner's local state potential has span at most $1/p_0$. Transferring its one-slot drift thus costs at most $Hu/p_0$.
+\noindent\emph{Argument.} The true optimal selector can designate its entire matching in the planner model. Its true bias bounds the loss there by $H(1+\Lambda)u$ per slot. Each designated edge resets to age one, where the planner's local state potential has span at most $1/p_0$. Transferring its one-slot drift thus costs at most $Hu/p_0$.
 \ifdefined\fullpaper
 \begin{proof}
 \emph{Bound the local potentials.} Normalize each retained edge's minimum state potential to zero. The feasible local choice $v=0$ gives $c+h\le1$ for $h>0$. At a minimizing state $k$, the age-one constraint gives $1\ge c+h\ge p_0\max_j v_j$. Tightness at $t_k$ then gives $c+t_kh\le1+1/p_0$. Thus the state-potential span is at most $1/p_0$ and $0\le\Phi_e\le1+2/p_0$.
 
 \emph{Compare the benchmark gains.} Run the true optimal selector in the planner's observation process, tracking actual ages from its own actions. Substituting the planner's predictions in the true ACOE changes the expected reward by at most $Hu$ and the expected bias by $H\Lambda u$, replacing one selected observation law at a time. Telescoping the bounded true bias and dividing by the horizon yields $g_{\rm plan}\ge g_P-H(1+\Lambda)u$. To see why the occupation relaxation covers this selector, count plays of each edge over $L$ slots. State inflow and outflow counts differ by at most one at each state. The intervals between successive plays are disjoint, so their total length is at most $L$ plus the initial age. Pooling ages beyond the last breakpoint preserves the transition law and can only shorten that total. Dividing by $L$ and taking a subsequential limit gives state-flow balance and~\eqref{eq:mwlocal}; the per-slot matching constraint gives~\eqref{eq:mwvertex}.
 
-\emph{Transfer the one-slot certificate.} On the learner's own trajectory an unselected edge ages deterministically and a selected edge resets to age one. Thus the expected next potential changes by at most $Hu/p_0$ and the charged reward is known. Combining the inequalities proves the stated bound. After exploration, clear each retained edge until a bad state is observed, discarding padding feedback. A minimum-potential state is bad and every true positive power gives it probability at least $p_0$, so this costs at most $E/p_0$ slots in expectation, also when truncated by the horizon. Telescoping costs $E(1+2/p_0)$ for potential endpoints and $E$ to convert previous-state charges to actual rewards.
+\emph{Transfer the one-slot certificate.} Conditional on $\mathcal F_t$, a designated edge resets to age one and each other retained edge ages deterministically. Under the true autonomous law, discarded filler outcomes integrate out even when the choice of fillers depends on prior designated observations. Thus the expected next potential changes by at most $Hu/p_0$ and the charged reward is known. Combining the inequalities proves the stated bound. After exploration, clear each retained edge until a bad state is observed, discarding padding feedback. A minimum-potential state is bad and every true positive power gives it probability at least $p_0$, so this costs at most $E/p_0$ slots in expectation, also when truncated by the horizon. Telescoping costs $E(1+2/p_0)$ for potential endpoints and $E$ to convert previous-state charges to actual rewards.
 \end{proof}
 \fi
 
@@ -488,26 +485,28 @@ Let $\pi$ be stationary. Since $P^t(i,j)\to\pi_j>0$, separability forces the age
 
 
 \begin{theorem}[Efficient learning for persistent redraw]\label{thm:redraw}
-On $K_{m,n}$ suppose the independent edges have the redraw form, entries at least $p_0$, and $0\le\theta_e\le\rho<1$. CCM with the planner below satisfies $\Reg_T^{(3)}(P)\le\widetilde O(T^{2/3})$ against the original finite-horizon dynamic optimum. Fitting and each planning computation take polynomial time in graph and state sizes, $\Lambda$, input bit length and $\log T$ for rational inputs.
+On $K_{m,n}$ let independent autonomous redraw channels have entries at least $p_0$ and $0\le\theta_e\le\rho<1$. One CCM--BPM learner, given these bounds, satisfies
+\[
+ \Reg_T^{(3)}(P)\le C_0 T^{2/3}(\log(2T))^{1/3}
+\]
+with $C_0$ depending only on the graph, state-size and regularity bounds, against the original finite-horizon full-assignment optimum. With rational supplied inputs, fitting from counts, preprocessing the planner and each scheduling decision have bit cost polynomial in graph and state sizes, input bit length, numerical $\Lambda$, and $\log(2T)$.
 \end{theorem}
 \begin{proof}
-\emph{Fit the model.} Fit each empirical matrix in maximum row total variation over variables $\theta,\omega$ with $0\le\theta\le\rho$, $\omega\ge0$, $\sum_j\omega_j=1-\theta$ and $\theta I+\mathbf1\omega^\top\ge p_0$ entrywise. This is a linear program by the usual absolute-value linearization. The true model is feasible, so Lemma~\ref{lem:estimate} bounds $\Delta(P,Q)$ for the fitted model $Q$.
+\emph{Fit and truncate.} Project each empirical matrix in maximum row TV onto $Q=\theta I+\mathbf1\omega^\top\ge p_0$ entrywise, $0\le\theta\le\rho$, $\omega\ge0$ and $\sum_j\omega_j=1-\theta$. Truth is feasible, so Lemma~\ref{lem:estimate} applies. Take the least $D\ge1$ with $T\rho^D\le1$, so $D\le1+\Lambda\log T$. At designated age $y$ use $Q^{\min(y,D)}$. Because $Q^y(k,\cdot)=\theta^y\delta_k+(1-\theta^y)\pi$, the switching factor is monotone up to $D$ and constant thereafter under this approximation. Capping costs at most $\rho^D$ in TV, giving total error $u=\Lambda\Delta(P,Q)+\rho^D$ by~\eqref{eq:power}.
 
-\emph{Truncate observation ages.} Choose the smallest $D\ge1$ with $\rho^D\le1/T$, so $D\le1+\Lambda\log T$. Keep the last observed state $k$. If it was observed $y$ slots ago, predict using $\min(y,D)$ elapsed slots. We call this the capped model. Only the planner makes this approximation; the channels and the dynamic benchmark use the original transition laws. Indeed,
-$Q^y(k,\cdot)=\theta^y\delta_k+(1-\theta^y)\pi$ for fitted parameters. Capping therefore changes any prediction by at most $\rho^D$ in total variation. By~\eqref{eq:power}, the capped prediction differs from the true prediction by at most $u=\Lambda\Delta(P,Q)+\rho^D$. The capped departure factor $1-\theta^{\min(y,D)}$ is nondecreasing and constant after $D$. Thus only ages $1,\ldots,D$ enter the local LP: after $D$ its right side is constant and its left side is nondecreasing.
+\emph{Compute and deploy.} Each edge fit uses $O(S^2)$ variables and inequalities after absolute-value linearization. Exact rational LP returns a fit of polynomial bit length~\cite{schrijver1986}. Each coefficient through age $D$ has bit length $O(D)$ times the fit length. Run rounded price iteration to total residual $\xi=1/T$. Complete its designated matching on the physical channels and ignore filler feedback. The true powers $P_e^aP_e^b=P_e^{a+b}$ justify completion even though the capped planning kernels need not compose.
 
-
-\emph{Compute balanced prices.} Compute prices with total absolute balance residual at most $\xi=1/T$. The objective~\eqref{eq:pricepotential} is $1$-strongly convex with gradient Lipschitz constant at most $1+2\Delta(G)$ since each $F_e$ is $1$-Lipschitz. Its minimizer has zero gradient, including at a zero-price vertex by~\eqref{eq:vectorbalance}. Projected gradient thus reaches the required residual in logarithmically many accuracy iterations for fixed graph size. Local LP coefficients use powers only up to $D$ and have polynomial bit length. A dyadic grid of polynomial precision suffices for the price iterates.
+\emph{Accumulate regret.} The planner's dual upper bound $3B+\xi$ and drift lower bound $B-\xi$ give $\kappa=4\xi/3$ in Lemma~\ref{lem:certificate}. Set $\delta=1/T$ for $T\ge2$. Clearing costs at most $E/p_0$ slots in expectation because each play reaches a minimum-potential state with probability at least $p_0$. For fixed problem parameters the total shortfall is $O(q+T\sqrt{\log(2T)/q}+T\rho^D+T\xi+1)$ once Lemma~\ref{lem:estimate} applies. Choose the least positive $q$ with $C^2q^3\ge T^2\lceil\log_2(2T)\rceil$. The cover fits for all sufficiently large $T$, and $T\rho^D,T\xi\le1$. Truncating an unfinished cover at $T$ costs at most $HT$, so enlarging $C_0$ covers the finitely many small horizons.
 \ifdefined\fullpaper
-Write $N_V=|U|+|V|$ and $L=1+2\Delta(G)$. The secant slopes of the local LP values lie in $[-1,0]$. The gradient difference therefore equals a symmetric matrix with spectrum in $[1,L]$ times the price difference. A step of length $1/L$ contracts distance to the solution by at most $1-1/L$, and projection is nonexpansive. With Euclidean rounding error $e_{\rm rnd}$ per iterate and starting price zero,
-\[
- \|\lambda^{(k)}-\lambda^*\|_2
- \le (1-1/L)^k\sqrt{N_V}\Delta(G)+Le_{\rm rnd}.
-\]
-Here each optimal vertex price is at most its degree. Round each coordinate with error at most $\xi/(2L^2 N_V)$ and choose $k$ so the first term is at most $\xi/(2L\sqrt{N_V})$. Multiplication by $L\sqrt{N_V}$ bounds the $\ell_1$ balance residual by $\xi$. Each projected rational transition has polynomial bit length by LP vertex bounds, hence computing its first $D$ powers and the resulting LP vertices costs polynomially many bits in $D$ and input size. Rounding prevents growth across iterations. This dependence on numerical $\Lambda$ is pseudo-polynomial when only its binary encoding length is counted.
+More explicitly, write $\tau=C(q+1)$ and $\beta=\beta(q,\delta)$. Summing Lemma~\ref{lem:certificate} over exploitation and applying~\eqref{eq:bridge} gives, for a feasible cover and sufficient $q$,
+\begin{align*}
+\Reg_T^{(3)}(P)\le{}&
+ HT\big((1+\Lambda)/3+1/p_0\big)(\Lambda\beta+\rho^D)\\
+ &+4T\xi/3+(H\tau+B_0+HE/p_0)/3\\
+ &+E(2+2/p_0)+\delta HT .
+\end{align*}
+The shorter cover $q=\lceil(T/C)^{2/3}\rceil$ used on the heterogeneous graph yields an upper bound of order $T^{2/3}\sqrt{\log(2T)}$ by the same inequality. Appendix~\ref{app:pricebits} counts the LP calls and bounds their input and output sizes.
 \fi
-
-With absolute residual $\xi$, the dual upper bound is $3B+\xi$ and the drift lower bound is $B-\xi$. Lemma~\ref{lem:certificate} applies with $\alpha=3$, $\kappa=4\xi/3$, and $u=\Lambda\Delta(P,Q)+\rho^D$. Summing the model and price errors over exploitation costs at most $HT((1+\Lambda)/3+1/p_0)(\Lambda\beta+\rho^D)+4T\xi/3$. Exploration, initialization, endpoints and the confidence failure contribute at most $(H\tau+B_0+HE/p_0)/3+E(2+2/p_0)+\delta HT$. Set $\xi=\delta=1/T$ and choose $q$ as in Theorem~\ref{thm:main}. Both $T\rho^D$ and $T\xi$ are at most one.
 \end{proof}
 
 \section{Numerical Results}\label{sec:numerical}
@@ -580,7 +579,7 @@ CCM--BPM earned $76.8\%$ of the finite-horizon upper bound (Table~\ref{tab:heter
  F_e(c)=\max\!\left\{0,\max_{1\le t\le204}
  \frac{a_t(1-c)-bc}{a_t+tb}\right\}.
 \]
-The first maximizing age is the bad-state threshold when $F_e(c)>0$. We stopped projected gradient at total absolute residual $1/T$. BPM cleared retained edges, chose ready edges in random greedy order, and counted rewards from deterministic padding while ignoring its observations. Each replication used one shared path for the three policies.
+The first maximizing age is the bad-state threshold when $F_e(c)>0$. The timing experiment used SciPy/HiGHS for floating-point fits and stopped projected gradient at total absolute residual $1/T$. BPM cleared retained edges, chose ready edges in random greedy order, and counted rewards from deterministic padding while ignoring its observations. Each replication used one shared path for the three policies.
 
 \paragraph{A finite-horizon reference value} We minimized the true-model dual~\eqref{eq:mwdual} with nonnegative potential difference $s_e=v_{e,1}-v_{e,0}$. The good-state constraint is strongest at age one. For bad ages above 204 we imposed $c_e+205 w_e\ge\pi_e(1)s_e$, which covers every later age. This feasible dual costs $3.21490$ per slot (rounded up). To bound the finite-horizon optimum from a stationary start, sum the dual over all plays after the first play of each edge. Their gaps total at most $T$ on each edge. The reward charged to the previous observation omits at most the final reward, and expected potential differences telescope with endpoint cost at most $s_e$. Thus adding $\sum_e(1+s_e)/T$ bounds the finite-horizon reward per slot by $3.23528$ before rounding for the table.
 \fi

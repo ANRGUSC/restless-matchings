@@ -20,3 +20,52 @@ Let $\mathcal C_q$ be the product transition confidence set induced by~\eqref{eq
 Q^+\in\arg\max_{Q\in\mathcal C_q}g_Q,
 \end{equation}
 and exploit with $\pi_{Q^+}$.  On the confidence event, $g_{Q^+}\ge g_P$ and $\Delta(P,Q^+)\le2\beta(q,\delta)$.  The transfer proof uses one optimism comparison and a doubled radius, giving the order in Theorem~\ref{thm:main}.  The cover length and commitment time are unchanged. Optimism changes the model used for planning and requires a joint optimization over the confidence set.
+
+\section{Bit complexity of the BPM planner}\label{app:pricebits}
+An edgeless graph has zero reward and needs no price computation. Otherwise we count bit operations on binary integers and rationals. Our LP subroutine is an exact polynomial-time rational LP algorithm~\cite[Ch.~13]{schrijver1986}. On feasible input of finite optimal value it returns a rational optimizer. One may use standard form and an optimal basic solution. Its coordinates have polynomial encoding length by Cramer's rule, and the algorithm's polynomial bit bound includes its intermediate calculations. The same subroutine is used at all prices, including ties.
+
+\paragraph{Finite edge LPs}
+Include age one and the positive integer floors and ceilings of every breakpoint in the edge's candidate set $\mathcal T_e$. On each intervening segment, the LP inequality is affine in age, and beyond the final breakpoint its right side is constant. Thus these endpoints suffice even when a breakpoint's numerical value is exponentially large. Their bit lengths and the cost of evaluating the rational kernels there are polynomial in the explicit input. If an edge has $s$ states and $d_e=|\mathcal T_e|$ candidate ages,~\eqref{eq:singleH} uses $s+1$ variables and $sd_e+1$ inequalities before fixing one potential to zero. It is feasible with $v=0,h=1$ and bounded below by zero for every $c\ge0$.
+
+The fixed local occupation polytope $X_e$ has variables $x_{k,t}\ge0$, the time bound $\sum_{k,t}t x_{k,t}\le1$, and state-flow balance
+\[
+ \sum_t x_{j,t}=\sum_{k,t} K_e(t)_{kj}x_{k,t}\quad(j\in\cS_e).
+\]
+By LP duality $F_e(c)=\max_{x\in X_e}\sum_{k,t}(r_{e,k}-c)x_{k,t}$. The polytope is nonempty and compact. At any price a vertex attains the maximum, with intercept $a_e=\sum r_{e,k}x_{k,t}$ and slope $-b_e=-\sum x_{k,t}$. Both $a_e$ and $b_e$ belong to $[0,1]$.
+
+\paragraph{A computable bound on exact price denominators}
+Write $M_G$ for the incidence matrix, $n_V=|U|+|V|$ and $\Delta_G$ for the maximum degree. At the unique balanced price $\lambda^*$ choose any maximizing vertex of each $X_e$. Substitution into~\eqref{eq:vectorbalance} yields
+\begin{equation}
+ (I+M_G\operatorname{diag}(b)M_G^\top)\lambda^*=M_G a .
+ \label{eq:pricecell}
+\end{equation}
+The smallest eigenvalue is at least one even at a tie or a zero edge price.
+
+Put the local occupation constraints in standard form with one time slack and clear denominators row by row. Let $d\ge1$ bound the dimensions of the local bases and $A\ge1$ bound the absolute integer entries, including right sides. Both are computable directly from the input. At each vertex all coordinates share a denominator dividing a single basis determinant of magnitude at most $K=(dA)^d$ by Hadamard's bound. Take $R$ to be the product of the denominators of all rewards. Thus the coefficients $a_e,b_e$ across all edges have a common denominator $Z\le R K^{|E|}$, obtained by multiplying $R$ by one determinant magnitude per edge. Multiplying~\eqref{eq:pricecell} by $Z$ gives a nonsingular integer system with matrix entries of magnitude at most $Z(1+\Delta_G)$. Cramer's rule now bounds the reduced denominator of each vertex price by
+\[
+ J=\big[n_V(1+\Delta_G) R K^{|E|}\big]^{n_V}.
+\]
+Only $\log J$ enters the running time. It is polynomial in the input length because clearing a row adds at most the sum of its denominator bit lengths, $d$ is at most the LP size, and $\log R$ is bounded by the total reward encoding length. Computing $J$ uses these input bounds without enumerating any vertices or identifying the maximizing ones.
+
+\paragraph{Rounded price iteration}
+Let $L=1+2\Delta_G$, $F(c)=(F_e(c_e))_e$, and $G(\lambda)=\lambda-M_G F(M_G^\top\lambda)=\nabla\Psi(\lambda)$. The balanced price satisfies $G(\lambda^*)=0$ and $0\le\lambda^*_v\le\Delta_G$. For two price vectors the difference of their gradients is the price difference multiplied by $I+M_G\operatorname{diag}(s)M_G^\top$, where the $s_e\in[0,1]$ are negatives of secant slopes. Its spectrum lies in $[1,L]$ since $\|M_G\|_2^2\le2\Delta_G$. A step $\lambda-G(\lambda)/L$ therefore contracts Euclidean distance to $\lambda^*$ by $1-1/L$. Projection onto $[0,\Delta_G]^{n_V}$ preserves this bound. Starting at zero, round each projected coordinate to the nearest grid point of mesh $2^{-p}$. After $k$ updates,
+\[
+ \|\lambda^{(k)}-\lambda^*\|_2
+ \le e^{-k/L}\sqrt{n_V}\Delta_G + L\sqrt{n_V}\,2^{-p}.
+\]
+For target distance $z\in(0,1]$, take $2^p\ge2L n_V/z$ and $k=L\lceil\log_2(1+2n_V\Delta_G/z)\rceil$. The displayed error is at most $z$. Select the least sufficient $p$ and compute both integers by comparisons. Each update makes $|E|$ exact edge LP calls at dyadic prices. Stored coordinates need $O(p+\log(1+\Delta_G))$ bits. Summing incident LP outputs before rounding uses at most the sum of their denominator bit lengths for a common denominator. Hence every intermediate rational, as well as each LP call and each update, has polynomial bit cost in the instance size and $\log(1/z)$.
+
+For Theorem~\ref{thm:gmsmatching} take $z=1/(4J^2)$. Two distinct reduced fractions with denominators at most $J$ differ by at least $1/J^2$. Continued fractions recover the unique exact price in each coordinate in polynomial time~\cite[Ch.~6]{schrijver1986}. Each numerator has magnitude at most $J\Delta_G$. One can verify the result by recomputing $F$ and checking~\eqref{eq:vectorbalance} exactly. For Theorem~\ref{thm:redraw} it is enough to take $z=\xi/(Ln_V)$, since $\|G(\lambda)\|_1\le L\sqrt{n_V}\|\lambda-\lambda^*\|_2$. This gives total absolute residual at most $\xi$ without reconstructing exact prices.
+
+\paragraph{Extracting and running the policy}
+At the final prices, solve one local LP per edge and drop precisely those with $w_e=0$. On the others subtract the smallest potential, compute $\Delta v_{e,k}$ and select the smallest tight candidate age in each state by exact rational comparisons. Lemma~\ref{lem:gmsthreshold} guarantees such a candidate for any optimal potential. The potential calculation and endpoint tests use $O(s^2d_e)$ rational operations per edge once the LP is solved. The matching step marks endpoints of the good edges, then scans eligible edges in a fixed order. Ages need only be stored up to the largest threshold. Each slot, including clearing, takes $O(|E|+n_V)$ comparisons and updates on polynomial-length data. On $K_{m,n}$ with autonomous channels, pairing the free users with distinct free channels completes the assignment in $O(n_V)$ additional operations. If only discarded edges may be used as fillers, solve a bipartite matching problem on their free endpoints to find a completion when one exists.
+
+\paragraph{Fitting and constructing the redraw planner}
+For empirical rows $\widehat p_{ij}$, minimize $u$ over $\theta,\omega_j,d_{ij},u$ under the redraw constraints in Theorem~\ref{thm:redraw} and
+\[
+ \big|\widehat p_{ij}-\theta\mathbf1_{i=j}-\omega_j\big|\le d_{ij},
+ \qquad \sum_jd_{ij}\le2u .
+\]
+Splitting each absolute value and writing the normalization as two inequalities gives $s^2+s+2$ variables and $3s^2+2s+4$ inequalities. Counts require $O(\log(2T))$ bits, with a uniform row for an unvisited origin. The exact LP algorithm gives a polynomial-length optimizer even if the unknown true transition matrix has irrational entries. Choose a fixed deterministic solver and tie rule, so only the known inputs and cover observations specify the fitted policy. The block size $q$ is the least integer satisfying its cubic inequality and is computable by binary search. Find $D$ by multiplying the known rational $\rho$ until $T\rho^D\le1$. From a fit of bit length $b_Q$, compute $\pi=\omega/(1-\theta)$ and $\theta^t$ for $1\le t\le D$. Numerators and denominators of each predicted probability have $O((t+1)b_Q)$ bits by the redraw formula. This gives $O(s^2D)$ rational entries per edge with $D\le1+\Lambda\log T$.
+
+In total there are $|E|$ fitting LPs, $k|E|$ local LPs for the rounded updates and $|E|$ final local LPs. For $\xi=1/T$, $k=O(L\log(2+n_V^2 L(1+\Delta_G)T))$. This bounds the work to turn cover counts into a scheduler in the stated bit model. Collecting the cover samples takes $\tau$ physical slots, and running for $T$ slots incurs $T$ per-slot decision costs. Dependence on numerical $\Lambda$ through $D$ is pseudo-polynomial in the binary encoding of $\Lambda$.
