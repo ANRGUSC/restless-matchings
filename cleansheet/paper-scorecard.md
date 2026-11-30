@@ -1,11 +1,11 @@
 ## cLEANsheet Static Gold
 
-- **Target:** `ANRGUSC/restless-matchings@37f0367` (`lean-proofs`)
+- **Target:** `ANRGUSC/restless-matchings@ccfbd6d` (`lean-proofs`)
 - **Toolchain:** `leanprover/lean4:v4.27.0`
-- **Paper-owned LoC:** 28,558 (442 `.lean` files, 896 theorems/lemmas)
+- **Paper-owned LoC:** 29,296 (511 `.lean` files, 896 theorems/lemmas)
 - **Detected Paradigm:** `P1`
 - **Audit Evidence:** CI: lake build, Script: #print axioms / collectAxioms
-- **Permalink:** https://anrgusc.github.io/cLEANsheet/?repo=ANRGUSC%2Frestless-matchings&ref=37f03671b5626a2cc8c57368b4540629687df29d&subdir=lean-proofs
+- **Permalink:** https://anrgusc.github.io/cLEANsheet/?repo=ANRGUSC%2Frestless-matchings&ref=ccfbd6d1a620fa696d9249f3ddde7b32b461f35f&subdir=lean-proofs
 
 | # | Category | Status | Survey Mode(s) |
 | :-: | :--- | :-: | :--- |

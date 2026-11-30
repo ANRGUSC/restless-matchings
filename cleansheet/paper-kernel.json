@@ -1,11 +1,11 @@
 {
   "schemaVersion": "cleansheet-dynamic.v2",
   "verifierVersion": "2.0.0",
-  "executedAt": "2026-11-30T17:51:02Z",
+  "executedAt": "2026-11-30T23:16:42Z",
   "target": {
     "owner": "ANRGUSC",
     "repo": "restless-matchings",
-    "commitSha": "37f03671b5626a2cc8c57368b4540629687df29d",
+    "commitSha": "ccfbd6d1a620fa696d9249f3ddde7b32b461f35f",
     "subdir": "lean-proofs"
   },
   "environment": {
@@ -28,12 +28,12 @@
     "status": "pass",
     "exitCode": 0,
     "passed": true,
-    "wallTimeSec": 716.98
+    "wallTimeSec": 1573.24
   },
   "axioms": {
     "clean": true,
-    "targetModulesCount": 275,
-    "checkedTheorems": 552,
+    "targetModulesCount": 285,
+    "checkedTheorems": 555,
     "standardAxiomsUsed": [
       "propext",
       "Quot.sound",
@@ -44,6 +44,6 @@
     "ofReduceBoolDetected": false,
     "trustCompilerDetected": false,
     "unexpectedAxioms": [],
-    "wallTimeSec": 160.8
+    "wallTimeSec": 128.33
   }
 }

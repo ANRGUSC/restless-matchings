@@ -1,11 +1,11 @@
 {
   "schemaVersion": "cleansheet-dynamic.v2",
   "verifierVersion": "2.0.0",
-  "executedAt": "2026-11-30T16:24:52Z",
+  "executedAt": "2026-11-30T22:47:40Z",
   "target": {
     "owner": "ANRGUSC",
     "repo": "restless-matchings",
-    "commitSha": "37f03671b5626a2cc8c57368b4540629687df29d",
+    "commitSha": "ccfbd6d1a620fa696d9249f3ddde7b32b461f35f",
     "subdir": "lean-proofs/solver-audit"
   },
   "environment": {
@@ -28,7 +28,7 @@
     "status": "fail_network_dep",
     "exitCode": 1,
     "passed": false,
-    "wallTimeSec": 0.62,
+    "wallTimeSec": 0.35,
     "errorSummary": "info: LPSolverCheck: no previous manifest, creating one from scratch\ninfo: mathlib: cloning https://github.com/leanprover-community/mathlib4.git\ninfo: stderr:\nCloning into '/work/repo/lean-proofs/solver-audit/.lake/packages/mathlib'...\nfatal: unable to access 'https://github.com/leanprover-community/mathlib4.git/': Could not resolve host: github.com\nerror: external command 'git' exited with code 128"
   },
   "axioms": {
