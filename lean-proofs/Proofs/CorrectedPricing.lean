@@ -76,7 +76,7 @@ theorem integerPriceSystem : IntegerPriceSystem := by
         ext j k
         simp only [Matrix.map_apply, Matrix.smul_apply, smul_eq_mul, Matrix.one_apply]
         split <;> simp
-  dsimp only at h
+  try dsimp only at h
   rw [Matrix.mulVec_mulVec, prod, Matrix.smul_mulVec, Matrix.one_mulVec] at h
   have eq : (A.det:ℝ)*x i = (num:ℝ) := by
     simpa [num,Matrix.mulVec,dotProduct] using h

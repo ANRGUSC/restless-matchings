@@ -15,7 +15,7 @@ def ramFrame (p : Program) (C e m d : ℕ) (input : List ℚ) : Frame :=
 theorem readSameRegisters {p : Program} {C e B E m d k : ℕ} {input : List ℚ}
     {t : Fin (k+1) → State ℚ} (trace : Trace p (start [m,d] input) k t)
     (time : k ≤ polyBound C e (m+d)) (width : ∀ i, scalarBound (polyBound B E (totalBits input)) (t i))
-    {tag : ℕ} (halt : (t (Fin.last k)).output=some tag) :
+    {tag : ℕ} (halt : (t (Fin.last k)).output = some tag) :
     solve p C e B E (m,d,input) =
       (readVectorList (ramFrame p C e m d input) 0 d, readVectorList (ramFrame p C e m d input) d m) := by
   let fuel := polyBound C e (m+d)
@@ -27,15 +27,15 @@ theorem readSameRegisters {p : Program} {C e B E m d k : ℕ} {input : List ℚ}
     compute_correct trace time width halt
   have small : m+d ≤ cap := by dsimp [cap]; omega
   have large : m+d ≤ cap' := by
-    have hn : m+d≤N := (inputWidths m d input).1
+    have hn : m + d ≤ N := (inputWidths m d input).1
     dsimp only [cap']; rw [capacity_eval]; omega
   have stop : (snapshot cap last).tag≠0 := by simp [snapshot,Frame.tag,last,halt]
   have fixed : Frame.step p (snapshot cap last) = snapshot cap last := by simp [Frame.step,stop]
   have past := traceSnapshots trace (n:=cap) (by dsimp [cap]; omega)
-    (by change k≤fuel at time; dsimp [cap]; omega) (Fin.last k)
+    (by change k ≤ fuel at time; dsimp [cap]; omega) (Fin.last k)
   have eqr : ramFrame p C e m d input = snapshot cap last := by
     change (Frame.step p)^[fuel] _ = _
-    change k≤fuel at time
+    change k ≤ fuel at time
     rw [show fuel=(fuel-k)+k by omega,Function.iterate_add_apply]
     change (Frame.step p)^[fuel-k] ((Frame.step p)^[(Fin.last k).val] _) = _
     rw [past,Function.iterate_fixed fixed]

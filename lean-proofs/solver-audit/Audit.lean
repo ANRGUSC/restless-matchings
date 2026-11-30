@@ -1,5 +1,7 @@
+import SolverAudit.GraphWords
+import SolverAudit.EngineGraphLoop
 import OAI.Optimization.LinearProgramming.Optimization
-import SolverAudit.BinarySolver
+import SolverAudit.MatrixTape
 import SolverAudit.NativeRedraw
 
 namespace RestlessMatchings.NativeSolver
@@ -15,8 +17,19 @@ theorem pricingAndFittingSolver : PricingAndFittingRuns :=
 theorem binaryPricingAndFittingSolver : Binary.BinaryPricingAndFitting :=
   Binary.binaryApplications pricingAndFittingSolver
 
+/-- A single implementation shared by the scalar queries, final local
+    potentials, and redraw-model fitting. -/
+noncomputable def paperEngine : Binary.Engine := Binary.fixedEngine pricingAndFittingSolver
+theorem paperEngine_calls : paperEngine.Calls := Binary.fixedEngine_calls pricingAndFittingSolver
+
 #print axioms OAI.Optimization.LinearProgramming.strongly_polynomial_optimization
 #print axioms pricingAndFittingSolver
 #print axioms binaryPricingAndFittingSolver
+#print axioms paperEngine_calls
+#print axioms Binary.wordTicks_spec
+#print axioms Binary.rawWordTicks_spec
 #print axioms nativeBinaryRedraw
+#print axioms Binary.nativeWordSolver
+#print axioms Binary.envelopeLayout
+#print axioms Binary.engineGraphLoop
 end RestlessMatchings.NativeSolver

@@ -8,6 +8,8 @@ on:
       - 'lean-proofs/solver-audit/**'
       - 'lean-proofs/Proofs/**'
       - 'lean-proofs/Statements/**'
+      - 'lean-proofs/Proofs/CostedLPBridge.lean'
+      - 'lean-proofs/Statements/CostedLPBridge.lean'
 
 permissions:
   contents: read

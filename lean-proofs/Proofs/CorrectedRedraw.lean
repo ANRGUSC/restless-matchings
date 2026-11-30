@@ -1,5 +1,5 @@
 import Proofs.CorrectedRedrawRows
-import Statements.RedrawRuntimePolicy
+import Statements.RedrawRuntimePriority
 
 namespace RestlessMatchings.RedrawRegret
 open Filter MainRegret Prediction Planning BPM Estimation RedrawFit
@@ -35,7 +35,7 @@ private theorem totalEarned_nonneg {Y W : Type} (clear : Clearing Y W) (post : M
       rw [Law.constant] at hz
       exact add_nonneg (hc y) hz
 
-theorem correctedImplementedReward : CorrectedImplementedReward := by
+theorem correctedRewardForSchedule : CorrectedRewardForSchedule := by
   classical
   intro m n _ _ hmn D p₀ ρ hDpos hp hρ hρ'
   have hm := Nat.pos_of_ne_zero (NeZero.ne m)
@@ -54,17 +54,13 @@ theorem correctedImplementedReward : CorrectedImplementedReward := by
   have hEx : 0≤excess := by dsimp only [excess]; positivity
   have excess_eq : excess*g₁ = (m:ℝ)*N+E := by dsimp only [excess]; field_simp
   refine ⟨K+excess,by linarith,?_⟩
-  intro S _ _ _ hD r hr T hT c htail routines
+  intro S _ _ _ hD r hr T hT c htail fitAt best make hfac
   let q := cubicCover n T
   let δ := (T:ℝ)⁻¹
   have ht' : (0:ℝ)<T := Nat.cast_pos.mpr hT
   have hδ : 0<δ := inv_pos.mpr ht'
-  let fitAt := routines.fitAt
-  have best := routines.nearest
   let ref := fun (ω : Data S q) e => fitAt e (empiricalMatrix (ω e).1 q (ω e).2)
-  let fit := routines.fitRows (q:=q)
-  let make := routines.schedule
-  have hfac := routines.ageOne
+  let fit := fun (ω : Data S q) e => fitAt e (uniformEmpirical (ω e).1 q (ω e).2)
   let f := fun ω => make (fit ω)
   dsimp only
   intro P θ w reg truth prior v
@@ -155,6 +151,13 @@ theorem correctedImplementedReward : CorrectedImplementedReward := by
     nlinarith only [vmax,earned,hlinear,mul_nonneg ht'.le (Nat.cast_nonneg (α:=ℝ) m),
       mul_nonneg hK.le (hg₁.le.trans hg)]
 
+theorem correctedImplementedReward : CorrectedImplementedReward := by
+  intro m n _ _ hmn D p₀ ρ hD hp h0 h1
+  obtain ⟨C,pos,bound⟩ := correctedRewardForSchedule m n hmn D p₀ ρ hD hp h0 h1
+  refine ⟨C,pos,?_⟩
+  intro S _ _ _ size r hr T ht c tail routines
+  exact bound S size r hr T ht c tail routines.fitAt routines.nearest routines.schedule routines.ageOne
+
 theorem correctedRedrawStatistical : CorrectedRedrawStatistical := by
   classical
   intro m n _ _ hmn D p₀ ρ hDpos hp hρ hρ'
@@ -182,6 +185,7 @@ theorem correctedRedrawStatistical : CorrectedRedrawStatistical := by
     fun ω e => routines.nearest e (uniformEmpirical (ω e).1 q (ω e).2),
     fun ω => routines.greedy (routines.fitRows ω),perform S size r hr T hT c tail routines⟩
 
+#print axioms correctedRewardForSchedule
 #print axioms correctedImplementedReward
 #print axioms correctedRedrawStatistical
 end

@@ -171,10 +171,8 @@ edge weights for the scheduled policy in the one-third regret theorem. -/
 def NativeRedrawPolicy : Prop :=
   ∃ (p : Program) (C k B E : ℕ), LearnerCalls p C k B E ∧ PolicyFromProgram p C k B E
 
-theorem nativeRedrawPolicy (available : PricingAndFittingRuns) : NativeRedrawPolicy := by
-  obtain ⟨p,steps,k,B,E,pricing,fitting⟩ := available
-  refine ⟨p,steps,k,B,E,⟨fun _ _ a ρ p₀ v => fitting _ a ρ p₀ v _ _,
-    fun _ _ m z age reward pos => pricing _ _ m z age reward pos _ _⟩,?_⟩
+theorem policyFromLearnerCalls {p : Program} {steps k B E : ℕ} (calls : LearnerCalls p steps k B E) :
+    PolicyFromProgram p steps k B E := by
   intro m n _ _ hmn S p₀ ρ hS hp h0 h1
   obtain ⟨C,positive,learner⟩ := redrawWithExactLP m n hmn S p₀ ρ hS hp h0 h1
   refine ⟨C,positive,?_⟩
@@ -182,15 +180,15 @@ theorem nativeRedrawPolicy (available : PricingAndFittingRuns) : NativeRedrawPol
   let D := (executableCutoff ρ.num.natAbs ρ.den T).1
   have fcert (e : Edge m n) (a : Fin (s e+1) → Fin (s e+1) → ℚ)
       (valid : ∃ t w, Regular ρ p₀ t (w : Fin (s e+1) → ℝ)) :=
-    frame_values (fitting _ a ρ p₀ valid (fitRows _) (fitCols _))
+    frame_values (calls.1 _ a ρ p₀ valid)
   let fitCall (e : Edge m n) (a : Fin (s e+1) → Fin (s e+1) → ℚ)
       (valid : ∃ t w, Regular ρ p₀ t (w : Fin (s e+1) → ℝ)) : CertifiedFitVector a ρ p₀ :=
     ⟨_,_,(fcert e a valid).2.1⟩
   have pcert (u : (e : Edge m n) → Fit (Fin (s e+1)) ρ p₀) (e : Edge m n) (z : ℚ) (hz : 0 ≤ z) :=
-    frame_values (pricing _ _ (fittedPriceInput (u e) (r e) D) z (fun d => Nat.le_add_left 1 d.val)
+    frame_values (calls.2 _ _ (fittedPriceInput (u e) (r e) D) z (fun d => Nat.le_add_left 1 d.val)
       (fun i => by
         change r e i ≤ 1
-        exact_mod_cast (show (r e i : ℝ) ≤ 1 from (hr e i).2)) hz (priceRows _ _) (priceCols _))
+        exact_mod_cast (show (r e i : ℝ) ≤ 1 from (hr e i).2)) hz)
   let priceCall (u : (e : Edge m n) → Fit (Fin (s e+1)) ρ p₀) (e : Edge m n) (z : ℚ)
       (hz : 0 ≤ z) : EdgeOptimum (fittedPriceInput (u e) (r e) D) z :=
     ⟨_,_,(pcert u e z hz).2.1⟩
@@ -234,6 +232,14 @@ theorem nativeRedrawPolicy (available : PricingAndFittingRuns) : NativeRedrawPol
     dsimp only [RedrawRuntime.Binary.tableBudget]
     gcongr
 
+theorem nativeRedrawPolicy (available : PricingAndFittingRuns) : NativeRedrawPolicy := by
+  obtain ⟨p,C,k,B,E,pricing,fitting⟩ := available
+  have calls : LearnerCalls p C k B E :=
+    ⟨fun _ _ a ρ p₀ v => fitting _ a ρ p₀ v _ _,
+      fun _ _ m z age reward pos => pricing _ _ m z age reward pos _ _⟩
+  exact ⟨p,C,k,B,E,calls,policyFromLearnerCalls calls⟩
+
+#print axioms policyFromLearnerCalls
 #print axioms nativeRedrawPolicy
 
 end RestlessMatchings.NativeSolver

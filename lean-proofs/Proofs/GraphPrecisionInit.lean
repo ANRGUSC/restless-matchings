@@ -61,4 +61,16 @@ theorem graphPrecisionInit : GraphPrecisionInit := by
   · omega
 
 #print axioms graphPrecisionInit
+
+theorem precisionTapeLengths (tape : List Bool) :
+    let P := (tape.length+4)^9
+    (precisionInit tape).1.length = P+1 ∧ (precisionInit tape).2.1.length = 2*P+3 := by
+  intro P
+  let slots := false::false::false::false::tape
+  have block := (build_spec slots (tape.length+4) (by rfl) (by omega) 9).1
+  change (precisionZeros slots 9).1 = List.replicate P false at block
+  dsimp only [precisionInit]
+  rw [show false::false::false::false::tape = slots from rfl,block]
+  simp [copy_spec,List.length_replicate] <;> omega
+
 end RestlessMatchings.Planning.BPMRuntime
