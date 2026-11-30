@@ -72,7 +72,7 @@ theorem combine_spec {w} (sub : Bool) {a b : EncodedFraction w} {x y : Fraction}
     · simpa [EncodedFraction.combine, Fraction.add] using den
     · dsimp [EncodedFraction.combine]; linarith [ac.1]
 
-private theorem drift_spec {w : ℕ} {z localV : EncodedFraction w} {v : Fraction}
+theorem drift_spec {w : ℕ} {z localV : EncodedFraction w} {v : Fraction}
     (hz : z.Encodes (Fraction.ofNat 0)) (hv : localV.Encodes v)
     {A : Type} (rows : A → WordTerm w) (weight pot : A → Fraction)
     (hr : ∀ j, (rows j).weight.Encodes (weight j) ∧ (rows j).potential.Encodes (pot j))
@@ -87,7 +87,7 @@ private theorem drift_spec {w : ℕ} {z localV : EncodedFraction w} {v : Fractio
     obtain ⟨hp,cp⟩ := product_spec (hr j).1 hd
     obtain ⟨ha,ca⟩ := combine_spec false hp ih.1
     refine ⟨by exact ha, ?_⟩
-    dsimp only [List.map_cons,wordDrift,List.length_cons]
+    simp only [List.map_cons,wordDrift,List.length_cons]
     rw [Nat.add_mul,Nat.one_mul]
     linarith only [cd,cp,ca,ih.2]
 
@@ -127,7 +127,7 @@ private theorem tight_spec {w} {c q r D : EncodedFraction w} {a b f drift : Frac
     (t.factor.product D).1).1.num
   have flag := (Word.binaryArithmetic w out out).2.2.2.2.2.2.1
   refine ⟨?_,?_⟩
-  · exact Bool.eq_iff_iff.mpr (by simpa only [decide_eq_true_eq] using
+  · exact Bool.eq_iff_iff.mpr (by simpa only [decide_eq_true_eq, Bool.false_eq_true, ite_false, ite_true, wordTight, out] using
       (flag.trans (word_eq_zero slack.1 small)))
   · have hzero := (primitive out out).2.2.2
     dsimp only [wordTight]
@@ -143,7 +143,7 @@ private theorem sweep_spec {w} (c q r drift : EncodedFraction w)
   induction xs with
   | nil => simp [wordSweep]
   | cons a xs ih =>
-    dsimp only [List.map_cons,wordSweep,List.length_cons]
+    simp only [List.map_cons,wordSweep,List.length_cons]
     refine ⟨by rw [(h a).1,ih.1], ?_⟩
     rw [Nat.add_mul,Nat.one_mul]
     linarith only [ih.2,(h a).2]

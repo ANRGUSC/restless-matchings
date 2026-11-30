@@ -207,7 +207,7 @@ noncomputable def canonicalOptimum (m : Model E S T) (edges : A → List E) :
     zero := fun _ => rfl
     equality := fun n z => (att n z).choose_spec
     upper := fun n z a => by
-      simpa [value,step,score,Horizon.backup] using Finset.le_sup' (score n z) (Finset.mem_univ a) }
+      simpa only [value,step,score,Horizon.backup,one_mul] using Finset.le_sup' (score n z) (Finset.mem_univ a) }
 
 private theorem stationary_bound (m : Model E S T) (edges : A → List E)
     (g B : ℝ) (h : Label T → ℝ) (eqn : ∀ z, g+h z = step m edges 1 h z)
@@ -248,7 +248,7 @@ theorem observationIndexedBiasSpan : ObservationIndexedBiasSpan := by
   have bridge (opt : Horizon.Optimum (process m edges)) := Horizon.biasBridge _ opt g _ h
     (fun z a => by
       rw [eqn]
-      simpa [step,Horizon.backup] using Finset.le_sup'
+      simpa only [step,Horizon.backup,one_mul] using Finset.le_sup'
         (fun a => (process m edges).reward z a + 1 * ((process m edges).next z a).mean h)
         (Finset.mem_univ a))
     (fun z z' => (abs_le.mp (span z z')).2)
