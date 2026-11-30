@@ -7,6 +7,9 @@
 \usepackage{url}
 \usepackage{cite}
 \usepackage{balance}
+\ifdefined\fullpaper\else
+\usepackage[hidelinks]{hyperref}
+\fi
 \addtolength{\textheight}{-3pt} % Keep descenders above the 0.9-inch bottom margin.
 
 \definecolor{draftred}{RGB}{155,28,28}
@@ -508,6 +511,9 @@ More explicitly, write $\tau=C(q+1)$ and $\beta=\beta(q,\delta)$. Summing Lemma~
 The shorter cover $q=\lceil(T/C)^{2/3}\rceil$ used on the heterogeneous graph yields an upper bound of order $T^{2/3}\sqrt{\log(2T)}$ by the same inequality. Appendix~\ref{app:pricebits} counts the LP calls and bounds their input and output sizes.
 \fi
 \end{proof}
+\ifdefined\fullpaper\else
+The appendix of the \href{https://anrgusc.github.io/restless-matchings/latest/long.pdf}{extended version} gives the bit-complexity analysis for Theorems~\ref{thm:gmsmatching} and~\ref{thm:redraw}, including the cost of solving the linear programs, constructing the scheduler, and making each scheduling decision.
+\fi
 
 \section{Numerical Results}\label{sec:numerical}
 \subsection{Value of remembering selected edges}
