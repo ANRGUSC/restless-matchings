@@ -39,8 +39,8 @@ theorem readSameRegisters {p : Program} {C e B E m d k : ℕ} {input : List ℚ}
     rw [show fuel=(fuel-k)+k by omega,Function.iterate_add_apply]
     change (Frame.step p)^[fuel-k] ((Frame.step p)^[(Fin.last k).val] _) = _
     rw [past,Function.iterate_fixed fixed]
-  have same {o n : ℕ} (h : o+n≤m+d) :
-      readVectorList (snapshot cap' last) o n=readVectorList (snapshot cap last) o n := by
+  have same {offset len : ℕ} (h : offset + len ≤ m + d) :
+      readVectorList (snapshot cap' last) offset len = readVectorList (snapshot cap last) offset len := by
     unfold readVectorList
     apply List.map_congr_left
     intro i hi
@@ -48,7 +48,8 @@ theorem readSameRegisters {p : Program} {C e B E m d k : ℕ} {input : List ℚ}
     rw [snapData _ (by omega),snapData _ (by omega)]
   unfold solve
   rw [eqb,eqr]
-  exact Prod.ext (same (o:=0) (n:=d) (by omega)) (same (o:=d) (n:=m) (by omega))
+  exact Prod.ext (same (offset := 0) (len := d) (by omega))
+    (same (offset := d) (len := m) (by omega))
 
 #print axioms readSameRegisters
 end RestlessMatchings.NativeSolver.Binary
