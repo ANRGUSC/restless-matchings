@@ -82,7 +82,7 @@ theorem graphPrecisionCost : GraphPrecisionCost := by
     Finset.sup_le fun j _ => Finset.sup_le fun i _ => rb j i
   have rewards : (∑ j, ∑ i, ((m j).reward i).den.size) ≤ h*(h+1)*(h+1) := by
     have per (j) : (∑ i, ((m j).reward i).den.size) ≤ (h+1)*(h+1) := by
-      have bnd := Finset.sum_le_sum (s:=Finset.univ) (fun i _ => fieldSize (reward j i).2.2)
+      have bnd := Finset.sum_le_sum (s:=Finset.univ) (fun i _ => fieldSize (n:=((m j).reward i).den) (reward j i).2.2)
       simpa using bnd.trans (by simpa using Nat.mul_le_mul_right (h+1) (Nat.succ_le_succ (dims j).1))
     have full := Finset.sum_le_sum (s:=Finset.univ) (fun j _ => per j)
     simpa [Nat.mul_assoc] using full.trans (by simpa using Nat.mul_le_mul_right ((h+1)*(h+1)) he)

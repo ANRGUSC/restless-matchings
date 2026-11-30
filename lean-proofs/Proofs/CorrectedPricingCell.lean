@@ -51,7 +51,7 @@ theorem activeCellPriceRecovery : ActiveCellPriceRecovery := by
     change p i = ∑ j, (M i j:ℝ) * F j (endpointPrice m p j) at star
     simp_rw [active] at star
     have scaled := congrArg (fun u : ℝ => u*Z) star
-    dsimp only at scaled
+    try dsimp only at scaled
     rw [Finset.sum_mul] at scaled
     simp_rw [mul_assoc,div_mul_cancel₀ _ (show (Z:ℝ) ≠ 0 by exact_mod_cast hZ.ne')] at scaled
     have cross : (A.map (Int.cast : ℤ → ℝ) *ᵥ p) i =

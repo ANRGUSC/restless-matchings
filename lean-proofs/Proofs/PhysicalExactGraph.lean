@@ -91,11 +91,7 @@ theorem physicalExactGraph {u v e w : ℕ} (s d : Fin e → ℕ)
           (found.trans (congrArg some eq.symm))
         simpa only [table,stoppedTable,if_neg zero,branch] using decoded.2
   · intro j
-    have a := each ((left j).castAdd v)
-    have b := each ((right j).natAdd u)
-    have v₁ := fraction_canonical_fits (a.add b)
-    rw [Fraction.value_add a.1 b.1,Fraction.ofRat_value,Fraction.ofRat_value] at v₁
-    convert v₁ using 1 <;> ring
+    exact sumOfRepresentedPrices (each _) (each _)
 
 #print axioms physicalExactGraph
 end RestlessMatchings.Planning.BPMRuntime

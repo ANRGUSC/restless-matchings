@@ -28,6 +28,13 @@ theorem exactEdgeFits {x y : ℚ} {e h P : ℕ} (hx : 0 ≤ x) (hy : 0 ≤ y)
   rw [Fraction.value_add a.1 b.1,Fraction.ofRat_value,Fraction.ofRat_value] at v
   convert v using 1 <;> ring
 
+theorem sumOfRepresentedPrices {x y : ℚ} {k : ℕ} (a : (Fraction.ofRat x).Fits k)
+    (b : (Fraction.ofRat y).Fits k) : (Fraction.ofRat (x+y)).Fits (2*k+1) := by
+  have f := fraction_canonical_fits (a.add b)
+  rw [Fraction.value_add a.1 b.1,Fraction.ofRat_value,Fraction.ofRat_value] at f
+  rw [two_mul]
+  exact f
+
 theorem vertexUnitBound {n e : ℕ} (M : Fin n → Fin e → ℚ) (p : Fin n → ℚ)
     (F : Fin e → ℚ) (inc : ∀ i j, 0 ≤ M i j ∧ M i j ≤ 1) (hi : ∀ j, F j ≤ 1)
     (bal : ∀ i, p i = ∑ j, M i j*F j) (i) : p i ≤ e := by

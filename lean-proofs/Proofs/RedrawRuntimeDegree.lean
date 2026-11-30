@@ -12,13 +12,13 @@ theorem learnerIncidence : LearnerIncidence := by
     obtain ⟨v,rfl⟩ := (vertexNumber m n).surjective i
     cases v with
     | inl x =>
-      simp only [graphIncidence,vertexNumber,
-        finSumFinEquiv_apply_left,Planning.BPMRuntime.graphIncidence,Fin.addCases_left,leftIndex]
-      split <;> norm_num <;> assumption
+      simp only [graphIncidence,Equiv.symm_apply_apply,Sum.elim_inl]
+      by_cases h : ((edgeNumber m n).symm e).1=x <;>
+        simp [vertexNumber,Planning.BPMRuntime.graphIncidence,leftIndex,h]
     | inr y =>
-      simp only [graphIncidence,vertexNumber,
-        finSumFinEquiv_apply_right,Planning.BPMRuntime.graphIncidence,Fin.addCases_right,rightIndex]
-      split <;> norm_num <;> assumption
+      simp only [graphIncidence,Equiv.symm_apply_apply,Sum.elim_inr]
+      by_cases h : ((edgeNumber m n).symm e).2=y <;>
+        simp [vertexNumber,Planning.BPMRuntime.graphIncidence,rightIndex,h]
   have flags (i : Fin (m+n)) (e : Fin (m*n)) :
       ((Planning.BPMRuntime.graphIncidence (leftIndex m n) (rightIndex m n) i e):ℚ) =
         if observedMask m n i e then 1 else 0 := by

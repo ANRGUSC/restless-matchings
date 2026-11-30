@@ -1,6 +1,6 @@
 import SolverAudit.EngineBank
 import Proofs.BPMRuntimeDeploy
-import Proofs.FinalPolicyWidths
+import Proofs.BPMRuntimeOutput
 
 namespace RestlessMatchings.NativeSolver.Binary
 open OAI.ExactQuantumFactoring.BitStackProgram
@@ -128,9 +128,8 @@ theorem finalPass_spec {s d h b B} (a : PriceLayout s d) (g : Engine) (calls : g
   have normal : (rows.map Prod.fst).map normalizedValue = a.tape q := norm
   let sol := g.result (rowCount s d,colCount s,a.tape q)
   have same : bank = (sol,signedBank (w,colCount s,sol)) := by
-    change (_,_) = _
-    dsimp only [bank,input,bankOutput,normalizedInput]
-    rw [show ((priceTapeCells b a.model q a.rows a.cols).map Prod.fst).map normalizedValue = a.tape q from normal]
+    exact congrArg (fun t => let z := g.result (rowCount s d,colCount s,t)
+      (z,signedBank (w,colCount s,z))) normal
   obtain ⟨ticks,run⟩ := bankTicks_spec g w (rowCount s d) (colCount s) _ (rows.map Prod.fst) fields
   refine ⟨?_,run,congrArg Prod.fst same,?_⟩
   · have nr : rowCount s d ≤ (h+1)*h+1 := by simp only [rowCount,Fintype.card_option,Fintype.card_prod,Fintype.card_fin]; gcongr

@@ -30,7 +30,8 @@ theorem fittedCallTicks {p : Program} {C k B E : ℕ} (calls : LearnerCalls p C 
   have h := calls.1 s a ρ p₀ valid
   obtain ⟨ticks,clock,run,_,_,optimal,_⟩ := binaryRun _ _ _ _ _ _ h
   have tapeSize := nativeFittingSizeAny s n T ρ p₀ hn x ys (fitRows s) (fitCols s)
-  refine ⟨ticks,clock.trans (Procedure.eval_nat_mono (Nat.add_le_add_left tapeSize _)),run,?_,optimal⟩
+  refine ⟨ticks,clock.trans (Procedure.eval_nat_mono (p:=bitBound (solverProgram p C k B E))
+    (Nat.add_le_add_left tapeSize _)),run,?_,optimal⟩
   obtain ⟨_,_,trace,time,width,_,tag,_⟩ := h
   exact readSameRegisters trace time width tag
 
