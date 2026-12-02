@@ -198,7 +198,7 @@ How long should the scheduler explore? For fixed graph and mixing parameters, ob
 \Delta(P,Q)=\max_{e\in E}\max_{x\in\cS_e}\TV(P_e(x,\cdot),Q_e(x,\cdot)).   \label{eq:distance}
 \end{equation}
 
-Assume the minimum in the maximum-row-total-variation projection onto $\cP$ is attained, and fix any minimizing rule.
+Assume the minimum in the maximum-row-total-variation projection onto $\cP$ is attained, and fix any minimizing rule. If a state has no observed departures, the generic CCM estimator assigns that row a point mass at the state, while the redraw learner uses the uniform distribution. On the visit-count event in the proof of Lemma~\ref{lem:estimate}, every row has a positive departure count.
 
 \begin{lemma}[Uniform transition estimation]\label{lem:estimate}
 There are numerical constants $c_0,c_1,c_2$ such that, if
