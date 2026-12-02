@@ -307,7 +307,7 @@ Let $G=K_{m,n}$, $m\le n$, with $H=m$, $C=n$, and $E=mn$.  Under Assumptions~\re
 +2H(\Lambda+\Lambda^2)T\beta(q,\delta)\nonumber\\[-1mm]
 &+2B_0+\delta HT.                                                     \label{eq:mainbound}
 \end{align}
-In particular, optimizing $q$ and setting $\delta=T^{-1}$ gives
+For $T>1$, when the optimized exploration budget $q$ satisfies $C(q+1)\le T$, setting $\delta=T^{-1}$ gives
 \begin{align}
 \Reg_T(P)=O\!\Bigg(&
 \left[HC\{H(\Lambda+\Lambda^2)\}^2
@@ -463,7 +463,7 @@ For $\alpha\ge1$, define approximation-regret by
 For transfer to a physical channel, use the same designated history in both models. Only designated edges have random next potentials; all other retained edges age deterministically.
 
 \begin{lemma}[Transfer of a planning certificate]\label{lem:certificate}
-Suppose a finite-breakpoint monotone planner has age-one entries at least $p_0$ and per-edge predictive TV error at most $u$ relative to a true regular Markov model $P$. Write $g_{\rm plan}$ for the optimal average reward in the planner model over partial matchings. If BPM has a certified lower bound on charged reward plus expected drift of $g_{\rm plan}/\alpha-\kappa$, then after initialization its true per-slot lower bound is
+Suppose a finite-breakpoint monotone planner has age-one entries at least $p_0$ and per-edge predictive TV error at most $u$ relative to a true regular Markov model $P$. From the given initial label, let $g_{\rm plan}$ be the supremum, over randomized partial-matching policies using their own observed histories, of the limit inferior of each policy's expected average reward in the planner model. If BPM has a certified lower bound on charged reward plus expected drift of $g_{\rm plan}/\alpha-\kappa$, then after initialization its true per-slot lower bound is
 \[
 g_P/\alpha-Hu\big((1+\Lambda)/\alpha+1/p_0\big)-\kappa .
 \]
