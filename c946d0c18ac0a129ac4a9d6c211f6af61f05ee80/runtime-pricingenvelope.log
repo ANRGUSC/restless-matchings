@@ -1,0 +1,24 @@
+$ /home/runner/.elan/bin/elan run leanprover/lean4:v4.27.0 lake --no-cache build Proofs.PricingEnvelope
+⚠ [1469/1506] Replayed Statements.BPMScheduler
+warning: Statements/BPMScheduler.lean:66:8: automatically included section variable(s) unused in theorem `_private.Statements.BPMScheduler.0.RestlessMatchings.Planning.BPM.Schedule.update_cases`:
+  [Fintype E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [2191/2192] Replayed Proofs.PriceLoopCost
+warning: Proofs/PriceLoopCost.lean:20:48: This simp argument is unused:
+  Bool.decide_coe
+
+Hint: Omit it from the simp argument list.
+  simp only [̵t̵i̵m̵e̵d̵P̵r̵i̵c̵e̵L̵o̵o̵p̵,̵r̵u̵n̵P̵r̵i̵c̵e̵L̵o̵o̵p̵,̵t̵e̵s̵t̵,̵B̵o̵o̵l̵.̵d̵e̵c̵i̵d̵e̵_̵c̵o̵e̵,̵d̵e̵c̵i̵d̵e̵_̵e̵q̵_̵t̵r̵u̵e̵_̵e̵q̵,̵z̵e̵r̵o̵_̵a̵d̵d̵,̵o̵n̵e̵_̵m̵u̵l̵]̵[̲t̲i̲m̲e̲d̲P̲r̲i̲c̲e̲L̲o̲o̲p̲,̲ ̲r̲u̲n̲P̲r̲i̲c̲e̲L̲o̲o̲p̲,̲ ̲t̲e̲s̲t̲,̲ ̲d̲e̲c̲i̲d̲e̲_̲e̲q̲_̲t̲r̲u̲e̲_̲e̲q̲,̲ ̲z̲e̲r̲o̲_̲a̲d̲d̲,̲ ̲o̲n̲e̲_̲m̲u̲l̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+info: Proofs/PriceLoopCost.lean:64:0: 'RestlessMatchings.CorrectedPricing.priceLoopCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [2192/2192] Replayed Proofs.PricingEnvelope
+warning: Proofs/PricingEnvelope.lean:22:55: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+info: Proofs/PricingEnvelope.lean:58:0: 'RestlessMatchings.Planning.BPMRuntime.pricingEnvelopeBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (2192 jobs).
+Warning: no --witness was given, so nothing shows that the hypotheses of the expected proposition can hold. See 'Show the hypotheses can hold' in SKILL.md.
