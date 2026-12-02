@@ -7,28 +7,28 @@
   "paper_overview": "A scheduler assigns users to Markov channels and observes only the channels it selects. The paper asks how quickly it can learn to compete with a scheduler that knows the transition laws but receives the same feedback.",
   "edition": "WiOpt 2027 manuscript, corrected long edition",
   "citation_details": "29 November 2026",
-  "revision": "2616b0e565c07e0e7b74c75c1fd908f0ac92e6f1",
+  "revision": "7e72a8353fef776c1a4a8f692486f7fce0d9791b",
   "tex": [
     {
-      "path": "manuscript/2616b0e/extended.tex",
+      "path": "manuscript/7e72a83/extended.tex",
       "sha256": "257fc30d325d64662af99a8b8f7424b9bffe74a5991e1a64c27f5de46e64f5ff"
     },
     {
-      "path": "manuscript/2616b0e/main.tex",
-      "sha256": "ae0faa7acc2f960f900805db0ddacd15af298004db4a562d7f332a6cc7a061cf"
+      "path": "manuscript/7e72a83/main.tex",
+      "sha256": "22197fc9373a08025b30eac2710103934d56aaa2384767e12d29ee2d583e00fa"
     },
     {
-      "path": "manuscript/2616b0e/additional.tex",
+      "path": "manuscript/7e72a83/additional.tex",
       "sha256": "a94286bb735495c5669193decb7a19e8978398684fbcaa173bcc2a51c7b1e190"
     }
   ],
   "pdf": {
-    "path": "manuscript/2616b0e/extended.pdf",
-    "sha256": "4f699b62bb870762c60d2104e01a0934b86828d97f039353fada1925b4740520"
+    "path": "manuscript/7e72a83/extended.pdf",
+    "sha256": "2c9908338f0b107292674e04aa427fd9c3fc4f842a638b394589cc116d01b3a1"
   },
   "short_pdf": {
-    "path": "manuscript/2616b0e/main.pdf",
-    "sha256": "751c2543c67f8198b43325552959ccfde09b708739534ac729a7354168eeb3b5"
+    "path": "manuscript/7e72a83/main.pdf",
+    "sha256": "9e7a2b5355cbb3b6ea495a4210c7f82a3acf09257bc121784f7f526dc0c806ec"
   },
   "environments": [
     "claim",
@@ -2444,7 +2444,7 @@
       "summary": "Compare the learning policy with the optimal policy that sees the same feedback. Balance exploration and estimation to obtain the finite-horizon regret bound.",
       "step": "CCM uses a cyclic cover on K(m,n), observes q consecutive transitions per edge and fits rows with the nearest-feasible projection inequality. The proof constructs both planning oracles and derives the finite-horizon expected regret bound, including the failure event. It proves the optimized T^(2/3) bound with explicit constants for feasible horizons and δ = 1/T. A finite-horizon Bellman value is the maximum over randomized own-history policies, as separately checked in HistoryOracle.",
       "next": "Review the assumptions and the exact checked statement.",
-      "updated": "2026-11-30",
+      "updated": "2026-12-01",
       "lean": "Proofs/OracleRegret.lean",
       "lean_sources": [
         "Statements/OracleRegret.lean"
@@ -2552,7 +2552,7 @@
       "summary": "Transfer a reward-plus-drift certificate from the approximate planner to the true process.",
       "step": "The planner optimizes over partial actions. Every true full assignment maps to its designated partial action with the same edge list and observation update. An optimal true full selector therefore supplies a policy in the planner. The slot being tested may be any partial matching. The lower bound uses the true full-assignment gain and the stated loss in the post-clearing slot.",
       "next": "Review the assumptions and the exact checked statement.",
-      "updated": "2026-11-30",
+      "updated": "2026-12-01",
       "lean": "Proofs/BPMCertificate.lean",
       "lean_sources": [
         "Statements/DesignatedCertificate.lean",
