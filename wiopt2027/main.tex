@@ -7,8 +7,11 @@
 \usepackage{url}
 \usepackage{cite}
 \usepackage{balance}
-\ifdefined\fullpaper\else
-\usepackage[hidelinks]{hyperref}
+\ifdefined\fullpaper
+\usepackage[hidelinks,bookmarks=false]{hyperref}
+\newcommand{\artifactlink}[2]{\href{#1}{#2}}
+\else
+\newcommand{\artifactlink}[2]{#2}
 \fi
 \addtolength{\textheight}{-3pt} % Keep descenders above the 0.9-inch bottom margin.
 
@@ -513,9 +516,7 @@ More explicitly, write $\tau=C(q+1)$ and $\beta=\beta(q,\delta)$. Summing Lemma~
 The shorter cover $q=\lceil(T/C)^{2/3}\rceil$ used on the heterogeneous graph yields an upper bound of order $T^{2/3}\sqrt{\log(2T)}$ by the same inequality. Appendix~\ref{app:pricebits} counts the LP calls and bounds their input and output sizes.
 \fi
 \end{proof}
-\ifdefined\fullpaper\else
-The appendix of the \href{https://anrgusc.github.io/restless-matchings/latest/long.pdf}{extended version} gives the bit-complexity analysis for Theorems~\ref{thm:gmsmatching} and~\ref{thm:redraw}, including the cost of solving the linear programs, constructing the scheduler, and making each scheduling decision.
-\fi
+
 
 \section{Numerical Results}\label{sec:numerical}
 \subsection{Value of remembering selected edges}
@@ -547,11 +548,16 @@ Table~\ref{tab:mismatch} shows why the direction of correlation matters. Assumin
 
 \fi
 \subsection{Learning and planning costs}
+\ifdefined\fullpaper
 We ran 2,048 independent replications at each $T=64,128,256,512,1024$, using $q=\lceil(T/C)^{2/3}\rceil$. On $K_{2,2}$ all edges have $s=0.9$. For this experiment CCM pools stay indicators and fits the nearest persistence in $\{0.5,0.7,0.9\}$ (a restricted model class with known symmetry). Exact exploitation maximizes remaining-horizon reward under the fit. We computed the true optimum by backward induction without age truncation: record the last assignment's success count, the other assignment's last count and its age. On $K_{2,3}$ edges are i.i.d.\ Bernoulli with mean rows $(.75,.65,.20)$ and $(.80,.30,.55)$. Here the exact planner maximizes the sum of fitted edge means. The matching LP relaxation is tight at the best fixed assignment, with expected reward $1.45$ per slot.
+\else
+We ran 2,048 replications per horizon on $K_{2,2}$ with symmetric persistence $s=0.9$ and on $K_{2,3}$ with independent Bernoulli edges. CCM used $q=\lceil(T/C)^{2/3}\rceil$ and exact planning under the fitted model.
+\fi
 \begin{figure}[t]\centering
 \includegraphics[width=.83\columnwidth]{experiments/regret.pdf}
 \caption{Strong regret of CCM with finite-horizon exact planning. Bars are $\pm1.96$ Monte Carlo standard errors. Log--log least-squares fits are $0.426T^{0.631}$ on $K_{2,2}$ and $0.996T^{0.620}$ on $K_{2,3}$. Five horizons illustrate scaling on these instances.}\label{fig:emp}
 \end{figure}
+\ifdefined\fullpaper
 At $T=1024$, cumulative regret was $35.50\pm2.46$ and $72.20\pm1.94$, respectively (Fig.~\ref{fig:emp}). Table~\ref{tab:pol} uses common channel trajectories. Known-model myopic scheduling keeps the current matching on ties. For BPM we select eligible edges in random greedy order and complete the matching with real edges. At $s=.9$ the fitted-model calculation at the true parameter gives bad-state threshold five and dual upper bound $1.563$ per slot on average reward.
 \begin{table}[ht]\centering
 \caption{Reward per slot on $K_{2,2}$, $T=1024$. The optimal column reference is $1.2575$.}\label{tab:pol}
@@ -563,6 +569,9 @@ CCM--BPM: ignore / use padding feedback & 1.1794 / 1.1803\\
 CLRMR / fixed & 1.0032 / 1.0000\\\bottomrule
 \end{tabular}\end{table}
 On this symmetric instance the fitted and true-model continuations earned the same reward after the cover. Exploration accounted for the entire $35.50$-success gap to the known-model optimum. Using BPM cost a further $44.43$ successes, including initialization. Both BPM variants collect rewards from padding. Using those observations as well changed the mean by less than $0.001$ per slot. The certificate applies to the version that ignores padding observations: resetting an edge's age early can erase its waiting credit.
+\else
+At $T=1024$, cumulative regret was $35.50\pm2.46$ on $K_{2,2}$ and $72.20\pm1.94$ on $K_{2,3}$ (Fig.~\ref{fig:emp}). On $K_{2,2}$ the fitted exact planner earned $1.2228$ successes per slot, CCM--BPM earned $1.1794$, and CLRMR earned $1.0032$. The extended version reports the policy comparisons and replication details.
+\fi
 \ifdefined\fullpaper
 \paragraph{A case where a fixed assignment performs poorly} On $K_{1,64}$ take $T=64$, stationary good probability $.05$ and $\theta=.99$. Myopic sensing is optimal for these identical positively correlated single-play channels~\cite{ahmad2009single}. Stay after success and probe a fresh channel after failure: a previously failed channel has belief below $.05$. A successful edge stays good with probability $.9905$, and a fresh edge succeeds with probability $.05$. Hence $z_1=.05$, $z_{t+1}=.05+(.9905-.05)z_t$. The optimal mean is $.63688$ per slot; the fixed policy earns $.05$, just $7.85\%$ of optimum.
 \paragraph{Replication details} For the small DP, given two success probabilities $x,y$, the next count distribution is $((1-x)(1-y),x+y-2xy,xy)$. On staying, update the observed count and increment the other age; on switching, the formerly current matching's count becomes the other count with age two. At a stationary start both channels have belief one half. With eight slots, a myopic rule that switches on ties also obtains $9.8081$ (enumerate the same recursion with the action fixed by the rule). The longer-horizon table uses the specified stay-on-ties rule. In CLRMR we use the regenerative block index in Algorithm 1 of~\cite{gai2012clrmr} with exploration multiplier two, a tuning choice rather than its sufficient theoretical constant. On $K_{2,3}$ we evaluate conditional expected regret from the chosen actions to reduce simulation noise. For the symmetric BPM computation let $w_t=(1-(2s-1)^t)/[2(4+t)]$. The tight good-state constraint at age one and bad-state constraint at the maximizing $t$ give local price $\max w_t/(1-s+5\max w_t)$, since the sum of endpoint prices is four times the local price. The implementation checks integer ages through the age cap and uses the same seed for each policy's channel path. All simulated rewards include real padded edges unless explicitly marked designated.
@@ -596,8 +605,11 @@ The general learning theorem compares CCM with the full dynamic optimum and admi
 
 Choosing an optimistic model after the fixed cover still balances $q$ exploration samples per edge against an exploitation error of order $T/\sqrt q$. An adaptive scheduler revisits edges at data-dependent gaps $y$, so its observations inform $P_e^y$ directly. A $\widetilde O(\sqrt T)$ analysis would need to control prediction errors at the ages its matchings actually use while accounting for the reward spent collecting informative observations. Whether this is possible with polynomial statistical dependence on graph size remains open.
 
+\section*{Research artifacts}
+The manuscript, experiment code and \artifactlink{https://github.com/ANRGUSC/restless-matchings/tree/main/lean-proofs}{Lean~4 proofs} (\texttt{lean-proofs/}) are at \url{https://github.com/ANRGUSC/restless-matchings}. The Proof Atlas at \url{https://anrgusc.github.io/restless-matchings/} pairs each of the 13 numbered results with its Lean statement and verification record. The \artifactlink{https://anrgusc.github.io/restless-matchings/cleansheet/}{cLEANsheet report} at \texttt{cleansheet/} on the same site gives the source audit and kernel-check results for each Lean package. The site also hosts the extended proofs and bit-complexity appendix.
+
 \section*{AI use and author contributions}
-Bhaskar Krishnamachari contributed the research ideas and guided the development of the results through a sequence of prompts. In response to that direction, generative AI (primarily ChatGPT including GPT-6.2 Astra and other models) developed the mathematical arguments and wrote the proofs presented here. AI also implemented the numerical experiments and assisted with the mathematical review and manuscript revision. The author retains responsibility for the claims.
+Bhaskar Krishnamachari contributed the research ideas and guided the development of the results through a sequence of prompts. In response to that direction, generative AI (primarily ChatGPT including GPT-6.2 Astra and other models) developed the mathematical arguments and wrote the proofs presented here. AI also implemented the numerical experiments, helped formalize the results in Lean, and assisted with mathematical review and manuscript revision. The author retains responsibility for the claims.
 
 
 \ifdefined\fullpaper
