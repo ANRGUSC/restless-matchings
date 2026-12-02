@@ -32,4 +32,4 @@ python lean-proofs/build_site.py tmp/proof-atlas
 python -m http.server --bind 127.0.0.1 --directory lean-proofs/dist
 ```
 
-The atlas is bound to the [corrected manuscript](manuscript/1c20cb3/) at source commit `1c20cb3`. The renderer checks the source hashes in `project.json`. For a new edition, review the claim inventory, page numbers and affected proofs before updating those hashes. CI applies `atlas-lean427.patch` to the pinned renderer's metadata inspector to recognize theorem declarations using Lean 4.27's constructor.
+The atlas is bound to the [clarified manuscript](manuscript/2616b0e/) at source commit `2616b0e`. The renderer checks the source hashes in `project.json`. For a new edition, review the claim inventory, page numbers and affected proofs before updating those hashes. CI applies `atlas-lean427.patch` to the pinned renderer's metadata inspector to recognize theorem declarations using Lean 4.27's constructor.

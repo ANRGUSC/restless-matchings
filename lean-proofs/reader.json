@@ -5,79 +5,79 @@
       "reference": "Lemma 1",
       "page": 3,
       "summary": "Bound the worst estimated transition row using the cyclic cover, a lower bound on state visits, and concentration at the observed departure count.",
-      "source_url": "https://github.com/ANRGUSC/restless-matchings/blob/1c20cb31b136a1a8e6c9752d7b6fe2ba4487c954/wiopt2027/main.tex#L198"
+      "source_url": "https://github.com/ANRGUSC/restless-matchings/blob/2616b0e565c07e0e7b74c75c1fd908f0ac92e6f1/wiopt2027/main.tex#L203"
     },
     "lem:tensor": {
       "reference": "Lemma 2",
       "page": 4,
       "summary": "Control how much a transition error can change future beliefs, the expected matching reward, and the law of the next observation.",
-      "source_url": "https://github.com/ANRGUSC/restless-matchings/blob/1c20cb31b136a1a8e6c9752d7b6fe2ba4487c954/wiopt2027/main.tex#L218"
+      "source_url": "https://github.com/ANRGUSC/restless-matchings/blob/2616b0e565c07e0e7b74c75c1fd908f0ac92e6f1/wiopt2027/main.tex#L223"
     },
     "lem:span": {
       "reference": "Lemma 3",
       "page": 4,
       "summary": "Couple trajectories from different information labels to bound the bias span, then pass to the average-reward Bellman equation.",
-      "source_url": "https://github.com/ANRGUSC/restless-matchings/blob/1c20cb31b136a1a8e6c9752d7b6fe2ba4487c954/wiopt2027/main.tex#L239"
+      "source_url": "https://github.com/ANRGUSC/restless-matchings/blob/2616b0e565c07e0e7b74c75c1fd908f0ac92e6f1/wiopt2027/main.tex#L244"
     },
     "lem:biaspert": {
       "reference": "Lemma 4",
       "page": 4,
       "summary": "Change one selected-edge observation distribution at a time and use the bias change allowed for that coordinate.",
-      "source_url": "https://github.com/ANRGUSC/restless-matchings/blob/1c20cb31b136a1a8e6c9752d7b6fe2ba4487c954/wiopt2027/main.tex#L263"
+      "source_url": "https://github.com/ANRGUSC/restless-matchings/blob/2616b0e565c07e0e7b74c75c1fd908f0ac92e6f1/wiopt2027/main.tex#L268"
     },
     "lem:transfer": {
       "reference": "Lemma 5",
       "page": 5,
       "summary": "Bound the cost of deploying the fitted model’s optimal selector in the true model by summing its one-step Bellman errors.",
-      "source_url": "https://github.com/ANRGUSC/restless-matchings/blob/1c20cb31b136a1a8e6c9752d7b6fe2ba4487c954/wiopt2027/main.tex#L284"
+      "source_url": "https://github.com/ANRGUSC/restless-matchings/blob/2616b0e565c07e0e7b74c75c1fd908f0ac92e6f1/wiopt2027/main.tex#L289"
     },
     "thm:main": {
       "reference": "Theorem 1",
       "page": 5,
       "summary": "Compare the learning policy with the optimal policy that sees the same feedback. Balance exploration and estimation to obtain the finite-horizon regret bound.",
-      "source_url": "https://github.com/ANRGUSC/restless-matchings/blob/1c20cb31b136a1a8e6c9752d7b6fe2ba4487c954/wiopt2027/main.tex#L298"
+      "source_url": "https://github.com/ANRGUSC/restless-matchings/blob/2616b0e565c07e0e7b74c75c1fd908f0ac92e6f1/wiopt2027/main.tex#L303"
     },
     "cor:finite": {
       "reference": "Corollary 1",
       "page": 5,
       "summary": "Cap the remembered age of each edge and compare the resulting finite-horizon Bellman recursions.",
-      "source_url": "https://github.com/ANRGUSC/restless-matchings/blob/1c20cb31b136a1a8e6c9752d7b6fe2ba4487c954/wiopt2027/main.tex#L319"
+      "source_url": "https://github.com/ANRGUSC/restless-matchings/blob/2616b0e565c07e0e7b74c75c1fd908f0ac92e6f1/wiopt2027/main.tex#L324"
     },
     "lem:gmsthreshold": {
       "reference": "Lemma 6",
       "page": 6,
       "summary": "Use positive flow and dual tightness to find a threshold for each state, with threshold one at negative potential drift.",
-      "source_url": "https://github.com/ANRGUSC/restless-matchings/blob/1c20cb31b136a1a8e6c9752d7b6fe2ba4487c954/wiopt2027/main.tex#L383"
+      "source_url": "https://github.com/ANRGUSC/restless-matchings/blob/2616b0e565c07e0e7b74c75c1fd908f0ac92e6f1/wiopt2027/main.tex#L388"
     },
     "thm:gmsmatching": {
       "reference": "Theorem 2",
       "page": 7,
       "summary": "Balanced-price matching guarantees one third of optimal average reward for partial matchings and admissible full completions. The appendix derives exact rational prices using a denominator bound and rational reconstruction.",
-      "source_url": "https://github.com/ANRGUSC/restless-matchings/blob/1c20cb31b136a1a8e6c9752d7b6fe2ba4487c954/wiopt2027/main.tex#L419"
+      "source_url": "https://github.com/ANRGUSC/restless-matchings/blob/2616b0e565c07e0e7b74c75c1fd908f0ac92e6f1/wiopt2027/main.tex#L424"
     },
     "lem:certificate": {
       "reference": "Lemma 7",
       "page": 7,
       "summary": "Transfer a partial-matching planner’s reward-plus-drift certificate to true full-assignment gain by designating every edge in the oracle’s assignment.",
-      "source_url": "https://github.com/ANRGUSC/restless-matchings/blob/1c20cb31b136a1a8e6c9752d7b6fe2ba4487c954/wiopt2027/main.tex#L460"
+      "source_url": "https://github.com/ANRGUSC/restless-matchings/blob/2616b0e565c07e0e7b74c75c1fd908f0ac92e6f1/wiopt2027/main.tex#L465"
     },
     "prop:character": {
       "reference": "Proposition 1",
       "page": 8,
       "summary": "Determine exactly which strictly positive finite Markov matrices have monotone separable off-diagonal powers at every positive age.",
-      "source_url": "https://github.com/ANRGUSC/restless-matchings/blob/1c20cb31b136a1a8e6c9752d7b6fe2ba4487c954/wiopt2027/main.tex#L478"
+      "source_url": "https://github.com/ANRGUSC/restless-matchings/blob/2616b0e565c07e0e7b74c75c1fd908f0ac92e6f1/wiopt2027/main.tex#L483"
     },
     "thm:redraw": {
       "reference": "Theorem 3",
       "page": 8,
       "summary": "One learner for autonomous redraw channels targets one third of the full-assignment optimum at every horizon. The appendix counts the bit cost of fitting from counts, preprocessing and each scheduling decision.",
-      "source_url": "https://github.com/ANRGUSC/restless-matchings/blob/1c20cb31b136a1a8e6c9752d7b6fe2ba4487c954/wiopt2027/main.tex#L487"
+      "source_url": "https://github.com/ANRGUSC/restless-matchings/blob/2616b0e565c07e0e7b74c75c1fd908f0ac92e6f1/wiopt2027/main.tex#L492"
     },
     "prop:planning": {
       "reference": "Proposition 2",
       "page": 11,
       "summary": "Bound the loss from using a stationary approximate planner through its Poisson bias and gain error.",
-      "source_url": "https://github.com/ANRGUSC/restless-matchings/blob/1c20cb31b136a1a8e6c9752d7b6fe2ba4487c954/wiopt2027/additional.tex#L2"
+      "source_url": "https://github.com/ANRGUSC/restless-matchings/blob/2616b0e565c07e0e7b74c75c1fd908f0ac92e6f1/wiopt2027/additional.tex#L2"
     }
   },
   "dependencies": [

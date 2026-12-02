@@ -7,28 +7,28 @@
   "paper_overview": "A scheduler assigns users to Markov channels and observes only the channels it selects. The paper asks how quickly it can learn to compete with a scheduler that knows the transition laws but receives the same feedback.",
   "edition": "WiOpt 2027 manuscript, corrected long edition",
   "citation_details": "29 November 2026",
-  "revision": "1c20cb31b136a1a8e6c9752d7b6fe2ba4487c954",
+  "revision": "2616b0e565c07e0e7b74c75c1fd908f0ac92e6f1",
   "tex": [
     {
-      "path": "manuscript/1c20cb3/extended.tex",
+      "path": "manuscript/2616b0e/extended.tex",
       "sha256": "257fc30d325d64662af99a8b8f7424b9bffe74a5991e1a64c27f5de46e64f5ff"
     },
     {
-      "path": "manuscript/1c20cb3/main.tex",
-      "sha256": "f7ca87a059edfc34d893262d5feb5965827ea24cc8b9eda38fa25ccb1a664aa9"
+      "path": "manuscript/2616b0e/main.tex",
+      "sha256": "ae0faa7acc2f960f900805db0ddacd15af298004db4a562d7f332a6cc7a061cf"
     },
     {
-      "path": "manuscript/1c20cb3/additional.tex",
+      "path": "manuscript/2616b0e/additional.tex",
       "sha256": "a94286bb735495c5669193decb7a19e8978398684fbcaa173bcc2a51c7b1e190"
     }
   ],
   "pdf": {
-    "path": "manuscript/1c20cb3/extended.pdf",
-    "sha256": "e9d114e8ee665337ecf8315d44f71b0e0c21b94be6f4c3b5b350f01391bc3d08"
+    "path": "manuscript/2616b0e/extended.pdf",
+    "sha256": "4f699b62bb870762c60d2104e01a0934b86828d97f039353fada1925b4740520"
   },
   "short_pdf": {
-    "path": "manuscript/1c20cb3/main.pdf",
-    "sha256": "593320f7a53b2d4125cd5541cb3cd975a8c45175cf2880b7bea2c9330062db52"
+    "path": "manuscript/2616b0e/main.pdf",
+    "sha256": "751c2543c67f8198b43325552959ccfde09b708739534ac729a7354168eeb3b5"
   },
   "environments": [
     "claim",
@@ -171,7 +171,7 @@
       "summary": "Balanced-price matching achieves at least one third of the optimal expected average reward in the limit inferior. Lean also proves the approximate-price guarantee and polynomial bit bounds for exact pricing and designated matching.",
       "step": "The binary planner computes the balanced prices, reads the optimal local potentials and stores the resulting thresholds. The clearing and matching routines use these tables and update the labels after the designated observations.",
       "next": "Compare the formal statement with the manuscript in the review view.",
-      "updated": "2026-11-30",
+      "updated": "2026-12-01",
       "lean": "solver-audit/SolverAudit/NativeBPM.lean",
       "lean_sources": [
         "solver-audit/SolverAudit/Statements/BPMQueue.lean",
@@ -2292,13 +2292,13 @@
         ".native-atlas/lean-toolchain": "d5edba4e4b8faad9c1baeadb265716d20d03be4d1a2647dc5e35b0c0325bea7b"
       },
       "run_log": "evidence/thm-gmsmatching.log",
-      "scope": "The reward theorem covers partial play and full assignments whose completion preserves the conditional law of the designated observations, including during clearing. For a relative total absolute vertex imbalance of at most η, with η ≤ ε/(4+ε), it gives factor 3+ε. At exact balance it gives factor 3. The computational theorem uses explicit rational reward, switching and breakpoint tables for represented stochastic channels on a finite bipartite graph. It provides one fixed rational LP engine and polynomial preprocessing and per-slot bounds for the designated policy. Any additional computation for a full-assignment completion is charged separately, as in the manuscript.",
+      "scope": "Each edge starts with a known last observed state and age. The reward theorem covers partial play and full assignments whose completion preserves the conditional law of the designated observations, including during clearing. For a relative total absolute vertex imbalance of at most η, with η ≤ ε/(4+ε), it gives factor 3+ε. At exact balance it gives factor 3. The computational theorem uses rational integer-endpoint tables for represented stochastic channels on a finite bipartite graph. It provides one fixed rational LP engine and polynomial preprocessing and per-slot bounds for the designated policy. Any additional computation for a full-assignment completion is charged separately, as in the manuscript.",
       "closure": {
         "audit": "evidence/thm-gmsmatching.json",
         "package": ".native-atlas",
         "expected": "RestlessMatchings.NativeSolver.Binary.NativeBPMStatement",
         "declaration": "RestlessMatchings.NativeSolver.nativeBPM",
-        "correspondence": "The reward theorem covers partial play and full assignments whose completion preserves the conditional law of the designated observations, including during clearing. For a relative total absolute vertex imbalance of at most η, with η ≤ ε/(4+ε), it gives factor 3+ε. At exact balance it gives factor 3. The computational theorem uses explicit rational reward, switching and breakpoint tables for represented stochastic channels on a finite bipartite graph. It provides one fixed rational LP engine and polynomial preprocessing and per-slot bounds for the designated policy. Any additional computation for a full-assignment completion is charged separately, as in the manuscript."
+        "correspondence": "Each edge starts with a known last observed state and age. The reward theorem covers partial play and full assignments whose completion preserves the conditional law of the designated observations, including during clearing. For a relative total absolute vertex imbalance of at most η, with η ≤ ε/(4+ε), it gives factor 3+ε. At exact balance it gives factor 3. The computational theorem uses rational integer-endpoint tables for represented stochastic channels on a finite bipartite graph. It provides one fixed rational LP engine and polynomial preprocessing and per-slot bounds for the designated policy. Any additional computation for a full-assignment completion is charged separately, as in the manuscript."
       }
     },
     "prop:character": {
@@ -2334,7 +2334,7 @@
       "summary": "Bound the worst estimated transition row using the cyclic cover, a lower bound on state visits, and concentration at the observed departure count.",
       "step": "Form empirical rows from consecutive plays and control all destination subsets, then transfer the bound to the nearest feasible model.",
       "next": "Compare the checked statement with the cited manuscript passage.",
-      "updated": "2026-11-30",
+      "updated": "2026-12-01",
       "lean": "Proofs/UniformEstimation.lean",
       "lean_sources": [
         "Statements/UniformEstimation.lean"
@@ -2591,7 +2591,7 @@
       "summary": "One learner achieves the stated factor-three regret bound at every positive horizon. Lean accounts for fitting from exploration counts, preprocessing and per-slot computation for the policy in that bound.",
       "step": "The native learner records exploration feedback, fits the model using the fixed rational optimizer, computes and stores the BPM policy, and executes full assignments with designated-only feedback updates.",
       "next": "Compare the formal statement with the manuscript in the review view.",
-      "updated": "2026-11-30",
+      "updated": "2026-12-01",
       "lean": "solver-audit/SolverAudit/NativeLearner.lean",
       "lean_sources": [
         "solver-audit/SolverAudit/Statements/LearnerGuarantee.lean",
