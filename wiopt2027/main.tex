@@ -198,6 +198,8 @@ How long should the scheduler explore? For fixed graph and mixing parameters, ob
 \Delta(P,Q)=\max_{e\in E}\max_{x\in\cS_e}\TV(P_e(x,\cdot),Q_e(x,\cdot)).   \label{eq:distance}
 \end{equation}
 
+Assume the minimum in the maximum-row-total-variation projection onto $\cP$ is attained, and fix any minimizing rule.
+
 \begin{lemma}[Uniform transition estimation]\label{lem:estimate}
 There are numerical constants $c_0,c_1,c_2$ such that, if
 \begin{equation}
@@ -420,7 +422,7 @@ The potential on the retained labels is
 \end{equation}
 
 \begin{theorem}[Balanced-price matching with a known model]\label{thm:gmsmatching}
-Under Assumption~\ref{ass:gmsclass}, the limit inferior of BPM's expected average reward at balanced prices is at least $g_Q/3$ for partial matchings and for full assignments satisfying the completion condition above. For nonnegative prices let $w_e=F_e(c_e)$, $B=\sum_e w_e$ and $\xi=\sum_v|\lambda_v-\sum_{e\in\delta(v)}w_e|$. For $\epsilon>0$, factor $3+\epsilon$ holds if $\xi\le\eta B$ and $\eta\le\epsilon/(4+\epsilon)$. Exact pricing and designated matching have polynomial bit cost, plus the cost of completion for a full assignment.
+Assume that every edge has been observed at least once before BPM starts, and that its last observed state and the elapsed time since that observation are known. Under Assumption~\ref{ass:gmsclass}, the limit inferior of BPM's expected average reward at balanced prices is at least $g_Q/3$ for partial matchings and for full assignments satisfying the completion condition above. For nonnegative prices let $w_e=F_e(c_e)$, $B=\sum_e w_e$ and $\xi=\sum_v|\lambda_v-\sum_{e\in\delta(v)}w_e|$. For $\epsilon>0$, factor $3+\epsilon$ holds if $\xi\le\eta B$ and $\eta\le\epsilon/(4+\epsilon)$. Given the rational integer-endpoint tables, exact pricing and designated matching have polynomial bit cost, plus the cost of completion for a full assignment.
 \end{theorem}
 \begin{proof}
 Summing~\eqref{eq:vectorbalance} over vertices gives
@@ -495,7 +497,7 @@ On $K_{m,n}$ let independent autonomous redraw channels have entries at least $p
 with $C_0$ depending only on the graph, state-size and regularity bounds, against the original finite-horizon full-assignment optimum. With rational supplied inputs, fitting from counts, preprocessing the planner and each scheduling decision have bit cost polynomial in graph and state sizes, input bit length, numerical $\Lambda$, and $\log(2T)$.
 \end{theorem}
 \begin{proof}
-\emph{Fit and truncate.} Project each empirical matrix in maximum row TV onto $Q=\theta I+\mathbf1\omega^\top\ge p_0$ entrywise, $0\le\theta\le\rho$, $\omega\ge0$ and $\sum_j\omega_j=1-\theta$. Truth is feasible, so Lemma~\ref{lem:estimate} applies. Take the least $D\ge1$ with $T\rho^D\le1$, so $D\le1+\Lambda\log T$. At designated age $y$ use $Q^{\min(y,D)}$. Because $Q^y(k,\cdot)=\theta^y\delta_k+(1-\theta^y)\pi$, the switching factor is monotone up to $D$ and constant thereafter under this approximation. Capping costs at most $\rho^D$ in TV, giving total error $u=\Lambda\Delta(P,Q)+\rho^D$ by~\eqref{eq:power}.
+\emph{Fit and truncate.} For real supplied bounds, the statistical guarantee follows by first choosing rational bounds $0<p'_0\le p_0$ and $\rho\le\rho'<1$; for rational supplied bounds, use them directly. Project each empirical matrix in maximum row TV onto $Q=\theta I+\mathbf1\omega^\top\ge p_0$ entrywise, $0\le\theta\le\rho$, $\omega\ge0$ and $\sum_j\omega_j=1-\theta$. Truth is feasible, so Lemma~\ref{lem:estimate} applies. Take the least $D\ge1$ with $T\rho^D\le1$, so $D\le1+\Lambda\log T$. At designated age $y$ use $Q^{\min(y,D)}$. Because $Q^y(k,\cdot)=\theta^y\delta_k+(1-\theta^y)\pi$, the switching factor is monotone up to $D$ and constant thereafter under this approximation. Capping costs at most $\rho^D$ in TV, giving total error $u=\Lambda\Delta(P,Q)+\rho^D$ by~\eqref{eq:power}.
 
 \emph{Compute and deploy.} Each edge fit uses $O(S^2)$ variables and inequalities after absolute-value linearization. Exact rational LP returns a fit of polynomial bit length~\cite{schrijver1986}. Each coefficient through age $D$ has bit length $O(D)$ times the fit length. Run rounded price iteration to total residual $\xi=1/T$. Complete its designated matching on the physical channels and ignore filler feedback. The true powers $P_e^aP_e^b=P_e^{a+b}$ justify completion even though the capped planning kernels need not compose.
 
