@@ -7,28 +7,28 @@
   "paper_overview": "A scheduler assigns users to Markov channels and observes only the channels it selects. The paper asks how quickly it can learn to compete with a scheduler that knows the transition laws but receives the same feedback.",
   "edition": "WiOpt 2027 manuscript, corrected long edition",
   "citation_details": "29 November 2026",
-  "revision": "7e72a8353fef776c1a4a8f692486f7fce0d9791b",
+  "revision": "a786931aa417965a9f027a1067f4d141e7254ec6",
   "tex": [
     {
-      "path": "manuscript/7e72a83/extended.tex",
+      "path": "manuscript/a786931/extended.tex",
       "sha256": "257fc30d325d64662af99a8b8f7424b9bffe74a5991e1a64c27f5de46e64f5ff"
     },
     {
-      "path": "manuscript/7e72a83/main.tex",
-      "sha256": "22197fc9373a08025b30eac2710103934d56aaa2384767e12d29ee2d583e00fa"
+      "path": "manuscript/a786931/main.tex",
+      "sha256": "f14d0e65a9657cde18c51eff9d46d73a2251fd247959d09c9edaae323054ed82"
     },
     {
-      "path": "manuscript/7e72a83/additional.tex",
+      "path": "manuscript/a786931/additional.tex",
       "sha256": "a94286bb735495c5669193decb7a19e8978398684fbcaa173bcc2a51c7b1e190"
     }
   ],
   "pdf": {
-    "path": "manuscript/7e72a83/extended.pdf",
-    "sha256": "2c9908338f0b107292674e04aa427fd9c3fc4f842a638b394589cc116d01b3a1"
+    "path": "manuscript/a786931/extended.pdf",
+    "sha256": "3b7f805c297699940a42227c79ca71adbc097ea1d8eaa2236033926d3e1e282d"
   },
   "short_pdf": {
-    "path": "manuscript/7e72a83/main.pdf",
-    "sha256": "9e7a2b5355cbb3b6ea495a4210c7f82a3acf09257bc121784f7f526dc0c806ec"
+    "path": "manuscript/a786931/main.pdf",
+    "sha256": "507f4de01b5fb6f4b54ca044d2ae66ca6235dc9e37e19aebb81277c4919b1248"
   },
   "environments": [
     "claim",

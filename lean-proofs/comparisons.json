@@ -1,7 +1,7 @@
 {
   "lem:tensor": {
     "bindings": {
-      "paper": "b951ddd3b97adb79252be537178d1561dcd689a13631b5d557872315b5601389",
+      "paper": "a79fdd0af3bb7e1fc8aac17550164e3bc1cd3047975cd283bd701f9780bdcb69",
       "statement": "8205786819e7a6ee2ca6279c8f963b24aa0f16d7e84b09035c112b531f62388b",
       "expected": "RestlessMatchings.Prediction.PredictionAndMatching",
       "toolchain": "leanprover/lean4:v4.27.0",
@@ -9,7 +9,7 @@
     },
     "paper_reading": "Propagating an edge's last observation or prior under two possible transition kernels costs at most ΛΔ in total variation. Summing over at most H selected edges bounds both the reward difference and the next-label discrepancy.",
     "lean_reading": "The theorem compares Markov powers from an arbitrary initial law. Positive normalized expectation operators represent rows. It bounds a sum of edge utilities and a mapped product of observations for every finite list of selected edges.",
-    "paper_refs": "manuscript/7e72a83/main.tex — lem:tensor",
+    "paper_refs": "manuscript/a786931/main.tex — lem:tensor",
     "lean_refs": "Statements/Prediction.lean — RestlessMatchings.Prediction.PredictionAndMatching",
     "result": "match",
     "analysis": {
@@ -35,7 +35,7 @@
   },
   "lem:estimate": {
     "bindings": {
-      "paper": "e47a7b4f7b56afbc1edf7c382270b332e852a5d0f5f826778028174160ca38e8",
+      "paper": "22387a876991184312c71244fd2318ba3cdc87b4be29a692d5393781f745c445",
       "statement": "fe86001a928834e655eaf36b219a075a75b802e71e6155f90f14260108527a71",
       "expected": "RestlessMatchings.Estimation.UniformTransitionEstimation",
       "toolchain": "leanprover/lean4:v4.27.0",
@@ -43,7 +43,7 @@
     },
     "paper_reading": "The projection is attained and the minimizing rule is fixed. With zero observed departures the generic estimator uses a point mass at the origin, while the redraw learner uses a uniform row. On the visit-count event used for the confidence bound all departure counts are positive.",
     "lean_reading": "The tail estimate applies simultaneously to every edge, origin and subset of destinations. Its sampling assumption is the marginal Markov block law for each edge. It uses the nearest-feasible estimator's comparison with the true row collection.",
-    "paper_refs": "manuscript/7e72a83/main.tex — lem:estimate",
+    "paper_refs": "manuscript/a786931/main.tex — lem:estimate",
     "lean_refs": "Statements/UniformEstimation.lean — RestlessMatchings.Estimation.UniformTransitionEstimation",
     "result": "match",
     "analysis": {
@@ -85,7 +85,7 @@
   },
   "lem:biaspert": {
     "bindings": {
-      "paper": "a95134f888d24e27b6e66000e68f39166f84db7390d533db452cfe0a1955d144",
+      "paper": "61de4efb0cf546a8f183b459d3033987ccc255e218597d881270a5abf19a1095",
       "statement": "82e2198e50103aa62374b74524fa6bb6a15a2c9e4972e5f7c3f436583ee51a83",
       "expected": "RestlessMatchings.BiasPerturbation.ComponentwiseBiasPerturbation",
       "toolchain": "leanprover/lean4:v4.27.0",
@@ -93,7 +93,7 @@
     },
     "paper_reading": "For either model's bias, model error on selected edges contributes at most Λ² times the sum of their individual errors. Including immediate reward gives the uniform H(Λ+Λ²)Δ bound.",
     "lean_reading": "The product-expectation difference is bounded for any bias with the single-coordinate oscillation supplied by the span lemma, under the true and fitted product laws and a common label update.",
-    "paper_refs": "manuscript/7e72a83/main.tex — lem:biaspert",
+    "paper_refs": "manuscript/a786931/main.tex — lem:biaspert",
     "lean_refs": "Statements/BiasPerturbation.lean — RestlessMatchings.BiasPerturbation.ComponentwiseBiasPerturbation",
     "result": "match",
     "analysis": {
@@ -119,7 +119,7 @@
   },
   "lem:transfer": {
     "bindings": {
-      "paper": "d3d591291b186019e15cf9d8121f57baa13c15507e15b464d502cc676f79d501",
+      "paper": "3f35128d196fea2b04eb137990b4518139654b314c9261403ecd7e8a566fe2a8",
       "statement": "083dec06ceae0ee1d0fa5d4ce6c06bed05fc0847876d7f72b3b288a8a5c153d7",
       "expected": "RestlessMatchings.Planning.TransferStatement",
       "toolchain": "leanprover/lean4:v4.27.0",
@@ -127,7 +127,7 @@
     },
     "paper_reading": "Deploying a fitted maximizing selector under the true law loses at most twice the one-step model error per slot and an endpoint bias span per block.",
     "lean_reading": "Given two ACOE solutions, the theorem compares their gains and bounds the expected accumulated reward of the fitted selector under the true kernel from any initial label.",
-    "paper_refs": "manuscript/7e72a83/main.tex — lem:transfer",
+    "paper_refs": "manuscript/a786931/main.tex — lem:transfer",
     "lean_refs": "Statements/Planning.lean — RestlessMatchings.Planning.TransferStatement",
     "result": "match",
     "analysis": {
@@ -148,7 +148,7 @@
   },
   "lem:gmsthreshold": {
     "bindings": {
-      "paper": "ff1f90b231aa62ef5ce3d2d2d27a7599f7a7ffef8596160410980f55095ea03b",
+      "paper": "043c18e328e62d7abc341437490b298902bb87afa4520a0c8e9bacd7561066a0",
       "statement": "98d566bef909a753b0163556967f12d6444d7da43f1a62e20ac002ab64759cdc",
       "expected": "RestlessMatchings.Planning.LocalThresholdStatement",
       "toolchain": "leanprover/lean4:v4.27.0",
@@ -156,7 +156,7 @@
     },
     "paper_reading": "At a minimum-sum normalized optimal local potential each state has a least tight integer threshold. If its potential drift is negative the threshold is one.",
     "lean_reading": "Feasible endpoint values, age interpolation and a minimum-price dual potential imply statewise tightness and a least tight age. The negative-drift case forces tightness at age one.",
-    "paper_refs": "manuscript/7e72a83/main.tex — lem:gmsthreshold",
+    "paper_refs": "manuscript/a786931/main.tex — lem:gmsthreshold",
     "lean_refs": "Statements/Thresholds.lean — RestlessMatchings.Planning.LocalThresholdStatement",
     "result": "match",
     "analysis": {
@@ -177,7 +177,7 @@
   },
   "prop:character": {
     "bindings": {
-      "paper": "4ce087693e647e38308a0cb938ab05c4d379c9c5daab62af14a86494085bb3df",
+      "paper": "b28248e4122e80c929c599d411aac7ac82efac957cd117630444917060bb2cc8",
       "statement": "4289e9c04e55532ba4681a570898ba465261588abfca88f5ee00c7c48886b014",
       "expected": "RestlessMatchings.PaperRedrawCharacterization",
       "toolchain": "leanprover/lean4:v4.27.0",
@@ -185,7 +185,7 @@
     },
     "paper_reading": "Strict positivity, stationarity of the transition matrix and monotone separable off-diagonal powers force a common redraw law with persistence between zero inclusive and one exclusive, and conversely.",
     "lean_reading": "For every positive row-stochastic matrix on a finite type with at least two elements, the powers at ages one and above are monotone separable exactly when the matrix is a persistent redraw.",
-    "paper_refs": "manuscript/7e72a83/main.tex — prop:character",
+    "paper_refs": "manuscript/a786931/main.tex — prop:character",
     "lean_refs": "Statements/Redraw.lean — RestlessMatchings.PaperRedrawCharacterization",
     "result": "match",
     "analysis": {
@@ -206,7 +206,7 @@
   },
   "prop:planning": {
     "bindings": {
-      "paper": "70f2a2db4074a20d176f2a3db32563041860bbec065b9149419af28e83ca42ca",
+      "paper": "c263b676c72c1865ac93cc2d5bd3358b4c0b083ee524b8697eb9154fd2ecc53d",
       "statement": "295e0e20edfd864baa061371786aef9deb3ff545b69d913557cd7c95a908a1e5",
       "expected": "RestlessMatchings.Planning.ApproximatePlanningStatement",
       "toolchain": "leanprover/lean4:v4.27.0",
@@ -214,7 +214,7 @@
     },
     "paper_reading": "A fitted approximate policy with a bounded Poisson bias incurs a true finite-block shortfall controlled by its fitted suboptimality, the model error and an endpoint span.",
     "lean_reading": "The proposition quantifies a true and a fitted model, their ACOE solutions, and the fixed policy's fitted Poisson equation. It bounds the same policy's expected reward under the true transitions for each block and start.",
-    "paper_refs": "manuscript/7e72a83/additional.tex — prop:planning",
+    "paper_refs": "manuscript/a786931/additional.tex — prop:planning",
     "lean_refs": "Statements/Planning.lean — RestlessMatchings.Planning.ApproximatePlanningStatement",
     "result": "match",
     "analysis": {
@@ -240,7 +240,7 @@
   },
   "lem:span": {
     "bindings": {
-      "paper": "faa5d9aba41ddca20e05273b98fd66bf73fb53784e95c40fea3dbc5208da2157",
+      "paper": "f95cde27b83b0c71c6a8b57333a3af5af4e2c57007faed3dd12695e670eb45cb",
       "statement": "fde00b0392e034e5c9a3f27280eb0f2390b7813b63c90828f250ad65a0ba4ad6",
       "expected": "RestlessMatchings.Span.ObservationIndexedBiasSpan",
       "toolchain": "leanprover/lean4:v4.27.0",
@@ -248,7 +248,7 @@
     },
     "paper_reading": "An observation-indexed solution of the average-reward optimality equation has one-edge oscillation at most Λ and total span at most EΛ. It bounds any finite-horizon genie by Tg+B₀.",
     "lean_reading": "For finite edge, state and action sets, arbitrary priors and bounded utilities, pairwise row TV ≤ ρ yields a gain and a bias on every actual-age label. Every finite-horizon optimal value is bounded by ng+EΛ. A stationary selector has expected n-step reward within EΛ of ng from each label.",
-    "paper_refs": "manuscript/7e72a83/main.tex — lem:span",
+    "paper_refs": "manuscript/a786931/main.tex — lem:span",
     "lean_refs": "Statements/AverageSpan.lean — RestlessMatchings.Span.ObservationIndexedBiasSpan",
     "result": "match",
     "analysis": {
@@ -274,7 +274,7 @@
   },
   "thm:main": {
     "bindings": {
-      "paper": "69bf1170337aaac1d1c5d7c6042eab541d02a515332934583710756fa274fcc7",
+      "paper": "8c03799473b8e05b0da8846c1bf72d22158a2d4828b427fb6ddf13317e01ecb3",
       "statement": "65beba154cc0476bdad75f634568b9afdaa418398512281f9e13f0ddefb0da99",
       "expected": "RestlessMatchings.MainRegret.OracleRegretBounds",
       "toolchain": "leanprover/lean4:v4.27.0",
@@ -282,7 +282,7 @@
     },
     "paper_reading": "CCM uses a cyclic cover, fits transition rows and deploys the fitted selector. The optimized bound takes ?=1/T with T>1 and requires the chosen q to satisfy C(q+1)?T.",
     "lean_reading": "On K(m,n) both oracles are constructed on the selected-edge history model. The calculation uses the independent distribution of the observed exploration blocks and the actual post-cover rollout. Both the fixed-q and tuned-q results give explicit constants and are also uniform over the supplied span-bounded maximizing selectors.",
-    "paper_refs": "manuscript/7e72a83/main.tex — thm:main",
+    "paper_refs": "manuscript/a786931/main.tex — thm:main",
     "lean_refs": "Statements/OracleRegret.lean — RestlessMatchings.MainRegret.OracleRegretBounds",
     "result": "match",
     "analysis": {
@@ -396,7 +396,7 @@
   },
   "cor:finite": {
     "bindings": {
-      "paper": "27a4fe1d92bcc13bbc673d89920d88a4581550de63236f32a175503f72d50146",
+      "paper": "a62ac1b03f38e8b3d842409fe0b73f6f4cd3578ac6a080c279297d70a988e7b1",
       "statement": "b1443a7126e8533b72067f736e3556656fa698d840e355970c2c7ed7df700288",
       "expected": "RestlessMatchings.CappedRegret.FinitePlannerCorollary",
       "toolchain": "leanprover/lean4:v4.27.0",
@@ -404,7 +404,7 @@
     },
     "paper_reading": "After the same exploration, use finite backward induction in the fitted model with ages capped so that ρ^D ≤ 1/T. Running its policy on the true process adds at most 2H(1+Λ) to the finite-horizon regret bound.",
     "lean_reading": "For the same fitted-row property and cyclic sample, every capped fitted optimum obeys the additive allowance under the true transition law. There exists such an optimum whose actions and values are exactly the finite backward recursion on stored labels.",
-    "paper_refs": "manuscript/7e72a83/main.tex — cor:finite",
+    "paper_refs": "manuscript/a786931/main.tex — cor:finite",
     "lean_refs": "Statements/CappedRegret.lean — RestlessMatchings.CappedRegret.FinitePlannerCorollary",
     "result": "match",
     "analysis": {
@@ -454,7 +454,7 @@
   },
   "lem:certificate": {
     "bindings": {
-      "paper": "d8969b4ffb682d1586a06acf835f7e44f92ab98c467df3954d17fb453413350f",
+      "paper": "cc0f031f339d26f61405c72e7349e429f86a6bbd91ef2adb11911b8f586554ec",
       "statement": "50b5ca11fe0a93eaf78f3b5ec78406ee4645bfcfca680d2125b42aaa0c8eb075",
       "expected": "RestlessMatchings.Planning.DesignatedCertificate",
       "toolchain": "leanprover/lean4:v4.27.0",
@@ -462,7 +462,7 @@
     },
     "paper_reading": "From the given initial label, the planner gain is the supremum of the lower limiting expected average over randomized own-history partial-matching policies. The true optimal full selector can designate all its edges in the planner. The lower bound is on charged reward plus conditional expected drift after clearing.",
     "lean_reading": "A map from the full action family into a partial action family preserves the reward and observation update on its image. The tested action can be any partial action. The credit combines a common offset with expected reset potentials on the tested edges. The loss is H u ((1+Λ)/α + 1/p₀) + κ.",
-    "paper_refs": "manuscript/7e72a83/main.tex — lem:certificate",
+    "paper_refs": "manuscript/a786931/main.tex — lem:certificate",
     "lean_refs": "Statements/DesignatedCertificate.lean",
     "result": "match",
     "analysis": {
@@ -499,7 +499,7 @@
   },
   "thm:gmsmatching": {
     "bindings": {
-      "paper": "1445f627d87f4adce2e0d5dc06f6a0bcd7eb1ff8c04b3513951b20d091752692",
+      "paper": "960c1339c9afaac2cd10c4a644630253383c52d64a146ab08b790fe452150986",
       "statement": "4727e78f838ebd31bdd21064f7c93d6b0b748123b78b4a9227a3a9b028ffb4f5",
       "expected": "RestlessMatchings.NativeSolver.Binary.NativeBPMStatement",
       "toolchain": "leanprover/lean4:v4.34.1",
@@ -507,7 +507,7 @@
     },
     "paper_reading": "BPM starts with a known last observed state and age on every edge. At exact prices its lower limiting expected average is at least one third of the upper limit of the individually optimized horizon averages. Partial play is admissible. A full completion must preserve the conditional designated law. For ε>0, total absolute imbalance at most ηB and η≤ε/(4+ε) give factor 3+ε. From the rational integer-endpoint tables, exact pricing and designated matching have polynomial bit cost. Full-assignment completion is charged separately.",
     "lean_reading": "The reward contract compares the lower limiting expected average with the horizon-by-horizon oracle. It includes finite-mean clearing, partial play, admissible full completions and the stated total-imbalance relaxation. The execution contract uses a fixed rational LP engine. From explicit rational graph tables it returns exact balanced prices, builds the clearing queue and thresholds, and bounds both clearing and designated decisions for the schedule in the reward inequality.",
-    "paper_refs": "manuscript/7e72a83/main.tex — thm:gmsmatching",
+    "paper_refs": "manuscript/a786931/main.tex — thm:gmsmatching",
     "lean_refs": "solver-audit/SolverAudit/Statements/BPMStatement.lean, solver-audit/SolverAudit/BPMComplete.lean, solver-audit/SolverAudit/NativeBPM.lean",
     "result": "match",
     "analysis": {
@@ -555,7 +555,7 @@
   },
   "thm:redraw": {
     "bindings": {
-      "paper": "2f458c71c4dde2f6889ad76472be809abd38f8f599280ad87e24956df4141533",
+      "paper": "8122063cd90576fb0de1b175a3d721fd7a76e4b79a22912594c68b04b9b99575",
       "statement": "ba236782e9b72a9b0e25af70a1d9a9ef479f09a43c92c5c12f0d0bd8da836e9c",
       "expected": "RestlessMatchings.NativeSolver.NativeLearner",
       "toolchain": "leanprover/lean4:v4.34.1",
@@ -563,7 +563,7 @@
     },
     "paper_reading": "For each fixed graph and state-size and regularity bounds, one CCM–BPM learner has an all-horizon expected shortfall from one third of the original full-assignment optimum bounded by C₀ T^(2/3)(log(2T))^(1/3). For real supplied regularity bounds the statistical guarantee permits conservative rational bounds chosen before fitting. Rational supplied bounds can be used directly. Use observed transition frequencies on visited origins and the uniform row on unvisited origins. Fit the nearest regular redraw kernel in maximum row total variation. The corrected appendix bounds fitting from counts, preprocessing, and each decision, polynomially in graph and state sizes, input bits, numerical Λ and log(2T).",
     "lean_reading": "The regret constant is chosen before the true transitions, initial laws and rewards. The learner observes the cyclic cover, uses empirical rows with a uniform unvisited-row fallback, and selects a nearest regular fit from a fixed rational LP. It builds and deploys a padded BPM policy with the same priorities as the reward proof. The online phases charge count updates, clearing and full-assignment decisions. The input-size functions charge for deriving the numerical relaxation bound and horizon-dependent widths. Unknown channel parameters and priors are allowed to be real.",
-    "paper_refs": "manuscript/7e72a83/main.tex — thm:redraw",
+    "paper_refs": "manuscript/a786931/main.tex — thm:redraw",
     "lean_refs": "solver-audit/SolverAudit/Statements/NativeLearner.lean, solver-audit/SolverAudit/NativeLearner.lean, solver-audit/SolverAudit/Statements/LearnerGuarantee.lean, solver-audit/SolverAudit/LearnerPhases.lean, Proofs/CorrectedRedrawReal.lean",
     "result": "match",
     "analysis": {
