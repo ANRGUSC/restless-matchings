@@ -8,7 +8,7 @@ import sys
 
 
 ROOT = Path(__file__).resolve().parent
-TOOL = "https://github.com/ANRGUSC/cLEANsheet/tree/b3aab8417a5874bfaa77374d9dca67cc475d7724"
+TOOL = "https://github.com/ANRGUSC/cLEANsheet/tree/ddde433e8c40a4227cffee9fcb09b259d2657885"
 REPO = "https://github.com/ANRGUSC/restless-matchings"
 
 

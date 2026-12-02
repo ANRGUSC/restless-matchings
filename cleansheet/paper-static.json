@@ -2,16 +2,16 @@
   "report": {
     "schemaVersion": "cleansheet-report.v1",
     "rubricVersion": "1.0.0",
-    "toolVersion": "2.1.0",
-    "generatedAt": "2026-11-30T22:46:43.732Z",
+    "toolVersion": "2.8.0",
+    "generatedAt": "2026-12-02T05:59:43.872Z",
     "target": {
       "sourceKind": "github-public",
       "owner": "ANRGUSC",
       "repo": "restless-matchings",
-      "commitSha": "ccfbd6d1a620fa696d9249f3ddde7b32b461f35f",
+      "commitSha": "a14945bf8ef5c9431f0053e11771a1564993d8c1",
       "isBehindDefaultBranchHead": false,
       "subdir": "lean-proofs",
-      "permalink": "https://anrgusc.github.io/cLEANsheet/?repo=ANRGUSC%2Frestless-matchings&ref=ccfbd6d1a620fa696d9249f3ddde7b32b461f35f&subdir=lean-proofs"
+      "permalink": "https://anrgusc.github.io/cLEANsheet/?repo=ANRGUSC%2Frestless-matchings&ref=a14945bf8ef5c9431f0053e11771a1564993d8c1&subdir=lean-proofs"
     },
     "summary": {
       "tier": "Gold",
@@ -83,8 +83,10 @@
           "hasLeanToolchain": true,
           "leanToolchain": "leanprover/lean4:v4.27.0",
           "hasLakefile": true,
+          "hasDefaultTarget": true,
           "hasLakeManifest": true,
           "lakeManifestWaivedZeroDep": false,
+          "thirdPartyDepCount": 0,
           "escapingRelativeDepCount": 0,
           "hasCiBuild": true,
           "ciSignalCount": 2
@@ -105,18 +107,28 @@
           "theoremCount": 896,
           "defCount": 1156,
           "nonVacuityWitnessCount": 0,
+          "totalizationHazardCount": 342,
           "authoringParadigm": "P1"
         },
         "findings": [
           {
             "ruleId": "missing_non_vacuity_witness",
             "severity": "warn",
-            "message": "No explicit non-vacuity witness (`example ... ∃`) detected; add witnesses to guard against vacuous hypotheses (Mode #4)."
+            "message": "No explicit non-vacuity witness (`example ... ∃`) detected — add a concrete example showing your theorem hypotheses can be satisfied simultaneously so results are not vacuously true (Paper: Mode #4)."
           },
           {
             "ruleId": "post_hoc_paradigm_p1",
             "severity": "warn",
-            "message": "Post-hoc formalization signals (Paradigm P1) detected; consider synchronized blueprints (P3) or pinned specs + comparator (P4)."
+            "message": "Repository appears formalized independently of a machine-linked spec or blueprint (Paper: Paradigm P1). To help reviewers check that Lean statements match the paper, consider a Lean blueprint linking LaTeX to declarations (P3) or separating fixed theorem statements in a Spec/Challenge file from proofs (P4)."
+          },
+          {
+            "ruleId": "totalization_hazards_review",
+            "severity": "info",
+            "message": "Detected 342 Lean default-value / totalization operation(s) in statement headers & definitions (review triage — informational): `sInf`/`sSup`/`iInf`/`iSup` (4; sInf ∅ = 0 in ℝ/ℕ), `Real.log`/`logb`/`sqrt` (57; log 0 = 0, √x = 0 for x < 0), inversion (`⁻¹`/`Matrix.inv`/`Ring.inverse`) (92; 0⁻¹ = 0, singular matrix inv = 0), truncated `ℕ` subtraction (2; a - b = 0 when b > a), division (`/`) (187; x / 0 = 0). Verify hypotheses guard denominators, domains, finiteness, and integrability.",
+            "path": "lean-proofs/Statements/BPMCertificate.lean",
+            "line": 27,
+            "snippet": "sSup (attainableRates m z)",
+            "githubUrl": "https://github.com/ANRGUSC/restless-matchings/blob/a14945bf8ef5c9431f0053e11771a1564993d8c1/lean-proofs/Statements/BPMCertificate.lean#L27"
           }
         ]
       },
@@ -141,7 +153,7 @@
           {
             "ruleId": "proof_bloat_over_20k",
             "severity": "warn",
-            "message": "Paper-owned codebase (29,296 LoC) exceeds the 20,000 LoC Survey Mode #10 proof-bloat threshold."
+            "message": "Paper-owned codebase (29,296 LoC) exceeds 20,000 LoC, which makes independent human inspection difficult — consider separating a concise summary of main statements from lengthy proof scripts (Paper: Mode #10)."
           }
         ]
       },
@@ -155,17 +167,18 @@
         ],
         "metrics": {
           "hasReadme": true,
+          "companionDocCount": 0,
           "hasCorrespondenceTable": false,
           "hasScopeNote": true,
           "hasLicense": false,
           "hasAiDisclosure": true,
-          "latexTheoremEnvs": 26
+          "latexTheoremEnvs": 52
         },
         "findings": [
           {
             "ruleId": "missing_correspondence_table",
             "severity": "warn",
-            "message": "No theorem-to-Lean correspondence table detected in `README` (helps prevent Mode #2 scope downgrading)."
+            "message": "No table mapping paper theorems to Lean declaration names detected in `README` or companion docs (`SCOPE.md`, `THEOREMS.md`, etc.) — adding one helps reviewers verify that all claimed paper results were actually formalized (Paper: Mode #2)."
           },
           {
             "ruleId": "missing_license",
@@ -199,7 +212,7 @@
         "id": "add-correspondence-table",
         "priority": "P2",
         "categoryId": 6,
-        "title": "Add a Theorem Correspondence Table to `README.md`",
+        "title": "Add a Theorem Correspondence Table to `README.md` or `SCOPE.md`",
         "summary": "Map every numbered paper theorem/lemma to its exact Lean declaration and `file:line`, marking any unformalized claims explicitly (eliminates Mode #2 scope erasure).",
         "template": {
           "filename": "README.md",
@@ -212,7 +225,7 @@
   "preGate": {
     "eligible": false,
     "reasons": [
-      "Paper-owned LoC (29,296) exceeds the 15,000 LoC public runner pool ceiling."
+      "Paper-owned LoC (29,296) exceeds the 15,000 LoC runner pool ceiling."
     ],
     "exceedsCompactCeiling": true,
     "recommendedFallback": "reviewer-fork",
