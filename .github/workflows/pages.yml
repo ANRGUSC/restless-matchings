@@ -44,11 +44,18 @@ jobs:
             VERIFY_RUN=$(gh run list --workflow verify-lean.yml --branch main --commit "$GITHUB_SHA" --status success --limit 1 --json databaseId --jq '.[0].databaseId // empty')
             VERIFY_SHA="$GITHUB_SHA"
           fi
-          # Preserve the exact checked paper revision across report-only publications.
+          # Reuse the checked revision across report and Lamport-only publications.
           if [[ -z "$VERIFY_RUN" ]]; then
-            inputs=(. ':(exclude)cleansheet/**' ':(exclude).github/workflows/pages.yml')
+            inputs=(. ':(exclude)cleansheet/**' ':(exclude).github/workflows/pages.yml'
+                    ':(exclude)lean-proofs/lamport/**' ':(exclude)lean-proofs/reader.json')
             edition=$(git log --first-parent -1 --format=%H -- "${inputs[@]}")
-            if [[ -n "$edition" && "$edition" != "$GITHUB_SHA" ]] && git diff --quiet "$edition" HEAD -- "${inputs[@]}"; then
+            reader_core() {
+              git show "$1:lean-proofs/reader.json" | jq -Se '.claims |= with_entries(.value |= del(.lamport, .origin, .source_url))'
+            }
+            if [[ -n "$edition" && "$edition" != "$GITHUB_SHA" ]] && git diff --quiet "$edition" HEAD -- "${inputs[@]}" &&
+               reader_core "$edition" > "$RUNNER_TEMP/reader-checked.json" &&
+               reader_core HEAD > "$RUNNER_TEMP/reader-current.json" &&
+               cmp -s "$RUNNER_TEMP/reader-checked.json" "$RUNNER_TEMP/reader-current.json"; then
               VERIFY_SHA="$edition"
               VERIFY_RUN=$(gh run list --workflow verify-lean.yml --branch main --commit "$VERIFY_SHA" --status success --limit 1 --json databaseId --jq '.[0].databaseId // empty')
             fi
