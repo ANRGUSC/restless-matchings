@@ -28,6 +28,7 @@ if options.published_pdfs:
     latest.mkdir(exist_ok=True)
     for name in ("short", "long"):
         shutil.copyfile(options.published_pdfs / f"restless-matchings-{name}.pdf", latest / f"{name}.pdf")
+    shutil.copyfile(root.parent / "output/pdf/restless-matchings-tutorial.pdf", latest / "tutorial.pdf")
 for page in ("index.html", "proofs/index.html", "progress.html"):
     path = dist / page
     html = path.read_text(encoding="utf-8")
@@ -37,6 +38,7 @@ for page in ("index.html", "proofs/index.html", "progress.html"):
     editions = '<a href="manuscript.pdf">Long PDF</a> · <a href="short.pdf">Short PDF</a>'
     if options.published_pdfs:
         editions += ('</p><p>Latest build · <a href="latest/long.pdf">Long PDF</a> · '
-                     '<a href="latest/short.pdf">Short PDF</a>')
+                     '<a href="latest/short.pdf">Short PDF</a> · '
+                     '<a href="latest/tutorial.pdf">Mathematical tutorial (PDF)</a>')
     html = html.replace(link, editions)
     path.write_text(html, encoding="utf-8")
