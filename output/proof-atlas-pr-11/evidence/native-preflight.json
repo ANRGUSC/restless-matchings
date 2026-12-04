@@ -1,0 +1,28 @@
+{
+  "thm-gmsmatching": {
+    "checked_inputs": 1806,
+    "isolation_paths": [
+      "Statements"
+    ],
+    "hygiene": {
+      "checked": true,
+      "statements_checked": true
+    },
+    "expected": "RestlessMatchings.NativeSolver.Binary.NativeBPMStatement",
+    "defined_in": "SolverAudit/BPMStatement.lean",
+    "in_statement_modules": false
+  },
+  "thm-redraw": {
+    "checked_inputs": 1858,
+    "isolation_paths": [
+      "Statements"
+    ],
+    "hygiene": {
+      "checked": true,
+      "statements_checked": true
+    },
+    "expected": "RestlessMatchings.NativeSolver.NativeLearner",
+    "defined_in": "SolverAudit/NativeLearner.lean",
+    "in_statement_modules": false
+  }
+}
