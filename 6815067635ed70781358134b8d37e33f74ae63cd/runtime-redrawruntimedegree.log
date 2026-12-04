@@ -1,0 +1,35 @@
+$ /home/runner/.elan/bin/elan run leanprover/lean4:v4.27.0 lake --no-cache build Proofs.RedrawRuntimeDegree
+⚠ [1887/2245] Replayed Statements.UniformEstimation
+warning: Statements/UniformEstimation.lean:28:38: unused variable `hD`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Statements/UniformEstimation.lean:52:15: unused variable `hD`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [1972/2245] Replayed Statements.BPMScheduler
+warning: Statements/BPMScheduler.lean:66:8: automatically included section variable(s) unused in theorem `_private.Statements.BPMScheduler.0.RestlessMatchings.Planning.BPM.Schedule.update_cases`:
+  [Fintype E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [1976/2245] Replayed Statements.RedrawInitialization
+warning: Statements/RedrawInitialization.lean:91:48: This simp argument is unused:
+  if_true
+
+Hint: Omit it from the simp argument list.
+  simp only [if_pos h̵,̵d̵e̵c̵i̵d̵e̵_̵e̵q̵_̵t̵r̵u̵e̵_̵e̵q̵,̵i̵f̵_̵t̵r̵u̵e̵]̵h̲,̲ ̲d̲e̲c̲i̲d̲e̲_̲e̲q̲_̲t̲r̲u̲e̲_̲e̲q̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [1980/2245] Replayed Statements.RedrawFit
+warning: Statements/RedrawFit.lean:48:5: unused variable `reg`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [2010/2245] Replayed Statements.RedrawRuntimeSchedule
+warning: Statements/RedrawRuntimeSchedule.lean:41:31: unused variable `hmn`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+ℹ [2245/2245] Replayed Proofs.RedrawRuntimeDegree
+info: Proofs/RedrawRuntimeDegree.lean:36:0: 'RestlessMatchings.RedrawRuntime.learnerIncidence' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (2245 jobs).
+Warning: no --witness was given, so nothing shows that the hypotheses of the expected proposition can hold. See 'Show the hypotheses can hold' in SKILL.md.

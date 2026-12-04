@@ -1,0 +1,438 @@
+{
+  "repository": "ANRGUSC/restless-matchings",
+  "commit": "6815067635ed70781358134b8d37e33f74ae63cd",
+  "run_id": 47441362147,
+  "attempt": 1,
+  "ci_level": "standard",
+  "kernels_checked": [
+    "lean-kernel"
+  ],
+  "checks_enforced": [
+    "statements_isolation",
+    "scan_lean_hygiene",
+    "routine_prelude_isolation",
+    "thm_info",
+    "assembly_assumptions",
+    "statement_sha256",
+    "witness_recheck",
+    "step_map_audit"
+  ],
+  "claims": {
+    "lem:tensor": {
+      "audit_sha256": "c803ae5938eef20f76b92d75f86516b162242793ef6ed3868b44899581a734cd",
+      "declaration": "RestlessMatchings.Prediction.prediction_and_matching",
+      "expected": "RestlessMatchings.Prediction.PredictionAndMatching",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "toolchain": "leanprover/lean4:v4.27.0",
+      "theorem_info": true,
+      "hygiene": {
+        "checked": true,
+        "statements_checked": true
+      },
+      "statements": [
+        "Statements"
+      ],
+      "routine": [],
+      "assumes": [],
+      "statement_sha256": "8205786819e7a6ee2ca6279c8f963b24aa0f16d7e84b09035c112b531f62388b",
+      "hypotheses": null,
+      "kernels_checked": [
+        "lean-kernel"
+      ]
+    },
+    "lem:transfer": {
+      "audit_sha256": "89143cbd904ca23f792714a660049c71942446e0a3adeff7516a55cd2a0dba32",
+      "declaration": "RestlessMatchings.Planning.transfer",
+      "expected": "RestlessMatchings.Planning.TransferStatement",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "toolchain": "leanprover/lean4:v4.27.0",
+      "theorem_info": true,
+      "hygiene": {
+        "checked": true,
+        "statements_checked": true
+      },
+      "statements": [
+        "Statements"
+      ],
+      "routine": [],
+      "assumes": [],
+      "statement_sha256": "083dec06ceae0ee1d0fa5d4ce6c06bed05fc0847876d7f72b3b288a8a5c153d7",
+      "hypotheses": null,
+      "kernels_checked": [
+        "lean-kernel"
+      ]
+    },
+    "lem:gmsthreshold": {
+      "audit_sha256": "3f599a992553b4a27af0088a9105ada11fb2068fe32ebc88e8216288b5224232",
+      "declaration": "RestlessMatchings.Planning.local_thresholds",
+      "expected": "RestlessMatchings.Planning.LocalThresholdStatement",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "toolchain": "leanprover/lean4:v4.27.0",
+      "theorem_info": true,
+      "hygiene": {
+        "checked": true,
+        "statements_checked": true
+      },
+      "statements": [
+        "Statements"
+      ],
+      "routine": [],
+      "assumes": [],
+      "statement_sha256": "98d566bef909a753b0163556967f12d6444d7da43f1a62e20ac002ab64759cdc",
+      "hypotheses": null,
+      "kernels_checked": [
+        "lean-kernel"
+      ]
+    },
+    "prop:character": {
+      "audit_sha256": "2b3ba30fa0daf67db0d29325ddf74cfc321a278e555ed943c049ce8cb513d68d",
+      "declaration": "RestlessMatchings.paperRedrawCharacterization",
+      "expected": "RestlessMatchings.PaperRedrawCharacterization",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "toolchain": "leanprover/lean4:v4.27.0",
+      "theorem_info": true,
+      "hygiene": {
+        "checked": true,
+        "statements_checked": true
+      },
+      "statements": [
+        "Statements"
+      ],
+      "routine": [],
+      "assumes": [],
+      "statement_sha256": "4289e9c04e55532ba4681a570898ba465261588abfca88f5ee00c7c48886b014",
+      "hypotheses": null,
+      "kernels_checked": [
+        "lean-kernel"
+      ]
+    },
+    "lem:estimate": {
+      "audit_sha256": "d57f197316e2a9c7d8ea65d45298151bb7cdbe49565394b639dee4c6d2d8a494",
+      "declaration": "RestlessMatchings.Estimation.uniform_transition_estimation",
+      "expected": "RestlessMatchings.Estimation.UniformTransitionEstimation",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "toolchain": "leanprover/lean4:v4.27.0",
+      "theorem_info": true,
+      "hygiene": {
+        "checked": true,
+        "statements_checked": true
+      },
+      "statements": [
+        "Statements"
+      ],
+      "routine": [],
+      "assumes": [],
+      "statement_sha256": "fe86001a928834e655eaf36b219a075a75b802e71e6155f90f14260108527a71",
+      "hypotheses": null,
+      "kernels_checked": [
+        "lean-kernel"
+      ]
+    },
+    "lem:span": {
+      "audit_sha256": "2f03b3df36cb34e5177c775c630ad7362fe312032279ee2be8c534a9c4f5da1b",
+      "declaration": "RestlessMatchings.Span.observationIndexedBiasSpan",
+      "expected": "RestlessMatchings.Span.ObservationIndexedBiasSpan",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "toolchain": "leanprover/lean4:v4.27.0",
+      "theorem_info": true,
+      "hygiene": {
+        "checked": true,
+        "statements_checked": true
+      },
+      "statements": [
+        "Statements"
+      ],
+      "routine": [],
+      "assumes": [],
+      "statement_sha256": "fde00b0392e034e5c9a3f27280eb0f2390b7813b63c90828f250ad65a0ba4ad6",
+      "hypotheses": null,
+      "kernels_checked": [
+        "lean-kernel"
+      ]
+    },
+    "lem:biaspert": {
+      "audit_sha256": "1ec0ae455625150864559ceeed7c62dd65018eeee27ea2b3450a9f6a24d5a50d",
+      "declaration": "RestlessMatchings.BiasPerturbation.componentwise_bias_perturbation",
+      "expected": "RestlessMatchings.BiasPerturbation.ComponentwiseBiasPerturbation",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "toolchain": "leanprover/lean4:v4.27.0",
+      "theorem_info": true,
+      "hygiene": {
+        "checked": true,
+        "statements_checked": true
+      },
+      "statements": [
+        "Statements"
+      ],
+      "routine": [],
+      "assumes": [],
+      "statement_sha256": "82e2198e50103aa62374b74524fa6bb6a15a2c9e4972e5f7c3f436583ee51a83",
+      "hypotheses": null,
+      "kernels_checked": [
+        "lean-kernel"
+      ]
+    },
+    "thm:main": {
+      "audit_sha256": "ce57ddcc0149b4fb53ee6bf065c543850db20a04e18d88146db2b443a3391797",
+      "declaration": "RestlessMatchings.MainRegret.oracleRegretBounds",
+      "expected": "RestlessMatchings.MainRegret.OracleRegretBounds",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "toolchain": "leanprover/lean4:v4.27.0",
+      "theorem_info": true,
+      "hygiene": {
+        "checked": true,
+        "statements_checked": true
+      },
+      "statements": [
+        "Statements"
+      ],
+      "routine": [],
+      "assumes": [],
+      "statement_sha256": "65beba154cc0476bdad75f634568b9afdaa418398512281f9e13f0ddefb0da99",
+      "hypotheses": null,
+      "kernels_checked": [
+        "lean-kernel"
+      ]
+    },
+    "cor:finite": {
+      "audit_sha256": "bbda27ccafad93b4f70339a9ad678017c83d190aa1f87c18714e059c7953a824",
+      "declaration": "RestlessMatchings.CappedRegret.finitePlannerCorollary",
+      "expected": "RestlessMatchings.CappedRegret.FinitePlannerCorollary",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "toolchain": "leanprover/lean4:v4.27.0",
+      "theorem_info": true,
+      "hygiene": {
+        "checked": true,
+        "statements_checked": true
+      },
+      "statements": [
+        "Statements"
+      ],
+      "routine": [],
+      "assumes": [],
+      "statement_sha256": "b1443a7126e8533b72067f736e3556656fa698d840e355970c2c7ed7df700288",
+      "hypotheses": null,
+      "kernels_checked": [
+        "lean-kernel"
+      ]
+    },
+    "lem:certificate": {
+      "audit_sha256": "73db65d7e8842481a56de2802f03c1117c79eae81ec136a455a78b9a72ba6aa9",
+      "declaration": "RestlessMatchings.Planning.designated_certificate",
+      "expected": "RestlessMatchings.Planning.DesignatedCertificate",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "toolchain": "leanprover/lean4:v4.27.0",
+      "theorem_info": true,
+      "hygiene": {
+        "checked": true,
+        "statements_checked": true
+      },
+      "statements": [
+        "Statements"
+      ],
+      "routine": [],
+      "assumes": [],
+      "statement_sha256": "50b5ca11fe0a93eaf78f3b5ec78406ee4645bfcfca680d2125b42aaa0c8eb075",
+      "hypotheses": null,
+      "kernels_checked": [
+        "lean-kernel"
+      ]
+    },
+    "prop:planning": {
+      "audit_sha256": "e298685786499a82139696b6dd43b3ca10d2e85b14d37216f37c418ea48787f5",
+      "declaration": "RestlessMatchings.Planning.approximate_planning",
+      "expected": "RestlessMatchings.Planning.ApproximatePlanningStatement",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "toolchain": "leanprover/lean4:v4.27.0",
+      "theorem_info": true,
+      "hygiene": {
+        "checked": true,
+        "statements_checked": true
+      },
+      "statements": [
+        "Statements"
+      ],
+      "routine": [],
+      "assumes": [],
+      "statement_sha256": "295e0e20edfd864baa061371786aef9deb3ff545b69d913557cd7c95a908a1e5",
+      "hypotheses": null,
+      "kernels_checked": [
+        "lean-kernel"
+      ]
+    },
+    "thm:gmsmatching": {
+      "audit_sha256": "d3829cb23c33b1b25412990a2ef9247f32e1022ec8360dcdc398be1077689994",
+      "declaration": "RestlessMatchings.NativeSolver.nativeBPM",
+      "expected": "RestlessMatchings.NativeSolver.Binary.NativeBPMStatement",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "toolchain": "leanprover/lean4:v4.34.1",
+      "theorem_info": true,
+      "hygiene": {
+        "checked": true,
+        "statements_checked": true
+      },
+      "statements": [
+        "Statements",
+        "SolverAudit/Statements",
+        "OAI/Computability/QuantumFactoring/BitStackAdder.lean",
+        "OAI/Computability/QuantumFactoring/BitStackBasicProcedures.lean",
+        "OAI/Computability/QuantumFactoring/BitStackBinaryBasics.lean",
+        "OAI/Computability/QuantumFactoring/BitStackBooleans.lean",
+        "OAI/Computability/QuantumFactoring/BitStackChoice.lean",
+        "OAI/Computability/QuantumFactoring/BitStackComposition.lean",
+        "OAI/Computability/QuantumFactoring/BitStackConstants.lean",
+        "OAI/Computability/QuantumFactoring/BitStackDivision.lean",
+        "OAI/Computability/QuantumFactoring/BitStackFold.lean",
+        "OAI/Computability/QuantumFactoring/BitStackFrames.lean",
+        "OAI/Computability/QuantumFactoring/BitStackGCD.lean",
+        "OAI/Computability/QuantumFactoring/BitStackIncrement.lean",
+        "OAI/Computability/QuantumFactoring/BitStackIntegers.lean",
+        "OAI/Computability/QuantumFactoring/BitStackIteration.lean",
+        "OAI/Computability/QuantumFactoring/BitStackListCode.lean",
+        "OAI/Computability/QuantumFactoring/BitStackListFlatten.lean",
+        "OAI/Computability/QuantumFactoring/BitStackListFold.lean",
+        "OAI/Computability/QuantumFactoring/BitStackListIndex.lean",
+        "OAI/Computability/QuantumFactoring/BitStackListOps.lean",
+        "OAI/Computability/QuantumFactoring/BitStackLists.lean",
+        "OAI/Computability/QuantumFactoring/BitStackMultiplier.lean",
+        "OAI/Computability/QuantumFactoring/BitStackNaturals.lean",
+        "OAI/Computability/QuantumFactoring/BitStackProcedures.lean",
+        "OAI/Computability/QuantumFactoring/BitStackProducts.lean",
+        "OAI/Computability/QuantumFactoring/BitStackPrograms.lean",
+        "OAI/Computability/QuantumFactoring/BitStackQuotation.lean",
+        "OAI/Computability/QuantumFactoring/BitStackRationalDivision.lean",
+        "OAI/Computability/QuantumFactoring/BitStackRationals.lean",
+        "OAI/Computability/QuantumFactoring/BitStackRelabel.lean",
+        "OAI/Computability/QuantumFactoring/BitStackSubtractor.lean",
+        "OAI/Computability/QuantumFactoring/BitStackSums.lean",
+        "OAI/Computability/QuantumFactoring/BitStackTabulate.lean",
+        "OAI/Computability/QuantumFactoring/BitStackUnary.lean",
+        "OAI/Computability/QuantumFactoring/BitStackWords.lean",
+        "OAI/Computability/QuantumFactoring/Procedure.lean",
+        "OAI/Computability/QuantumFactoring/ProcedureFurther.lean",
+        "OAI/Optimization/LinearProgramming/RAM/Basic.lean",
+        "OAI/Optimization/LinearProgramming/Specification.lean"
+      ],
+      "routine": [],
+      "assumes": [],
+      "statement_sha256": "4727e78f838ebd31bdd21064f7c93d6b0b748123b78b4a9227a3a9b028ffb4f5",
+      "hypotheses": null,
+      "kernels_checked": [
+        "lean-kernel"
+      ]
+    },
+    "thm:redraw": {
+      "audit_sha256": "a4a5a9a1a96055bada16a43296e8502f72da3b6d8bc5f234cc5b1784daf1d0af",
+      "declaration": "RestlessMatchings.NativeSolver.nativeLearner",
+      "expected": "RestlessMatchings.NativeSolver.NativeLearner",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "toolchain": "leanprover/lean4:v4.34.1",
+      "theorem_info": true,
+      "hygiene": {
+        "checked": true,
+        "statements_checked": true
+      },
+      "statements": [
+        "Statements",
+        "SolverAudit/Statements",
+        "OAI/Computability/QuantumFactoring/BitStackAdder.lean",
+        "OAI/Computability/QuantumFactoring/BitStackBasicProcedures.lean",
+        "OAI/Computability/QuantumFactoring/BitStackBinaryBasics.lean",
+        "OAI/Computability/QuantumFactoring/BitStackBooleans.lean",
+        "OAI/Computability/QuantumFactoring/BitStackChoice.lean",
+        "OAI/Computability/QuantumFactoring/BitStackComposition.lean",
+        "OAI/Computability/QuantumFactoring/BitStackConstants.lean",
+        "OAI/Computability/QuantumFactoring/BitStackDivision.lean",
+        "OAI/Computability/QuantumFactoring/BitStackFold.lean",
+        "OAI/Computability/QuantumFactoring/BitStackFrames.lean",
+        "OAI/Computability/QuantumFactoring/BitStackGCD.lean",
+        "OAI/Computability/QuantumFactoring/BitStackIncrement.lean",
+        "OAI/Computability/QuantumFactoring/BitStackIntegers.lean",
+        "OAI/Computability/QuantumFactoring/BitStackIteration.lean",
+        "OAI/Computability/QuantumFactoring/BitStackListCode.lean",
+        "OAI/Computability/QuantumFactoring/BitStackListFlatten.lean",
+        "OAI/Computability/QuantumFactoring/BitStackListFold.lean",
+        "OAI/Computability/QuantumFactoring/BitStackListIndex.lean",
+        "OAI/Computability/QuantumFactoring/BitStackListOps.lean",
+        "OAI/Computability/QuantumFactoring/BitStackLists.lean",
+        "OAI/Computability/QuantumFactoring/BitStackMultiplier.lean",
+        "OAI/Computability/QuantumFactoring/BitStackNaturals.lean",
+        "OAI/Computability/QuantumFactoring/BitStackProcedures.lean",
+        "OAI/Computability/QuantumFactoring/BitStackProducts.lean",
+        "OAI/Computability/QuantumFactoring/BitStackPrograms.lean",
+        "OAI/Computability/QuantumFactoring/BitStackQuotation.lean",
+        "OAI/Computability/QuantumFactoring/BitStackRationalDivision.lean",
+        "OAI/Computability/QuantumFactoring/BitStackRationals.lean",
+        "OAI/Computability/QuantumFactoring/BitStackRelabel.lean",
+        "OAI/Computability/QuantumFactoring/BitStackSubtractor.lean",
+        "OAI/Computability/QuantumFactoring/BitStackSums.lean",
+        "OAI/Computability/QuantumFactoring/BitStackTabulate.lean",
+        "OAI/Computability/QuantumFactoring/BitStackUnary.lean",
+        "OAI/Computability/QuantumFactoring/BitStackWords.lean",
+        "OAI/Computability/QuantumFactoring/Procedure.lean",
+        "OAI/Computability/QuantumFactoring/ProcedureFurther.lean",
+        "OAI/Optimization/LinearProgramming/RAM/Basic.lean",
+        "OAI/Optimization/LinearProgramming/Specification.lean"
+      ],
+      "routine": [],
+      "assumes": [],
+      "statement_sha256": "ba236782e9b72a9b0e25af70a1d9a9ef479f09a43c92c5c12f0d0bd8da836e9c",
+      "hypotheses": null,
+      "kernels_checked": [
+        "lean-kernel"
+      ]
+    }
+  }
+}

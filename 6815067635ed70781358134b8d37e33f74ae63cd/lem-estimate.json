@@ -1,0 +1,470 @@
+{
+  "declaration": "RestlessMatchings.Estimation.uniform_transition_estimation",
+  "contract": "Contracts/UniformEstimation.lean",
+  "expected": "RestlessMatchings.Estimation.UniformTransitionEstimation",
+  "toolchain": "leanprover/lean4:v4.27.0",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "axiom_profile": "Standard classical axioms (Classical.choice, Quot.sound, propext)",
+  "external_packages": [
+    {
+      "name": "aesop",
+      "rev": "cb837cc26236ada03c81837bebe0acd9c70ced7d",
+      "direct": false,
+      "third_party": false,
+      "url": "https://github.com/leanprover-community/aesop"
+    },
+    {
+      "name": "batteries",
+      "rev": "b25b36a7caf8e237e7d1e6121543078a06777c8a",
+      "direct": false,
+      "third_party": false,
+      "url": "https://github.com/leanprover-community/batteries"
+    },
+    {
+      "name": "Cli",
+      "rev": "55c37290ff6186e2e965d68cf853a57c0702db82",
+      "direct": false,
+      "third_party": false,
+      "url": "https://github.com/leanprover/lean4-cli"
+    },
+    {
+      "name": "importGraph",
+      "rev": "8f497d55985a189cea8020d9dc51260af1e41ad2",
+      "direct": false,
+      "third_party": false,
+      "url": "https://github.com/leanprover-community/import-graph"
+    },
+    {
+      "name": "LeanSearchClient",
+      "rev": "5ce7f0a355f522a952a3d678d696bd563bb4fd28",
+      "direct": false,
+      "third_party": false,
+      "url": "https://github.com/leanprover-community/LeanSearchClient"
+    },
+    {
+      "name": "mathlib",
+      "rev": "a3a10db0e9d66acbebf76c5e6a135066525ac900",
+      "direct": true,
+      "third_party": false,
+      "url": "https://github.com/leanprover-community/mathlib4.git"
+    },
+    {
+      "name": "plausible",
+      "rev": "009dc1e6f2feb2c96c081537d80a0905b2c6498f",
+      "direct": false,
+      "third_party": false,
+      "url": "https://github.com/leanprover-community/plausible"
+    },
+    {
+      "name": "proofwidgets",
+      "rev": "c04225ee7c0585effbd933662b3151f01b600e40",
+      "direct": false,
+      "third_party": false,
+      "url": "https://github.com/leanprover-community/ProofWidgets4"
+    },
+    {
+      "name": "Qq",
+      "rev": "bd58c9efe2086d56ca361807014141a860ddbf8c",
+      "direct": false,
+      "third_party": false,
+      "url": "https://github.com/leanprover-community/quote4"
+    }
+  ],
+  "theorem_info": true,
+  "targets": [
+    "Proofs.UniformEstimation"
+  ],
+  "input_scope": "module-closure",
+  "checked_inputs": {
+    "Contracts/UniformEstimation.lean": "e46282c7557f3e76f9a6417931c0f370619f75084676bcab1b445a8854d9491c",
+    "Proofs/Estimation.lean": "a0e7523b2c8fc28bea35d531103cbd40070bce695718f54b884118c8998f2878",
+    "Proofs/Prediction.lean": "3c74e1715ce42a25a610d4671c29407bce9a3b0072637174fb3030846bc7a263",
+    "Proofs/UniformEstimation.lean": "3f4ad87efe0b802bc37c1e5198782c9467913143f149d8962fded758642d9b1b",
+    "Statements/Estimation.lean": "e0ee5e4c1041521b709fabc464b38e0f62a6b4a41702228d458987619f9fb35c",
+    "Statements/Prediction.lean": "b3acf0333670082cd0d3147ac92d65cd0e61041535a87255ecc6d8ee5b154db0",
+    "Statements/UniformEstimation.lean": "20a31c5238cd14d5bac525a053c018f7a07960d712b38f9164544b7618d3c83b",
+    "lake-manifest.json": "0a160c5b861bfb9b89740d158320d6cd4b4f69b9354e4e1b6f83d82fd9cf0da8",
+    "lakefile.toml": "9b69cd5ee84d9b9a864d377382b505bc37d7da62ec18989871d5050e8d60b806",
+    "lean-toolchain": "d55ca0039a5479db5b38919d005b2c427b89b3be4f0184a20f2f4eae931f5bdb"
+  },
+  "checked_lean_loc": 862,
+  "statements": [
+    "Statements"
+  ],
+  "hygiene": {
+    "checked": true,
+    "statements_checked": true
+  },
+  "lean_output": "'RestlessMatchings.Estimation.uniform_transition_estimation' depends on axioms: [propext, Classical.choice, Quot.sound]\nPROOF-ATLAS-DECL-KIND theorem",
+  "used_local_theorems": [
+    "RestlessMatchings.Estimation.bernoulli_mgf",
+    "RestlessMatchings.Estimation.centered_mgf",
+    "RestlessMatchings.Estimation.departure_mgf",
+    "RestlessMatchings.Estimation.departure_tail",
+    "RestlessMatchings.Estimation.destination_tail",
+    "RestlessMatchings.Estimation.exponential_tail",
+    "RestlessMatchings.Estimation.indicator_unit",
+    "RestlessMatchings.Estimation.nearest_projection",
+    "RestlessMatchings.Estimation.projected_estimation_tail",
+    "RestlessMatchings.Prediction.Law.add",
+    "RestlessMatchings.Prediction.Law.constant",
+    "RestlessMatchings.Prediction.Law.mono",
+    "RestlessMatchings.Prediction.Law.scale",
+    "RestlessMatchings.Prediction.mean_unit",
+    "_private.Proofs.Estimation.0.RestlessMatchings.Estimation.exp_quadratic",
+    "_private.Proofs.Estimation.0.RestlessMatchings.Estimation.selected_mgf",
+    "_private.Proofs.Estimation.0.RestlessMatchings.Estimation.visit_one_step",
+    "_private.Proofs.UniformEstimation.0.RestlessMatchings.Estimation.calibrate_tail",
+    "_private.Proofs.UniformEstimation.0.RestlessMatchings.Estimation.centered_compl",
+    "_private.Proofs.UniformEstimation.0.RestlessMatchings.Estimation.centered_linear",
+    "_private.Proofs.UniformEstimation.0.RestlessMatchings.Estimation.deviation_tail",
+    "_private.Proofs.UniformEstimation.0.RestlessMatchings.Estimation.empirical_identity",
+    "_private.Proofs.UniformEstimation.0.RestlessMatchings.Estimation.empirical_unit",
+    "_private.Proofs.UniformEstimation.0.RestlessMatchings.Estimation.ind_compl",
+    "_private.Proofs.UniformEstimation.0.RestlessMatchings.Estimation.prob_compl",
+    "_private.Proofs.UniformEstimation.0.RestlessMatchings.Estimation.prob_mono",
+    "_private.Proofs.UniformEstimation.0.RestlessMatchings.Estimation.prob_or",
+    "_private.Proofs.UniformEstimation.0.RestlessMatchings.Estimation.prob_union",
+    "_private.Proofs.UniformEstimation.0.RestlessMatchings.Estimation.prob_union_uniform",
+    "_private.Proofs.UniformEstimation.0.RestlessMatchings.Estimation.row_tail"
+  ],
+  "used_local_statements": [
+    "RestlessMatchings.Estimation.ProjectedEstimationTail",
+    "RestlessMatchings.Estimation.RowsWithin",
+    "RestlessMatchings.Prediction.UnitTest"
+  ],
+  "reachable_local_defs": 17,
+  "reachable_local_theorems": 30,
+  "statement": {
+    "expected": "RestlessMatchings.Estimation.UniformTransitionEstimation",
+    "sha256": "fe86001a928834e655eaf36b219a075a75b802e71e6155f90f14260108527a71",
+    "constants": [
+      {
+        "name": "RestlessMatchings.Estimation.RowValues",
+        "file": "Statements/UniformEstimation.lean",
+        "lines": [
+          15,
+          15
+        ],
+        "sha256": "43c41db1ce4320fe9925ee8f3c25c68dd8fe348b0f3e34926888743fd811290c",
+        "noncomputable": false,
+        "pp_no_notation": "{E : Type} \u2192 (E \u2192 Type) \u2192 Type := fun {E} S => (e : E) \u2192 S e \u2192 Finset (S e) \u2192 Real"
+      },
+      {
+        "name": "RestlessMatchings.Estimation.RowsWithin",
+        "file": "Statements/UniformEstimation.lean",
+        "lines": [
+          17,
+          19
+        ],
+        "sha256": "6749519038b56de32148a527b1923281a48dd01215a75fe89c77a68329f142d4",
+        "noncomputable": false,
+        "pp_no_notation": "{E : Type} \u2192\n  {S : E \u2192 Type} \u2192 RestlessMatchings.Estimation.RowValues S \u2192 RestlessMatchings.Estimation.RowValues S \u2192 Real \u2192 Prop := fun {E} {S} u v r => \u2200 (e : E) (a : S e) (F : Finset (S e)), LE.le (abs (HSub.hSub (u e a F) (v e a F))) r"
+      },
+      {
+        "name": "RestlessMatchings.Estimation.Steps",
+        "file": "Statements/Estimation.lean",
+        "lines": [
+          7,
+          10
+        ],
+        "sha256": "dcceccb517dc35db5693d1a141621a0aeea3daf8fa31ac95cb27292fb235c428",
+        "noncomputable": false,
+        "pp_no_notation": "Type \u2192 Nat \u2192 Type := fun S x =>\n  Nat.brecOn x fun x f =>\n    RestlessMatchings.Estimation.Steps.match_1 (fun x => Nat.below x \u2192 Type) x (fun _ x => Unit) (fun n x => Prod S x.1)\n      f"
+      },
+      {
+        "name": "RestlessMatchings.Estimation.Steps.match_1",
+        "file": "Statements/Estimation.lean",
+        "lines": null,
+        "sha256": "6f5d759bb94354ae9d882c98d85922a0c69bc5343f3646804a8bb2a20a503e9c",
+        "noncomputable": false,
+        "pp_no_notation": "(motive : Nat \u2192 Sort u_1) \u2192 (x : Nat) \u2192 (Unit \u2192 motive 0) \u2192 ((n : Nat) \u2192 motive n.succ) \u2192 motive x := fun motive x h_1 h_2 => Nat.casesOn x (h_1 Unit.unit) fun n => h_2 n"
+      },
+      {
+        "name": "RestlessMatchings.Estimation.UniformTransitionEstimation",
+        "file": "Statements/UniformEstimation.lean",
+        "lines": [
+          46,
+          65
+        ],
+        "sha256": "cfe7b648f8354617307d32933120ece3eaa249c46731845dd1709f5248408858",
+        "noncomputable": false,
+        "pp_no_notation": "Prop := \u2200 (E \u03a9 : Type) [inst : Fintype E] [Nonempty E] (S : E \u2192 Type) [inst_2 : (e : E) \u2192 Fintype (S e)]\n  [\u2200 (e : E), Nonempty (S e)] [(e : E) \u2192 DecidableEq (S e)] (D q : Nat),\n  (\u2200 (e : E), LE.le (Fintype.card (S e)) D) \u2192\n    \u2200 (P : (e : E) \u2192 S e \u2192 RestlessMatchings.Prediction.Law (S e)) (p\u2080 \u03b4 : Real),\n      LT.lt 0 p\u2080 \u2192\n        (\u2200 (e : E) (x a : S e), LE.le p\u2080 (RestlessMatchings.Estimation.probability (P e x) fun x => Eq x a)) \u2192\n          LT.lt 0 \u03b4 \u2192\n            LT.lt \u03b4 1 \u2192\n              have X := Real.log (HDiv.hDiv (HMul.hMul (HMul.hMul 4 \u2191(Fintype.card E)) \u2191D) \u03b4);\n              LE.le (HMul.hMul (HMul.hMul 32 (Inv.inv p\u2080)) X) \u2191q \u2192\n                \u2200 (\u03bc : RestlessMatchings.Prediction.Law \u03a9) (initial : (e : E) \u2192 RestlessMatchings.Prediction.Law (S e))\n                  (obs : (e : E) \u2192 \u03a9 \u2192 Prod (S e) (RestlessMatchings.Estimation.Steps (S e) q)),\n                  (\u2200 (e : E) (f : Prod (S e) (RestlessMatchings.Estimation.Steps (S e) q) \u2192 Real),\n                      Eq (\u03bc.mean fun \u03c9 => f (obs e \u03c9))\n                        ((initial e).mean fun x =>\n                          (RestlessMatchings.Estimation.paths (P e) x q).mean fun ys => f (Prod.mk x ys))) \u2192\n                    have truth := fun e a F =>\n                      RestlessMatchings.Estimation.probability (P e a) fun x => Membership.mem F x;\n                    have raw := fun \u03c9 e a F =>\n                      RestlessMatchings.Estimation.empirical a (fun x => Membership.mem F x) (obs e \u03c9).1 q (obs e \u03c9).2;\n                    \u2200 (fit : \u03a9 \u2192 RestlessMatchings.Estimation.RowValues S),\n                      (\u2200 (\u03c9 : \u03a9) (b : Real),\n                          RestlessMatchings.Estimation.RowsWithin (raw \u03c9) truth b \u2192\n                            RestlessMatchings.Estimation.RowsWithin (raw \u03c9) (fit \u03c9) b) \u2192\n                        LE.le (HSub.hSub 1 \u03b4)\n                          (RestlessMatchings.Estimation.probability \u03bc fun \u03c9 =>\n                            RestlessMatchings.Estimation.RowsWithin (fit \u03c9) truth\n                              (HMul.hMul 12 (HDiv.hDiv (HAdd.hAdd (\u2191D) X) (HMul.hMul p\u2080 \u2191q)).sqrt))"
+      },
+      {
+        "name": "RestlessMatchings.Estimation.UniformTransitionEstimation._proof_1",
+        "file": "Statements/UniformEstimation.lean",
+        "lines": null,
+        "sha256": "ede2361f56bbefb8336307b08f8f3248a1abe104ec0c5be6cd0f52471cf86ab6",
+        "noncomputable": false,
+        "pp_no_notation": "(HAdd.hAdd 3 1).AtLeastTwo"
+      },
+      {
+        "name": "RestlessMatchings.Estimation.UniformTransitionEstimation._proof_2",
+        "file": "Statements/UniformEstimation.lean",
+        "lines": null,
+        "sha256": "a854670062619397a5815bd292bf5ef45718977c54d5d336a3087c6a27feef19",
+        "noncomputable": false,
+        "pp_no_notation": "(HAdd.hAdd 31 1).AtLeastTwo"
+      },
+      {
+        "name": "RestlessMatchings.Estimation.UniformTransitionEstimation._proof_3",
+        "file": "Statements/UniformEstimation.lean",
+        "lines": null,
+        "sha256": "1d45b806424d39a87c83ed20006cbc3c4ed8ed23288421cd5757c7763ee64dd3",
+        "noncomputable": false,
+        "pp_no_notation": "(HAdd.hAdd 11 1).AtLeastTwo"
+      },
+      {
+        "name": "RestlessMatchings.Estimation.centered",
+        "file": "Statements/Estimation.lean",
+        "lines": [
+          29,
+          34
+        ],
+        "sha256": "f6b9f2af3dd2d0bcf9ac981926fb3b2b98bcf8779c52899becf5d62f08da7b70",
+        "noncomputable": true,
+        "pp_no_notation": "{S : Type} \u2192 S \u2192 (S \u2192 Prop) \u2192 Real \u2192 S \u2192 (n : Nat) \u2192 RestlessMatchings.Estimation.Steps S n \u2192 Real := fun {S} a F p s x x_1 =>\n  Nat.brecOn (motive := fun x => S \u2192 RestlessMatchings.Estimation.Steps S x \u2192 Real) x\n    (fun x f s x_2 =>\n      RestlessMatchings.Estimation.departures.match_1\n        (fun x x_3 => Nat.below (motive := fun x => S \u2192 RestlessMatchings.Estimation.Steps S x \u2192 Real) x \u2192 Real) x x_2\n        (fun x x_3 => 0)\n        (fun n y ys x =>\n          HAdd.hAdd\n            (HMul.hMul (RestlessMatchings.Estimation.indicator (fun x => Eq x a) s)\n              (HSub.hSub (RestlessMatchings.Estimation.indicator F y) p))\n            (x.1 y ys))\n        f)\n    s x_1"
+      },
+      {
+        "name": "RestlessMatchings.Estimation.departures",
+        "file": "Statements/Estimation.lean",
+        "lines": [
+          24,
+          27
+        ],
+        "sha256": "2b5bc90cdead6c29a0d2c7abba088bcf871a87e1b3db9ccff03321bb1f341556",
+        "noncomputable": true,
+        "pp_no_notation": "{S : Type} \u2192 S \u2192 S \u2192 (n : Nat) \u2192 RestlessMatchings.Estimation.Steps S n \u2192 Real := fun {S} a s x x_1 =>\n  Nat.brecOn (motive := fun x => S \u2192 RestlessMatchings.Estimation.Steps S x \u2192 Real) x\n    (fun x f s x_2 =>\n      RestlessMatchings.Estimation.departures.match_1\n        (fun x x_3 => Nat.below (motive := fun x => S \u2192 RestlessMatchings.Estimation.Steps S x \u2192 Real) x \u2192 Real) x x_2\n        (fun x x_3 => 0)\n        (fun n y ys x => HAdd.hAdd (RestlessMatchings.Estimation.indicator (fun x => Eq x a) s) (x.1 y ys)) f)\n    s x_1"
+      },
+      {
+        "name": "RestlessMatchings.Estimation.departures.match_1",
+        "file": "Statements/Estimation.lean",
+        "lines": null,
+        "sha256": "774525b28dc890d8edf50752668a1ed092649db06d7ff4939e907c571b54efa3",
+        "noncomputable": false,
+        "pp_no_notation": "{S : Type} \u2192\n  (motive : (x : Nat) \u2192 RestlessMatchings.Estimation.Steps S x \u2192 Sort u_1) \u2192\n    (x : Nat) \u2192\n      (x_1 : RestlessMatchings.Estimation.Steps S x) \u2192\n        ((x : RestlessMatchings.Estimation.Steps S 0) \u2192 motive 0 x) \u2192\n          ((n : Nat) \u2192 (y : S) \u2192 (ys : RestlessMatchings.Estimation.Steps S n) \u2192 motive n.succ (Prod.mk y ys)) \u2192\n            motive x x_1 := fun {S} motive x x_1 h_1 h_2 =>\n  Nat.casesOn (motive := fun x => (x_2 : RestlessMatchings.Estimation.Steps S x) \u2192 motive x x_2) x (fun x => h_1 x)\n    (fun n x => Prod.casesOn x fun fst snd => h_2 n fst snd) x_1"
+      },
+      {
+        "name": "RestlessMatchings.Estimation.empirical",
+        "file": "Statements/UniformEstimation.lean",
+        "lines": [
+          8,
+          13
+        ],
+        "sha256": "af7e00145412831dba01cdb925585f7e5bbcd686ad7ca21224abb993b13ccb9e",
+        "noncomputable": true,
+        "pp_no_notation": "{S : Type} \u2192 S \u2192 (S \u2192 Prop) \u2192 S \u2192 (q : Nat) \u2192 RestlessMatchings.Estimation.Steps S q \u2192 Real := fun {S} a F s q ys =>\n  ite (Eq (RestlessMatchings.Estimation.departures a s q ys) 0) (RestlessMatchings.Estimation.indicator F a)\n    (HDiv.hDiv (RestlessMatchings.Estimation.centered a F 0 s q ys) (RestlessMatchings.Estimation.departures a s q ys))"
+      },
+      {
+        "name": "RestlessMatchings.Estimation.indicator",
+        "file": "Statements/Estimation.lean",
+        "lines": [
+          17,
+          19
+        ],
+        "sha256": "41142d1aa7974a46ed7af06609f9e251c35d478b8ea730320f4809db1ec7373a",
+        "noncomputable": true,
+        "pp_no_notation": "{S : Type} \u2192 (S \u2192 Prop) \u2192 S \u2192 Real := fun {S} F s => ite (F s) 1 0"
+      },
+      {
+        "name": "RestlessMatchings.Estimation.paths",
+        "file": "Statements/Estimation.lean",
+        "lines": [
+          12,
+          15
+        ],
+        "sha256": "48ed01b86a380c6013fe72f60e5f162881bf65748b496412b72a226746f6e563",
+        "noncomputable": true,
+        "pp_no_notation": "{S : Type} \u2192\n  (S \u2192 RestlessMatchings.Prediction.Law S) \u2192\n    S \u2192 (n : Nat) \u2192 RestlessMatchings.Prediction.Law (RestlessMatchings.Estimation.Steps S n) := fun {S} P s x =>\n  Nat.brecOn (motive := fun x => S \u2192 RestlessMatchings.Prediction.Law (RestlessMatchings.Estimation.Steps S x)) x\n    (fun x f s =>\n      RestlessMatchings.Estimation.Steps.match_1\n        (fun x =>\n          Nat.below (motive := fun x => S \u2192 RestlessMatchings.Prediction.Law (RestlessMatchings.Estimation.Steps S x))\n              x \u2192\n            RestlessMatchings.Prediction.Law (RestlessMatchings.Estimation.Steps S x))\n        x (fun _ x => RestlessMatchings.Prediction.Law.point Unit.unit)\n        (fun n x => (P s).bind fun y => (x.1 y).map fun ys => Prod.mk y ys) f)\n    s"
+      },
+      {
+        "name": "RestlessMatchings.Estimation.probability",
+        "file": "Statements/Estimation.lean",
+        "lines": [
+          21,
+          22
+        ],
+        "sha256": "111cd2a9682bf5d82962f7e13a558e40fd8f2beebac9ca82c545468b4865cb07",
+        "noncomputable": true,
+        "pp_no_notation": "{S : Type} \u2192 RestlessMatchings.Prediction.Law S \u2192 (S \u2192 Prop) \u2192 Real := fun {S} \u03bc F => \u03bc.mean (RestlessMatchings.Estimation.indicator F)"
+      },
+      {
+        "name": "RestlessMatchings.Prediction.Law",
+        "file": "Statements/Prediction.lean",
+        "lines": [
+          11,
+          16
+        ],
+        "sha256": "6e3342375033357595f6f42c137079e31cf1f69557ff6ab0fc983d84d6fabf70",
+        "noncomputable": false,
+        "pp_no_notation": "Type \u2192 Type"
+      },
+      {
+        "name": "RestlessMatchings.Prediction.Law.bind",
+        "file": "Statements/Prediction.lean",
+        "lines": [
+          35,
+          40
+        ],
+        "sha256": "acf03914f488c991d56cfb848e45d0e47b88230722ffa35ced68ab1cd1d1c7bc",
+        "noncomputable": true,
+        "pp_no_notation": "{\u03b1 \u03b2 : Type} \u2192\n  RestlessMatchings.Prediction.Law \u03b1 \u2192 (\u03b1 \u2192 RestlessMatchings.Prediction.Law \u03b2) \u2192 RestlessMatchings.Prediction.Law \u03b2 := fun {\u03b1 \u03b2} \u03bc K => { mean := fun f => \u03bc.mean fun x => (K x).mean f, constant := \u22ef, mono := \u22ef, add := \u22ef, scale := \u22ef }"
+      },
+      {
+        "name": "RestlessMatchings.Prediction.Law.bind._proof_1",
+        "file": "Statements/Prediction.lean",
+        "lines": null,
+        "sha256": "1fcdf6fc3dab1a65533d0bc0a90e09c132134807d91b1fa6e0b359bfce7bfd04",
+        "noncomputable": false,
+        "pp_no_notation": "\u2200 {\u03b1 \u03b2 : Type} (\u03bc : RestlessMatchings.Prediction.Law \u03b1) (K : \u03b1 \u2192 RestlessMatchings.Prediction.Law \u03b2) (c : Real),\n  Eq (\u03bc.mean fun x => (K x).mean fun x => c) c"
+      },
+      {
+        "name": "RestlessMatchings.Prediction.Law.bind._proof_2",
+        "file": "Statements/Prediction.lean",
+        "lines": null,
+        "sha256": "a6a64b265b3730182e970d3e5b8de1ab64a5148b68f58573c5bf2ebe07c225cb",
+        "noncomputable": false,
+        "pp_no_notation": "\u2200 {\u03b1 \u03b2 : Type} (\u03bc : RestlessMatchings.Prediction.Law \u03b1) (K : \u03b1 \u2192 RestlessMatchings.Prediction.Law \u03b2) (f g : \u03b2 \u2192 Real),\n  (\u2200 (x : \u03b2), LE.le (f x) (g x)) \u2192 LE.le (\u03bc.mean fun x => (K x).mean f) (\u03bc.mean fun x => (K x).mean g)"
+      },
+      {
+        "name": "RestlessMatchings.Prediction.Law.bind._proof_3",
+        "file": "Statements/Prediction.lean",
+        "lines": null,
+        "sha256": "6a70b530a9840e04d4e9a37c4c37c626eaaaa28b20abf874fe8d77a1008acb0a",
+        "noncomputable": false,
+        "pp_no_notation": "\u2200 {\u03b1 \u03b2 : Type} (\u03bc : RestlessMatchings.Prediction.Law \u03b1) (K : \u03b1 \u2192 RestlessMatchings.Prediction.Law \u03b2) (f g : \u03b2 \u2192 Real),\n  Eq (\u03bc.mean fun x => (K x).mean fun x => HAdd.hAdd (f x) (g x))\n    (HAdd.hAdd (\u03bc.mean fun x => (K x).mean f) (\u03bc.mean fun x => (K x).mean g))"
+      },
+      {
+        "name": "RestlessMatchings.Prediction.Law.bind._proof_4",
+        "file": "Statements/Prediction.lean",
+        "lines": null,
+        "sha256": "dee2a210c929500e7417d99222d032a5998489150fc2e55716963d9411705ea7",
+        "noncomputable": false,
+        "pp_no_notation": "\u2200 {\u03b1 \u03b2 : Type} (\u03bc : RestlessMatchings.Prediction.Law \u03b1) (K : \u03b1 \u2192 RestlessMatchings.Prediction.Law \u03b2) (c : Real)\n  (f : \u03b2 \u2192 Real),\n  Eq (\u03bc.mean fun x => (K x).mean fun x => HMul.hMul c (f x)) (HMul.hMul c (\u03bc.mean fun x => (K x).mean f))"
+      },
+      {
+        "name": "RestlessMatchings.Prediction.Law.map",
+        "file": "Statements/Prediction.lean",
+        "lines": [
+          42,
+          43
+        ],
+        "sha256": "e1f147cf6d285a444c1794ee8fa58ab08b4c2d20e7a67b18ff244c5301e5978c",
+        "noncomputable": true,
+        "pp_no_notation": "{\u03b1 \u03b2 : Type} \u2192 RestlessMatchings.Prediction.Law \u03b1 \u2192 (\u03b1 \u2192 \u03b2) \u2192 RestlessMatchings.Prediction.Law \u03b2 := fun {\u03b1 \u03b2} \u03bc f => \u03bc.bind fun x => RestlessMatchings.Prediction.Law.point (f x)"
+      },
+      {
+        "name": "RestlessMatchings.Prediction.Law.mean",
+        "file": "Statements/Prediction.lean",
+        "lines": [
+          12,
+          12
+        ],
+        "sha256": "35caabd2fa81ccc5a86206316d7a55093d0a86f1b57f3367a162bdca6673f564",
+        "noncomputable": false,
+        "pp_no_notation": "{\u03b1 : Type} \u2192 RestlessMatchings.Prediction.Law \u03b1 \u2192 (\u03b1 \u2192 Real) \u2192 Real := fun \u03b1 self => self.1"
+      },
+      {
+        "name": "RestlessMatchings.Prediction.Law.mk",
+        "file": "Statements/Prediction.lean",
+        "lines": [
+          11,
+          11
+        ],
+        "sha256": "61b4d5f1f43dfecfcb0f973dd9c9c0efa5002f7d38fed07e32f6e7dc1662e399",
+        "noncomputable": false,
+        "pp_no_notation": "{\u03b1 : Type} \u2192\n  (mean : (\u03b1 \u2192 Real) \u2192 Real) \u2192\n    (\u2200 (c : Real), Eq (mean fun x => c) c) \u2192\n      (\u2200 (f g : \u03b1 \u2192 Real), (\u2200 (x : \u03b1), LE.le (f x) (g x)) \u2192 LE.le (mean f) (mean g)) \u2192\n        (\u2200 (f g : \u03b1 \u2192 Real), Eq (mean fun x => HAdd.hAdd (f x) (g x)) (HAdd.hAdd (mean f) (mean g))) \u2192\n          (\u2200 (c : Real) (f : \u03b1 \u2192 Real), Eq (mean fun x => HMul.hMul c (f x)) (HMul.hMul c (mean f))) \u2192\n            RestlessMatchings.Prediction.Law \u03b1"
+      },
+      {
+        "name": "RestlessMatchings.Prediction.Law.point",
+        "file": "Statements/Prediction.lean",
+        "lines": [
+          28,
+          33
+        ],
+        "sha256": "364e75ec28dd2c10b7485373eb04dbdfdd82d1d273c43bf713e78df7f1749496",
+        "noncomputable": false,
+        "pp_no_notation": "{\u03b1 : Type} \u2192 \u03b1 \u2192 RestlessMatchings.Prediction.Law \u03b1 := fun {\u03b1} x => { mean := fun f => f x, constant := \u22ef, mono := \u22ef, add := \u22ef, scale := \u22ef }"
+      },
+      {
+        "name": "RestlessMatchings.Prediction.Law.point._proof_1",
+        "file": "Statements/Prediction.lean",
+        "lines": null,
+        "sha256": "cc6dad930f7354928d2436c8d9211a83e33775f1abbbbed460c59ef8232c32bc",
+        "noncomputable": false,
+        "pp_no_notation": "\u2200 {\u03b1 : Type} (x : \u03b1) (x : Real), Eq x x"
+      },
+      {
+        "name": "RestlessMatchings.Prediction.Law.point._proof_2",
+        "file": "Statements/Prediction.lean",
+        "lines": null,
+        "sha256": "cb25755dc86b181c87a8a72385269a3fd4a4641737cee0e5bb4c953de85e9266",
+        "noncomputable": false,
+        "pp_no_notation": "\u2200 {\u03b1 : Type} (x : \u03b1) (x_1 x_2 : \u03b1 \u2192 Real), Eq (HAdd.hAdd (x_1 x) (x_2 x)) (HAdd.hAdd (x_1 x) (x_2 x))"
+      },
+      {
+        "name": "RestlessMatchings.Prediction.Law.point._proof_3",
+        "file": "Statements/Prediction.lean",
+        "lines": null,
+        "sha256": "f28e910ab3af002a60686a6af6f389b3e72947cd38b5840ddf9a8fd0e9707095",
+        "noncomputable": false,
+        "pp_no_notation": "\u2200 {\u03b1 : Type} (x : \u03b1) (x_1 : Real) (x_2 : \u03b1 \u2192 Real), Eq (HMul.hMul x_1 (x_2 x)) (HMul.hMul x_1 (x_2 x))"
+      }
+    ]
+  },
+  "defaults": [
+    {
+      "constant": "RestlessMatchings.Estimation.UniformTransitionEstimation",
+      "file": "Statements/UniformEstimation.lean",
+      "lines": [
+        46,
+        65
+      ],
+      "construct": "HDiv.hDiv",
+      "type": "\u211d"
+    },
+    {
+      "constant": "RestlessMatchings.Estimation.UniformTransitionEstimation",
+      "file": "Statements/UniformEstimation.lean",
+      "lines": [
+        46,
+        65
+      ],
+      "construct": "Inv.inv",
+      "type": "\u211d"
+    },
+    {
+      "constant": "RestlessMatchings.Estimation.UniformTransitionEstimation",
+      "file": "Statements/UniformEstimation.lean",
+      "lines": [
+        46,
+        65
+      ],
+      "construct": "Real.log"
+    },
+    {
+      "constant": "RestlessMatchings.Estimation.UniformTransitionEstimation",
+      "file": "Statements/UniformEstimation.lean",
+      "lines": [
+        46,
+        65
+      ],
+      "construct": "Real.sqrt"
+    },
+    {
+      "constant": "RestlessMatchings.Estimation.empirical",
+      "file": "Statements/UniformEstimation.lean",
+      "lines": [
+        8,
+        13
+      ],
+      "construct": "HDiv.hDiv",
+      "type": "\u211d"
+    }
+  ]
+}
