@@ -1,4 +1,4 @@
-"""Materialize the solver's pinned source tree for Proof Atlas.
+"""Materialize the solver's pinned source tree for Proof Rosetta.
 
 The native solver and the manuscript share Lean sources but use different
 toolchains. Atlas hashes actual files inside each package. This view copies

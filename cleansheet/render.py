@@ -1,4 +1,4 @@
-"""Publish the pinned cLEANsheet reports alongside the existing Proof Atlas."""
+"""Publish the pinned cLEANsheet reports alongside the existing Proof Rosetta."""
 import json
 from html import escape
 from pathlib import Path
@@ -82,13 +82,13 @@ def publish(dist):
                     "The static scan includes the nested solver. The kernel run builds the main "
                     "package’s default Lake target using a read-only cache of the nine dependencies "
                     "pinned in its manifest. The count above includes supporting lemmas. "
-                    "The <a href='../progress.html'>Proof Atlas dashboard</a> tracks the paper’s "
+                    "The <a href='../progress.html'>Proof Rosetta dashboard</a> tracks the paper’s "
                     "13 stated results individually.", dest)
     solver = package("solver", "Native solver package",
                      "This run targets <code>SolverAudit</code> in the checked-in subdirectory. "
                      "The package’s preparation script generates its manifest. Without that step, "
                      "Lake tried to fetch Mathlib inside the offline container. "
-                     "The paper’s <a href='../proofs/index.html'>Proof Atlas</a> separately checks "
+                     "The paper’s <a href='../proofs/index.html'>Proof Rosetta</a> separately checks "
                      "the prepared solver package used by Theorems 2 and 3.", dest)
     report = json.loads((dest / "paper-static.json").read_bytes())["report"]
     sha = report["target"]["commitSha"]
@@ -96,7 +96,7 @@ def publish(dist):
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>cLEANsheet report · Learning Restless Matchings</title>
 <link rel="stylesheet" href="report.css"></head><body><main>
-<nav aria-label="Project"><a href="../">Proof Atlas</a><a href="../progress.html">Proof dashboard</a></nav>
+<nav aria-label="Project"><a href="../">Proof Rosetta</a><a href="../progress.html">Proof dashboard</a></nav>
 <h1>cLEANsheet report</h1><p class="subtitle">Learning Restless Matchings</p>
 <p>Audited {report['generatedAt'][:10]} · <a href="{REPO}/commit/{sha}">Source {sha[:7]}</a>
  · <a href="{TOOL}">cLEANsheet {report['toolVersion']}</a></p>

@@ -4,7 +4,7 @@ LaTeX source for *Learning Restless Matchings: Dynamic-Oracle Regret and Efficie
 
 The [mathematical tutorial](wiopt2027/mathematical-tutorial.md) works from a two-user scheduling example through the estimation, regret, and balanced-price proofs. It includes a short probability refresher, worked calculations, and readings for each technique.
 
-The [public Proof Atlas](https://anrgusc.github.io/restless-matchings/) links all 13 numbered results to their manuscript pages. Open the [verification dashboard](https://anrgusc.github.io/restless-matchings/progress.html) for the status and evidence for each result. The [Lean project](lean-proofs/) contains the independent statements, proofs and reproducible checks.
+The [public Proof Rosetta site](https://anrgusc.github.io/restless-matchings/) links all 13 numbered results to their manuscript pages. Open the [verification dashboard](https://anrgusc.github.io/restless-matchings/progress.html) for the status and evidence for each result. The [Lean project](lean-proofs/) contains the independent statements, proofs and reproducible checks.
 
 | Edition | Entry point | Contents |
 | --- | --- | --- |

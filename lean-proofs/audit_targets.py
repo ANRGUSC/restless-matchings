@@ -1,4 +1,4 @@
-"""Produce Proof Atlas type, dependency, and axiom receipts per paper target."""
+"""Produce Proof Rosetta type, dependency, and axiom receipts per paper target."""
 import json
 from pathlib import Path
 import subprocess

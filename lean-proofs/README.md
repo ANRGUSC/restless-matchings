@@ -1,4 +1,4 @@
-# Restless Matchings proof atlas
+# Restless Matchings · Proof Rosetta
 
 The [reader](https://anrgusc.github.io/restless-matchings/) maps the 13 numbered results in the long manuscript to source passages, dependencies and Lean files. The [dashboard](https://anrgusc.github.io/restless-matchings/progress.html) distinguishes completed paper contracts, checked parts and work in progress. The site hosts the latest [short paper](https://anrgusc.github.io/restless-matchings/latest/short.pdf) and [long paper](https://anrgusc.github.io/restless-matchings/latest/long.pdf). Page references inside the reader open the edition used to check the proofs.
 
@@ -26,7 +26,7 @@ The modules in `Statements/` define the propositions. Modules in `Proofs/` deriv
 From the repository root, use the renderer revision pinned in the Pages workflow.
 
 ```sh
-git clone https://github.com/ANRGUSC/proof-atlas.git tmp/proof-atlas
+git clone https://github.com/ANRGUSC/proof-rosetta.git tmp/proof-atlas
 git -C tmp/proof-atlas checkout 48ab4a8f1ba60d70d38ab2da83595c20667c278e
 python lean-proofs/build_site.py tmp/proof-atlas
 python -m http.server --bind 127.0.0.1 --directory lean-proofs/dist

@@ -1,4 +1,4 @@
-"""Generate type and transitive-axiom receipts using the pinned Proof Atlas."""
+"""Generate type and transitive-axiom receipts using the pinned Proof Rosetta."""
 import argparse
 from pathlib import Path
 import subprocess

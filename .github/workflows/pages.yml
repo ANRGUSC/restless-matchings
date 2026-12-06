@@ -1,4 +1,4 @@
-name: Publish Proof Atlas
+name: Publish Proof Rosetta
 on:
   push:
     branches: [main]
@@ -27,10 +27,10 @@ jobs:
         with:
           ref: pdfs
           path: tmp/published-pdfs
-      - name: Check out the pinned ANRGUSC Proof Atlas renderer
+      - name: Check out the pinned ANRGUSC Proof Rosetta renderer
         uses: actions/checkout@v4
         with:
-          repository: ANRGUSC/proof-atlas
+          repository: ANRGUSC/proof-rosetta
           ref: 48ab4a8f1ba60d70d38ab2da83595c20667c278e
           path: tmp/proof-atlas
       - name: Render with the independently checked receipts for this revision

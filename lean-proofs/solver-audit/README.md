@@ -34,22 +34,22 @@ patch. The final check builds the implementation and checks the transitive
 axiom reports for the optimizer, its applications to the paper and the
 binary machine. [Pinned optimizer](https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/Optimization/LinearProgramming/Optimization.lean) · [Paper application theorems](Audit.lean)
 
-## Reproduce a Proof Atlas receipt
+## Reproduce a Proof Rosetta receipt
 
 The independent specifications for [Theorem 2](SolverAudit/Statements/BPMStatement.lean)
 and [Theorem 3](SolverAudit/Statements/NativeLearner.lean) name the programs whose costs
 they bound. Their imports contain the program definitions and the supporting lemmas
 needed to construct them. The proofs import these specifications and apply the pinned
-optimizer. Proof Atlas checks the full import boundary, including the
+optimizer. Proof Rosetta checks the full import boundary, including the
 [vendored interface modules](statement-vendor-modules.txt) that are built inside the native
 Lake package.
 
 Prepare the Linux build directory using the commands above and check out
-the Proof Atlas revision used by GitHub Pages. From the repository root,
+the Proof Rosetta revision used by GitHub Pages. From the repository root,
 run the auditor on the complete balanced-price and persistent-redraw theorems.
 
 ```sh
-git clone https://github.com/ANRGUSC/proof-atlas.git tmp/proof-atlas
+git clone https://github.com/ANRGUSC/proof-rosetta.git tmp/proof-atlas
 git -C tmp/proof-atlas checkout 48ab4a8f1ba60d70d38ab2da83595c20667c278e
 python3 lean-proofs/solver-audit/audit_claims.py "$build_dir" tmp/proof-atlas \
     /tmp/restless-proof-receipts thm-gmsmatching thm-redraw

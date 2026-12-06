@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       atlas_receipts:
-        description: Generate isolated Proof Atlas receipts for Theorems 2 and 3
+        description: Generate isolated Proof Rosetta receipts for Theorems 2 and 3
         type: boolean
         default: false
   push:
@@ -76,11 +76,11 @@ jobs:
           name: solver-audit-${{ github.sha }}
           path: ${{ runner.temp }}/solver-audit.log
           if-no-files-found: ignore
-      - name: Check out the pinned Proof Atlas for the native receipts
+      - name: Check out the pinned Proof Rosetta for the native receipts
         if: inputs.atlas_receipts
         uses: actions/checkout@v4
         with:
-          repository: ANRGUSC/proof-atlas
+          repository: ANRGUSC/proof-rosetta
           ref: 48ab4a8f1ba60d70d38ab2da83595c20667c278e
           path: tmp/proof-atlas
       - name: Verify both native propositions with statement isolation
