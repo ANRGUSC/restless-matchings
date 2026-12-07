@@ -1,0 +1,335 @@
+{
+  "declaration": "RestlessMatchings.Planning.transfer",
+  "contract": "Contracts/Planning.lean",
+  "expected": "RestlessMatchings.Planning.TransferStatement",
+  "toolchain": "leanprover/lean4:v4.27.0",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "axiom_profile": "Standard classical axioms (Classical.choice, Quot.sound, propext)",
+  "external_packages": [
+    {
+      "name": "aesop",
+      "rev": "cb837cc26236ada03c81837bebe0acd9c70ced7d",
+      "direct": false,
+      "third_party": false,
+      "url": "https://github.com/leanprover-community/aesop"
+    },
+    {
+      "name": "batteries",
+      "rev": "b25b36a7caf8e237e7d1e6121543078a06777c8a",
+      "direct": false,
+      "third_party": false,
+      "url": "https://github.com/leanprover-community/batteries"
+    },
+    {
+      "name": "Cli",
+      "rev": "55c37290ff6186e2e965d68cf853a57c0702db82",
+      "direct": false,
+      "third_party": false,
+      "url": "https://github.com/leanprover/lean4-cli"
+    },
+    {
+      "name": "importGraph",
+      "rev": "8f497d55985a189cea8020d9dc51260af1e41ad2",
+      "direct": false,
+      "third_party": false,
+      "url": "https://github.com/leanprover-community/import-graph"
+    },
+    {
+      "name": "LeanSearchClient",
+      "rev": "5ce7f0a355f522a952a3d678d696bd563bb4fd28",
+      "direct": false,
+      "third_party": false,
+      "url": "https://github.com/leanprover-community/LeanSearchClient"
+    },
+    {
+      "name": "mathlib",
+      "rev": "a3a10db0e9d66acbebf76c5e6a135066525ac900",
+      "direct": true,
+      "third_party": false,
+      "url": "https://github.com/leanprover-community/mathlib4.git"
+    },
+    {
+      "name": "plausible",
+      "rev": "009dc1e6f2feb2c96c081537d80a0905b2c6498f",
+      "direct": false,
+      "third_party": false,
+      "url": "https://github.com/leanprover-community/plausible"
+    },
+    {
+      "name": "proofwidgets",
+      "rev": "c04225ee7c0585effbd933662b3151f01b600e40",
+      "direct": false,
+      "third_party": false,
+      "url": "https://github.com/leanprover-community/ProofWidgets4"
+    },
+    {
+      "name": "Qq",
+      "rev": "bd58c9efe2086d56ca361807014141a860ddbf8c",
+      "direct": false,
+      "third_party": false,
+      "url": "https://github.com/leanprover-community/quote4"
+    }
+  ],
+  "theorem_info": true,
+  "targets": [
+    "Proofs.Planning"
+  ],
+  "input_scope": "module-closure",
+  "checked_inputs": {
+    "Contracts/Planning.lean": "3a54846cb6ae528cae3378ad6176629c1161f73edd6021f0bf94da206017c734",
+    "Proofs/BiasPerturbation.lean": "986085dcbd5aaca4317f9475fbfceef74abcac4339cfe3ec4a19568733a00df4",
+    "Proofs/Planning.lean": "58ef8a6f511641298d40c5e91da106a72ad84b505b7b674d5d60eb2a4465a0f0",
+    "Proofs/Prediction.lean": "3c74e1715ce42a25a610d4671c29407bce9a3b0072637174fb3030846bc7a263",
+    "Statements/BiasPerturbation.lean": "c480e7827ce691eeeb88198f58f97aa25b8a6dad6c589a922d858e560f804358",
+    "Statements/Planning.lean": "8b32143fb11214ded0a9a0f8e309ad306ff5eed23adad7dd9f9a99b615fba2a9",
+    "Statements/Prediction.lean": "b3acf0333670082cd0d3147ac92d65cd0e61041535a87255ecc6d8ee5b154db0",
+    "lake-manifest.json": "0a160c5b861bfb9b89740d158320d6cd4b4f69b9354e4e1b6f83d82fd9cf0da8",
+    "lakefile.toml": "9b69cd5ee84d9b9a864d377382b505bc37d7da62ec18989871d5050e8d60b806",
+    "lean-toolchain": "d55ca0039a5479db5b38919d005b2c427b89b3be4f0184a20f2f4eae931f5bdb"
+  },
+  "checked_lean_loc": 556,
+  "statements": [
+    "Statements"
+  ],
+  "hygiene": {
+    "checked": true,
+    "statements_checked": true
+  },
+  "lean_output": "'RestlessMatchings.Planning.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]\nPROOF-ATLAS-DECL-KIND theorem",
+  "used_local_theorems": [
+    "RestlessMatchings.Planning.Solution.attain",
+    "RestlessMatchings.Planning.Solution.upper",
+    "RestlessMatchings.Planning.block_lower",
+    "RestlessMatchings.Planning.gain_comparison",
+    "RestlessMatchings.Prediction.Law.add",
+    "RestlessMatchings.Prediction.Law.constant",
+    "RestlessMatchings.Prediction.Law.mono",
+    "RestlessMatchings.Prediction.Law.scale",
+    "_private.Proofs.Planning.0.RestlessMatchings.Planning.expect_const",
+    "_private.Proofs.Planning.0.RestlessMatchings.Planning.expect_mono",
+    "_private.Proofs.Planning.0.RestlessMatchings.Planning.expect_shift",
+    "_private.Proofs.Planning.0.RestlessMatchings.Planning.expect_sub",
+    "_private.Proofs.Planning.0.RestlessMatchings.Planning.no_positive_drift",
+    "_private.Proofs.Planning.0.RestlessMatchings.Planning.score_close"
+  ],
+  "used_local_statements": [
+    "RestlessMatchings.Planning.SpanAtMost",
+    "RestlessMatchings.Planning.Within"
+  ],
+  "reachable_local_defs": 14,
+  "reachable_local_theorems": 14,
+  "statement": {
+    "expected": "RestlessMatchings.Planning.TransferStatement",
+    "sha256": "083dec06ceae0ee1d0fa5d4ce6c06bed05fc0847876d7f72b3b288a8a5c153d7",
+    "constants": [
+      {
+        "name": "RestlessMatchings.Planning.Model",
+        "file": "Statements/Planning.lean",
+        "lines": [
+          13,
+          16
+        ],
+        "sha256": "ebef9a0cbe383068c74e001f5c526c0da6f756ea67ae3b3db05b0608e023b2a6",
+        "noncomputable": false,
+        "pp_no_notation": "Type \u2192 Type \u2192 Type"
+      },
+      {
+        "name": "RestlessMatchings.Planning.Model.mk",
+        "file": "Statements/Planning.lean",
+        "lines": [
+          14,
+          14
+        ],
+        "sha256": "ddae744d99377b99c68e00db2fb34da7c1ff51b36e142db685ce0772def5cef4",
+        "noncomputable": false,
+        "pp_no_notation": "{Z A : Type} \u2192 (Z \u2192 A \u2192 Real) \u2192 (Z \u2192 A \u2192 RestlessMatchings.Prediction.Law Z) \u2192 RestlessMatchings.Planning.Model Z A"
+      },
+      {
+        "name": "RestlessMatchings.Planning.Model.next",
+        "file": "Statements/Planning.lean",
+        "lines": [
+          16,
+          16
+        ],
+        "sha256": "a79c715eeccc867eda8ff92045d83973d4c2c1fc1520f8f8cb5cea288f158ad2",
+        "noncomputable": false,
+        "pp_no_notation": "{Z A : Type} \u2192 RestlessMatchings.Planning.Model Z A \u2192 Z \u2192 A \u2192 RestlessMatchings.Prediction.Law Z := fun Z A self => self.2"
+      },
+      {
+        "name": "RestlessMatchings.Planning.Model.reward",
+        "file": "Statements/Planning.lean",
+        "lines": [
+          15,
+          15
+        ],
+        "sha256": "c38065f6452d9e14f83ae91512c13b9ae9be9663cea9b283179e4bc50da38dfd",
+        "noncomputable": false,
+        "pp_no_notation": "{Z A : Type} \u2192 RestlessMatchings.Planning.Model Z A \u2192 Z \u2192 A \u2192 Real := fun Z A self => self.1"
+      },
+      {
+        "name": "RestlessMatchings.Planning.Solution",
+        "file": "Statements/Planning.lean",
+        "lines": [
+          21,
+          27
+        ],
+        "sha256": "5400a0bd0b724ee26b113f389559e16aec3052ce5248c93cb6f8af22f587ca32",
+        "noncomputable": false,
+        "pp_no_notation": "{Z A : Type} \u2192 RestlessMatchings.Planning.Model Z A \u2192 Type"
+      },
+      {
+        "name": "RestlessMatchings.Planning.Solution.bias",
+        "file": "Statements/Planning.lean",
+        "lines": [
+          24,
+          24
+        ],
+        "sha256": "d8bcb4a8a04a3ca6bacf164bde2a25979c6a080e976cae78f8b49ebc0ffbcbe6",
+        "noncomputable": false,
+        "pp_no_notation": "{Z A : Type} \u2192 {m : RestlessMatchings.Planning.Model Z A} \u2192 RestlessMatchings.Planning.Solution m \u2192 Z \u2192 Real := fun Z A m self => self.2"
+      },
+      {
+        "name": "RestlessMatchings.Planning.Solution.gain",
+        "file": "Statements/Planning.lean",
+        "lines": [
+          23,
+          23
+        ],
+        "sha256": "d4ba2709a1b8c42b49443c5bc9c2d28c474cddefa4193cdefb47d1bf622b33bc",
+        "noncomputable": false,
+        "pp_no_notation": "{Z A : Type} \u2192 {m : RestlessMatchings.Planning.Model Z A} \u2192 RestlessMatchings.Planning.Solution m \u2192 Real := fun Z A m self => self.1"
+      },
+      {
+        "name": "RestlessMatchings.Planning.Solution.mk",
+        "file": "Statements/Planning.lean",
+        "lines": [
+          22,
+          22
+        ],
+        "sha256": "d466b2c8a1113427b75f9615c2cab10802b792b14e5729022805cf7cdf10e0d1",
+        "noncomputable": false,
+        "pp_no_notation": "{Z A : Type} \u2192\n  {m : RestlessMatchings.Planning.Model Z A} \u2192\n    (gain : Real) \u2192\n      (bias : Z \u2192 Real) \u2192\n        (select : Z \u2192 A) \u2192\n          (\u2200 (z : Z) (a : A), LE.le (RestlessMatchings.Planning.score m bias z a) (HAdd.hAdd gain (bias z))) \u2192\n            (\u2200 (z : Z), Eq (HAdd.hAdd gain (bias z)) (RestlessMatchings.Planning.score m bias z (select z))) \u2192\n              RestlessMatchings.Planning.Solution m"
+      },
+      {
+        "name": "RestlessMatchings.Planning.Solution.select",
+        "file": "Statements/Planning.lean",
+        "lines": [
+          25,
+          25
+        ],
+        "sha256": "a01bf4b2cd8de01be3375f3a49596a1bbca9b25cd20b9066b4dc85abdbaf0ffa",
+        "noncomputable": false,
+        "pp_no_notation": "{Z A : Type} \u2192 {m : RestlessMatchings.Planning.Model Z A} \u2192 RestlessMatchings.Planning.Solution m \u2192 Z \u2192 A := fun Z A m self => self.3"
+      },
+      {
+        "name": "RestlessMatchings.Planning.SpanAtMost",
+        "file": "Statements/Planning.lean",
+        "lines": [
+          34,
+          35
+        ],
+        "sha256": "0657bcbb6716cac431a817ebc3292400468fcfb9f9786b0b77f9703527483320",
+        "noncomputable": false,
+        "pp_no_notation": "{Z : Type} \u2192 (Z \u2192 Real) \u2192 Real \u2192 Prop := fun {Z} h B => \u2200 (x y : Z), LE.le (HSub.hSub (h x) (h y)) B"
+      },
+      {
+        "name": "RestlessMatchings.Planning.TransferStatement",
+        "file": "Statements/Planning.lean",
+        "lines": [
+          42,
+          48
+        ],
+        "sha256": "a03f7c32ce9b094c07bb2c2d0f7e3ec9c2376a910698a4f4a98c56b89685e88a",
+        "noncomputable": false,
+        "pp_no_notation": "Prop := \u2200 {Z A : Type} (p q : RestlessMatchings.Planning.Model Z A) (sp : RestlessMatchings.Planning.Solution p)\n  (sq : RestlessMatchings.Planning.Solution q) (c B : Real),\n  RestlessMatchings.Planning.SpanAtMost sp.bias B \u2192\n    RestlessMatchings.Planning.SpanAtMost sq.bias B \u2192\n      RestlessMatchings.Planning.Within p q sp.bias c \u2192\n        RestlessMatchings.Planning.Within p q sq.bias c \u2192\n          \u2200 (L : Nat) (z : Z),\n            LE.le (HSub.hSub (HMul.hMul (\u2191L) sp.gain) (RestlessMatchings.Planning.blockReward p sq.select L z))\n              (HAdd.hAdd (HMul.hMul (HMul.hMul 2 \u2191L) c) B)"
+      },
+      {
+        "name": "RestlessMatchings.Planning.TransferStatement._proof_1",
+        "file": "Statements/Planning.lean",
+        "lines": null,
+        "sha256": "b544ac65de6ead4362b021f8600db09b44772bb5b753f4b43f9051691a04eb18",
+        "noncomputable": false,
+        "pp_no_notation": "(HAdd.hAdd 1 1).AtLeastTwo"
+      },
+      {
+        "name": "RestlessMatchings.Planning.Within",
+        "file": "Statements/Planning.lean",
+        "lines": [
+          29,
+          32
+        ],
+        "sha256": "a9276da633ef93d7111b6285f57c5cd55065909fdacd38d2daeac868bd14b298",
+        "noncomputable": false,
+        "pp_no_notation": "{Z A : Type} \u2192 RestlessMatchings.Planning.Model Z A \u2192 RestlessMatchings.Planning.Model Z A \u2192 (Z \u2192 Real) \u2192 Real \u2192 Prop := fun {Z A} p q h c =>\n  \u2200 (z : Z) (a : A),\n    LE.le\n      (HAdd.hAdd (abs (HSub.hSub (p.reward z a) (q.reward z a)))\n        (abs (HSub.hSub ((p.next z a).mean h) ((q.next z a).mean h))))\n      c"
+      },
+      {
+        "name": "RestlessMatchings.Planning.blockReward",
+        "file": "Statements/Planning.lean",
+        "lines": [
+          37,
+          40
+        ],
+        "sha256": "680af24462416cec0037de03f818bf300567582064922238a90fe9a70d6155bc",
+        "noncomputable": false,
+        "pp_no_notation": "{Z A : Type} \u2192 RestlessMatchings.Planning.Model Z A \u2192 (Z \u2192 A) \u2192 Nat \u2192 Z \u2192 Real := fun {Z A} m \u03c0 x x_1 =>\n  Nat.brecOn (motive := fun x => Z \u2192 Real) x\n    (fun x f x_2 =>\n      RestlessMatchings.Planning.blockReward.match_1 (fun x x_3 => Nat.below (motive := fun x => Z \u2192 Real) x \u2192 Real) x\n        x_2 (fun x x_3 => 0) (fun n z x => RestlessMatchings.Planning.score m x.1 z (\u03c0 z)) f)\n    x_1"
+      },
+      {
+        "name": "RestlessMatchings.Planning.blockReward.match_1",
+        "file": "Statements/Planning.lean",
+        "lines": null,
+        "sha256": "b53d6cfe0e2cd35d0c73f81581069db046d9be203dcf08ad033efb80c3e0d62d",
+        "noncomputable": false,
+        "pp_no_notation": "{Z : Type} \u2192\n  (motive : Nat \u2192 Z \u2192 Sort u_1) \u2192\n    (x : Nat) \u2192 (x_1 : Z) \u2192 ((x : Z) \u2192 motive 0 x) \u2192 ((n : Nat) \u2192 (z : Z) \u2192 motive n.succ z) \u2192 motive x x_1 := fun {Z} motive x x_1 h_1 h_2 => Nat.casesOn x (h_1 x_1) fun n => h_2 n x_1"
+      },
+      {
+        "name": "RestlessMatchings.Planning.score",
+        "file": "Statements/Planning.lean",
+        "lines": [
+          18,
+          19
+        ],
+        "sha256": "06e16385a22077d49b4009540f7d399fc311e4b865887daf1b3d1be7cd519dc8",
+        "noncomputable": false,
+        "pp_no_notation": "{Z A : Type} \u2192 RestlessMatchings.Planning.Model Z A \u2192 (Z \u2192 Real) \u2192 Z \u2192 A \u2192 Real := fun {Z A} m h z a => HAdd.hAdd (m.reward z a) ((m.next z a).mean h)"
+      },
+      {
+        "name": "RestlessMatchings.Prediction.Law",
+        "file": "Statements/Prediction.lean",
+        "lines": [
+          11,
+          16
+        ],
+        "sha256": "6e3342375033357595f6f42c137079e31cf1f69557ff6ab0fc983d84d6fabf70",
+        "noncomputable": false,
+        "pp_no_notation": "Type \u2192 Type"
+      },
+      {
+        "name": "RestlessMatchings.Prediction.Law.mean",
+        "file": "Statements/Prediction.lean",
+        "lines": [
+          12,
+          12
+        ],
+        "sha256": "35caabd2fa81ccc5a86206316d7a55093d0a86f1b57f3367a162bdca6673f564",
+        "noncomputable": false,
+        "pp_no_notation": "{\u03b1 : Type} \u2192 RestlessMatchings.Prediction.Law \u03b1 \u2192 (\u03b1 \u2192 Real) \u2192 Real := fun \u03b1 self => self.1"
+      },
+      {
+        "name": "RestlessMatchings.Prediction.Law.mk",
+        "file": "Statements/Prediction.lean",
+        "lines": [
+          11,
+          11
+        ],
+        "sha256": "61b4d5f1f43dfecfcb0f973dd9c9c0efa5002f7d38fed07e32f6e7dc1662e399",
+        "noncomputable": false,
+        "pp_no_notation": "{\u03b1 : Type} \u2192\n  (mean : (\u03b1 \u2192 Real) \u2192 Real) \u2192\n    (\u2200 (c : Real), Eq (mean fun x => c) c) \u2192\n      (\u2200 (f g : \u03b1 \u2192 Real), (\u2200 (x : \u03b1), LE.le (f x) (g x)) \u2192 LE.le (mean f) (mean g)) \u2192\n        (\u2200 (f g : \u03b1 \u2192 Real), Eq (mean fun x => HAdd.hAdd (f x) (g x)) (HAdd.hAdd (mean f) (mean g))) \u2192\n          (\u2200 (c : Real) (f : \u03b1 \u2192 Real), Eq (mean fun x => HMul.hMul c (f x)) (HMul.hMul c (mean f))) \u2192\n            RestlessMatchings.Prediction.Law \u03b1"
+      }
+    ]
+  },
+  "defaults": []
+}
