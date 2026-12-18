@@ -1,33 +1,52 @@
 \begin{proof}
-Multiplying the kernel error in~\eqref{eq:kpert} by the global span $E\Lambda$ would charge all $E$ edges every time one predicted observation changes. We can isolate exactly which coordinate changes.
+Fix $z$, $A$ and $R\in\{P,Q\}$. We want to compare two expectations of the same function $h_R$. In both expectations the current information label is $z$ and the assignment is $A$. The only difference is the distribution used to generate the observations on $A$.
 
-\step{1}{Interpolate between product laws}
-Keep the label $z$, action $A$, and function $h_R$ fixed. Enumerate the selected edges as $e_1,\ldots,e_m$ locally, with $m=|A|$. Write $p_i=b_{e_i}^P(z)$, $q_i=b_{e_i}^Q(z)$, and define
+We first record a consequence of the calculation leading to~\eqref{eq:rewardone}. Let $p,q$ be distributions on a finite set $S$ and let $f$ be any real-valued function on $S$. Put $a=\min_x f(x)$ and $b=\max_x f(x)$. Since $\sum_x(p(x)-q(x))=0$,
 \[
- \mu_i=\left(\bigotimes_{j\le i}p_j\right)
-           \otimes\left(\bigotimes_{j>i}q_j\right),\qquad 0\le i\le m.
+ \sum_x(p(x)-q(x))f(x)=\sum_x(p(x)-q(x))(f(x)-a).
 \]
-The empty product has mass one. For $f(x)=h_R(U(z,A,x))$ the desired signed difference is
-\[
- \mu_m f-\mu_0 f=\sum_{i=1}^m(\mu_i f-\mu_{i-1}f).
-\]
-For example, for two edges we pass from $q_1q_2$ to $p_1q_2$ and then to $p_1p_2$. These intermediate measures describe a single comparison at $z$. They need not arise from a model in $\cP$.
+If $a=b$, the right-hand side is zero. Otherwise $0\le(f(x)-a)/(b-a)\le1$. Applying the argument of~\eqref{eq:rewardone} to this last function and multiplying by $b-a$ gives
+\begin{equation}
+ \left|\sum_x(p(x)-q(x))f(x)\right|\le(b-a)\TV(p,q).\label{eq:tvtest}
+\end{equation}
 
-\step{2}{Bound one substitution}
-In the $i$th difference, all variables except $x_i$ have the same joint law $\nu_i$ in the two integrals. For fixed remaining observations $x_{-i}$ let $f_i(u)=f(x_{-i},u)$, inserting $u$ in position $i$. The two updates for $u,u'$ agree on every unselected edge and reset all other selected edges identically. Only the pair $(u,1)$ can change to $(u',1)$. Lemma~\ref{lem:span} therefore gives $\spn(f_i)\le\Lambda$ for every $x_{-i}$. Using~\eqref{eq:tvtest},
+Order the selected edges as $A=\{e_1,\ldots,e_k\}$ and use the distributions $\nu_0,\ldots,\nu_k$ defined in the proof of Lemma~\ref{lem:tensor}. Recall that $\nu_i$ uses the observation distributions under $P$ on the first $i$ edges and those under $Q$ on all the remaining edges. Write
+\[
+ D_i=\sum_{x_A}\nu_i(x_A)h_R(U(z,A,x_A)).
+\]
+In particular, $D_0=K_Q^A h_R(z)$ and $D_k=K_P^A h_R(z)$. Thus
+\begin{equation}
+ (K_P^A-K_Q^A)h_R(z)=\sum_{i=1}^k(D_i-D_{i-1}).\label{eq:hybrid}
+\end{equation}
+
+Fix $i$ and fix the observations $x_{-i}$ on the other $k-1$ edges. For $u\in\cS_{e_i}$, let $x_A(u)$ be the vector obtained by inserting $u$ in coordinate $i$ and define
+\[
+ f_{x_{-i}}(u)=h_R(U(z,A,x_A(u))).
+\]
+For example, if $A=\{e_1,e_2\}$ and $i=2$, we keep the observation on $e_1$ fixed and vary only the observation on $e_2$. In comparing $x_A(u)$ and $x_A(v)$, the updated label of $e_i$ is $(u,1)$ in the first case and $(v,1)$ in the second. Every other selected edge has the same observation in both cases. Every unselected edge has its age increased by one in both cases. Consequently, the two next labels differ in at most one edge. Lemma~\ref{lem:span} gives
+\[
+ |f_{x_{-i}}(u)-f_{x_{-i}}(v)|\le\Lambda
+ \quad\text{for every }u,v\in\cS_{e_i}.
+\]
+In particular, the difference between the maximum and the minimum of $f_{x_{-i}}$ is at most $\Lambda$.
+
+As in Lemma~\ref{lem:tensor}, write $p_i=b_{e_i}^P(z)$, $q_i=b_{e_i}^Q(z)$ and let $w_i(x_{-i})$ be the common product probability of the remaining coordinates. By~\eqref{eq:tvtest} and~\eqref{eq:belieftv},
 \begin{align*}
- |\mu_i f-\mu_{i-1}f|
- &\le\sum_{x_{-i}}\nu_i(x_{-i})|(p_i-q_i)f_i|\\
- &\le\Lambda\TV(p_i,q_i)
- \le\Lambda^2\epsilon_{e_i}.
+ &|D_i-D_{i-1}|\\
+ &=\left|\sum_{x_{-i}}w_i(x_{-i})\sum_u(p_i(u)-q_i(u))f_{x_{-i}}(u)\right|\\
+ &\le\sum_{x_{-i}}w_i(x_{-i})
+ \left|\sum_u(p_i(u)-q_i(u))f_{x_{-i}}(u)\right|\\
+ &\le\sum_{x_{-i}}w_i(x_{-i})\Lambda\TV(p_i,q_i)\\
+ &=\Lambda\TV(p_i,q_i)\le\Lambda^2\epsilon_{e_i}.
 \end{align*}
-The first $\Lambda$ measures the value of the changed observation. The second comes from prediction over its preceding age.
+Here the equality in the last line uses $\sum_{x_{-i}}w_i(x_{-i})=1$. Taking absolute values in~\eqref{eq:hybrid} and summing these bounds proves~\eqref{eq:biaspert}. For $A=\varnothing$ the two updates are identical and the sum in~\eqref{eq:hybrid} is zero.
 
-\step{3}{Add immediate and future errors}
-Summing proves~\eqref{eq:biaspert}. The reward calculation in Lemma~\ref{lem:tensor} contributes at most $\Lambda\sum_{e\in A}\epsilon_e$. Thus the sum of absolute errors is at most
-\[
- (\Lambda+\Lambda^2)\sum_{e\in A}\epsilon_e
- \le H(\Lambda+\Lambda^2)\Delta(P,Q).
-\]
-This holds for either bias and all $z,A$, including the empty sum. Taking the supremum proves~\eqref{eq:csharp}.
+Finally, adding~\eqref{eq:rpert} gives
+\begin{align*}
+ &|\bar r_P(z,A)-\bar r_Q(z,A)|+|(K_P^A-K_Q^A)h_R(z)|\\
+ &\le\Lambda\sum_{e\in A}\epsilon_e+\Lambda^2\sum_{e\in A}\epsilon_e\\
+ &\le |A|(\Lambda+\Lambda^2)\Delta(P,Q)\\
+ &\le H(\Lambda+\Lambda^2)\Delta(P,Q).
+\end{align*}
+Taking the supremum over $z,A,R$ proves~\eqref{eq:csharp}. The reason the global bound $E\Lambda$ does not enter this calculation is that we applied~\eqref{eq:tvtest} after fixing all but one observation.
 \end{proof}

@@ -1,46 +1,145 @@
+\subsection{Prediction and matching tensorization}
+\begin{lemma}[Prediction and matching tensorization]\label{lem:tensor}
+Let $P,Q\in\cP$, and put
+\begin{equation}
+ \epsilon_e=\max_{x\in\cS_e}\TV\big(P_e(x,\cdot),Q_e(x,\cdot)\big),
+ \qquad\Lambda=\frac1{1-\rho}.\label{eq:epsilon}
+\end{equation}
+For every edge $e$, state $x\in\cS_e$, and integer $d\ge0$,
+\begin{equation}
+ \TV(\delta_xP_e^d,\delta_xQ_e^d)\le\Lambda\epsilon_e\le\Lambda\Delta(P,Q)\label{eq:power}
+\end{equation}
+and
+\begin{equation}
+ \TV\big(b_e^P(z),b_e^Q(z)\big)\le\Lambda\epsilon_e.\label{eq:belieftv}
+\end{equation}
+For every information label $z$ and assignment $A$,
+\begin{equation}
+ |\bar r_P(z,A)-\bar r_Q(z,A)|\le\Lambda\sum_{e\in A}\epsilon_e\le|A|\Lambda\Delta(P,Q),\label{eq:rpert}
+\end{equation}
+and
+\begin{equation}\begin{aligned}
+ \TV\big(K_P(\cdot\mid z,A),K_Q(\cdot\mid z,A)\big)
+ &\le\Lambda\sum_{e\in A}\epsilon_e\\
+ &\le|A|\Lambda\Delta(P,Q).
+\end{aligned}\label{eq:kpert}\end{equation}
+Here $\delta_x$ is the point mass at $x$, and $K_R(\cdot\mid z,A)$ denotes the distribution of the next information label when the selected observations are generated under model $R$.
+\end{lemma}
 \begin{proof}
-We first compare two beliefs at the same age. We then assemble the individual errors into a bound for a matching. This order matters because ages can be arbitrarily large.
-
-\step{1}{Perturb one transition}
-Fix an edge, suppress its subscript on $P,Q$, and write $\epsilon_e=\max_x\TV(P(x,\cdot),Q(x,\cdot))$. For any common starting distribution $\mu$ and any destination set $F$,
-\begin{align*}
- (\mu P)(F)-(\mu Q)(F)
- &=\sum_x\mu(x)[P(x,F)-Q(x,F)]\\
- &\le\sum_x\mu(x)\epsilon_e=\epsilon_e .
-\end{align*}
-Maximizing over $F$ proves the row bound for a mixture. Now put $a_d=\TV(\mu P^d,\mu Q^d)$. Insert the intermediate distribution $\mu P^d Q$. By the triangle inequality and Preliminary Lemma~\ref{pre:dob},
-\begin{align*}
- a_{d+1}
- &\le\TV(\mu P^d P,\mu P^d Q)\\
- &\quad+\TV((\mu P^d)Q,(\mu Q^d)Q)\\
- &\le\epsilon_e+\rho a_d.
-\end{align*}
-The first term pays for changing the last transition. In the second, both distributions undergo the same transition, so their earlier discrepancy contracts. Starting at $a_0=0$ gives
+Fix an edge $e$ and abbreviate $P_e,Q_e$ by $P,Q$ in the first part of the proof. Assumption~\ref{ass:regularity} gives
 \[
- a_d\le\epsilon_e\sum_{j=0}^{d-1}\rho^j
- =\epsilon_e\frac{1-\rho^d}{1-\rho}\le\Lambda\epsilon_e .
+ \max_{u,v\in\cS_e}\TV\big(Q(u,\cdot),Q(v,\cdot)\big)\le\rho<1.
 \]
-This also holds at zero age with the empty sum. Taking $\mu=\delta_x$ proves~\eqref{eq:power}. Taking $\mu$ to be the common initial law proves the corresponding statement before the first observation, with the elapsed time included in the unobserved label.
+Let $\eta$ be a signed vector with $\sum_y\eta(y)=0$, and set $m=\|\eta\|_{\rm TV}=\frac12\sum_y|\eta(y)|$. We first establish $\|\eta Q^j\|_{\rm TV}\le\rho^j\|\eta\|_{\rm TV}$, for all $j\ge0$.
 
-\step{2}{Control the expected reward}
-Fix $z,A$ and abbreviate $p_e=b_e^P(z)$ and $q_e=b_e^Q(z)$. Since $0\le r_e\le1$, equations~\eqref{eq:barreward} and~\eqref{eq:tvtest} imply
+If $m=0$, then $\eta=0$ and the claim is immediate. Otherwise, define
+\[
+ \alpha(y)=\frac{\max\{\eta(y),0\}}m,\qquad
+ \gamma(y)=\frac{\max\{-\eta(y),0\}}m.
+\]
+Because $\eta$ has total mass zero, both $\alpha$ and $\gamma$ are probability distributions, and $\eta=m(\alpha-\gamma)$. By linearity of multiplication by $Q^j$,
+\[
+ \eta Q^j=m(\alpha Q^j-\gamma Q^j).
+\]
+Both $\alpha Q^j$ and $\gamma Q^j$ are probability distributions. Preliminary Lemma~\ref{pre:dob} therefore gives
+\begin{align}
+ \|\eta Q^j\|_{\rm TV}&=m\,\TV(\alpha Q^j,\gamma Q^j)\nonumber\\
+ &\le m\rho^j\TV(\alpha,\gamma)\nonumber\\
+ &\le\rho^j\|\eta\|_{\rm TV},\qquad j\ge0.\label{eq:signed}
+\end{align}
+Now, for $d\ge1$, the matrix identity
+\[
+ P^d-Q^d=\sum_{i=0}^{d-1}P^i(P-Q)Q^{d-1-i}
+\]
+follows by writing its $i$th summand as $P^{i+1}Q^{d-1-i}-P^iQ^{d-i}$. All intermediate terms cancel. Multiplying by $\delta_x$ gives
+\begin{equation}
+ \delta_xP^d-\delta_xQ^d=\sum_{i=0}^{d-1}\delta_xP^i(P-Q)Q^{d-1-i}.\label{eq:telpower}
+\end{equation}
+For each $i$, set $\mu_i=\delta_xP^i$ and $\eta_i=\mu_i(P-Q)$. The vector $\mu_i$ is a probability distribution. Also $\sum_y\eta_i(y)=0$, since every row of both $P$ and $Q$ sums to one. The triangle inequality for finite sums gives
+\begin{align}
+ \|\eta_i\|_{\rm TV}
+ &=\tfrac12\sum_y\left|\sum_u\mu_i(u)[P(u,y)-Q(u,y)]\right|\label{eq:rowone}\\
+ &\le\sum_u\mu_i(u)\tfrac12\sum_y|P(u,y)-Q(u,y)|\label{eq:rowtwo}\\
+ &=\sum_u\mu_i(u)\TV\big(P(u,\cdot),Q(u,\cdot)\big)\le\epsilon_e.\label{eq:rowthree}
+\end{align}
+Equations~\eqref{eq:signed} and~\eqref{eq:telpower} therefore imply
 \begin{align*}
- |\bar r_P(z,A)-\bar r_Q(z,A)|
- &\le\sum_{e\in A}|p_e r_e-q_e r_e|\\
- &\le\sum_{e\in A}\TV(p_e,q_e)\\
- &\le\Lambda\sum_{e\in A}\epsilon_e.
+ &\TV(\delta_xP^d,\delta_xQ^d)\\
+ &=\tfrac12\sum_y\left|(\delta_xP^d)(y)-(\delta_xQ^d)(y)\right|\\
+ &\overset{(a)}{=}\|\delta_xP^d-\delta_xQ^d\|_{\rm TV}\\
+ &=\left\|\sum_{i=0}^{d-1}\eta_iQ^{d-1-i}\right\|_{\rm TV}\\
+ &\le\sum_{i=0}^{d-1}\|\eta_iQ^{d-1-i}\|_{\rm TV}\\
+ &\le\sum_{i=0}^{d-1}\rho^{d-1-i}\|\eta_i\|_{\rm TV}\\
+ &\overset{(b)}{\le}\epsilon_e\sum_{i=0}^{d-1}\rho^{d-1-i}\\
+ &\le\frac{\epsilon_e}{1-\rho}=\Lambda\epsilon_e,
 \end{align*}
-Each summand is bounded by $\Lambda\Delta(P,Q)$, giving~\eqref{eq:rpert}.
+where (a) follows by the definition of total variation and the TV norm of a zero-mass signed vector and (b) follows from~\eqref{eq:rowone}--\eqref{eq:rowthree}. For $d=0$, both distributions equal $\delta_x$, so the same bound holds. This proves the first inequality of~\eqref{eq:power}. The second inequality of~\eqref{eq:power} follows simply from the definition of $\Delta(P,Q)$.
 
-\step{3}{Compare the entire observation vector}
-Given the past and the chosen action, each model has a product law. Indeed, the action uses the observed past and fresh private randomness. Revealing the selected coordinates fixes those states and leaves the conditional laws of other independent coordinates unchanged. Independent transitions then give the product law at the next slot. Starting from independent initial laws proves this assertion by induction even for adaptive actions.
+We next compare predicted observations at an information label $z$. If edge $e$ was last seen in state $s_e$ and has age $a_e$, its observation distribution under model $R$ is $b_e^R(z)=\delta_{s_e}R_e^{a_e}$. Thus~\eqref{eq:power} gives
+\begin{equation}
+ \TV\big(b_e^P(z),b_e^Q(z)\big)\le\Lambda\epsilon_e.\label{eq:observed}
+\end{equation}
+Before the first observation of $e$, both models start from the same known initial distribution $\nu_e$. In that case $b_e^R(z)=\nu_e R_e^{a_e}$. Since $\nu_e R_e^{a_e}=\sum_x\nu_e(x)\delta_x R_e^{a_e}$, the triangle inequality and~\eqref{eq:power} give~\eqref{eq:observed} in this case as well. This proves~\eqref{eq:belieftv}.
 
-Draw a maximal pair $(X_e,X'_e)$ for each selected edge independently of the other pairs. The first vector has law $\bigotimes_{e\in A}p_e$ and the second has law $\bigotimes_{e\in A}q_e$. For any event $D$ on observation vectors,
+Now we focus on proving~\eqref{eq:rpert}. For an edge $e$, define
 \begin{align*}
- \Pr(X_A\in D)-\Pr(X'_A\in D)
- &\le\Pr(X_A\ne X'_A)\\
- &\le\sum_{e\in A}\Pr(X_e\ne X'_e)\\
- &=\sum_{e\in A}\TV(p_e,q_e).
+ v_e(y)&=b_e^P(z)(y)-b_e^Q(z)(y),\\
+ v_e^+(y)&=\max\{v_e(y),0\},\qquad v_e^-(y)=\max\{-v_e(y),0\}.
 \end{align*}
-For a set of next labels $B$, take $D=\{x_A:U(z,A,x_A)\in B\}$. This preimage has the same definition in both models. Maximizing over $B$ gives~\eqref{eq:kpert}. For an empty matching both updates simply age all labels and the difference is zero.
+Both $b_e^P(z)$ and $b_e^Q(z)$ are probability distributions, so $\sum_y v_e(y)=0$. Therefore
+\begin{align*}
+ \sum_y v_e^+(y)=\sum_y v_e^-(y)
+ &=\tfrac12\sum_y|v_e(y)|\\
+ &=\TV\big(b_e^P(z),b_e^Q(z)\big).
+\end{align*}
+Since $v_e=v_e^+-v_e^-$ and $0\le r_e(y)\le1$,
+\begin{align*}
+ \sum_y v_e(y)r_e(y)
+ &=\sum_y v_e^+(y)r_e(y)-\sum_y v_e^-(y)r_e(y)\\
+ &\le\sum_y v_e^+(y)=\TV\big(b_e^P(z),b_e^Q(z)\big).
+\end{align*}
+The same expression is at least $-\sum_y v_e^-(y)=-\TV(b_e^P(z),b_e^Q(z))$. Thus
+\begin{equation}
+ \left|\sum_y[b_e^P(z)(y)-b_e^Q(z)(y)]r_e(y)\right|
+ \le\TV\big(b_e^P(z),b_e^Q(z)\big).\label{eq:rewardone}
+\end{equation}
+By the definition of the expected assignment reward,
+\[
+ \bar r_R(z,A)=\sum_{e\in A}\sum_{y\in\cS_e}b_e^R(z)(y)r_e(y).
+\]
+Applying the triangle inequality, then~\eqref{eq:rewardone} and~\eqref{eq:observed}, gives
+\begin{align*}
+ &|\bar r_P(z,A)-\bar r_Q(z,A)|\\
+ &\le\sum_{e\in A}\left|\sum_y[b_e^P(z)(y)-b_e^Q(z)(y)]r_e(y)\right|\\
+ &\le\sum_{e\in A}\TV\big(b_e^P(z),b_e^Q(z)\big)\\
+ &\le\Lambda\sum_{e\in A}\epsilon_e\\
+ &\le |A|\Lambda\Delta(P,Q).
+\end{align*}
+
+It remains to prove~\eqref{eq:kpert}. Order the selected edges as $A=\{e_1,\ldots,e_k\}$. For each $j$ put $p_j=b_{e_j}^P(z)$ and $q_j=b_{e_j}^Q(z)$. The selected observation vector $X_A=(X_{e_1},\ldots,X_{e_k})$ has distribution $\prod_{j=1}^k p_j(x_{e_j})$ under $P$ and $\prod_{j=1}^k q_j(x_{e_j})$ under $Q$. For $i=0,\ldots,k$, define a probability distribution on $\cS_A=\prod_{j=1}^k\cS_{e_j}$ by
+\[
+ \nu_i(x_A)=\left(\prod_{j=1}^i p_j(x_{e_j})\right)
+             \left(\prod_{j=i+1}^k q_j(x_{e_j})\right).
+\]
+Thus $\nu_0$ is the observation law under $Q$ and $\nu_k$ is the observation law under $P$. The distributions $\nu_i$ and $\nu_{i-1}$ differ only in the factor for edge $e_i$. Write $x_{-i}$ for all other observation coordinates and $w_i(x_{-i})$ for their common product probability. Then
+\begin{align*}
+ &\TV(\nu_i,\nu_{i-1})\\
+ &=\tfrac12\sum_{x_{-i}}\sum_{x_{e_i}}w_i(x_{-i})|p_i(x_{e_i})-q_i(x_{e_i})|\\
+ &=\left(\sum_{x_{-i}}w_i(x_{-i})\right)\TV(p_i,q_i)=\TV(p_i,q_i).
+\end{align*}
+Using the triangle inequality and then~\eqref{eq:observed},
+\begin{equation}
+ \TV(\nu_k,\nu_0)\le\sum_{i=1}^k\TV(\nu_i,\nu_{i-1})\le\Lambda\sum_{e\in A}\epsilon_e,\label{eq:producttv}
+\end{equation}
+where the last inequality uses~\eqref{eq:belieftv}. The next label is the deterministic function $U(z,A,X_A)$ of the observation vector. For any set $B$ of possible next labels, define $F_B=\{x_A\in\cS_A:U(z,A,x_A)\in B\}$. The same update rule $U$ is used under both models, so
+\[
+ K_P(B\mid z,A)=\nu_k(F_B),\qquad K_Q(B\mid z,A)=\nu_0(F_B).
+\]
+By the definition of total variation on the finite observation space,
+\begin{align*}
+ |K_P(B\mid z,A)-K_Q(B\mid z,A)|
+ &=|\nu_k(F_B)-\nu_0(F_B)|\\
+ &\le\TV(\nu_k,\nu_0).
+\end{align*}
+Taking the maximum over all sets $B$ and applying~\eqref{eq:producttv} proves $\TV(K_P(\cdot\mid z,A),K_Q(\cdot\mid z,A))\le\Lambda\sum_{e\in A}\epsilon_e$. Finally, $\epsilon_e\le\Delta(P,Q)$ for each $e$, which gives the stated uniform bound.
 \end{proof}

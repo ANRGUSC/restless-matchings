@@ -1,7 +1,6 @@
 \begin{proof}
 The true channels evolve at every slot. We will estimate those channels, build finite tables for a separate planning problem, and execute only the designated decisions on the true channels. The benchmark remains the finite-horizon oracle on the original channels.
 
-\step{1}{Specify the learner before any data arrive}
 Use the supplied rational bounds directly. For real bounds one can relax $p_0$ downwards to a positive rational and $\rho$ upwards to a rational below one. For example choose dyadic lower bounds in $(p_0/2,p_0]$ and $((1-\rho)/2,1-\rho]$ for the two positive quantities $p_0$ and $1-\rho$. This changes only fixed constants. Below the symbols denote the bounds used by the learner.
 
 Let $b_T=\lceil\log_2(2T)\rceil$. Choose the least positive integers $q,D$ satisfying
@@ -11,7 +10,6 @@ Let $b_T=\lceil\log_2(2T)\rceil$. Choose the least positive integers $q,D$ satis
 \end{equation}
 Set $\tau=C(q+1)$ and choose price tolerance $\xi_0=1/T$. If the horizon ends during the cover, stop there. Otherwise every edge has been observed. Use fixed tie rules for all choices below. This specifies the same algorithm for small and large horizons. The concentration threshold is used only to analyze it.
 
-\step{2}{Fit inside the redraw family}
 On one edge let $\widetilde p_{ij}$ be the empirical transition row, uniform if unvisited. Fit $Q_{ij}=\theta\mathbf1_{\{i=j\}}+\omega_j$ by minimizing $s$ subject to
 \begin{align*}
  0\le\theta&\le\rho,\qquad \omega_j\ge0,\qquad
@@ -23,7 +21,6 @@ The feasible parameter set for $(\theta,\omega)$ is closed and bounded and conta
 
 For two distinct origins the fitted row difference is $\theta(\delta_i-\delta_j)$, so its TV is $\theta\le\rho$. Thus both true and fitted models satisfy the regularity used in Lemmas~\ref{lem:estimate} and~\ref{lem:tensor}. For $T\ge2$ take $\delta=1/T$. When $q$ meets the threshold, the event $\mathcal B=\{\Delta(P,Q)\le\beta(q,\delta)\}$ has probability at least $1-\delta$.
 
-\step{3}{Replace the infinite sequence of ages by a table}
 Set $\pi=\omega/(1-\theta)$ on each fitted edge. At designated age $y$ the planner uses
 \[
  K_e(y)_{ij}=\theta^{d}\mathbf1_{\{i=j\}}+(1-\theta^d)\pi_j,
@@ -38,8 +35,7 @@ For $y>D$, the difference of the two fitted rows at ages $y,D$ equals $(\theta^y
 \end{equation}
 as a uniform bound on predictive TV error. This holds simultaneously for all ages, including ages chosen adaptively after the fit.
 
-\step{4}{Compute a certificate with additive accuracy}
-Find nonnegative prices with actual residual $\xi\le\xi_0$ by Appendix~\ref{app:pricebits}. At these prices solve the local problems exactly. The planner is evaluated on partial matchings. Step 1 of Theorem~\ref{thm:gmsmatching} upper-bounds every such policy's gain by $3B+\xi$, so $g_{\rm plan}\le3B+\xi$. Step 5 gives a conditional credit at least $B-\xi$ on every initialized scheduling slot. Subtracting these bounds gives
+Find nonnegative prices with actual residual $\xi\le\xi_0$ by Appendix~\ref{app:pricebits}. At these prices solve the local problems exactly. The planner is evaluated on partial matchings. Equation~\eqref{eq:bpmupper} in Theorem~\ref{thm:gmsmatching} upper-bounds every such policy's gain by $3B+\xi$, so $g_{\rm plan}\le3B+\xi$. Equation~\eqref{eq:gmsdrift3} gives a conditional credit at least $B-\xi$ on every initialized scheduling slot. Subtracting these bounds gives
 \[
  \frac{g_{\rm plan}}3-(B-\xi)
  \le\frac{3B+\xi}{3}-B+\xi=\frac{4\xi}{3}.
@@ -48,7 +44,6 @@ Thus the certificate uses $\alpha=3$ and $\kappa=4\xi_0/3$. This deduction does 
 
 On $K_{m,n}$ a partial matching of size $a$ leaves $m-a$ users and $n-a\ge m-a$ channels. Pair the free users with distinct free channels and discard the extra observations, including during clearing. These are plays on the physical paths. Integrating them out uses $P_e^sP_e^t=P_e^{s+t}$ in the true model. The truncated tables need not satisfy this identity because they are queried only at designated ages.
 
-\step{5}{Accumulate the conditional reward bound}
 Condition on a cover history in $\mathcal B$. Write $L=T-\tau$ and let $S_0$ be the number of remaining slots spent clearing, truncated at $L$. Define
 \[
  A_0=(1+\Lambda)/3+1/p_0,\qquad
@@ -72,15 +67,13 @@ The true full-assignment oracle earns at most $Tg_P+B_0$ by Lemma~\ref{lem:span}
 \end{align}
 Only the terms for the oracle and lost benchmark slots are divided by three. Endpoint losses incurred by the learner are paid in full.
 
-\step{6}{Check the rate and all horizons}
 Let $x=(T^2 b_T/C^2)^{1/3}$. Minimality gives $x\le q<x+1$. Thus $\tau\le C^{1/3}T^{2/3}b_T^{1/3}+2C$. For fixed problem parameters $q/\log(2T)\to\infty$ and $\tau/T\to0$. The concentration threshold and cover feasibility both hold eventually. Since $b_T$ is comparable to $\log(2T)$,
 \begin{align*}
  T\beta(q,1/T)
- &\le c_0T\sqrt{\frac{S+\log(c_2EST)}{p_0 x}}\\
+ &\le 4T\sqrt{\frac{S+\log(2EST)}{p_0 x}}\\
  &=O\big(T^{2/3}(\log(2T))^{1/3}\big).
 \end{align*}
 The logarithmic exponent here is $1/2-1/6=1/3$. The terms $T\rho^D,T\xi_0,T\delta$ are bounded by one. Equation~\eqref{eq:redrawtotal} proves the required order for large $T$. For each excluded positive integer horizon, including $T=1$, the ratio $HT/[T^{2/3}(\log(2T))^{1/3}]$ is finite. Increasing $C_0$ to dominate their finite maximum proves the claim for all $T$. Omitting $b_T$ in the block choice, as in the shorter empirical cover, gives the weaker square-root logarithmic factor.
 
-\step{7}{Verify the computational dependence}
 Compute $b_T$ from the binary length of $2T-1$ and find $q$ by integer comparisons in~\eqref{eq:learnbudget}. If $\rho=0$ take $D=1$. Otherwise $\log\rho\le-(1-\rho)$ gives $\rho^d\le e^{-d/\Lambda}$, so $D\le1+\Lambda\log T$, also for $T=1$. Exact multiplication of rational powers suffices to test the stopping rule. The fit uses linear inequalities after introducing one absolute-deviation variable per entry. Its rational solution has polynomial bit length. Each table entry uses at most $D$ powers of a fitted parameter. Appendix~\ref{app:pricebits} bounds the remaining price iterations, local solves and scheduling steps, with precision depending on $\log T$. This proves the stated preprocessing and per-decision costs. The time to collect the observations is counted separately in physical slots.
 \end{proof}

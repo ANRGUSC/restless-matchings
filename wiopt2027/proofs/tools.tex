@@ -1,18 +1,16 @@
-\subsection{Three probability tools}
-We will use concentration to learn a row, coupling to compare two observation histories, and contraction to control the effect of an old observation. We give the details because each argument will be applied conditionally, after some of the observations are already known.
-
+\subsection{Preliminary lemmas}
 \begin{prelim}[Conditional Hoeffding]\label{pre:hoeff}
-Let $\mathcal D$ be a sigma field. Suppose $\E[Z\mid\mathcal D]=0$ and $a\le Z\le b$ almost surely, where the endpoints are finite and $\mathcal D$-measurable. For every real $\lambda$,
+Let $\mathcal G$ be a sigma algebra. Suppose $\E[Z\mid\mathcal G]=0$ and $a\le Z\le b$ almost surely, where $a$ and $b$ are $\mathcal G$-measurable. Then, for every $\theta\in\mathbb R$,
 \[
- \E[e^{\lambda Z}\mid\mathcal D]
- \le \exp\{\lambda^2(b-a)^2/8\}\quad\text{a.s.}
+ \E[e^{\theta Z}\mid\mathcal G]\le
+ \exp\left(\frac{\theta^2(b-a)^2}{8}\right)\quad\text{almost surely}.
 \]
 \end{prelim}
 \begin{proof}
-The endpoints are known when we condition. The conditional mean lies between them, so $a\le0\le b$. On $a=b$ we have $Z=0$. Otherwise put $d=b-a$, $p=-a/d$ and $s=\lambda d$. Convexity bounds the exponential on the interval by the line through its endpoint values:
+The endpoints are known when we condition. The conditional mean lies between them, so $a\le0\le b$. On $a=b$ we have $Z=0$. Otherwise put $d=b-a$, $p=-a/d$ and $s=\theta d$. Convexity bounds the exponential on the interval by the line through its endpoint values:
 \[
- e^{\lambda Z}\le \frac{b-Z}{d}e^{\lambda a}
-                      +\frac{Z-a}{d}e^{\lambda b}.
+ e^{\theta Z}\le \frac{b-Z}{d}e^{\theta a}
+                      +\frac{Z-a}{d}e^{\theta b}.
 \]
 Taking conditional expectations replaces the two weights by $1-p$ and $p$. Thus the logarithm of our upper bound is
 \[
@@ -26,47 +24,87 @@ $\psi''(s)=u(1-u)\le1/4$. Taylor's formula with its integral remainder gives, fo
 Exponentiating proves the claim. All computations may first be restricted to the events $|a|+|b|\le n$, $d\ge1/n$ and then extended by taking their union.
 \end{proof}
 
-For laws $p,q$ on a finite set, the signed difference has total mass zero. The sum of its positive entries therefore equals the sum of the magnitudes of its negative entries. A set $F$ collects at most the positive mass, and $F=\{x:p(x)>q(x)\}$ collects all of it. Consequently
-\begin{align}
- \TV(p,q)&=\max_F[p(F)-q(F)]\nonumber\\
- &=1-\sum_x\min\{p(x),q(x)\}.\label{eq:tvset}
-\end{align}
-Taking complements reverses the difference. For $a\le f\le b$, subtracting $a$ from $f$ leaves $(p-q)f$ unchanged. Bounding $f-a$ by $b-a$ on the positive entries and interchanging $p,q$ gives
-\begin{equation}
- |pf-qf|\le(b-a)\TV(p,q).\label{eq:tvtest}
-\end{equation}
-Here $pf=\sum_x p(x)f(x)$. This estimate will apply to a continuation value as well as to a reward.
-
-\begin{prelim}[Maximal coupling]\label{pre:couple}
-There is a joint law $C$ of $(X,Y)$ with marginal laws $p,q$ and $\Pr(X\ne Y)=\TV(p,q)$.
+\begin{prelim}[Maximal coupling of finite distributions]\label{pre:couple}
+Let $p$ and $q$ be probability distributions on a finite set $S$. There is a joint distribution $C(u,v)$ on $S\times S$ such that
+\[
+ \sum_v C(u,v)=p(u),\qquad \sum_u C(u,v)=q(v),
+\]
+and
+\[
+ \sum_{u\ne v} C(u,v)=\TV(p,q).
+\]
+Moreover, one can generate a pair with joint law $C$ by first observing $v$ with distribution $q$ and then generating $u$ with conditional probability $C(u,v)/q(v)$ whenever $q(v)>0$.
 \end{prelim}
 \begin{proof}
-Set $c_x=\min(p(x),q(x))$, $m=1-\sum_xc_x$. Every joint law has diagonal mass at $(x,x)$ at most $c_x$. Thus disagreement has probability at least $m$. Assign all the available diagonal mass first. When $m=0$ this completes the construction. Otherwise put
+Set $c_y=\min\{p(y),q(y)\}$ and
 \[
- C(x,y)=\mathbf1_{\{x=y\}}c_x+
-             \frac{(p(x)-c_x)(q(y)-c_y)}{m}.
+ d=1-\sum_{y\in S}c_y=\TV(p,q).
 \]
-Both residual vectors are nonnegative and sum to $m$. Summing over $y$ gives $c_x+p(x)-c_x=p(x)$, and summing over $x$ gives $q(y)$. At each $x$ at least one residual vanishes. Hence the second term puts no mass on the diagonal and the lower bound is attained.
+If $d>0$, define
+\[
+ C(u,v)=\mathbf1\{u=v\}c_u+
+ \frac{(p(u)-c_u)(q(v)-c_v)}{d}.
+\]
+Since $\sum_u(p(u)-c_u)=\sum_v(q(v)-c_v)=d$, summing this expression over $v$ gives $p(u)$, and summing it over $u$ gives $q(v)$. For each $y$, at least one of $p(y)-c_y$ and $q(y)-c_y$ is zero. Hence $C(y,y)=c_y$, so
+\[
+ \sum_{u\ne v}C(u,v)=1-\sum_y C(y,y)=1-\sum_y c_y=d.
+\]
+If $d=0$, then $p=q$. Set $C(u,v)=\mathbf1\{u=v\}p(u)$ instead.
+
+Finally, the second marginal of $C$ is $q$. Thus, when $q(v)>0$, the numbers $C(u,v)/q(v)$ sum to one over $u$ and define the stated conditional sampling rule. Values of this rule when $q(v)=0$ are immaterial.
 \end{proof}
 
 \begin{prelim}[Dobrushin contraction]\label{pre:dob}
-For any stochastic matrix $Q$ on a finite set,
+Let $Q$ be a transition matrix on a finite state space $S$, and suppose
 \[
- \TV(pQ,qQ)\le\operatorname{Dob}(Q)\TV(p,q).
+ \max_{x,y\in S}\TV\big(Q(x,\cdot),Q(y,\cdot)\big)\le\rho.
 \]
-In particular, if $\operatorname{Dob}(Q)\le\rho$, the factor after $d$ transitions is at most $\rho^d$.
+Then, for any probability distributions $p,q$ on $S$,
+\[
+ \TV(pQ,qQ)\le\rho\,\TV(p,q).
+\]
+Consequently, for any states $x,y$ and integer $d\ge0$,
+\[
+ \TV(\delta_xQ^d,\delta_yQ^d)\le\rho^d\TV(\delta_x,\delta_y)\le\rho^d.
+\]
 \end{prelim}
 \begin{proof}
-If $m=\TV(p,q)=0$ there is nothing to prove. Otherwise $\alpha=(p-q)_+/m$ and $\beta=(q-p)_+/m$ are probability vectors, with positive parts taken entrywise. Since each sums to one, for any set $F$,
+For a distribution $p$ and a subset $F\subseteq S$, write
+\[
+ (pQ)(F)=\sum_{u\in S}p(u)Q(u,F),\quad
+ Q(u,F)=\sum_{v\in F}Q(u,v).
+\]
+Fix $p,q$, and put $m=\TV(p,q)$. If $m=0$, then $p=q$, so the first inequality is immediate.
+
+Suppose $m>0$. Define two distributions
+\[
+ \alpha(u)=\frac{(p(u)-q(u))_+}{m},\qquad
+ \beta(u)=\frac{(q(u)-p(u))_+}{m}.
+\]
+Indeed, the positive entries of $p-q$ sum to $m$, as do the positive entries of $q-p$. Moreover,
+\[
+ p(u)-q(u)=m\big(\alpha(u)-\beta(u)\big).
+\]
+For any $F\subseteq S$, we therefore have
 \begin{align*}
  &(pQ)(F)-(qQ)(F)\\
- &\quad=m\sum_{i,j}\alpha_i\beta_j[Q(i,F)-Q(j,F)]\\
- &\quad\le m\sum_{i,j}\alpha_i\beta_j\operatorname{Dob}(Q)
- =m\operatorname{Dob}(Q).
+ &\quad=m\sum_u\big(\alpha(u)-\beta(u)\big)Q(u,F)\\
+ &\quad=m\sum_{u,v}\alpha(u)\beta(v)\big(Q(u,F)-Q(v,F)\big).
 \end{align*}
-Maximize over $F$ using~\eqref{eq:tvset}. Reapply the inequality to the two new distributions at each step, starting with factor one for $d=0$.
-\end{proof}
-A useful interpretation of the regularity assumption follows immediately. Two rows of an $s$-state matrix with entries at least $p_0$ overlap by at least $sp_0$. Equation~\eqref{eq:tvset} then bounds the contraction coefficient by $1-sp_0$.
+The second equality holds because $\sum_u\alpha(u)=\sum_v\beta(v)=1$. By the assumption on $Q$,
+\[
+ |Q(u,F)-Q(v,F)|\le\TV\big(Q(u,\cdot),Q(v,\cdot)\big)\le\rho.
+\]
+Hence
+\[
+ |(pQ)(F)-(qQ)(F)|\le m\rho\sum_{u,v}\alpha(u)\beta(v)=m\rho.
+\]
+Taking the maximum over $F$ proves $\TV(pQ,qQ)\le\rho\,\TV(p,q)$.
 
-\subsection{Learning from consecutive observations}
-The shift in~\eqref{eq:cover} maps distinct user indices to distinct channels because $m\le n$. For a fixed $(i,j)$ exactly one shift, $c=(j-i)\bmod n$, selects it. Thus a block gives every edge in it an uninterrupted path with $q$ transitions. Adjacent transitions share a state. Our concentration argument must accommodate this dependence.
+Finally, apply this inequality repeatedly:
+\begin{align*}
+ \TV(\delta_xQ^d,\delta_yQ^d)&\le\rho\,\TV(\delta_x Q^{d-1},\delta_y Q^{d-1})\\
+ &\le\cdots\le\rho^d\TV(\delta_x,\delta_y)\le\rho^d.
+\end{align*}
+For $d=0$, the same statement holds with $Q^0$ equal to the identity matrix.
+\end{proof}

@@ -1,7 +1,6 @@
 \begin{proof}
 The two comparisons needed here concern the value assigned by the planner and the reward actually earned by its decisions. We keep both on the same space of actual labels.
 
-\step{1}{Lift the capped planner to actual ages}
 Fix the fitted model $Q$ and a positive integer $D$. Let $c_D$ replace every observed age $y$ by $\min(y,D)$. All edges have been observed after the cover. For an unselected edge
 $\min(\min(y,D)+1,D)=\min(y+1,D)$, and a selected edge resets to age one. Thus capping after an update gives the same label as updating a capped label with the same observation and then capping. Write $W_\ell(z)$ for the capped optimal value evaluated at $c_D(z)$. Denote its one-slot reward and update expectation on actual labels by $\bar r_D,K_D^A$. They use $Q_e^{\min(y,D)}$ on each selected edge.
 
@@ -14,7 +13,6 @@ For $y>D$, insert the uncapped fitted prediction. The discrepancy due to truncat
 For $y\le D$ it vanishes. Lemma~\ref{lem:tensor} therefore gives the uniform per-edge error
 $u=\Lambda\Delta(P,Q)+\rho^D$ relative to truth.
 
-\step{2}{Bound a Bellman update}
 For two copies of the capped system, repeat the simulation in Lemma~\ref{lem:span}. After the first common play of an edge the two capped ages at the next play are both $\min(d,D)\ge1$. A disagreement therefore propagates with probability at most $\rho^{\min(d,D)}\le\rho$. The first discrepancy costs at most one. Summing the same geometric series shows that changing one label changes $W_\ell$ by at most $\Lambda$, uniformly in $\ell$. Applying the substitutions in Lemma~\ref{lem:biaspert} to $W_\ell$ gives for each $z,A$
 \begin{align*}
  |\bar r_P-\bar r_D|&\le Hu,\\
@@ -22,21 +20,18 @@ For two copies of the capped system, repeat the simulation in Lemma~\ref{lem:spa
 \end{align*}
 Set $K=H(1+\Lambda)u$.
 
-\step{3}{Compare the optima}
 Let $d_\ell=\sup_z|V^*_{P,\ell}(z)-W_\ell(z)|$ over post-cover labels. For the same first action, insert the intermediate expression $\bar r_P+K_P^A W_{\ell-1}$. The cost of changing continuation functions under a probability law is at most $d_{\ell-1}$. Changing the law and reward at fixed continuation costs at most $K$. Taking maxima preserves this uniform bound. Consequently
 \[
  d_0=0,\qquad d_\ell\le d_{\ell-1}+K,\qquad d_L\le LK .
 \]
 
-\step{4}{Evaluate the maximizing actions}
-At slot $t$ of exploitation, put $\ell=L-t+1$. The deployed action maximizes the capped recursion with $\ell$ slots left. Its equality and Step 2 give under the true law
+At slot $t$ of exploitation, put $\ell=L-t+1$. The deployed action maximizes the capped recursion with $\ell$ slots left. Its Bellman equality and the preceding one-slot bound give under the true law
 \[
  \E_P[Y_t+W_{\ell-1}(Z_{t+1})\mid\mathcal F_t]
  \ge W_\ell(Z_t)-K ,
 \]
 using local slot indices. Sum in expectation. Every interior value cancels with the value at the next decision and $W_0=0$. The reward is at least $W_L(z)-LK$, hence at least $V^*_{P,L}(z)-2LK$. We did not need a span estimate for the value of a fixed, possibly suboptimal, policy under $P$.
 
-\step{5}{Separate fitting and truncation}
 Use the lower bridge $V^*_{P,L}(z)\ge Lg_P-B_0$. The total loss $2LK$ splits into
 \[
  2LH(\Lambda+\Lambda^2)\Delta(P,Q)
@@ -46,7 +41,7 @@ The first term is exactly the fitting term used in Theorem~\ref{thm:main}. The s
 \end{proof}
 
 \subsection{Restarting without knowing the horizon}
-Take successive epochs of planned lengths $N_j=2^j$, $j\ge0$. On entering epoch $j$ choose $\delta_j=(N_j+1)^{-2}$ and use fresh cover data. Conditional on the entering history, the initial states need not be stationary. Step 2 of Lemma~\ref{lem:estimate} applies for every starting law. Use a whole epoch for exploration if the required cover cannot fit.
+Take successive epochs of planned lengths $N_j=2^j$, $j\ge0$. On entering epoch $j$ choose $\delta_j=(N_j+1)^{-2}$ and use fresh cover data. Conditional on the entering history, the initial states need not be stationary. Lemma~\ref{lem:estimate} applies for every starting law. Use a whole epoch for exploration if the required cover cannot fit.
 
 For a completed epoch or a prefix of length $l\le N_j$, let $R_j(l)$ be its expected reward conditional on entry. Write $\tau_j=C(q_j+1)$ and $\beta_j=\beta(q_j,\delta_j)$. When the planned cover fits and meets the concentration threshold,
 \begin{align*}

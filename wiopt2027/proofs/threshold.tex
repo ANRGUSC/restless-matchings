@@ -1,7 +1,6 @@
 \begin{proof}
 A tight constraint gives the earliest age at which a play can earn its required credit. The issue is whether a state that an optimizer seems to avoid can lack such an age.
 
-\step{1}{Expose all slack terms}
 Fix primal and dual optima $x$ and $(h,v)$ at the given $c$. Adding a constant to $v$ changes no difference. Normalize its minimum to zero. Write
 $s_{k,t}=c+th-r_k-f_k(t)\Delta v_k\ge0$. Subtracting the primal value from the dual value and using state balance gives
 \begin{align*}
@@ -11,7 +10,6 @@ $s_{k,t}=c+th-r_k-f_k(t)\Delta v_k\ge0$. Subtracting the primal value from the d
 \end{align*}
 Every term on the right is nonnegative. Since $h=w_e>0$, time is fully used, so some $x_{k,t}>0$. Each positive coordinate forces the corresponding slack to vanish.
 
-\step{2}{Reach all states}
 Let $m_k=\sum_t x_{k,t}$. For $m_k>0$ and any arc with $\nu(k,j)>0$, balance at $j$ implies
 \[
  m_j\ge\sum_t x_{k,t}f_k(t)\nu(k,j)
@@ -19,7 +17,6 @@ Let $m_k=\sum_t x_{k,t}$. For $m_k>0$ and any arc with $\nu(k,j)>0$, balance at 
 \]
 Starting from a state of positive mass, follow a directed path to any desired state. Strong connectivity propagates positivity along the path. Each state therefore has a positive coordinate at a candidate age, and hence a tight inequality. The finite candidate set gives a smallest such age. The reasoning works for any optimal dual potential, including at ties.
 
-\step{3}{Locate the threshold for negative drift}
 For $t'>t$,
 \[
  s_{k,t'}-s_{k,t}

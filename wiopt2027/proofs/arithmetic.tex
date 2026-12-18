@@ -10,7 +10,6 @@ and otherwise set $s_e=0$. The local LP bound gives $0\le s_e\le1$. In either ca
 \end{align*}
 We used a secant for each edge. This remains valid when the interval crosses several different maximizing bases.
 
-\step{1}{Bound the contraction uniformly}
 For a vector $x$ on vertices,
 \begin{align*}
  x^\top A x
@@ -20,7 +19,6 @@ For a vector $x$ on vertices,
 \end{align*}
 All added squares are nonnegative, so $x^\top A x\ge\|x\|_2^2$. Put $L=1+2\Delta_G$ in this appendix. Every eigenvalue of the symmetric matrix $I-A/L$ lies in $[0,1-1/L]$. Subtracting two gradient steps therefore multiplies their distance by at most $1-1/L$. In particular, use $\lambda'=\lambda^*$, which is fixed by the step since $G(\lambda^*)=0$.
 
-\step{2}{Control the rounding accumulated over time}
 Balance and $0\le F_e\le1$ give $0\le\lambda^*_v\le\Delta_G$. Clipping each updated coordinate to this interval cannot increase its distance to the corresponding target coordinate. Round next to the nearest multiple of $2^{-p}$, breaking ties downwards. Both endpoints are grid points. The Euclidean norm of the rounding change is at most $\sqrt{n_V}\,2^{-p}$. Starting at zero, put $d_i=\|\lambda^{(i)}-\lambda^*\|_2$ and $r=1-1/L$. Then
 \begin{align*}
  d_{i+1}&\le r d_i+\sqrt{n_V}\,2^{-p},\\
@@ -29,7 +27,6 @@ Balance and $0\le F_e\le1$ give $0\le\lambda^*_v\le\Delta_G$. Clipping each upda
 \end{align*}
 The second term stays bounded independently of the number of updates. This is why fixed precision throughout the iteration suffices.
 
-\step{3}{Choose grid precision and iteration count}
 For $0<z\le1$, choose the least $p\ge0$ with $2^p\ge2Ln_V/z$ and take
 \[
  k=L\left\lceil\log_2(1+2n_V\Delta_G/z)\right\rceil .
@@ -41,7 +38,6 @@ The grid term is at most $z/(2\sqrt{n_V})\le z/2$. Since $\log_2 x\ge\log x$ for
 \]
 Thus $d_k\le z$. For rational $z$ the ceiling is the least integer $j$ with $2^j z\ge z+2n_V\Delta_G$. Integer comparisons after clearing denominators suffice for both choices.
 
-\step{4}{Distinguish residual accuracy from exact recovery}
 The previous spectral estimate gives $\|G(\lambda)-G(\lambda^*)\|_2\le L\|\lambda-\lambda^*\|_2$. Cauchy--Schwarz yields
 \[
  \|G(\lambda)\|_1\le\sqrt{n_V}\|G(\lambda)\|_2
@@ -55,7 +51,6 @@ For Theorem~\ref{thm:gmsmatching} instead use $z=1/(4J^2)$. The denominator boun
 \]
 At most one such fraction lies within $z$ of a computed coordinate. The true one lies there and has approximation error at most $1/(4J^2)<1/(2b^2)$. By the continued-fraction criterion it appears among the convergents of that coordinate~\cite[Ch.~6]{schrijver1986}. Compute them by the Euclidean algorithm, test denominators and distances exactly, and take the unique qualifying rational. An exact zero is covered by the same test. Because $0\le\lambda_v^*\le\Delta_G$, its numerator is at most $J\Delta_G$. Recompute all edge values and check~\eqref{eq:vectorbalance} to verify the result.
 
-\step{5}{Bound intermediate encodings}
 A stored coordinate has $O(p+\log(1+\Delta_G))$ bits. The sum of two such dyadics has the same denominator and at most one extra numerator bit. In each iteration call the exact edge LP once per edge at these prices. Each returned rational has polynomial encoding length by the rational LP bound. To sum incident values at a vertex, one may multiply their denominators. The product's bit length is at most the sum of their bit lengths. Converting to that denominator and adding at most $\Delta_G$ terms requires only polynomially many additional bits. Division by $L$, clipping and rounding all use integer operations on these intermediate values. The next iteration begins anew at the chosen dyadic precision, so large intermediate denominators never accumulate across iterations.
 
 The number of iterations is polynomial in graph size and $\log(1/z)$ because $L=1+2\Delta_G$ is bounded in terms of the explicit graph. For exact recovery $\log(1/z)=\log4+2\log J$, and the determinant argument above bounds $\log J$ polynomially. Thus neither enumeration of active bases nor a loop of length $J$ is needed.

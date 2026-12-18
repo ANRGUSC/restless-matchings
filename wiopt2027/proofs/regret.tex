@@ -1,7 +1,6 @@
 \begin{proof}
 The oracle is allowed to use the first slots differently from the learner. We will place a single deterministic upper bound on its entire return and compare the learner to that bound after each possible exploration history.
 
-\step{1}{Freeze the information at commitment}
 Write $\tau=C(q+1)$, $L=T-\tau$, and let $\mathcal D$ contain the observations, actions and private choices through exploration. Then $\widehat P$ and $Z_{\tau+1}$ are known given $\mathcal D$. Define
 \[
  \mathcal B=\{\Delta(P,\widehat P)\le\beta(q,\delta)\},
@@ -14,7 +13,6 @@ By Lemma~\ref{lem:estimate}, $\Pr(\mathcal B^c)\le\delta$. The event belongs to 
 \]
 Uniformity in the initial label is essential here. The fitted matrix and the label are computed from the same data.
 
-\step{2}{Keep the comparator's own history}
 Let $W=V^*_{P,T}(z_1)$. This is a number determined before either policy acts. By Lemma~\ref{lem:span}, $W\le Tg_P+B_0$. Let $R(\mathcal D)=W-\E_P[\sum_{t=1}^T Y_t\mid\mathcal D]$. The learner's cover rewards are nonnegative. On $\mathcal B$,
 \begin{align*}
  R(\mathcal D)
@@ -24,7 +22,6 @@ Let $W=V^*_{P,T}(z_1)$. This is a number determined before either policy acts. B
 \end{align*}
 where $\beta=\beta(q,\delta)$ and $g_P\le H$. One endpoint comes from the oracle's horizon and one from exploitation. We never require the oracle to visit the learner's label at commitment.
 
-\step{3}{Average over the estimate}
 For any history, $W\le HT$ and learner reward is nonnegative, so $R(\mathcal D)\le HT$. The tower rule therefore yields
 \begin{align*}
  \Reg_T(P)
@@ -34,12 +31,11 @@ For any history, $W\le HT$ and learner reward is nonnegative, so $R(\mathcal D)\
 \end{align*}
 This also covers $L=0$. The conditional difference itself can be negative, which is harmless because the upper bound on the good event is nonnegative.
 
-\step{4}{Optimize the integer block length}
 For $T>1$ choose $\delta=1/T$. Write
 \begin{align*}
  a&=HC,\\
- b&=2c_0D_0\sqrt{(S+\log(c_2EST))/p_0},\\
- q_{\min}&=\left\lceil c_1p_0^{-1}\log(c_2EST)\right\rceil .
+ b&=8D_0\sqrt{(S+\log(2EST))/p_0},\\
+ q_{\min}&=\left\lceil 16p_0^{-1}\log(4EST)\right\rceil .
 \end{align*}
 Apart from $a+2B_0+H$, the bound is $f(q)=aq+bTq^{-1/2}$. For positive real $x$,
 \[

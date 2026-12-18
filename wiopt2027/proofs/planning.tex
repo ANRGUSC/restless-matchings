@@ -1,7 +1,6 @@
 \begin{proof}
 There are three possible sources of loss. The true and fitted optimal gains differ, the approximate planner need not achieve the fitted optimum, and its fitted value may overstate its deployed reward. Only the third comparison uses the approximate policy's bias.
 
-\step{1}{Write the equation for a fixed policy}
 Let $\pi(a\mid z)$ be its action probabilities. For $R=P,Q$ define
 \begin{align*}
  \bar r_R^\pi(z)&=\sum_a\pi(a\mid z)\bar r_R(z,a),\\
@@ -13,7 +12,6 @@ The policy is fixed in both expressions. By assumption there is a scalar $g_Q^\p
 \]
 This is the Poisson equation for the fitted policy. Unlike the optimality equation, it averages with the given action probabilities.
 
-\step{2}{Change the law at one decision}
 Write $d=\Delta(P,Q)$. For fixed $z,a$, the immediate reward error is at most $H\Lambda d$ by~\eqref{eq:rpert}. To compare the expected next values, hold every selected observation except one fixed. Two outcomes on the remaining edge change only one coordinate of the successor. By the hypothesis on $u_Q$ the range of the resulting function is at most $b$. Equation~\eqref{eq:tvtest} bounds the change of its expectation by $b\Lambda d$. Substituting all $|a|\le H$ factors and averaging over the common action probabilities gives
 \[
  |\bar r_P^\pi-\bar r_Q^\pi|
@@ -21,7 +19,6 @@ Write $d=\Delta(P,Q)$. For fixed $z,a$, the immediate reward error is at most $H
 \]
 Indeed, the absolute value of each weighted sum is at most the weighted sum of the absolute values, and the weights sum to one.
 
-\step{3}{Sum along the physical trajectory}
 Insert this bound into the Poisson equation. Conditioning before the randomized decision under $P$ gives
 \begin{align*}
  &\E_P^\pi[Y_t+u_Q(Z_{t+1})\mid\cH_t]\\
@@ -33,7 +30,6 @@ Take expectations and sum over the block. The endpoint difference $u_Q(z)-\E u_Q
  \le B_0+LH\Lambda(1+b)d .
 \]
 
-\step{4}{Add the omitted comparisons}
 Let $R_L$ denote the expected block reward on the left. The following identity separates the sources:
 \begin{align*}
  Lg_P-R_L&=L(g_P-g_Q)+L(g_Q-g_Q^\pi)\\

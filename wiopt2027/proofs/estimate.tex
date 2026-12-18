@@ -1,85 +1,194 @@
-\begin{proof}
-We prove the more explicit assertion that
+\subsection{Uniform transition estimation}
+Let $\mathcal E$ be the edge set and $E=|\mathcal E|$. Edge $e$ has a finite state space $\cS_e$. Set $S=\max_e|\cS_e|$. The true transition model is $P=(P_e:e\in\mathcal E)\in\cP$, where $\cP$ is the admissible model class. Assume $P_e(x,y)\ge p_0>0$ for every $e$ and $x,y\in\cS_e$ (Assumption~\ref{ass:regularity}). During its cover block, edge $e$ is played in $q+1$ consecutive slots, yielding observations $X_{e,0},X_{e,1},\ldots,X_{e,q}$ and exactly $q$ adjacent pairs $(X_{e,i},X_{e,i+1})$, $0\le i<q$.
+
+For $x,y\in\cS_e$, define the observed departure and transition counts
 \begin{align}
- q&\ge16p_0^{-1}\log(4ES/\delta)
- \quad\Longrightarrow\nonumber\\
- \Delta(P,\widehat P)&\le4\sqrt{\frac{S+\log(2ES/\delta)}{p_0q}}
- .
- \label{eq:explicit}
+ N_e(x)&=\sum_{i=0}^{q-1}\mathbf1\{X_{e,i}=x\},\nonumber\\
+ C_e(x,y)&=\sum_{i=0}^{q-1}\mathbf1\{X_{e,i}=x,X_{e,i+1}=y\}.\label{eq:counts}
 \end{align}
-The conclusion holds with probability at least $1-\delta$. Thus $c_1=16,c_2=4,c_0=4$ suffice in the common notation of the lemma. All logarithms without a subscript are natural.
+Thus $N_e(x)=\sum_y C_e(x,y)$. Define every entry of the empirical transition matrix by
+\begin{equation}
+ \widetilde P_e(x,y)=
+ \begin{cases}C_e(x,y)/N_e(x),&N_e(x)>0,\\
+ \mathbf1\{y=x\},&N_e(x)=0.
+ \end{cases}\label{eq:empirical}
+\end{equation}
+The second line specifies the paper's arbitrary zero-count row, a point mass at $x$. In particular, $\widetilde P_e$ is a stochastic matrix even when some states are not visited.
 
-\step{1}{Separate visits from outcomes}
-Fix an edge and an origin $x$. Denote its consecutive observations by $X_0,\ldots,X_q$, and its past through $X_i$ by $\mathcal D_i=\sigma(X_0,\ldots,X_i)$. We may include the history before the block in each $\mathcal D_i$. No assumption about the starting distribution is needed. For $0\le i<q$ define $I_i=\mathbf1_{\{X_i=x\}}$, and for a set $F$ of destinations let $p_F=P_e(x,F)$. Write
+For probability laws $\mu,\nu$ on a common finite set, and for any two collections of stochastic matrices $Q=(Q_e)$ and $R=(R_e)$ on the respective edge state spaces, define
 \begin{align*}
- N&=\sum_{i=0}^{q-1}I_i,&
- D_i&=I_i(\mathbf1_{\{X_{i+1}\in F\}}-p_F),&
- M_F&=\sum_{i=0}^{q-1}D_i .
+ \TV(\mu,\nu)&=\tfrac12\sum_y|\mu(y)-\nu(y)|,\\
+ \Delta(Q,R)&=\max_{e\in\mathcal E}\max_{x\in\cS_e}\TV\big(Q_e(x,\cdot),R_e(x,\cdot)\big).
 \end{align*}
-Each visit to $x$ by time $q-1$ contributes exactly one departure. If $N>0$, the empirical row $\widetilde P_e$ satisfies
-\[
- \widetilde P_e(x,F)-p_F
- =\frac{\sum_i I_i\mathbf1_{\{X_{i+1}\in F\}}-Np_F}{N}
- =M_F/N.
-\]
-The denominator depends on the same path as the numerator. We will bound a joint event involving both.
+The definition of $\Delta$ also applies when one argument is $\widetilde P$, which need not belong to $\cP$. Assume the minimum below is attained and choose any
+\begin{equation}
+ \widehat P\in\arg\min_{Q\in\cP}\Delta(\widetilde P,Q).\label{eq:project}
+\end{equation}
 
-\step{2}{Secure enough departures}
-Ignore $X_0$ for the lower bound. Let $N'=\sum_{i=1}^{q-1}I_i$, $\mu=p_0(q-1)$ and $k=\mu/2$. Given $\mathcal D_{i-1}$, the probability of $I_i=1$ is $P_e(X_{i-1},x)\ge p_0$. For $\lambda>0$,
+\begin{lemma}[Uniform transition estimation]\label{lem:estimate}
+If
+\begin{equation}
+ q\ge16p_0^{-1}\log\frac{4ES}{\delta},\label{eq:minimumq}
+\end{equation}
+then the projected CCM estimate satisfies, with probability at least $1-\delta$,
+\begin{equation}
+ \Delta(P,\widehat P)\le\beta(q,\delta):=
+ 4\sqrt{\frac{S+\log(2ES/\delta)}{p_0q}}.\label{eq:confidence}
+\end{equation}
+The union is over $ES$ transition rows, not matchings.
+\end{lemma}
+\begin{proof}
+Fix $0<\delta<1$, an edge $e$, and an origin state $x\in\cS_e$. For this proof abbreviate $X_i=X_{e,i}$. $X_0$ may have any distribution. For $i=0,\ldots,q-1$ set
+\[
+ I_i=\mathbf1\{X_i=x\},\qquad N=\sum_{i=0}^{q-1}I_i=N_e(x).
+\]
+Thus $N$ is exactly the number of observed transitions $(X_i,X_{i+1})$ whose origin is $x$. For a destination set $F\subseteq\cS_e$, let
 \begin{align*}
- \E[e^{-\lambda I_i}\mid\mathcal D_{i-1}]
- &=1-(1-e^{-\lambda})P_e(X_{i-1},x)\\
- &\le \exp[-p_0(1-e^{-\lambda})].
+ p_F&=P_e(x,F)=\sum_{y\in F}P_e(x,y),\\
+ M_F&=\sum_{i=0}^{q-1} I_i\big(\mathbf1\{X_{i+1}\in F\}-p_F\big).
 \end{align*}
-All earlier factors are measurable at this conditioning time. Removing one factor at a time by the tower rule gives
-$\E e^{-\lambda N'}\le e^{-\mu(1-e^{-\lambda})}$.
-Since $N\ge N'$, Markov's inequality gives
+Indeed, $\sum_{y\in F} C_e(x,y)=\sum_{i=0}^{q-1}I_i\mathbf1\{X_{i+1}\in F\}$ (see the definition of $C_e$ in~\eqref{eq:counts}). Thus, when $N>0$, the definition~\eqref{eq:empirical} gives the exact identity
+\begin{equation}
+ \widetilde P_e(x,F)-P_e(x,F)=\frac{M_F}{N}.\label{eq:ratio}
+\end{equation}
+The sums start at $i=0$ because $(X_0,X_1)$ is the first eligible transition. Only the lower bound on the count below omits $i=0$, since the law of $X_0$ is unrestricted.
+
+\medskip\noindent\emph{Visits to the origin state.}
+Put $N'=\sum_{i=1}^{q-1}I_i$, so $N\ge N'$, and let $\mathcal F_i=\sigma(X_0,\ldots,X_i)$ be the sigma algebra generated by the observations of this edge through index $i$. For $1\le i<q$, the Markov property and the positivity assumption imply
+\[
+ \E[I_i\mid\mathcal F_{i-1}]=\Pr(X_i=x\mid\mathcal F_{i-1})
+ =P_e(X_{i-1},x)\ge p_0 .
+\]
+For any $\lambda>0$, because $I_i$ is a zero--one variable,
 \begin{align*}
- \Pr(N<k)&\le\Pr(e^{-\lambda N'}>e^{-\lambda k})\\
- &\le\exp\{\mu(\lambda/2-1+e^{-\lambda})\}.
+ &\E[e^{-\lambda I_i}\mid\mathcal F_{i-1}]\\
+ &=e^{-\lambda}\Pr(I_i=1\mid\mathcal F_{i-1})+\Pr(I_i=0\mid\mathcal F_{i-1})\\
+ &=e^{-\lambda}\E[I_i\mid\mathcal F_{i-1}]+[1-\E[I_i\mid\mathcal F_{i-1}]]\\
+ &=1-(1-e^{-\lambda})\E[I_i\mid\mathcal F_{i-1}]\\
+ &\le1-p_0(1-e^{-\lambda})\le\exp\{-p_0(1-e^{-\lambda})\}.
 \end{align*}
-With $\lambda=\log 2$, the exponent is $-\mu(1-\log 2)/2\le-\mu/8$. In particular the bound includes the event $N=0$.
-
-\step{3}{Control the numerator at the observed count}
-Here we condition one step later. Given $\mathcal D_i$ we know whether the transition starts at $x$. Its centered increment satisfies
-\[
- \E[D_i\mid\mathcal D_i]
- =I_i(P_e(X_i,F)-p_F)=0.
-\]
-If $I_i=0$ the increment vanishes. Otherwise the two possible values are $-p_F$ and $1-p_F$. The interval length is $I_i$, whose square is also $I_i$. Preliminary Lemma~\ref{pre:hoeff} gives
-\[
- \E[\exp(\lambda D_i-\lambda^2 I_i/8)
-        \mid\mathcal D_i]\le1.
-\]
-For $j\le q$ let $W_j$ be the product of these exponential factors over $0\le i<j$, so $W_0=1$. Because $W_j$ is $\mathcal D_j$-measurable,
-$\E[W_{j+1}\mid\mathcal D_j]\le W_j$. Hence
-\[
- \E W_q=\E\exp(\lambda M_F-\lambda^2N/8)\le1.
-\]
-Take $\lambda=4r$ for $r>0$. On $\{M_F\ge rN,N\ge k\}$ the exponent is at least $(4r^2-2r^2)N\ge2r^2k$. A second application of Markov's inequality gives
-\[
- \Pr(M_F\ge rN,\ N\ge k)\le e^{-2kr^2}.
-\]
-Conditioning on a final value of $N$ would have exposed future states when centering $D_i$. The exponential bound avoids that problem.
-
-\step{4}{Pass from subsets to rows}
-On $N\ge k>0$, equation~\eqref{eq:tvset} identifies empirical row TV with $\max_F M_F/N$. There are at most $2^S$ choices of $F$. The low-count event is common to them all. A union bound first over subsets and then over at most $ES$ rows gives failure probability at most
-\[
- ES e^{-p_0(q-1)/8}+ES\,2^S e^{-2kr^2}.
-\]
-The assumed threshold gives $q\ge2$, so $q-1\ge q/2$ and the first term is at most $\delta/4$. Choose
-\[
- r^2=\frac{S\log2+\log(2ES/\delta)}{p_0(q-1)}.
-\]
-Then $2k=p_0(q-1)$ makes the second term $\delta/2$. This leaves probability at least $1-\delta$ for simultaneous accuracy. No independence across rows is required.
-
-\step{5}{Project the empirical model}
-On this event $\Delta(P,\widetilde P)\le r$. The true model is a feasible competitor in the projection. Thus
+The final inequality is $1-v\le e^{-v}$. Applying conditional expectation successively for $i=q-1,q-2,\ldots,1$ yields
+\begin{equation}
+ \E[e^{-\lambda N'}]\le\exp\{-p_0(q-1)(1-e^{-\lambda})\}.\label{eq:visitsmgf}
+\end{equation}
+Set $\mu=p_0(q-1)$ and $k=\mu/2$. Markov's inequality applied to $e^{-\lambda N'}$, followed by~\eqref{eq:visitsmgf}, gives
 \begin{align*}
- \Delta(P,\widehat P)
- &\le\Delta(P,\widetilde P)+\Delta(\widetilde P,\widehat P)\\
- &\le 2r
- \le 2\sqrt{2}\sqrt{\frac{S+\log(2ES/\delta)}{p_0q}} .
+ \Pr(N'<k)&\le\Pr(e^{-\lambda N'}>e^{-\lambda k})\\
+ &\le\exp\{\lambda k-\mu(1-e^{-\lambda})\}.
 \end{align*}
-Rounding the numerical coefficient up to four proves~\eqref{eq:explicit}. Unvisited rows can be assigned either convention specified above because every row is visited on this event.
+Take $\lambda=\log 2$. The exponent becomes $-\mu(1-\log 2)/2\le-\mu/8$. Since $N\ge N'$,
+\begin{equation}
+ \Pr(N<k)\le\exp\{-p_0(q-1)/8\}.\label{eq:visits}
+\end{equation}
+
+\medskip\noindent\emph{Conditional concentration at the random departure count.}
+For fixed $F$ write $D_i=I_i(\mathbf1\{X_{i+1}\in F\}-p_F)$. Hence $M_F=\sum_{i=0}^{q-1}D_i$. Since $I_i$ and $X_i$ are $\mathcal F_i$-measurable,
+\begin{align*}
+ &\E[D_i\mid\mathcal F_i]\\
+ &=I_i\big(P_e(X_i,F)-P_e(x,F)\big)\\
+ &=\begin{cases}
+ P_e(x,F)-P_e(x,F)=0,&\text{if } I_i=1\text{ (so }X_i=x\text{)},\\
+ 0,&\text{if }I_i=0.
+ \end{cases}
+\end{align*}
+Moreover,
+\[
+ -I_i p_F\le D_i\le I_i(1-p_F).
+\]
+Conditional on $\mathcal F_i$, both endpoints are known, and the interval containing $D_i$ has length
+\[
+ I_i(1-p_F)-(-I_i p_F)=I_i.
+\]
+Conditional Hoeffding's lemma (Preliminary Lemma~\ref{pre:hoeff}) therefore gives, for every $\theta>0$,
+\begin{equation}
+ \E\left[\left.\exp\left\{\theta D_i-\frac{\theta^2}{8}I_i\right\}\right|\mathcal F_i\right]\le1.\label{eq:increment}
+\end{equation}
+For $j=0,\ldots,q$, define
+\[
+ Z_j=\exp\left\{\theta\sum_{i=0}^{j-1}D_i-\frac{\theta^2}{8}\sum_{i=0}^{j-1}I_i\right\},\qquad Z_0=1 .
+\]
+Here $Z_j$ is $\mathcal F_j$-measurable, and~\eqref{eq:increment} gives $\E[Z_{i+1}\mid\mathcal F_i]\le Z_i$. Iterating the tower property yields $\E Z_q\le Z_0=1$, which is
+\begin{equation}
+ \E\left[\exp\left\{\theta M_F-\frac{\theta^2}{8}N\right\}\right]\le1.\label{eq:super}
+\end{equation}
+Fix $r>0$. Set $\theta=4r$. On the event $\{M_F\ge rN,N\ge k\}$ (recall that $k=\mu/2=p_0(q-1)/2$), the exponent in~\eqref{eq:super} is at least
+\[
+ 4r(rN)-\frac{(4r)^2}{8}N=2r^2N\ge2r^2k .
+\]
+Markov's inequality and~\eqref{eq:super} give
+\begin{align}
+ &\Pr(M_F\ge rN,N\ge k)\nonumber\\
+ &\le\Pr\left(\theta M_F-\frac{\theta^2}{8}N\ge2r^2k\right)\nonumber\\
+ &\le\Pr\left(\exp\left\{\theta M_F-\frac{\theta^2}{8}N\right\}\ge\exp\{2r^2k\}\right)
+ \nonumber\\
+ &\le e^{-2kr^2}.\label{eq:subset}
+\end{align}
+For every $F\subseteq\cS_e$, its complement satisfies $M_{F^c}=-M_F$, because both $P_e(x,\cdot)$ and $\widetilde P_e(x,\cdot)$ are probability distributions. Hence, the same bound applied to $F^c$ also gives
+\begin{align*}
+ \Pr(M_F\le-rN,N\ge k)
+ &=\Pr(M_{F^c}\ge rN,N\ge k)\\
+ &\le e^{-2kr^2}.
+\end{align*}
+
+\medskip\noindent\emph{Uniform bound and projection.}
+For probability distributions $\mu,\nu$ on $\cS_e$, let $F_+=\{y:\mu(y)>\nu(y)\}$. Since $\sum_y(\mu(y)-\nu(y))=0$,
+\begin{align*}
+ \TV(\mu,\nu)&=\frac12\sum_y|\mu(y)-\nu(y)|\\
+ &=\sum_{y\in F_+}(\mu(y)-\nu(y))\\
+ &=\max_{F\subseteq\cS_e}\big(\mu(F)-\nu(F)\big).
+\end{align*}
+On $\{N\ge k\}$, we have $N>0$ and~\eqref{eq:ratio} consequently gives
+\[
+ \TV\big(\widetilde P_e(x,\cdot),P_e(x,\cdot)\big)
+ =\max_{F\subseteq\cS_e}\frac{M_F}{N}.
+\]
+Hence,
+\begin{align*}
+ &\Pr\big(\TV(\widetilde P_e(x,\cdot),P_e(x,\cdot))>r\big)\\
+ &=\Pr(\TV>r,N<k)+\Pr(\TV>r,N\ge k)\\
+ &\le\Pr(N<k)+\Pr(\exists F\subseteq\cS_e:M_F>rN,N\ge k)\\
+ &\le\Pr(N<k)+\sum_{F\subseteq\cS_e}\Pr(M_F\ge rN,N\ge k)\\
+ &\le e^{-p_0(q-1)/8}+2^{|\cS_e|}e^{-2kr^2},
+\end{align*}
+where the last inequality follows from~\eqref{eq:visits} and~\eqref{eq:subset}.
+
+There are $\sum_{e\in\mathcal E}|\cS_e|\le ES$ rows, and $|\cS_e|\le S$. Applying the preceding bound to each row and taking a union bound gives
+\begin{align}
+ &\Pr\left(\max_{e\in\mathcal E}\max_{x\in\cS_e}\TV\big(\widetilde P_e(x,\cdot),P_e(x,\cdot)\big)>r\right)\nonumber\\
+ &\le\sum_{e\in\mathcal E}\sum_{x\in\cS_e}\Pr\big(\TV(\widetilde P_e(x,\cdot),P_e(x,\cdot))>r\big)\nonumber\\
+ &\le ES e^{-p_0(q-1)/8}+ES\,2^S e^{-2kr^2}.\label{eq:union}
+\end{align}
+Set
+\[
+ r^2=\frac{\log(2ES\,2^S/\delta)}{2k}
+ =\frac{\log(2ES\,2^S/\delta)}{p_0(q-1)}.
+\]
+Then the second term in~\eqref{eq:union} equals $\delta/2$. If $q\ge(16/p_0)\log(4ES/\delta)$, then $q\ge2$ and
+\[
+ \frac{p_0(q-1)}8\ge\frac{p_0q}{16}\ge\log\frac{4ES}{\delta}.
+\]
+The first term in~\eqref{eq:union} is therefore at most $\delta/4$. It follows that, with probability at least $1-\delta$,
+\[
+ \Delta(P,\widetilde P)\le r .
+\]
+On this event, $P\in\cP$ is feasible in the minimization~\eqref{eq:project} that defines $\widehat P$. Thus
+\[
+ \Delta(\widetilde P,\widehat P)\le\Delta(\widetilde P,P)\le r .
+\]
+For every $e$ and $x$, the triangle inequality gives
+\begin{align*}
+ &\TV\big(P_e(x,\cdot),\widehat P_e(x,\cdot)\big)\\
+ &\le\TV\big(P_e(x,\cdot),\widetilde P_e(x,\cdot)\big)
+    +\TV\big(\widetilde P_e(x,\cdot),\widehat P_e(x,\cdot)\big)\\
+ &\le2r .
+\end{align*}
+Taking the maximum over $e$ and $x$ yields $\Delta(P,\widehat P)\le2r$. Finally, $q-1\ge q/2$ and
+\[
+ S\log 2+\log(2ES/\delta)\le S+\log(2ES/\delta),
+\]
+so
+\[
+ 2r\le4\sqrt{\frac{S+\log(2ES/\delta)}{p_0q}},
+\]
+which establishes the lemma.
 \end{proof}

@@ -1,7 +1,6 @@
 \subsection{Why every scheduling policy satisfies the relaxation}
 We justify the upper bound even when the policy is history dependent and changes with the horizon. An occupation vector records how often a play occurs with each last state and waiting time. It forgets the order of the plays. Forgetting that order allows more vectors and thus gives an upper bound for a maximization problem.
 
-\step{1}{Count completed waiting intervals}
 Start with known last observations and ages $a_e\ge1$. For a horizon $L$ define $N_{e,k,t}$ as the number of plays of $e$ with preceding state $k$ and age $t$. Set $x^L_{e,k,t}=\E N_{e,k,t}/L$. On every sample path at most one edge at a vertex is played in each slot. Summing over slots, taking expectations and dividing by $L$ gives~\eqref{eq:mwvertex} exactly.
 
 Suppose an edge is played at slots $s_1<\cdots<s_b$. For $b>0$, its successive waiting times sum to
@@ -10,7 +9,6 @@ Suppose an edge is played at slots $s_1<\cdots<s_b$. For $b>0$, its successive w
 \]
 For $b=0$ the sum is zero. Thus $\sum_{k,t}t x^L_{e,k,t}\le1+(a_e-1)/L$. A slot in the middle of a long wait uses one unit of this time budget even though no play of this edge occurs there.
 
-\step{2}{Account for states and rewards}
 Write $J_0$ for the last known state and $J_i$ for the observation on play $i$ of this edge. For each state $j$,
 \begin{align*}
  &\sum_{i=1}^b(\mathbf1_{\{J_i=j\}}-\mathbf1_{\{J_{i-1}=j\}})\\
@@ -25,7 +23,6 @@ The same cancellation for rewards gives
 $\sum_{i=1}^b[r_{e,J_i}-r_{e,J_{i-1}}]=r_{e,J_b}-r_{e,J_0}$.
 This explains the previous-state charge. On each edge only the first and last terms differ, hence the normalized objective is within $E/L$ of actual average reward.
 
-\step{3}{Reduce to a fixed finite set of ages}
 Include age one and the positive integer floors and ceilings of all breakpoints in a set $\mathcal T_e$. For an integer age $t$ strictly between consecutive candidates $a,b$, no breakpoint lies in the interior of that segment. Set $\lambda=(b-t)/(b-a)$. Then
 \[
  t=\lambda a+(1-\lambda)b,\quad
@@ -35,7 +32,6 @@ Split the mass at $t$ in these proportions between the two ages. This preserves 
 
 The resulting vectors lie in a fixed finite box because each coordinate is a play frequency in $[0,1]$. Choose horizons along which expected average reward approaches its limit superior and extract a convergent subsequence of the reduced vectors. In the limit the time excess and state discrepancies vanish, so the vector is feasible and has objective equal to that limit superior. This applies even if a different optimal policy is used for each $L$. If an edge initially lacks an observation, omit its first play in the counting argument. This changes total reward by at most one per edge and all remaining gaps lie inside the horizon.
 
-\step{4}{Read the dual as an upper bound}
 For each play type, the expected change in state potential is
 \[
  \sum_j K_e(t)_{kj}v_{e,j}-v_{e,k}
