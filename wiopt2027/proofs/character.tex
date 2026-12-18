@@ -1,0 +1,44 @@
+\begin{proof}
+We show first that every row redraws from the same distribution, possibly at a different rate. Stationarity will then force the rates to agree. Throughout, the state space has at least two elements as in the model.
+
+\step{1}{Identify a common limiting law}
+Let $s$ be the number of states and $p_*=\min_{i,j}P(i,j)>0$. A stationary probability vector exists: take a convergent subsequence of the averages $\mu_n=n^{-1}\sum_{t=0}^{n-1}\mu P^t$ in the finite simplex. Since
+\[
+ \mu_nP-\mu_n=(\mu P^n-\mu)/n\longrightarrow0 ,
+\]
+its limit $\pi$ satisfies $\pi P=\pi$. Every $\pi_j=\sum_i\pi_iP(i,j)\ge p_*$. By Preliminary Lemma~\ref{pre:dob} and the overlap of any two rows,
+\[
+ \TV(\delta_i P^t,\pi)\le(1-sp_*)^t\TV(\delta_i,\pi).
+\]
+Hence $P^t(i,j)\to\pi_j$ for every $i,j$. The same contraction applied to two stationary laws proves uniqueness.
+
+\step{2}{Determine one row from its off-diagonal entries}
+Assume separability. Fix an origin $i$ and any $j\ne i$. Since $P(i,j)>0$ and $f_i(1)>0$, the weight $\nu(i,j)$ is positive. Dividing by it gives
+\[
+ f_i(t)=\frac{P^t(i,j)}{\nu(i,j)}
+ \longrightarrow \ell_i=\frac{\pi_j}{\nu(i,j)}>0 .
+\]
+The left side is the same sequence whichever off-diagonal destination is used, so the limit is common to the row. Set $c_i=f_i(1)/\ell_i$. Monotonicity gives $0<c_i\le1$. For $j\ne i$,
+\[
+ P(i,j)=f_i(1)\nu(i,j)=c_i\pi_j .
+\]
+Subtracting the off-diagonal sum from one gives $P(i,i)=1-c_i+c_i\pi_i$. Thus the entire row is $(1-c_i)\delta_i+c_i\pi$.
+
+\step{3}{Show that the rates coincide}
+In column $j$ stationarity now reads
+\begin{align*}
+ \pi_j&=\sum_i\pi_i[(1-c_i)\mathbf1_{\{i=j\}}+c_i\pi_j]\\
+ &=\pi_j(1-c_j)+\pi_j\sum_i\pi_i c_i .
+\end{align*}
+Divide by $\pi_j>0$ and rearrange. Every $c_j$ equals the same weighted average $\sum_i\pi_i c_i$. Denote it by $c$. Then $\theta=1-c\in[0,1)$ and $P=\theta I+(1-\theta)\mathbf1\pi^\top$ in the column-vector convention for $\pi$.
+
+\step{4}{Verify the converse at every age}
+Let $R$ have each row equal to $\pi$. Then $R^2=R$ because $\sum_j\pi_j=1$. For a redraw matrix,
+\begin{align*}
+ P&=R+\theta(I-R),\\
+ R(I-R)&=(I-R)R=0,\qquad (I-R)^2=I-R .
+\end{align*}
+Multiplying repeatedly gives $P^t=R+\theta^t(I-R)$ for $t\ge1$. Off the diagonal this is $(1-\theta^t)\pi_j$. Take $f_i(t)=1-\theta^t$ and $\nu(i,j)=\pi_j$. The factor is positive at one and has increment $(1-\theta)\theta^t\ge0$. At $\theta=0$ every positive age already has law $\pi$. For $0<\theta<1$ the factor approaches one without becoming constant, explaining the need for truncation in the finite planner.
+
+In a binary chain the two probabilities of reaching state one differ by $b-a=\theta$. For $b\ge a$ the choice $\omega=(1-b,a)$ has sum $1-\theta$ and reproduces both rows. If $b<a$, no nonnegative persistence gives these rows. The general learning guarantee still applies under its regularity assumptions.
+\end{proof}

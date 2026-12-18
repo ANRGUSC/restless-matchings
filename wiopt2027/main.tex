@@ -584,12 +584,16 @@ An edge retains its state with probability $\theta_e$ and otherwise redraws it f
 \begin{proposition}[Characterization]\label{prop:character}
 For any strictly positive finite-state Markov matrix, monotone separability~\eqref{eq:monosep} at every integer age (without the breakpoint condition) is equivalent to persistent redraw with $0\le\theta<1$.
 \end{proposition}
+\ifdefined\fullpaper
+\input{proofs/character}
+\else
 \begin{proof}
 Let $\pi$ be stationary. Since $P^t(i,j)\to\pi_j>0$, separability forces the age-one off-diagonal entries in row $i$ to have the form $P(i,j)=c_i\pi_j$: divide their age-one factor by its positive limit. \ifdefined\fullpaper
 In detail, write $P^t(i,j)=f_i(t)\nu(i,j)$ for $j\ne i$. Positivity at age one implies $\nu(i,j)>0$. The limit $f_i(\infty)=\pi_j/\nu(i,j)$ is therefore positive and finite, and the same for every off-diagonal destination in row $i$. Dividing the age-one and limiting identities gives $c_i=f_i(1)/f_i(\infty)$.
 \fi
 Monotonicity gives $0<c_i\le1$. Row sums give $P(i,\cdot)=(1-c_i)\delta_i+c_i\pi$. Stationarity in column $j$ now reads $\pi_j=\pi_j(1-c_j)+\pi_j\sum_i\pi_i c_i$. Hence all $c_j$ are equal. Conversely, powers of a redraw matrix have off-diagonal entries $(1-\theta^t)\pi_j$, as required. The characterization covers every positive binary chain with $b\ge a$. For $b<a$ the efficient theorem does not apply; Theorem~\ref{thm:main} still applies under regularity.
 \end{proof}
+\fi
 
 
 \begin{theorem}[Efficient learning for persistent redraw]\label{thm:redraw}
@@ -599,6 +603,9 @@ On $K_{m,n}$ let independent autonomous redraw channels have entries at least $p
 \]
 with $C_0$ depending only on the graph, state-size and regularity bounds, against the original finite-horizon full-assignment optimum. With rational supplied inputs, fitting from counts, preprocessing the planner and each scheduling decision have bit cost polynomial in graph and state sizes, input bit length, numerical $\Lambda$, and $\log(2T)$.
 \end{theorem}
+\ifdefined\fullpaper
+\input{proofs/redraw}
+\else
 \begin{proof}
 \emph{Fit and truncate.} For real supplied bounds, the statistical guarantee follows by first choosing rational bounds $0<p'_0\le p_0$ and $\rho\le\rho'<1$; for rational supplied bounds, use them directly. In the construction below $p_0,\rho$ denote the bounds used by the learner. Project each empirical matrix in maximum row TV onto $Q=\theta I+\mathbf1\omega^\top\ge p_0$ entrywise, $0\le\theta\le\rho$, $\omega\ge0$ and $\sum_j\omega_j=1-\theta$. Truth is feasible, so Lemma~\ref{lem:estimate} applies. Take the least $D\ge1$ with $T\rho^D\le1$, so $D\le1+\Lambda\log T$. At designated age $y$ use $Q^{\min(y,D)}$. Because $Q^y(k,\cdot)=\theta^y\delta_k+(1-\theta^y)\pi$, the switching factor is monotone up to $D$ and constant thereafter under this approximation. Capping costs at most $\rho^D$ in TV, giving total error $u=\Lambda\Delta(P,Q)+\rho^D$ by~\eqref{eq:power}.
 
@@ -617,6 +624,7 @@ The first term pays for per-edge prediction error on the confidence event. The n
 The shorter cover $q=\lceil(T/C)^{2/3}\rceil$ used on the heterogeneous graph yields an upper bound of order $T^{2/3}\sqrt{\log(2T)}$ by the same inequality. Appendix~\ref{app:pricebits} counts the LP calls and bounds their input and output sizes.
 \fi
 \end{proof}
+\fi
 
 
 \section{Numerical Results}\label{sec:numerical}
