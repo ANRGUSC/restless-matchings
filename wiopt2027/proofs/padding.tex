@@ -1,0 +1,22 @@
+\paragraph{When a real filler changes the next observation}
+Consider $K_{1,2}$ with a rewarding edge paying one in state $g$ and zero in state $b$, and a second edge with independent fair states and zero reward~\cite{paddingatlas}. The rewarding edge has switching probabilities
+\[
+ K(t)_{bg}=\begin{cases}1/16&t=1,\\3/4&t\ge2,\end{cases}
+ \qquad K(t)_{gb}=3/4\quad(t\ge1).
+\]
+Linear interpolation between ages one and two gives a monotone representation. Here $K(2)_{bg}=3/4$ whereas $K(1)^2_{bg}=(15/16)(1/16)+(1/16)(1/4)=19/256$. A physical observation inserted in a two-slot gap therefore changes the prediction even if its outcome is discarded.
+
+\step{1}{Check the claimed prices}
+The zero-reward edge has local value zero by taking $v=0,h=0$. Let the rewarding edge have $w=1/7$. Balance gives each of its endpoints price $1/7$, hence $c=2/7$. Normalize $v_b=0$ and write $s=v_g$. The good age-one and bad age-two constraints are
+\[
+ c+w\ge1-3s/4,\qquad c+2w\ge3s/4.
+\]
+Adding yields $2c+3w\ge1$. At this $c$ no smaller $w$ is possible. Taking $s=16/21$ makes both tight. The bad age-one right side is $s/16=1/21<3/7$. Later bad ages have the same right side as age two, and later good ages have the same right side as age one. The increasing left sides verify the remaining constraints. Thus the proposed prices balance and the first tight bad age is two.
+
+\step{2}{Compare two physical schedules}
+If the controller fills every otherwise empty slot with the rewarding edge, it physically plays that edge every slot. Its stationary good probability satisfies
+\[
+ x=(1-x)/16+x/4,\qquad 13x=1.
+\]
+Its limiting reward per slot is $1/13$. A policy alternating the two edges reaches the rewarding edge at age two. The stationary good probability at those plays satisfies
+$x=3(1-x)/4+x/4$, hence $x=1/2$. The rewarding plays occur half the time, for a rate of $1/4$. Both embedded chains are positive, so convergence follows by contraction independently of the initial state. Since $3/13<1/4$, the first completion loses even the factor-three guarantee. Using the zero-reward edge as filler leaves the designated gaps intact and avoids this problem.

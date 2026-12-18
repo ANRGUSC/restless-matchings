@@ -1,0 +1,31 @@
+\paragraph{Guide to the proofs}
+The two comparisons in this paper answer different questions. Theorem~\ref{thm:main} asks what learning costs when planning is exact. Theorem~\ref{thm:redraw} asks what guarantee survives when both estimation and scheduling must be efficient. The intermediate planning theorem supplies a certificate that can be evaluated one decision at a time. The following page references link to the corresponding statements.
+
+\begin{center}
+\small
+\begin{tabular}{@{}p{.72\columnwidth}r@{}}
+\toprule
+Question & Page\\
+\midrule
+\multicolumn{2}{@{}l}{\textit{Learning with exact planning}}\\
+How many usable departures are there? & \pageref{lem:estimate}\\
+How does a row error affect a matching? & \pageref{lem:tensor}\\
+How long can an observation matter? & \pageref{lem:span}\\
+Why compare one coordinate at a time? & \pageref{lem:biaspert}\\
+What does deploying the fitted policy cost? & \pageref{lem:transfer}\\
+How long should exploration last? & \pageref{thm:main}\\
+How much history can the planner forget? & \pageref{cor:finite}\\
+\midrule
+\multicolumn{2}{@{}l}{\textit{Efficient approximation}}\\
+When is an edge ready to play? & \pageref{lem:gmsthreshold}\\
+Why does a maximal matching suffice? & \pageref{thm:gmsmatching}\\
+Does the certificate survive model error? & \pageref{lem:certificate}\\
+Which Markov laws admit separation? & \pageref{prop:character}\\
+How do fitting and scheduling combine? & \pageref{thm:redraw}\\
+\midrule
+\multicolumn{2}{@{}l}{\textit{Supplementary arguments}}\\
+What if the fitted policy is suboptimal? & \pageref{prop:planning}\\
+How many bits do the prices require? & \pageref{app:pricebits}\\
+\bottomrule
+\end{tabular}
+\end{center}

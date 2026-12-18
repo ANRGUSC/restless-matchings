@@ -1,0 +1,25 @@
+\paragraph{Eliminating the two potentials}
+To derive the binary formula, set the potential difference $s=v_1-v_0$. A nonnegative $s$ makes the good constraint strongest at age one, since its switching probability increases with age and its drift is negative. For a proposed local value $h$, the age-one good constraint and each bad constraint require
+\[
+ (1-c-h)/b\le s,\qquad s\le(c+th)/a_t .
+\]
+Both $b$ and $a_t$ are positive. These bounds require
+\[
+ a_t(1-c)-bc\le (a_t+tb)h
+\]
+for every $t$. They are necessary even if $s$ has unknown sign. Conversely choose $h$ as the maximum in the displayed formula above and take $s=\max\{0,(1-c-h)/b\}$. Every upper bound on $s$ is nonnegative, so all the inequalities hold. At a positive maximum a maximizing age forces equality in both constraints. This proves the threshold rule and also explains the zero in the formula for a discarded edge.
+
+\paragraph{A finite-horizon reference value}
+For the true model minimize the dual~\eqref{eq:mwdual} with $s_e=v_{e,1}-v_{e,0}\ge0$. The age-one good constraint suffices as above. For $t\ge205$ the bad-state switch probability is at most $\pi_e(1)$ and the left side increases with $t$. The extra constraint $c_e+205w_e\ge\pi_e(1)s_e$ therefore covers all omitted ages. The resulting feasible dual costs $3.21490$ per slot rounded up.
+
+For clarity, take one edge played $b'$ times in the horizon and write $J_i$ for its $i$th observed state. At plays $2,\ldots,b'$ apply the corresponding dual inequality conditional on the preceding history. Summing the resulting inequalities in expectation gives
+\begin{align*}
+ \E\sum_{i=2}^{b'}r_{e,J_{i-1}}
+ &\le c_e\E[(b'-1)_+]+Tw_e+s_e .
+\end{align*}
+Indeed the inter-play gaps sum to at most $T$ and the expected changes in state potential telescope to a difference of magnitude at most $s_e$. Formally one sums over slots with the predictable indicator of a play after the first, so this also holds for a random number of plays. For $b'>0$ the left side counts all rewards except the last, worth at most one. For $b'=0$ the empty sum costs nothing. Sum over edges. A vertex can pay its price at most once per slot. Thus
+\[
+ V^*_{P,T}(z_1)/T\le\sum_v\lambda_v+\sum_e w_e+
+                       \frac1T\sum_e(1+s_e).
+\]
+Including this endpoint allowance gives the per-slot reference bound $3.23528$ before rounding for the table.
