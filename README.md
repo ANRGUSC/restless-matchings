@@ -2,6 +2,8 @@
 
 LaTeX source for *Learning Restless Matchings: Dynamic-Oracle Regret and Efficient Approximation* by Bhaskar Krishnamachari.
 
+The [detailed proof edition](wiopt2027/PROOF-AUDIT.md) includes a page guide, the 13 proof-to-Lean mappings and notes on the sharper estimates. Build `wiopt2027/extended.tex` on this branch to read the expanded arguments. The published PDFs below follow the main branch.
+
 The [mathematical tutorial](wiopt2027/mathematical-tutorial.md) works from a two-user scheduling example through the estimation, regret, and balanced-price proofs. It includes a short probability refresher, worked calculations, and readings for each technique.
 
 The [public Proof Rosetta site](https://anrgusc.github.io/restless-matchings/) links all 13 numbered results to their manuscript pages. Open the [verification dashboard](https://anrgusc.github.io/restless-matchings/progress.html) for the status and evidence for each result. The [Lean project](lean-proofs/) contains the independent statements, proofs and reproducible checks.
@@ -22,7 +24,7 @@ cd wiopt2027
 latexmk -pdf -halt-on-error main.tex extended.tex
 ```
 
-The outputs are `wiopt2027/main.pdf` (short) and `wiopt2027/extended.pdf` (long). Both editions use the same main text and bibliography. Edit [additional.tex](wiopt2027/additional.tex) for material exclusive to the long edition. The figure is included in the repository. To regenerate it or reproduce the numerical experiments, see the [experiment instructions](wiopt2027/BUILD.md).
+The outputs are `wiopt2027/main.pdf` (short) and `wiopt2027/extended.pdf` (long). Both editions use the same main text and bibliography. The [proof files](wiopt2027/proofs/) and [appendices](wiopt2027/additional.tex) are exclusive to the long edition. The figure is included in the repository. To regenerate it or reproduce the numerical experiments, see the [experiment instructions](wiopt2027/BUILD.md).
 
 ## Download PDFs from GitHub
 
