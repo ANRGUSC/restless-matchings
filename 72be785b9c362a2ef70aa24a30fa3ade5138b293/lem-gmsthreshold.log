@@ -1,0 +1,20 @@
+$ /home/runner/.elan/bin/elan run leanprover/lean4:v4.27.0 lake --no-cache build Proofs.Thresholds
+⚠ [978/978] Replayed Proofs.Thresholds
+warning: Proofs/Thresholds.lean:21:8: automatically included section variable(s) unused in theorem `_private.Proofs.Thresholds.0.RestlessMatchings.Planning.ThresholdData.extend_endpoints`:
+  [Fintype D]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype D] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Proofs/Thresholds.lean:41:8: automatically included section variable(s) unused in theorem `_private.Proofs.Thresholds.0.RestlessMatchings.Planning.ThresholdData.drift_lowered`:
+  [Fintype D]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype D] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Proofs/Thresholds.lean:52:51: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+info: Proofs/Thresholds.lean:205:0: 'RestlessMatchings.Planning.local_thresholds' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (978 jobs).
+Warning: no --witness was given, so nothing shows that the hypotheses of the expected proposition can hold. See 'Show the hypotheses can hold' in SKILL.md.

@@ -1,0 +1,5 @@
+$ /home/runner/.elan/bin/elan run leanprover/lean4:v4.27.0 lake --no-cache build Proofs.PaddingPrices
+ℹ [975/975] Replayed Proofs.PaddingPrices
+info: Proofs/PaddingPrices.lean:40:0: 'RestlessMatchings.Padding.counterexamplePrices' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (975 jobs).
+Warning: no --witness was given, so nothing shows that the hypotheses of the expected proposition can hold. See 'Show the hypotheses can hold' in SKILL.md.

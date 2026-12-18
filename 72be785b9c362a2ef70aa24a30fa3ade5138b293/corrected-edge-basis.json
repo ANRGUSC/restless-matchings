@@ -1,0 +1,296 @@
+{
+  "declaration": "RestlessMatchings.LocalPlanner.edgeOccupationBasis",
+  "contract": "Contracts/EdgeOccupationBasis.lean",
+  "expected": "RestlessMatchings.LocalPlanner.EdgeOccupationBasis",
+  "toolchain": "leanprover/lean4:v4.27.0",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "axiom_profile": "Standard classical axioms (Classical.choice, Quot.sound, propext)",
+  "external_packages": [
+    {
+      "name": "aesop",
+      "rev": "cb837cc26236ada03c81837bebe0acd9c70ced7d",
+      "direct": false,
+      "third_party": false,
+      "url": "https://github.com/leanprover-community/aesop"
+    },
+    {
+      "name": "batteries",
+      "rev": "b25b36a7caf8e237e7d1e6121543078a06777c8a",
+      "direct": false,
+      "third_party": false,
+      "url": "https://github.com/leanprover-community/batteries"
+    },
+    {
+      "name": "Cli",
+      "rev": "55c37290ff6186e2e965d68cf853a57c0702db82",
+      "direct": false,
+      "third_party": false,
+      "url": "https://github.com/leanprover/lean4-cli"
+    },
+    {
+      "name": "importGraph",
+      "rev": "8f497d55985a189cea8020d9dc51260af1e41ad2",
+      "direct": false,
+      "third_party": false,
+      "url": "https://github.com/leanprover-community/import-graph"
+    },
+    {
+      "name": "LeanSearchClient",
+      "rev": "5ce7f0a355f522a952a3d678d696bd563bb4fd28",
+      "direct": false,
+      "third_party": false,
+      "url": "https://github.com/leanprover-community/LeanSearchClient"
+    },
+    {
+      "name": "mathlib",
+      "rev": "a3a10db0e9d66acbebf76c5e6a135066525ac900",
+      "direct": true,
+      "third_party": false,
+      "url": "https://github.com/leanprover-community/mathlib4.git"
+    },
+    {
+      "name": "plausible",
+      "rev": "009dc1e6f2feb2c96c081537d80a0905b2c6498f",
+      "direct": false,
+      "third_party": false,
+      "url": "https://github.com/leanprover-community/plausible"
+    },
+    {
+      "name": "proofwidgets",
+      "rev": "c04225ee7c0585effbd933662b3151f01b600e40",
+      "direct": false,
+      "third_party": false,
+      "url": "https://github.com/leanprover-community/ProofWidgets4"
+    },
+    {
+      "name": "Qq",
+      "rev": "bd58c9efe2086d56ca361807014141a860ddbf8c",
+      "direct": false,
+      "third_party": false,
+      "url": "https://github.com/leanprover-community/quote4"
+    }
+  ],
+  "theorem_info": true,
+  "targets": [
+    "Proofs.EdgeOccupationBasis"
+  ],
+  "input_scope": "module-closure",
+  "checked_inputs": {
+    "Contracts/EdgeOccupationBasis.lean": "e6f8e62eaa793864e38884cce1a10433b40fa2fcb312e3aaa3c66fbbde3780e1",
+    "Proofs/CorrectedPricing.lean": "1bf459b1483e35526e04154e10bfd346b8331d29fac174f1badd6397112b459d",
+    "Proofs/CorrectedPricingBasis.lean": "e6695080798289262d5e2e451a6181b2e01d6a8a4a20fee352499b233cef699b",
+    "Proofs/EdgeOccupationBasis.lean": "b81339065af6f323762175c9b90881eb7a8303f7a56a9c0676d247a537ca0244",
+    "Proofs/OccupationEncoding.lean": "e45dde198ce95638577f75151e6bf4c1eb43b0cad73bad288f50323c3d48137a",
+    "Statements/CorrectedPricing.lean": "ed245b88b16fe39f2442a13cb3dc2b62d8c4f02e1f77de53cd81bce1273c3e21",
+    "Statements/CorrectedPricingBasis.lean": "351adfc717c7009d1530419f50abf64b505a746e8ba6e7fd99b14ba0f1234845",
+    "Statements/EdgeOccupationBasis.lean": "0943925ae1ba8c1230fe0dbaefa188132d777d19eb501d762bfadd5911c88713",
+    "Statements/ExcessValue.lean": "30cf6cd0bb9ad631d09520779d9594ca9be203631fd9b700f464cc1fef051f57",
+    "Statements/OccupationEncoding.lean": "3a8a2b6d1911fcc2bd0c822b0a45c05eb5b007a4de0d9b511cb99886f4cc5fbb",
+    "lake-manifest.json": "0a160c5b861bfb9b89740d158320d6cd4b4f69b9354e4e1b6f83d82fd9cf0da8",
+    "lakefile.toml": "9b69cd5ee84d9b9a864d377382b505bc37d7da62ec18989871d5050e8d60b806",
+    "lean-toolchain": "d55ca0039a5479db5b38919d005b2c427b89b3be4f0184a20f2f4eae931f5bdb"
+  },
+  "checked_lean_loc": 672,
+  "statements": [
+    "Statements"
+  ],
+  "hygiene": {
+    "checked": true,
+    "statements_checked": true
+  },
+  "lean_output": "'RestlessMatchings.LocalPlanner.edgeOccupationBasis' depends on axioms: [propext, Classical.choice, Quot.sound]\nPROOF-ATLAS-DECL-KIND theorem",
+  "used_local_theorems": [
+    "RestlessMatchings.CorrectedPricing.boundedRationalProgram",
+    "RestlessMatchings.CorrectedPricing.boundedRationalProgram._simp_1_1",
+    "RestlessMatchings.CorrectedPricing.integerPriceSystem",
+    "RestlessMatchings.CorrectedPricing.minimumSupportColumns",
+    "RestlessMatchings.CorrectedPricing.optimalBasicMinor",
+    "RestlessMatchings.LocalPlanner.Occupation.flow",
+    "RestlessMatchings.LocalPlanner.Occupation.nonneg",
+    "RestlessMatchings.LocalPlanner.Occupation.time",
+    "RestlessMatchings.LocalPlanner.occupationEncoding",
+    "RestlessMatchings.LocalPlanner.occupationEquations",
+    "RestlessMatchings.LocalPlanner.occupationObjective",
+    "_private.Proofs.CorrectedPricing.0.RestlessMatchings.CorrectedPricing.determinantBound",
+    "_private.Proofs.CorrectedPricingBasis.0.RestlessMatchings.CorrectedPricing.clearCoeff_eq",
+    "_private.Proofs.CorrectedPricingBasis.0.RestlessMatchings.CorrectedPricing.stepOnSupport"
+  ],
+  "used_local_statements": [
+    "RestlessMatchings.CorrectedPricing.BoundedRationalProgram",
+    "RestlessMatchings.CorrectedPricing.IntegerPriceSystem",
+    "RestlessMatchings.CorrectedPricing.MinimumSupportColumns",
+    "RestlessMatchings.CorrectedPricing.OptimalBasicMinor",
+    "RestlessMatchings.CorrectedPricing.standardOptimal",
+    "RestlessMatchings.LocalPlanner.OccupationEncoding"
+  ],
+  "reachable_local_defs": 20,
+  "reachable_local_theorems": 14,
+  "statement": {
+    "expected": "RestlessMatchings.LocalPlanner.EdgeOccupationBasis",
+    "sha256": "335dcc963ab36106a5e3b541024137c3347d118577dfc5d28b80c2ab7bdad13b",
+    "constants": [
+      {
+        "name": "RestlessMatchings.CorrectedPricing.clearCoeff",
+        "file": "Statements/CorrectedPricingBasis.lean",
+        "lines": [
+          49,
+          49
+        ],
+        "sha256": "9321d52a34e67274ca3a4a668ace51e67cdd69532eea06af38ba04c71683f24a",
+        "noncomputable": false,
+        "pp_no_notation": "Nat \u2192 Rat \u2192 Int := fun z q => HMul.hMul (\u2191(HDiv.hDiv z q.den)) q.num"
+      },
+      {
+        "name": "RestlessMatchings.LocalPlanner.EdgeOccupationBasis",
+        "file": "Statements/EdgeOccupationBasis.lean",
+        "lines": [
+          18,
+          35
+        ],
+        "sha256": "86fb78ddfe82ca917d772b2d524140b3bfc2e7d4359837b1c02dcae027c15a21",
+        "noncomputable": false,
+        "pp_no_notation": "Prop := \u2200 (S D : Type) [inst : Fintype S] [inst_1 : Fintype D] [inst_2 : DecidableEq S] (age : D \u2192 Nat) (P : S \u2192 D \u2192 S \u2192 Rat)\n  (r : S \u2192 Real) (price : Real) (B : Nat),\n  (\u2200 (t : D), LE.le 1 (age t)) \u2192\n    (\u2200 (i : Option S) (j : Option (Prod S D)),\n        LE.le (RestlessMatchings.LocalPlanner.clearedOccupation age P i j).natAbs B) \u2192\n      have p := fun i t j => \u2191(P i t j);\n      Exists fun y =>\n        Exists fun x =>\n          And (\u2200 (i : S) (t : D), Eq (\u2191(x i t)) (y.plays i t))\n            (And\n              (Eq\n                (HSub.hSub (RestlessMatchings.LocalPlanner.rewardRate r y)\n                  (HMul.hMul price (RestlessMatchings.LocalPlanner.playMass y)))\n                (RestlessMatchings.LocalPlanner.excessValue age p r price))\n              (And (LE.le 0 (RestlessMatchings.LocalPlanner.playMass y))\n                (And (LE.le (RestlessMatchings.LocalPlanner.playMass y) 1)\n                  (Exists fun k =>\n                    Exists fun row =>\n                      Exists fun col =>\n                        And (LE.le k (HAdd.hAdd (Fintype.card S) 1))\n                          (And (LE.le k (HAdd.hAdd (HMul.hMul (Fintype.card S) (Fintype.card D)) 1))\n                            (have minor := (RestlessMatchings.LocalPlanner.clearedOccupation age P).submatrix \u21d1row \u21d1col;\n                            And (Ne minor.det 0)\n                              (And (LE.le minor.det.natAbs (HPow.hPow (HMul.hMul k B) k))\n                                (\u2200 (i : S) (t : D), Dvd.dvd (x i t).den minor.det.natAbs))))))))"
+      },
+      {
+        "name": "RestlessMatchings.LocalPlanner.Occupation",
+        "file": "Statements/ExcessValue.lean",
+        "lines": [
+          10,
+          17
+        ],
+        "sha256": "25edcba0d03493849f7d4cccc9e41f7b972ddc5983edc124f7a8aebddf7fbb91",
+        "noncomputable": false,
+        "pp_no_notation": "{K A : Type} \u2192 [Fintype K] \u2192 [Fintype A] \u2192 (A \u2192 Nat) \u2192 (K \u2192 A \u2192 K \u2192 Real) \u2192 Type"
+      },
+      {
+        "name": "RestlessMatchings.LocalPlanner.Occupation.mk",
+        "file": "Statements/ExcessValue.lean",
+        "lines": [
+          12,
+          12
+        ],
+        "sha256": "ac22620b39339fdd80fe776b08d20ca0ef983c966db1dc902334050ba6298ba1",
+        "noncomputable": false,
+        "pp_no_notation": "{K A : Type} \u2192\n  [inst : Fintype K] \u2192\n    [inst_1 : Fintype A] \u2192\n      {age : A \u2192 Nat} \u2192\n        {P : K \u2192 A \u2192 K \u2192 Real} \u2192\n          (plays : K \u2192 A \u2192 Real) \u2192\n            (\u2200 (k : K) (a : A), LE.le 0 (plays k a)) \u2192\n              LE.le (Finset.univ.sum fun k => Finset.univ.sum fun a => HMul.hMul (\u2191(age a)) (plays k a)) 1 \u2192\n                (\u2200 (j : K),\n                    Eq (Finset.univ.sum fun k => Finset.univ.sum fun a => HMul.hMul (plays k a) (P k a j))\n                      (Finset.univ.sum fun a => plays j a)) \u2192\n                  RestlessMatchings.LocalPlanner.Occupation age P"
+      },
+      {
+        "name": "RestlessMatchings.LocalPlanner.Occupation.plays",
+        "file": "Statements/ExcessValue.lean",
+        "lines": [
+          14,
+          14
+        ],
+        "sha256": "ad9786cebea794dba05a7deaef632ea0dbe10e93ccdd8e2a48bdf47ca714ae6a",
+        "noncomputable": false,
+        "pp_no_notation": "{K A : Type} \u2192\n  [inst : Fintype K] \u2192\n    [inst_1 : Fintype A] \u2192\n      {age : A \u2192 Nat} \u2192 {P : K \u2192 A \u2192 K \u2192 Real} \u2192 RestlessMatchings.LocalPlanner.Occupation age P \u2192 K \u2192 A \u2192 Real := fun K A [Fintype K] [Fintype A] age P self => self.1"
+      },
+      {
+        "name": "RestlessMatchings.LocalPlanner.clearedOccupation",
+        "file": "Statements/EdgeOccupationBasis.lean",
+        "lines": [
+          9,
+          16
+        ],
+        "sha256": "eff8e2b6948b8635524e6b966a3f325129fe8776a9d635115fad9386346d461d",
+        "noncomputable": false,
+        "pp_no_notation": "{S D : Type} \u2192\n  [Fintype S] \u2192\n    [Fintype D] \u2192 [DecidableEq S] \u2192 (D \u2192 Nat) \u2192 (S \u2192 D \u2192 S \u2192 Rat) \u2192 Matrix (Option S) (Option (Prod S D)) Int := fun {S D} [Fintype S] [Fintype D] [DecidableEq S] age P i j =>\n  have A := RestlessMatchings.LocalPlanner.occupationMatrix age P;\n  have z := HMul.hMul (RestlessMatchings.LocalPlanner.occupationRhs i).den (Finset.univ.prod fun l => (A i l).den);\n  RestlessMatchings.CorrectedPricing.clearCoeff z (A i j)"
+      },
+      {
+        "name": "RestlessMatchings.LocalPlanner.excessValue",
+        "file": "Statements/ExcessValue.lean",
+        "lines": [
+          26,
+          27
+        ],
+        "sha256": "86c9662c4e22e5025b42afe4050a1d21caddf47cefeb00251bfc6fa71d3f3e6e",
+        "noncomputable": true,
+        "pp_no_notation": "{K A : Type} \u2192 [Fintype K] \u2192 [Fintype A] \u2192 (A \u2192 Nat) \u2192 (K \u2192 A \u2192 K \u2192 Real) \u2192 (K \u2192 Real) \u2192 Real \u2192 Real := fun {K A} [Fintype K] [Fintype A] age P r c =>\n  sSup\n    (Set.range fun x =>\n      HSub.hSub (RestlessMatchings.LocalPlanner.rewardRate r x)\n        (HMul.hMul c (RestlessMatchings.LocalPlanner.playMass x)))"
+      },
+      {
+        "name": "RestlessMatchings.LocalPlanner.occupationMatrix",
+        "file": "Statements/OccupationEncoding.lean",
+        "lines": [
+          11,
+          17
+        ],
+        "sha256": "d3ecb8440cab587d4a53d531ea6c50f91d505de76c4a4cfed701ec18857130da",
+        "noncomputable": false,
+        "pp_no_notation": "{S D : Type} \u2192 [DecidableEq S] \u2192 (D \u2192 Nat) \u2192 (S \u2192 D \u2192 S \u2192 Rat) \u2192 Matrix (Option S) (Option (Prod S D)) Rat := fun {S D} [DecidableEq S] age P x x_1 =>\n  RestlessMatchings.LocalPlanner.occupationMatrix.match_1 (fun x x_2 => Rat) x x_1 (fun _ => 1) (fun fst a => \u2191(age a))\n    (fun val => 0) fun j k a => HSub.hSub (ite (Eq k j) 1 0) (P k a j)"
+      },
+      {
+        "name": "RestlessMatchings.LocalPlanner.occupationMatrix.match_1",
+        "file": "Statements/OccupationEncoding.lean",
+        "lines": null,
+        "sha256": "544406499ac37b16dfce7fdba9018e4417235e1899a1d9266a8953ba65946bd6",
+        "noncomputable": false,
+        "pp_no_notation": "{S D : Type} \u2192\n  (motive : Option S \u2192 Option (Prod S D) \u2192 Sort u_1) \u2192\n    (x : Option S) \u2192\n      (x_1 : Option (Prod S D)) \u2192\n        (Unit \u2192 motive none none) \u2192\n          ((fst : S) \u2192 (a : D) \u2192 motive none (some (Prod.mk fst a))) \u2192\n            ((val : S) \u2192 motive (some val) none) \u2192\n              ((j k : S) \u2192 (a : D) \u2192 motive (some j) (some (Prod.mk k a))) \u2192 motive x x_1 := fun {S D} motive x x_1 h_1 h_2 h_3 h_4 =>\n  Option.casesOn x (Option.casesOn x_1 (h_1 Unit.unit) fun val => Prod.casesOn val fun fst snd => h_2 fst snd)\n    fun val => Option.casesOn x_1 (h_3 val) fun val_1 => Prod.casesOn val_1 fun fst snd => h_4 val fst snd"
+      },
+      {
+        "name": "RestlessMatchings.LocalPlanner.occupationRhs",
+        "file": "Statements/OccupationEncoding.lean",
+        "lines": [
+          19,
+          21
+        ],
+        "sha256": "588dccc77c441adc6efe33fb0a8253d3052457244bde8d98dbf4b1c1ed031a80",
+        "noncomputable": false,
+        "pp_no_notation": "{S : Type} \u2192 Option S \u2192 Rat := fun {S} x => RestlessMatchings.LocalPlanner.occupationRhs.match_1 (fun x => Rat) x (fun _ => 1) fun val => 0"
+      },
+      {
+        "name": "RestlessMatchings.LocalPlanner.occupationRhs.match_1",
+        "file": "Statements/OccupationEncoding.lean",
+        "lines": null,
+        "sha256": "488c3fd118ddfb48a4d4d2d4456efbea5eaf9b99bcd11c7b3ce7cfac4de448f9",
+        "noncomputable": false,
+        "pp_no_notation": "{S : Type} \u2192\n  (motive : Option S \u2192 Sort u_1) \u2192 (x : Option S) \u2192 (Unit \u2192 motive none) \u2192 ((val : S) \u2192 motive (some val)) \u2192 motive x := fun {S} motive x h_1 h_2 => Option.casesOn x (h_1 Unit.unit) fun val => h_2 val"
+      },
+      {
+        "name": "RestlessMatchings.LocalPlanner.playMass",
+        "file": "Statements/ExcessValue.lean",
+        "lines": [
+          21,
+          21
+        ],
+        "sha256": "e2b7db5bdd335f19ae739a04b91e257db76a840e4a0ba2c5c1ed7378daa3f2d9",
+        "noncomputable": true,
+        "pp_no_notation": "{K A : Type} \u2192\n  [inst : Fintype K] \u2192\n    [inst_1 : Fintype A] \u2192\n      {age : A \u2192 Nat} \u2192 {P : K \u2192 A \u2192 K \u2192 Real} \u2192 RestlessMatchings.LocalPlanner.Occupation age P \u2192 Real := fun {K A} [Fintype K] [Fintype A] {age} {P} x => Finset.univ.sum fun k => Finset.univ.sum fun a => x.plays k a"
+      },
+      {
+        "name": "RestlessMatchings.LocalPlanner.rewardRate",
+        "file": "Statements/ExcessValue.lean",
+        "lines": [
+          23,
+          24
+        ],
+        "sha256": "ea979ea930d2255a04242054aeb0952211bb312b8635455606a71a3539160af3",
+        "noncomputable": true,
+        "pp_no_notation": "{K A : Type} \u2192\n  [inst : Fintype K] \u2192\n    [inst_1 : Fintype A] \u2192\n      {age : A \u2192 Nat} \u2192 {P : K \u2192 A \u2192 K \u2192 Real} \u2192 (K \u2192 Real) \u2192 RestlessMatchings.LocalPlanner.Occupation age P \u2192 Real := fun {K A} [Fintype K] [Fintype A] {age} {P} r x =>\n  Finset.univ.sum fun k => Finset.univ.sum fun a => HMul.hMul (r k) (x.plays k a)"
+      }
+    ]
+  },
+  "defaults": [
+    {
+      "constant": "RestlessMatchings.CorrectedPricing.clearCoeff",
+      "file": "Statements/CorrectedPricingBasis.lean",
+      "lines": [
+        49,
+        49
+      ],
+      "construct": "HDiv.hDiv",
+      "type": "\u2115"
+    },
+    {
+      "constant": "RestlessMatchings.LocalPlanner.excessValue",
+      "file": "Statements/ExcessValue.lean",
+      "lines": [
+        26,
+        27
+      ],
+      "construct": "SupSet.sSup"
+    }
+  ]
+}

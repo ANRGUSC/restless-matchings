@@ -1,0 +1,6 @@
+$ /home/runner/.elan/bin/elan run leanprover/lean4:v4.27.0 lake --no-cache build Proofs.Padding
+ℹ [971/971] Replayed Proofs.Padding
+info: Proofs/Padding.lean:45:0: 'RestlessMatchings.Padding.actualPlayPaddingWitness' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proofs/Padding.lean:55:0: 'RestlessMatchings.Padding.ignoredMarkovObservation' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (971 jobs).
+Warning: no --witness was given, so nothing shows that the hypotheses of the expected proposition can hold. See 'Show the hypotheses can hold' in SKILL.md.

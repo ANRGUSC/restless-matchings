@@ -1,0 +1,440 @@
+{
+  "declaration": "RestlessMatchings.CorrectedPricing.correctedPriceAppendix",
+  "contract": "Contracts/CorrectedPricingCertificate.lean",
+  "expected": "RestlessMatchings.CorrectedPricing.CorrectedPriceAppendix",
+  "toolchain": "leanprover/lean4:v4.27.0",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "axiom_profile": "Standard classical axioms (Classical.choice, Quot.sound, propext)",
+  "external_packages": [
+    {
+      "name": "aesop",
+      "rev": "cb837cc26236ada03c81837bebe0acd9c70ced7d",
+      "direct": false,
+      "third_party": false,
+      "url": "https://github.com/leanprover-community/aesop"
+    },
+    {
+      "name": "batteries",
+      "rev": "b25b36a7caf8e237e7d1e6121543078a06777c8a",
+      "direct": false,
+      "third_party": false,
+      "url": "https://github.com/leanprover-community/batteries"
+    },
+    {
+      "name": "Cli",
+      "rev": "55c37290ff6186e2e965d68cf853a57c0702db82",
+      "direct": false,
+      "third_party": false,
+      "url": "https://github.com/leanprover/lean4-cli"
+    },
+    {
+      "name": "importGraph",
+      "rev": "8f497d55985a189cea8020d9dc51260af1e41ad2",
+      "direct": false,
+      "third_party": false,
+      "url": "https://github.com/leanprover-community/import-graph"
+    },
+    {
+      "name": "LeanSearchClient",
+      "rev": "5ce7f0a355f522a952a3d678d696bd563bb4fd28",
+      "direct": false,
+      "third_party": false,
+      "url": "https://github.com/leanprover-community/LeanSearchClient"
+    },
+    {
+      "name": "mathlib",
+      "rev": "a3a10db0e9d66acbebf76c5e6a135066525ac900",
+      "direct": true,
+      "third_party": false,
+      "url": "https://github.com/leanprover-community/mathlib4.git"
+    },
+    {
+      "name": "plausible",
+      "rev": "009dc1e6f2feb2c96c081537d80a0905b2c6498f",
+      "direct": false,
+      "third_party": false,
+      "url": "https://github.com/leanprover-community/plausible"
+    },
+    {
+      "name": "proofwidgets",
+      "rev": "c04225ee7c0585effbd933662b3151f01b600e40",
+      "direct": false,
+      "third_party": false,
+      "url": "https://github.com/leanprover-community/ProofWidgets4"
+    },
+    {
+      "name": "Qq",
+      "rev": "bd58c9efe2086d56ca361807014141a860ddbf8c",
+      "direct": false,
+      "third_party": false,
+      "url": "https://github.com/leanprover-community/quote4"
+    }
+  ],
+  "theorem_info": true,
+  "targets": [
+    "Proofs.CorrectedPricingCertificate"
+  ],
+  "input_scope": "module-closure",
+  "checked_inputs": {
+    "Contracts/CorrectedPricingCertificate.lean": "f9f8764f8b6e6cb6f838150a9426aed4efcc6378b62b8e45f3fe3de3a02e4712",
+    "Proofs/Balance.lean": "342eb677d8e04b22df7e392ca4cb0cea48aee76c9737c05f4e5424e61c606d1e",
+    "Proofs/BalanceExistence.lean": "d1cdecd8b960ba791ad1fba6472900d96eae167b015c531fb53eb40461b5a806",
+    "Proofs/CorrectedPricing.lean": "1bf459b1483e35526e04154e10bfd346b8331d29fac174f1badd6397112b459d",
+    "Proofs/CorrectedPricingCell.lean": "59acf1314a9682b275b5b9736c587e0498e0ff2cf68b664c7236563d9ec23b96",
+    "Proofs/CorrectedPricingCertificate.lean": "0a4ddff5efd79a4a9d6303e11ba25a86063276213881f4a4b12da4e8f01dfd47",
+    "Proofs/CorrectedPricingEncoding.lean": "746df069e90d182b608948d90a54ec167c78cff3094ded34898549d3b5677a24",
+    "Proofs/CorrectedPricingIteration.lean": "2ad701416b0a00037f5b8cf95e58815dd4ae1a63f18351614e90e29270e3c283",
+    "Proofs/DyadicPrices.lean": "8e716ff46460c11c9dc7865cf4679d5172f4589e9d0984b5a99da761fe4cf893",
+    "Proofs/Redraw.lean": "dd6e0c2c4995c496436837faafc1c864fcd32e33b23f5dc26f0dbeb7e16bdf3e",
+    "Proofs/RedrawApprox.lean": "debbd66fd35866bf076cbf31d6378ab2061da49f32fae7a7c2492b746c446c0d",
+    "Proofs/RedrawCutoff.lean": "08017f473ee560c5fa40f1cbd4bdfbcf8147c7e6571c378b9a1fa0c42f34f295",
+    "Proofs/RoundedPrices.lean": "b5d950a2ab3bddf973f392c64f248b9dd2cacc780d637a78b4b49cf67e3c66a0",
+    "Statements/Balance.lean": "c16a47be96cc023f746053d586c4edaf1f3a47a790c469b5550dfbfbf87dcb54",
+    "Statements/CorrectedPricing.lean": "ed245b88b16fe39f2442a13cb3dc2b62d8c4f02e1f77de53cd81bce1273c3e21",
+    "Statements/CorrectedPricingCell.lean": "f1ba5c4f332e76b01b76b04f4f3565f50b74e8eb2ffbb672e57c6086563ca751",
+    "Statements/CorrectedPricingCertificate.lean": "01407295115be362645330da28b84740e65f43622b7763854d2632b016bf2904",
+    "Statements/CorrectedPricingEncoding.lean": "f8ad8d357ac98df33750dcac68ecf6194ae4a5bb9cb4d30ee0ed6feec4ef4bdb",
+    "Statements/CorrectedPricingIteration.lean": "8ef27885960400f4bc0f298459be1fb946a5e6587f5aed207cc1e42e2b6abd42",
+    "Statements/DyadicPrices.lean": "5b1947636a4364ea1c2bf36ef1af91567b5a8797a33db40b796f076a2c6bdcfb",
+    "Statements/Implementation/RedrawCutoff.lean": "ddd8687c0279a53280c2de584ee629d9a7575ee5171e1d27779b04f59f9ef59f",
+    "Statements/Redraw.lean": "4ab40b1871070cb07ef8efe597ea1d00cc1fcbef167ddb3ab8a297b77fbaee67",
+    "Statements/RedrawApprox.lean": "cb1703ce6c03fc9117526a3acc898b4d53510388e3507277e78dbcb49def8d66",
+    "Statements/RedrawCutoff.lean": "631f5e5dd10327314fbe598df44ce11523ecf73bce087dc680ce030c3f26c630",
+    "Statements/RoundedPrices.lean": "2278f5ac8d732d682a68ca9de767dccab682f3df0b3df3139becbdfffaff1316",
+    "lake-manifest.json": "0a160c5b861bfb9b89740d158320d6cd4b4f69b9354e4e1b6f83d82fd9cf0da8",
+    "lakefile.toml": "9b69cd5ee84d9b9a864d377382b505bc37d7da62ec18989871d5050e8d60b806",
+    "lean-toolchain": "d55ca0039a5479db5b38919d005b2c427b89b3be4f0184a20f2f4eae931f5bdb"
+  },
+  "checked_lean_loc": 1145,
+  "statements": [
+    "Statements"
+  ],
+  "hygiene": {
+    "checked": true,
+    "statements_checked": true
+  },
+  "lean_output": "'RestlessMatchings.CorrectedPricing.correctedPriceAppendix' depends on axioms: [propext, Classical.choice, Quot.sound]\nPROOF-ATLAS-DECL-KIND theorem",
+  "used_local_theorems": [
+    "RestlessMatchings.CorrectedPricing.activeCellEncoding",
+    "RestlessMatchings.CorrectedPricing.activeCellEncoding._simp_1_1",
+    "RestlessMatchings.CorrectedPricing.activeCellEncoding._simp_1_2",
+    "RestlessMatchings.CorrectedPricing.activeCellPriceRecovery",
+    "RestlessMatchings.CorrectedPricing.exactPriceReconstruction",
+    "RestlessMatchings.CorrectedPricing.integerPriceSystem",
+    "RestlessMatchings.CorrectedPricing.occupationBasisPrices",
+    "RestlessMatchings.CorrectedPricing.occupationBasisPrices._simp_1_1",
+    "RestlessMatchings.CorrectedPricing.roundedExactPriceRecovery",
+    "RestlessMatchings.balancedPriceContraction",
+    "RestlessMatchings.balancedPriceContraction._simp_1_1",
+    "RestlessMatchings.balancedPriceExistence",
+    "RestlessMatchings.balancedPriceRegularity",
+    "RestlessMatchings.balancedPriceRegularity._simp_1_2",
+    "RestlessMatchings.balancedPriceRegularity._simp_1_3",
+    "RestlessMatchings.dyadicPrices",
+    "RestlessMatchings.redrawCoordinateNorms",
+    "RestlessMatchings.redrawCutoff",
+    "RestlessMatchings.redrawRoundingBound",
+    "RestlessMatchings.roundedPriceResidual",
+    "_private.Proofs.Balance.0.RestlessMatchings.incidence_energy",
+    "_private.Proofs.Balance.0.RestlessMatchings.price_secants",
+    "_private.Proofs.Balance.0.RestlessMatchings.secant",
+    "_private.Proofs.Balance.0.RestlessMatchings.weighted_sq",
+    "_private.Proofs.BalanceExistence.0.RestlessMatchings.orthant_nonexpansive",
+    "_private.Proofs.CorrectedPricing.0.RestlessMatchings.CorrectedPricing.determinantBound",
+    "_private.Proofs.CorrectedPricing.0.RestlessMatchings.CorrectedPricing.separation",
+    "_private.Proofs.CorrectedPricingCertificate.0.RestlessMatchings.CorrectedPricing.scaledRational",
+    "_private.Proofs.CorrectedPricingEncoding.0.RestlessMatchings.CorrectedPricing.denSum",
+    "_private.Proofs.RoundedPrices.0.RestlessMatchings.gridError",
+    "_private.Proofs.RoundedPrices.0.RestlessMatchings.triangle"
+  ],
+  "used_local_statements": [
+    "RestlessMatchings.BalancedPriceContraction",
+    "RestlessMatchings.BalancedPriceExistence",
+    "RestlessMatchings.BalancedPriceRegularity",
+    "RestlessMatchings.CorrectedPricing.ActiveCellEncoding",
+    "RestlessMatchings.CorrectedPricing.ActiveCellPriceRecovery",
+    "RestlessMatchings.CorrectedPricing.ExactPriceReconstruction",
+    "RestlessMatchings.CorrectedPricing.IntegerPriceSystem",
+    "RestlessMatchings.CorrectedPricing.OccupationBasisPrices",
+    "RestlessMatchings.CorrectedPricing.RoundedExactPriceRecovery",
+    "RestlessMatchings.DyadicPrices",
+    "RestlessMatchings.RedrawCoordinateNorms",
+    "RestlessMatchings.RedrawCutoff",
+    "RestlessMatchings.RedrawRoundingBound",
+    "RestlessMatchings.RoundedPriceResidual"
+  ],
+  "reachable_local_defs": 22,
+  "reachable_local_theorems": 31,
+  "statement": {
+    "expected": "RestlessMatchings.CorrectedPricing.CorrectedPriceAppendix",
+    "sha256": "56453c8afc15d5f0e85f35cd1c6e21522c6f4d203616c7e9b02809d2b3f4abb0",
+    "constants": [
+      {
+        "name": "RestlessMatchings.CorrectedPricing.ActiveCellEncoding",
+        "file": "Statements/CorrectedPricingEncoding.lean",
+        "lines": [
+          7,
+          21
+        ],
+        "sha256": "98f997cd896211166cb49f4b0bd0cb46c0304addb5532d6d163894bb516dc449",
+        "noncomputable": false,
+        "pp_no_notation": "Prop := \u2200 (e n \u0394 d A R : Nat) (D : Fin e \u2192 Nat) (I : Fin e \u2192 Type) [inst : (j : Fin e) \u2192 Fintype (I j)]\n  (r x : (j : Fin e) \u2192 I j \u2192 Rat),\n  (\u2200 (j : Fin e), LE.le (D j) (HPow.hPow (HMul.hMul d A) d)) \u2192\n    (\u2200 (j : Fin e) (i : I j), Dvd.dvd (r j i).den R) \u2192\n      (\u2200 (j : Fin e) (i : I j), Dvd.dvd (x j i).den (D j)) \u2192\n        have Z := HMul.hMul R (Finset.univ.prod fun j => D j);\n        And\n          (\u2200 (j : Fin e),\n            And (Dvd.dvd (Finset.univ.sum fun i => x j i).den Z)\n              (Dvd.dvd (Finset.univ.sum fun i => HMul.hMul (r j i) (x j i)).den Z))\n          (\u2200 (vertexBits degreeBits dimBits entryBits rewardBits : Nat),\n            LE.le n (HPow.hPow 2 vertexBits) \u2192\n              LE.le (HAdd.hAdd 1 \u0394) (HPow.hPow 2 degreeBits) \u2192\n                LE.le d (HPow.hPow 2 dimBits) \u2192\n                  LE.le A (HPow.hPow 2 entryBits) \u2192\n                    LE.le R (HPow.hPow 2 rewardBits) \u2192\n                      LE.le (HPow.hPow (HMul.hMul n (HMul.hMul Z (HAdd.hAdd 1 \u0394))) n)\n                        (HPow.hPow 2\n                          (HMul.hMul n\n                            (HAdd.hAdd (HAdd.hAdd (HAdd.hAdd vertexBits degreeBits) rewardBits)\n                              (HMul.hMul (HMul.hMul e d) (HAdd.hAdd dimBits entryBits))))))"
+      },
+      {
+        "name": "RestlessMatchings.CorrectedPricing.ActiveCellPriceRecovery",
+        "file": "Statements/CorrectedPricingCell.lean",
+        "lines": [
+          10,
+          26
+        ],
+        "sha256": "1695f20db441509be7cf1c00f1d607fd1b0c37bc86977a61020aa7ea76ec9832",
+        "noncomputable": false,
+        "pp_no_notation": "Prop := \u2200 (n e Z \u0394 : Nat) (M : Matrix (Fin n) (Fin e) Int) (a s : Fin e \u2192 Int) (F : Fin e \u2192 Real \u2192 Real) (p : Fin n \u2192 Real),\n  LT.lt 0 Z \u2192\n    (\u2200 (i : Fin n) (j : Fin e), And (LE.le 0 (M i j)) (LE.le (M i j) 1)) \u2192\n      (\u2200 (i : Fin n), LE.le (Finset.univ.sum fun j => M i j) \u2191\u0394) \u2192\n        (\u2200 (j : Fin e), And (LE.le 0 (s j)) (LE.le (s j) \u2191Z)) \u2192\n          have m := M.map Int.cast;\n          (\u2200 (i : Fin n), Eq (p i) (RestlessMatchings.localBudget m F p i)) \u2192\n            (\u2200 (j : Fin e),\n                Eq (F j (RestlessMatchings.endpointPrice m p j))\n                  (HDiv.hDiv (HSub.hSub (\u2191(a j)) (HMul.hMul (\u2191(s j)) (RestlessMatchings.endpointPrice m p j))) \u2191Z)) \u2192\n              have J := HPow.hPow (HMul.hMul n (HMul.hMul Z (HAdd.hAdd 1 \u0394))) n;\n              \u2200 (i : Fin n),\n                Exists fun q =>\n                  And (Eq (\u2191q) (p i))\n                    (And (LE.le q.den J)\n                      (\u2200 (x : Real),\n                        LE.le (abs (HSub.hSub x (p i))) (HDiv.hDiv 1 (HMul.hMul 4 (HPow.hPow (\u2191J) 2))) \u2192\n                          And (Exists fun k => Eq q (x.convergent k))\n                            (\u2200 (q' : Rat),\n                              LE.le q'.den J \u2192\n                                LE.le (abs (HSub.hSub x \u2191q')) (HDiv.hDiv 1 (HMul.hMul 4 (HPow.hPow (\u2191J) 2))) \u2192\n                                  Eq q' q)))"
+      },
+      {
+        "name": "RestlessMatchings.CorrectedPricing.ActiveCellPriceRecovery._proof_1",
+        "file": "Statements/CorrectedPricingCell.lean",
+        "lines": null,
+        "sha256": "ede2361f56bbefb8336307b08f8f3248a1abe104ec0c5be6cd0f52471cf86ab6",
+        "noncomputable": false,
+        "pp_no_notation": "(HAdd.hAdd 3 1).AtLeastTwo"
+      },
+      {
+        "name": "RestlessMatchings.CorrectedPricing.CorrectedPriceAppendix",
+        "file": "Statements/CorrectedPricingCertificate.lean",
+        "lines": [
+          34,
+          39
+        ],
+        "sha256": "480704b77b6ccfc0a6b9510394075ec9627fdcdb42794b8706b695f55d6f80c5",
+        "noncomputable": false,
+        "pp_no_notation": "Prop := And RestlessMatchings.CorrectedPricing.IntegerPriceSystem\n  (And RestlessMatchings.CorrectedPricing.ExactPriceReconstruction\n    (And RestlessMatchings.CorrectedPricing.ActiveCellEncoding\n      (And RestlessMatchings.CorrectedPricing.ActiveCellPriceRecovery\n        (And RestlessMatchings.CorrectedPricing.OccupationBasisPrices\n          RestlessMatchings.CorrectedPricing.RoundedExactPriceRecovery))))"
+      },
+      {
+        "name": "RestlessMatchings.CorrectedPricing.ExactPriceReconstruction",
+        "file": "Statements/CorrectedPricing.lean",
+        "lines": [
+          19,
+          25
+        ],
+        "sha256": "f4e28c237266567156ed6b59a18a65971f05fd8a427985844ac28e4450acfe04",
+        "noncomputable": false,
+        "pp_no_notation": "Prop := \u2200 (J : Nat) (x : Real) (p : Rat),\n  LE.le p.den J \u2192\n    LE.le (abs (HSub.hSub x \u2191p)) (HDiv.hDiv 1 (HMul.hMul 4 (HPow.hPow (\u2191J) 2))) \u2192\n      And (Exists fun k => Eq p (x.convergent k))\n        (\u2200 (q : Rat),\n          LE.le q.den J \u2192 LE.le (abs (HSub.hSub x \u2191q)) (HDiv.hDiv 1 (HMul.hMul 4 (HPow.hPow (\u2191J) 2))) \u2192 Eq q p)"
+      },
+      {
+        "name": "RestlessMatchings.CorrectedPricing.ExactPriceReconstruction._proof_1",
+        "file": "Statements/CorrectedPricing.lean",
+        "lines": null,
+        "sha256": "ede2361f56bbefb8336307b08f8f3248a1abe104ec0c5be6cd0f52471cf86ab6",
+        "noncomputable": false,
+        "pp_no_notation": "(HAdd.hAdd 3 1).AtLeastTwo"
+      },
+      {
+        "name": "RestlessMatchings.CorrectedPricing.IntegerPriceSystem",
+        "file": "Statements/CorrectedPricing.lean",
+        "lines": [
+          9,
+          17
+        ],
+        "sha256": "c50c7d4621db243922f07eb77b6090daa68a5fbd5c1b79cd82c8fccd08897fd2",
+        "noncomputable": false,
+        "pp_no_notation": "Prop := \u2200 (n B : Nat) (A : Matrix (Fin n) (Fin n) Int) (b : Fin n \u2192 Int),\n  (\u2200 (i j : Fin n), LE.le (A i j).natAbs B) \u2192\n    Ne A.det 0 \u2192\n      have J := HPow.hPow (HMul.hMul n B) n;\n      And (LE.le A.det.natAbs J)\n        (\u2200 (x : Fin n \u2192 Real),\n          (Eq ((A.map Int.cast).mulVec x) fun i => \u2191(b i)) \u2192\n            \u2200 (i : Fin n), Exists fun q => And (Eq (\u2191q) (x i)) (And (Dvd.dvd q.den A.det.natAbs) (LE.le q.den J)))"
+      },
+      {
+        "name": "RestlessMatchings.CorrectedPricing.OccupationBasisPrices",
+        "file": "Statements/CorrectedPricingCertificate.lean",
+        "lines": [
+          10,
+          32
+        ],
+        "sha256": "c3bb0b40dcd26b6e9e5e9510ed6bcf1da726c51ed8ccb3c32863524359bbec00",
+        "noncomputable": false,
+        "pp_no_notation": "Prop := \u2200 (n e d A R \u0394 : Nat) (M : Matrix (Fin n) (Fin e) Int) (U : Fin e \u2192 Matrix (Fin d) (Fin d) Int)\n  (b : Fin e \u2192 Fin d \u2192 Int) (vertex : Fin e \u2192 Fin d \u2192 Real) (I : Fin e \u2192 Type) [inst : (j : Fin e) \u2192 Fintype (I j)]\n  (col : (j : Fin e) \u2192 I j \u2192 Option (Fin d)) (reward : (j : Fin e) \u2192 I j \u2192 Rat) (F : Fin e \u2192 Real \u2192 Real)\n  (p : Fin n \u2192 Real),\n  LT.lt 0 R \u2192\n    (\u2200 (i : Fin n) (j : Fin e), And (LE.le 0 (M i j)) (LE.le (M i j) 1)) \u2192\n      (\u2200 (i : Fin n), LE.le (Finset.univ.sum fun j => M i j) \u2191\u0394) \u2192\n        (\u2200 (j : Fin e), Ne (U j).det 0) \u2192\n          (\u2200 (j : Fin e) (k l : Fin d), LE.le (U j k l).natAbs A) \u2192\n            (\u2200 (j : Fin e), Eq (((U j).map Int.cast).mulVec (vertex j)) fun l => \u2191(b j l)) \u2192\n              (\u2200 (j : Fin e) (k : I j), Dvd.dvd (reward j k).den R) \u2192\n                have occ := fun j k => (col j k).elim 0 (vertex j);\n                have m := M.map Int.cast;\n                (\u2200 (j : Fin e),\n                    And (LE.le 0 (Finset.univ.sum fun k => occ j k)) (LE.le (Finset.univ.sum fun k => occ j k) 1)) \u2192\n                  (\u2200 (i : Fin n), Eq (p i) (RestlessMatchings.localBudget m F p i)) \u2192\n                    (\u2200 (j : Fin e),\n                        Eq (F j (RestlessMatchings.endpointPrice m p j))\n                          (Finset.univ.sum fun k =>\n                            HMul.hMul (HSub.hSub (\u2191(reward j k)) (RestlessMatchings.endpointPrice m p j)) (occ j k))) \u2192\n                      have J :=\n                        HPow.hPow\n                          (HMul.hMul n\n                            (HMul.hMul (HMul.hMul R (HPow.hPow (HPow.hPow (HMul.hMul d A) d) e)) (HAdd.hAdd 1 \u0394)))\n                          n;\n                      \u2200 (i : Fin n), Exists fun q => And (Eq (\u2191q) (p i)) (LE.le q.den J)"
+      },
+      {
+        "name": "RestlessMatchings.CorrectedPricing.RoundedExactPriceRecovery",
+        "file": "Statements/CorrectedPricingIteration.lean",
+        "lines": [
+          8,
+          26
+        ],
+        "sha256": "f583c69bd7f0b72b89805eae24c2606f3a51ae3aac22ea2d3bf735750c383880",
+        "noncomputable": false,
+        "pp_no_notation": "Prop := \u2200 (n J : Nat) (E : Type) [inst : Fintype E] (M : Fin n \u2192 E \u2192 Real) (F : E \u2192 Real \u2192 Real) (\u0394 : Real) (p : Fin n \u2192 Rat),\n  LT.lt 0 n \u2192\n    LT.lt 0 J \u2192\n      LE.le 0 \u0394 \u2192\n        (\u2200 (v : Fin n) (e : E), LE.le 0 (M v e)) \u2192\n          (\u2200 (v : Fin n), LE.le (Finset.univ.sum fun e => M v e) \u0394) \u2192\n            (\u2200 (e : E), Eq (Finset.univ.sum fun v => M v e) 2) \u2192\n              (\u2200 (e : E) (c : Real), LE.le 0 c \u2192 And (LE.le 0 (F e c)) (LE.le (F e c) 1)) \u2192\n                (\u2200 (e : E) (a b : Real),\n                    LE.le 0 a \u2192\n                      LE.le a b \u2192\n                        And (LE.le 0 (HSub.hSub (F e a) (F e b))) (LE.le (HSub.hSub (F e a) (F e b)) (HSub.hSub b a))) \u2192\n                  (\u2200 (i : Fin n), LE.le 0 \u2191(p i)) \u2192\n                    (\u2200 (i : Fin n), LE.le (p i).den J) \u2192\n                      (\u2200 (i : Fin n), Eq (\u2191(p i)) (RestlessMatchings.localBudget M F (fun j => \u2191(p j)) i)) \u2192\n                        have \u03be := HDiv.hDiv 1 (HMul.hMul 4 (HPow.hPow (\u2191J) 2));\n                        have L := HAdd.hAdd 1 (HMul.hMul 2 \u0394);\n                        have den := HPow.hPow 2 (RestlessMatchings.priceBits L n \u03be);\n                        have seq := RestlessMatchings.roundedPrices M F L den;\n                        Exists fun k =>\n                          And\n                            (LE.le (\u2191k)\n                              (HAdd.hAdd 1\n                                (HMul.hMul L\n                                  (Real.log\n                                    \u2191(HAdd.hAdd (Nat.ceil (HDiv.hDiv (HMul.hMul (HMul.hMul (HMul.hMul 2 L) \u2191n) \u0394) \u03be))\n                                        1)))))\n                            (\u2200 (i : Fin n),\n                              And\n                                (Exists fun a => And (LE.le (\u2191a) (HMul.hMul \u0394 \u2191den)) (Eq (seq k i) (HDiv.hDiv \u2191a \u2191den)))\n                                (And (LE.le (abs (HSub.hSub (seq k i) \u2191(p i))) \u03be)\n                                  (And (Exists fun j => Eq (p i) ((seq k i).convergent j))\n                                    (\u2200 (q : Rat),\n                                      LE.le q.den J \u2192 LE.le (abs (HSub.hSub (seq k i) \u2191q)) \u03be \u2192 Eq q (p i)))))"
+      },
+      {
+        "name": "RestlessMatchings.CorrectedPricing.RoundedExactPriceRecovery._proof_1",
+        "file": "Statements/CorrectedPricingIteration.lean",
+        "lines": null,
+        "sha256": "b544ac65de6ead4362b021f8600db09b44772bb5b753f4b43f9051691a04eb18",
+        "noncomputable": false,
+        "pp_no_notation": "(HAdd.hAdd 1 1).AtLeastTwo"
+      },
+      {
+        "name": "RestlessMatchings.CorrectedPricing.RoundedExactPriceRecovery._proof_2",
+        "file": "Statements/CorrectedPricingIteration.lean",
+        "lines": null,
+        "sha256": "ede2361f56bbefb8336307b08f8f3248a1abe104ec0c5be6cd0f52471cf86ab6",
+        "noncomputable": false,
+        "pp_no_notation": "(HAdd.hAdd 3 1).AtLeastTwo"
+      },
+      {
+        "name": "RestlessMatchings.endpointPrice",
+        "file": "Statements/Balance.lean",
+        "lines": [
+          7,
+          11
+        ],
+        "sha256": "3d94a2523e1f6d1863942542e9da55761e43c5c0c62f2e1371ed0abc8478becd",
+        "noncomputable": true,
+        "pp_no_notation": "{V : Type u_1} \u2192 {E : Type u_2} \u2192 [Fintype V] \u2192 (V \u2192 E \u2192 Real) \u2192 (V \u2192 Real) \u2192 E \u2192 Real := fun {V} {E} [Fintype V] M prices e => Finset.univ.sum fun v => HMul.hMul (M v e) (prices v)"
+      },
+      {
+        "name": "RestlessMatchings.gridPrice",
+        "file": "Statements/RoundedPrices.lean",
+        "lines": [
+          8,
+          10
+        ],
+        "sha256": "bd59efbe625a1b213a058f507702993751229b654962c8fd484f5cbb882c01e1",
+        "noncomputable": false,
+        "pp_no_notation": "Nat \u2192 Real \u2192 Real := fun den x => HDiv.hDiv \u2191(Nat.floor (HMul.hMul x \u2191den)) \u2191den"
+      },
+      {
+        "name": "RestlessMatchings.localBudget",
+        "file": "Statements/Balance.lean",
+        "lines": [
+          13,
+          15
+        ],
+        "sha256": "8a313d62a0e94665ca5f117091d690620a0246233c9c03f0d93e0a024d16cf4b",
+        "noncomputable": true,
+        "pp_no_notation": "{V : Type u_1} \u2192 {E : Type u_2} \u2192 [Fintype V] \u2192 [Fintype E] \u2192 (V \u2192 E \u2192 Real) \u2192 (E \u2192 Real \u2192 Real) \u2192 (V \u2192 Real) \u2192 V \u2192 Real := fun {V} {E} [Fintype V] [Fintype E] M F prices v =>\n  Finset.univ.sum fun e => HMul.hMul (M v e) (F e (RestlessMatchings.endpointPrice M prices e))"
+      },
+      {
+        "name": "RestlessMatchings.priceBits",
+        "file": "Statements/DyadicPrices.lean",
+        "lines": [
+          8,
+          9
+        ],
+        "sha256": "e18135fb18b3853cc34a538a6c6047139a8f1998dca31d3838c5441be05b9ae6",
+        "noncomputable": false,
+        "pp_no_notation": "Real \u2192 Nat \u2192 Real \u2192 Nat := fun L N \u03be => Nat.clog 2 (Nat.ceil (HDiv.hDiv (HMul.hMul (HMul.hMul 2 (HPow.hPow L 2)) \u2191N) \u03be))"
+      },
+      {
+        "name": "RestlessMatchings.priceBits._proof_1",
+        "file": "Statements/DyadicPrices.lean",
+        "lines": null,
+        "sha256": "b544ac65de6ead4362b021f8600db09b44772bb5b753f4b43f9051691a04eb18",
+        "noncomputable": false,
+        "pp_no_notation": "(HAdd.hAdd 1 1).AtLeastTwo"
+      },
+      {
+        "name": "RestlessMatchings.priceStep",
+        "file": "Statements/Balance.lean",
+        "lines": [
+          17,
+          19
+        ],
+        "sha256": "3bcbbe902bc4fa5b042a2a9b45758cf7890de6eb856473a4966c5201c28f4986",
+        "noncomputable": true,
+        "pp_no_notation": "{V : Type u_1} \u2192\n  {E : Type u_2} \u2192 [Fintype V] \u2192 [Fintype E] \u2192 (V \u2192 E \u2192 Real) \u2192 (E \u2192 Real \u2192 Real) \u2192 Real \u2192 (V \u2192 Real) \u2192 V \u2192 Real := fun {V} {E} [Fintype V] [Fintype E] M F L prices v =>\n  max (HSub.hSub (prices v) (HDiv.hDiv (HSub.hSub (prices v) (RestlessMatchings.localBudget M F prices v)) L)) 0"
+      },
+      {
+        "name": "RestlessMatchings.roundedPrices",
+        "file": "Statements/RoundedPrices.lean",
+        "lines": [
+          12,
+          15
+        ],
+        "sha256": "73148f906fc5bb0fbe4282c25b1065e381cc3ab01878758055c528b9e17bfb2f",
+        "noncomputable": false,
+        "pp_no_notation": "{V E : Type} \u2192 [Fintype V] \u2192 [Fintype E] \u2192 (V \u2192 E \u2192 Real) \u2192 (E \u2192 Real \u2192 Real) \u2192 Real \u2192 Nat \u2192 Nat \u2192 V \u2192 Real := fun {V E} [Fintype V] [Fintype E] M F L den x =>\n  Nat.brecOn (motive := fun x => V \u2192 Real) x fun x f =>\n    RestlessMatchings.roundedPrices.match_1 (fun x => Nat.below (motive := fun x => V \u2192 Real) x \u2192 V \u2192 Real) x\n      (fun _ x x_1 => 0) (fun k x v => RestlessMatchings.gridPrice den (RestlessMatchings.priceStep M F L x.1 v)) f"
+      },
+      {
+        "name": "RestlessMatchings.roundedPrices.match_1",
+        "file": "Statements/RoundedPrices.lean",
+        "lines": null,
+        "sha256": "6f5d759bb94354ae9d882c98d85922a0c69bc5343f3646804a8bb2a20a503e9c",
+        "noncomputable": false,
+        "pp_no_notation": "(motive : Nat \u2192 Sort u_1) \u2192 (x : Nat) \u2192 (Unit \u2192 motive 0) \u2192 ((k : Nat) \u2192 motive k.succ) \u2192 motive x := fun motive x h_1 h_2 => Nat.casesOn x (h_1 Unit.unit) fun n => h_2 n"
+      }
+    ]
+  },
+  "defaults": [
+    {
+      "constant": "RestlessMatchings.CorrectedPricing.ActiveCellPriceRecovery",
+      "file": "Statements/CorrectedPricingCell.lean",
+      "lines": [
+        10,
+        26
+      ],
+      "construct": "HDiv.hDiv",
+      "type": "\u211d"
+    },
+    {
+      "constant": "RestlessMatchings.CorrectedPricing.ExactPriceReconstruction",
+      "file": "Statements/CorrectedPricing.lean",
+      "lines": [
+        19,
+        25
+      ],
+      "construct": "HDiv.hDiv",
+      "type": "\u211d"
+    },
+    {
+      "constant": "RestlessMatchings.CorrectedPricing.RoundedExactPriceRecovery",
+      "file": "Statements/CorrectedPricingIteration.lean",
+      "lines": [
+        8,
+        26
+      ],
+      "construct": "HDiv.hDiv",
+      "type": "\u211d"
+    },
+    {
+      "constant": "RestlessMatchings.CorrectedPricing.RoundedExactPriceRecovery",
+      "file": "Statements/CorrectedPricingIteration.lean",
+      "lines": [
+        8,
+        26
+      ],
+      "construct": "Real.log"
+    },
+    {
+      "constant": "RestlessMatchings.gridPrice",
+      "file": "Statements/RoundedPrices.lean",
+      "lines": [
+        8,
+        10
+      ],
+      "construct": "HDiv.hDiv",
+      "type": "\u211d"
+    },
+    {
+      "constant": "RestlessMatchings.priceBits",
+      "file": "Statements/DyadicPrices.lean",
+      "lines": [
+        8,
+        9
+      ],
+      "construct": "HDiv.hDiv",
+      "type": "\u211d"
+    },
+    {
+      "constant": "RestlessMatchings.priceStep",
+      "file": "Statements/Balance.lean",
+      "lines": [
+        17,
+        19
+      ],
+      "construct": "HDiv.hDiv",
+      "type": "\u211d"
+    }
+  ]
+}

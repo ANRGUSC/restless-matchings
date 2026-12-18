@@ -1,0 +1,226 @@
+{
+  "declaration": "RestlessMatchings.CorrectedPricing.correctedPricingBasis",
+  "contract": "Contracts/CorrectedPricingBasis.lean",
+  "expected": "RestlessMatchings.CorrectedPricing.CorrectedPricingBasis",
+  "toolchain": "leanprover/lean4:v4.27.0",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "axiom_profile": "Standard classical axioms (Classical.choice, Quot.sound, propext)",
+  "external_packages": [
+    {
+      "name": "aesop",
+      "rev": "cb837cc26236ada03c81837bebe0acd9c70ced7d",
+      "direct": false,
+      "third_party": false,
+      "url": "https://github.com/leanprover-community/aesop"
+    },
+    {
+      "name": "batteries",
+      "rev": "b25b36a7caf8e237e7d1e6121543078a06777c8a",
+      "direct": false,
+      "third_party": false,
+      "url": "https://github.com/leanprover-community/batteries"
+    },
+    {
+      "name": "Cli",
+      "rev": "55c37290ff6186e2e965d68cf853a57c0702db82",
+      "direct": false,
+      "third_party": false,
+      "url": "https://github.com/leanprover/lean4-cli"
+    },
+    {
+      "name": "importGraph",
+      "rev": "8f497d55985a189cea8020d9dc51260af1e41ad2",
+      "direct": false,
+      "third_party": false,
+      "url": "https://github.com/leanprover-community/import-graph"
+    },
+    {
+      "name": "LeanSearchClient",
+      "rev": "5ce7f0a355f522a952a3d678d696bd563bb4fd28",
+      "direct": false,
+      "third_party": false,
+      "url": "https://github.com/leanprover-community/LeanSearchClient"
+    },
+    {
+      "name": "mathlib",
+      "rev": "a3a10db0e9d66acbebf76c5e6a135066525ac900",
+      "direct": true,
+      "third_party": false,
+      "url": "https://github.com/leanprover-community/mathlib4.git"
+    },
+    {
+      "name": "plausible",
+      "rev": "009dc1e6f2feb2c96c081537d80a0905b2c6498f",
+      "direct": false,
+      "third_party": false,
+      "url": "https://github.com/leanprover-community/plausible"
+    },
+    {
+      "name": "proofwidgets",
+      "rev": "c04225ee7c0585effbd933662b3151f01b600e40",
+      "direct": false,
+      "third_party": false,
+      "url": "https://github.com/leanprover-community/ProofWidgets4"
+    },
+    {
+      "name": "Qq",
+      "rev": "bd58c9efe2086d56ca361807014141a860ddbf8c",
+      "direct": false,
+      "third_party": false,
+      "url": "https://github.com/leanprover-community/quote4"
+    }
+  ],
+  "theorem_info": true,
+  "targets": [
+    "Proofs.CorrectedPricingBasis"
+  ],
+  "input_scope": "module-closure",
+  "checked_inputs": {
+    "Contracts/CorrectedPricingBasis.lean": "e13b89cda8489ca572fc679e0ca02fa86998c2ac61bfef0ca0c925391a0254eb",
+    "Proofs/CorrectedPricing.lean": "1bf459b1483e35526e04154e10bfd346b8331d29fac174f1badd6397112b459d",
+    "Proofs/CorrectedPricingBasis.lean": "e6695080798289262d5e2e451a6181b2e01d6a8a4a20fee352499b233cef699b",
+    "Statements/CorrectedPricing.lean": "ed245b88b16fe39f2442a13cb3dc2b62d8c4f02e1f77de53cd81bce1273c3e21",
+    "Statements/CorrectedPricingBasis.lean": "351adfc717c7009d1530419f50abf64b505a746e8ba6e7fd99b14ba0f1234845",
+    "lake-manifest.json": "0a160c5b861bfb9b89740d158320d6cd4b4f69b9354e4e1b6f83d82fd9cf0da8",
+    "lakefile.toml": "9b69cd5ee84d9b9a864d377382b505bc37d7da62ec18989871d5050e8d60b806",
+    "lean-toolchain": "d55ca0039a5479db5b38919d005b2c427b89b3be4f0184a20f2f4eae931f5bdb"
+  },
+  "checked_lean_loc": 383,
+  "statements": [
+    "Statements"
+  ],
+  "hygiene": {
+    "checked": true,
+    "statements_checked": true
+  },
+  "lean_output": "'RestlessMatchings.CorrectedPricing.correctedPricingBasis' depends on axioms: [propext, Classical.choice, Quot.sound]\nPROOF-ATLAS-DECL-KIND theorem",
+  "used_local_theorems": [
+    "RestlessMatchings.CorrectedPricing.boundedRationalProgram",
+    "RestlessMatchings.CorrectedPricing.boundedRationalProgram._simp_1_1",
+    "RestlessMatchings.CorrectedPricing.integerPriceSystem",
+    "RestlessMatchings.CorrectedPricing.minimumSupportColumns",
+    "RestlessMatchings.CorrectedPricing.optimalBasicMinor",
+    "_private.Proofs.CorrectedPricing.0.RestlessMatchings.CorrectedPricing.determinantBound",
+    "_private.Proofs.CorrectedPricingBasis.0.RestlessMatchings.CorrectedPricing.clearCoeff_eq",
+    "_private.Proofs.CorrectedPricingBasis.0.RestlessMatchings.CorrectedPricing.stepOnSupport"
+  ],
+  "used_local_statements": [
+    "RestlessMatchings.CorrectedPricing.BoundedRationalProgram",
+    "RestlessMatchings.CorrectedPricing.IntegerPriceSystem",
+    "RestlessMatchings.CorrectedPricing.MinimumSupportColumns",
+    "RestlessMatchings.CorrectedPricing.OptimalBasicMinor",
+    "RestlessMatchings.CorrectedPricing.standardOptimal"
+  ],
+  "reachable_local_defs": 9,
+  "reachable_local_theorems": 8,
+  "statement": {
+    "expected": "RestlessMatchings.CorrectedPricing.CorrectedPricingBasis",
+    "sha256": "70fbb287eb1c79f26829cfd92213b74e68aa30f637911da88908f223f68b7a9b",
+    "constants": [
+      {
+        "name": "RestlessMatchings.CorrectedPricing.BoundedRationalProgram",
+        "file": "Statements/CorrectedPricingBasis.lean",
+        "lines": [
+          51,
+          68
+        ],
+        "sha256": "2481acbe3ef0827aa98eebcbda7f0caf187bf545bc3a20b1b813c1b51fe82e4d",
+        "noncomputable": false,
+        "pp_no_notation": "Prop := \u2200 (m n B : Nat) (A : Matrix (Fin m) (Fin n) Rat) (b : Fin m \u2192 Rat) (c : Fin n \u2192 Real),\n  have a := A.map Rat.cast;\n  have rhs := fun i => \u2191(b i);\n  have U := fun i j =>\n    RestlessMatchings.CorrectedPricing.clearCoeff (RestlessMatchings.CorrectedPricing.rowDen A b i) (A i j);\n  (\u2200 (i : Fin m) (j : Fin n), LE.le (U i j).natAbs B) \u2192\n    (Exists fun x => And (LE.le 0 x) (Eq (a.mulVec x) rhs)) \u2192\n      (Exists fun bound => \u2200 (x : Fin n \u2192 Real), LE.le 0 x \u2192 Eq (a.mulVec x) rhs \u2192 LE.le x bound) \u2192\n        Exists fun x =>\n          And (RestlessMatchings.CorrectedPricing.standardOptimal a rhs c fun i => \u2191(x i))\n            (Exists fun k =>\n              Exists fun row =>\n                Exists fun col =>\n                  And (LE.le k m)\n                    (And (LE.le k n)\n                      (have minor := U.submatrix \u21d1row \u21d1col;\n                      And (Ne minor.det 0)\n                        (And (LE.le minor.det.natAbs (HPow.hPow (HMul.hMul k B) k))\n                          (And (\u2200 (j : Fin n), Dvd.dvd (x j).den minor.det.natAbs)\n                            (\u2200 (j : Fin n), Iff (LT.lt 0 (x j)) (Membership.mem (Set.range \u21d1col) j)))))))"
+      },
+      {
+        "name": "RestlessMatchings.CorrectedPricing.CorrectedPricingBasis",
+        "file": "Statements/CorrectedPricingBasis.lean",
+        "lines": [
+          70,
+          70
+        ],
+        "sha256": "7251760eb8ce6447c2bf63960c5d70f1121341bf5f5ef12ac8b36f825b7ca23f",
+        "noncomputable": false,
+        "pp_no_notation": "Prop := And RestlessMatchings.CorrectedPricing.MinimumSupportColumns\n  (And RestlessMatchings.CorrectedPricing.OptimalBasicMinor RestlessMatchings.CorrectedPricing.BoundedRationalProgram)"
+      },
+      {
+        "name": "RestlessMatchings.CorrectedPricing.MinimumSupportColumns",
+        "file": "Statements/CorrectedPricingBasis.lean",
+        "lines": [
+          17,
+          27
+        ],
+        "sha256": "b991f935851d57fe71dccb2e086b426b111d36a2b9cfd16ccc493929771983c7",
+        "noncomputable": false,
+        "pp_no_notation": "Prop := \u2200 (m n : Nat) (A : Matrix (Fin m) (Fin n) Real) (b : Fin m \u2192 Real) (c : Fin n \u2192 Real),\n  (Exists fun x => RestlessMatchings.CorrectedPricing.standardOptimal A b c x) \u2192\n    And\n      (Exists fun x =>\n        And (RestlessMatchings.CorrectedPricing.standardOptimal A b c x)\n          (\u2200 (y : Fin n \u2192 Real),\n            RestlessMatchings.CorrectedPricing.standardOptimal A b c y \u2192\n              LE.le (RestlessMatchings.CorrectedPricing.positiveCoordinates x).card\n                (RestlessMatchings.CorrectedPricing.positiveCoordinates y).card))\n      (\u2200 (x : Fin n \u2192 Real),\n        RestlessMatchings.CorrectedPricing.standardOptimal A b c x \u2192\n          (\u2200 (y : Fin n \u2192 Real),\n              RestlessMatchings.CorrectedPricing.standardOptimal A b c y \u2192\n                LE.le (RestlessMatchings.CorrectedPricing.positiveCoordinates x).card\n                  (RestlessMatchings.CorrectedPricing.positiveCoordinates y).card) \u2192\n            LinearIndependent Real fun j => A.col \u2191j)"
+      },
+      {
+        "name": "RestlessMatchings.CorrectedPricing.OptimalBasicMinor",
+        "file": "Statements/CorrectedPricingBasis.lean",
+        "lines": [
+          29,
+          44
+        ],
+        "sha256": "9cfb891b7f5b33cbc76dbd43e8e49530f5e9445f4a6a3723cd1141a6e87b29e8",
+        "noncomputable": false,
+        "pp_no_notation": "Prop := \u2200 (m n B : Nat) (A : Matrix (Fin m) (Fin n) Int) (b : Fin m \u2192 Int) (c : Fin n \u2192 Real),\n  (\u2200 (i : Fin m) (j : Fin n), LE.le (A i j).natAbs B) \u2192\n    have a := A.map Int.cast;\n    have rhs := fun i => \u2191(b i);\n    (Exists fun x => RestlessMatchings.CorrectedPricing.standardOptimal a rhs c x) \u2192\n      Exists fun x =>\n        And (RestlessMatchings.CorrectedPricing.standardOptimal a rhs c fun i => \u2191(x i))\n          (Exists fun k =>\n            Exists fun row =>\n              Exists fun col =>\n                And (LE.le k m)\n                  (And (LE.le k n)\n                    (have minor := A.submatrix \u21d1row \u21d1col;\n                    And (Ne minor.det 0)\n                      (And (LE.le minor.det.natAbs (HPow.hPow (HMul.hMul k B) k))\n                        (And (\u2200 (j : Fin n), Dvd.dvd (x j).den minor.det.natAbs)\n                          (\u2200 (j : Fin n), Iff (LT.lt 0 (x j)) (Membership.mem (Set.range \u21d1col) j)))))))"
+      },
+      {
+        "name": "RestlessMatchings.CorrectedPricing.clearCoeff",
+        "file": "Statements/CorrectedPricingBasis.lean",
+        "lines": [
+          49,
+          49
+        ],
+        "sha256": "9321d52a34e67274ca3a4a668ace51e67cdd69532eea06af38ba04c71683f24a",
+        "noncomputable": false,
+        "pp_no_notation": "Nat \u2192 Rat \u2192 Int := fun z q => HMul.hMul (\u2191(HDiv.hDiv z q.den)) q.num"
+      },
+      {
+        "name": "RestlessMatchings.CorrectedPricing.positiveCoordinates",
+        "file": "Statements/CorrectedPricingBasis.lean",
+        "lines": [
+          9,
+          10
+        ],
+        "sha256": "4a099de89c7b063a1784a1170c64e410cb689798445b7e24e49254208e0bb5df",
+        "noncomputable": false,
+        "pp_no_notation": "{n : Nat} \u2192 (Fin n \u2192 Real) \u2192 Finset (Fin n) := fun {n} x => Finset.filter (fun j => LT.lt 0 (x j)) Finset.univ"
+      },
+      {
+        "name": "RestlessMatchings.CorrectedPricing.rowDen",
+        "file": "Statements/CorrectedPricingBasis.lean",
+        "lines": [
+          46,
+          47
+        ],
+        "sha256": "0dd97bcbbebc7d6ce328d6227345b1804103d3dceae76d011e95183c203991be",
+        "noncomputable": false,
+        "pp_no_notation": "{m n : Nat} \u2192 Matrix (Fin m) (Fin n) Rat \u2192 (Fin m \u2192 Rat) \u2192 Fin m \u2192 Nat := fun {m n} A b i => HMul.hMul (b i).den (Finset.univ.prod fun j => (A i j).den)"
+      },
+      {
+        "name": "RestlessMatchings.CorrectedPricing.standardOptimal",
+        "file": "Statements/CorrectedPricingBasis.lean",
+        "lines": [
+          12,
+          15
+        ],
+        "sha256": "e2afbd6efdc660fd6631655fffd993284562fea10f37c91376579ba457f072db",
+        "noncomputable": false,
+        "pp_no_notation": "{m n : Nat} \u2192 Matrix (Fin m) (Fin n) Real \u2192 (Fin m \u2192 Real) \u2192 (Fin n \u2192 Real) \u2192 (Fin n \u2192 Real) \u2192 Prop := fun {m n} A b c x =>\n  And (LE.le 0 x)\n    (And (Eq (A.mulVec x) b)\n      (\u2200 (y : Fin n \u2192 Real), LE.le 0 y \u2192 Eq (A.mulVec y) b \u2192 LE.le (dotProduct c x) (dotProduct c y)))"
+      }
+    ]
+  },
+  "defaults": [
+    {
+      "constant": "RestlessMatchings.CorrectedPricing.clearCoeff",
+      "file": "Statements/CorrectedPricingBasis.lean",
+      "lines": [
+        49,
+        49
+      ],
+      "construct": "HDiv.hDiv",
+      "type": "\u2115"
+    }
+  ]
+}

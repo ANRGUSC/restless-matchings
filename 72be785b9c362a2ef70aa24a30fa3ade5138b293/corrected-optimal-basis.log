@@ -1,0 +1,11 @@
+$ /home/runner/.elan/bin/elan run leanprover/lean4:v4.27.0 lake --no-cache build Proofs.CorrectedPricingBasis
+ℹ [1991/1998] Replayed Proofs.CorrectedPricing
+info: Proofs/CorrectedPricing.lean:87:0: 'RestlessMatchings.CorrectedPricing.exactPriceReconstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proofs/CorrectedPricing.lean:88:0: 'RestlessMatchings.CorrectedPricing.integerPriceSystem' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [1998/1998] Replayed Proofs.CorrectedPricingBasis
+info: Proofs/CorrectedPricingBasis.lean:105:0: 'RestlessMatchings.CorrectedPricing.minimumSupportColumns' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proofs/CorrectedPricingBasis.lean:179:0: 'RestlessMatchings.CorrectedPricing.optimalBasicMinor' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proofs/CorrectedPricingBasis.lean:238:0: 'RestlessMatchings.CorrectedPricing.boundedRationalProgram' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proofs/CorrectedPricingBasis.lean:239:0: 'RestlessMatchings.CorrectedPricing.correctedPricingBasis' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (1998 jobs).
+Warning: no --witness was given, so nothing shows that the hypotheses of the expected proposition can hold. See 'Show the hypotheses can hold' in SKILL.md.

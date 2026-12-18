@@ -1,0 +1,1065 @@
+{
+  "declaration": "RestlessMatchings.PhysicalPadding.physicalScheduleReward",
+  "contract": "Contracts/PhysicalSchedule.lean",
+  "expected": "RestlessMatchings.PhysicalPadding.PhysicalScheduleReward",
+  "toolchain": "leanprover/lean4:v4.27.0",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "axiom_profile": "Standard classical axioms (Classical.choice, Quot.sound, propext)",
+  "external_packages": [
+    {
+      "name": "aesop",
+      "rev": "cb837cc26236ada03c81837bebe0acd9c70ced7d",
+      "direct": false,
+      "third_party": false,
+      "url": "https://github.com/leanprover-community/aesop"
+    },
+    {
+      "name": "batteries",
+      "rev": "b25b36a7caf8e237e7d1e6121543078a06777c8a",
+      "direct": false,
+      "third_party": false,
+      "url": "https://github.com/leanprover-community/batteries"
+    },
+    {
+      "name": "Cli",
+      "rev": "55c37290ff6186e2e965d68cf853a57c0702db82",
+      "direct": false,
+      "third_party": false,
+      "url": "https://github.com/leanprover/lean4-cli"
+    },
+    {
+      "name": "importGraph",
+      "rev": "8f497d55985a189cea8020d9dc51260af1e41ad2",
+      "direct": false,
+      "third_party": false,
+      "url": "https://github.com/leanprover-community/import-graph"
+    },
+    {
+      "name": "LeanSearchClient",
+      "rev": "5ce7f0a355f522a952a3d678d696bd563bb4fd28",
+      "direct": false,
+      "third_party": false,
+      "url": "https://github.com/leanprover-community/LeanSearchClient"
+    },
+    {
+      "name": "mathlib",
+      "rev": "a3a10db0e9d66acbebf76c5e6a135066525ac900",
+      "direct": true,
+      "third_party": false,
+      "url": "https://github.com/leanprover-community/mathlib4.git"
+    },
+    {
+      "name": "plausible",
+      "rev": "009dc1e6f2feb2c96c081537d80a0905b2c6498f",
+      "direct": false,
+      "third_party": false,
+      "url": "https://github.com/leanprover-community/plausible"
+    },
+    {
+      "name": "proofwidgets",
+      "rev": "c04225ee7c0585effbd933662b3151f01b600e40",
+      "direct": false,
+      "third_party": false,
+      "url": "https://github.com/leanprover-community/ProofWidgets4"
+    },
+    {
+      "name": "Qq",
+      "rev": "bd58c9efe2086d56ca361807014141a860ddbf8c",
+      "direct": false,
+      "third_party": false,
+      "url": "https://github.com/leanprover-community/quote4"
+    }
+  ],
+  "theorem_info": true,
+  "targets": [
+    "Proofs.PhysicalSchedule"
+  ],
+  "input_scope": "module-closure",
+  "checked_inputs": {
+    "Contracts/PhysicalSchedule.lean": "fc7d3dd7b0b2f8d69a38eb76e12e5e0c0c159f4e87123e234ec3b46e9bf3c974",
+    "Proofs/BPMCertificate.lean": "2eb6e6c3c532312b9976fca62500a2cdb32b111e75caf57738ee0dbbc1a3b021",
+    "Proofs/BPMFactor.lean": "ed19765707cdaa8c87b88f2578e3e3aeb46b313370d0ab222785bf29dff1600f",
+    "Proofs/BPMModel.lean": "cb0ca6e0b74948a6c24c24c9f3fe36f83043ad006e61f2b68d74da59972f70be",
+    "Proofs/BiasPerturbation.lean": "986085dcbd5aaca4317f9475fbfceef74abcac4339cfe3ec4a19568733a00df4",
+    "Proofs/Certificate.lean": "e05b65e3a9539be8444056825ca10a0ef3c2c2d1318397459e9f7017b2694c53",
+    "Proofs/PhysicalPadding.lean": "5bfa1c1e9083357cc0b8bd53dede9053d4808eb2d321bd97f1f4695790a15e1b",
+    "Proofs/PhysicalSchedule.lean": "8a4d15c014e58861e3d685ea287f50a1cba6be7ce4d592507f3cfda405559d01",
+    "Proofs/Planning.lean": "58ef8a6f511641298d40c5e91da106a72ad84b505b7b674d5d60eb2a4465a0f0",
+    "Proofs/Prediction.lean": "3c74e1715ce42a25a610d4671c29407bce9a3b0072637174fb3030846bc7a263",
+    "Statements/BPMCertificate.lean": "94f1b73323980304e64e18528fce103a6ec979de076d35b582157e56359a832d",
+    "Statements/BPMFactor.lean": "1940f1f573cc574b4130ece1e4d6feb72f83048c4f040fd4953c533e9ff0d398",
+    "Statements/BPMModel.lean": "edf1ea274396938bd5ec2f4a6bfc675f6bbad7fdc2d8746fb13db3be11ab233e",
+    "Statements/BPMScheduler.lean": "4e6e1323798d008512a69e4eafb9b76662756d0fb1d533ce4f4696f8676ba0fa",
+    "Statements/BiasPerturbation.lean": "c480e7827ce691eeeb88198f58f97aa25b8a6dad6c589a922d858e560f804358",
+    "Statements/CCM.lean": "5b6acf7e08c1968509c3999419f207c6f8e27988bf94631a609da4e677228f95",
+    "Statements/Certificate.lean": "7e11e2f82dc0d5b12c2b40e76c09b41aeaaab7bb76bd83f33e80047937ea55d7",
+    "Statements/DesignatedCertificate.lean": "a12080b99d3f0960e4ef31a85e07d9e16f34f515b5215505ececcbac7b3248e5",
+    "Statements/Estimation.lean": "e0ee5e4c1041521b709fabc464b38e0f62a6b4a41702228d458987619f9fb35c",
+    "Statements/Horizon.lean": "73ecfc605ed5d334cd398bb2b4ca59865a711741c196c51836a096f543c99ce1",
+    "Statements/MainRegret.lean": "13c456ed368b46c88bcffe87bd350fdba5528b78c774733c255cb520e3d0a69b",
+    "Statements/PhysicalPadding.lean": "011be4ced580958ea1c507e8023670fcc7df9765a463b35c48f61e614b232a9b",
+    "Statements/PhysicalSchedule.lean": "811c756de5901031a653000931749453e66bd0a541c8a1d340b63a899adc0143",
+    "Statements/Planning.lean": "8b32143fb11214ded0a9a0f8e309ad306ff5eed23adad7dd9f9a99b615fba2a9",
+    "Statements/Prediction.lean": "b3acf0333670082cd0d3147ac92d65cd0e61041535a87255ecc6d8ee5b154db0",
+    "Statements/Redraw.lean": "4ab40b1871070cb07ef8efe597ea1d00cc1fcbef167ddb3ab8a297b77fbaee67",
+    "Statements/Regret.lean": "2c58720776f89d694e00a4f96e15d1c9cb98d3740b499e3cba5b853cfd9c02b9",
+    "Statements/Thresholds.lean": "3dd405ea0746b83d35cd43cdcf577f27521213e122df38069ef696f26958bfe1",
+    "Statements/UniformEstimation.lean": "20a31c5238cd14d5bac525a053c018f7a07960d712b38f9164544b7618d3c83b",
+    "lake-manifest.json": "0a160c5b861bfb9b89740d158320d6cd4b4f69b9354e4e1b6f83d82fd9cf0da8",
+    "lakefile.toml": "9b69cd5ee84d9b9a864d377382b505bc37d7da62ec18989871d5050e8d60b806",
+    "lean-toolchain": "d55ca0039a5479db5b38919d005b2c427b89b3be4f0184a20f2f4eae931f5bdb"
+  },
+  "checked_lean_loc": 1020,
+  "statements": [
+    "Statements"
+  ],
+  "hygiene": {
+    "checked": true,
+    "statements_checked": true
+  },
+  "lean_output": "'RestlessMatchings.PhysicalPadding.physicalScheduleReward' depends on axioms: [propext, Classical.choice, Quot.sound]\nPROOF-ATLAS-DECL-KIND theorem",
+  "used_local_theorems": [
+    "RestlessMatchings.PhysicalPadding.Controller.contains",
+    "RestlessMatchings.PhysicalPadding.filter_event",
+    "RestlessMatchings.PhysicalPadding.filter_history",
+    "RestlessMatchings.PhysicalPadding.filter_history._simp_1_6",
+    "RestlessMatchings.PhysicalPadding.list_expectation",
+    "RestlessMatchings.PhysicalPadding.tick_ageBeliefs",
+    "RestlessMatchings.Planning.BPM.Schedule.after_valid",
+    "RestlessMatchings.Planning.BPM.Schedule.maximal",
+    "RestlessMatchings.Planning.BPM.Schedule.pad_contains",
+    "RestlessMatchings.Planning.BPM.Schedule.serve_good",
+    "RestlessMatchings.Planning.BPM.mean_sum",
+    "RestlessMatchings.Prediction.Law.add",
+    "RestlessMatchings.Prediction.Law.constant",
+    "RestlessMatchings.Prediction.Law.mono",
+    "RestlessMatchings.Prediction.Law.scale",
+    "_private.Proofs.PhysicalPadding.0.RestlessMatchings.PhysicalPadding.condition_mean",
+    "_private.Proofs.PhysicalPadding.0.RestlessMatchings.PhysicalPadding.condition_mean._simp_1_3",
+    "_private.Proofs.PhysicalPadding.0.RestlessMatchings.PhysicalPadding.condition_mean._simp_1_4",
+    "_private.Proofs.PhysicalPadding.0.RestlessMatchings.PhysicalPadding.marginal",
+    "_private.Proofs.PhysicalPadding.0.RestlessMatchings.PhysicalPadding.next_mass",
+    "_private.Proofs.PhysicalPadding.0.RestlessMatchings.PhysicalPadding.next_mass._simp_1_2",
+    "_private.Proofs.PhysicalPadding.0.RestlessMatchings.PhysicalPadding.reward_mean",
+    "_private.Proofs.PhysicalPadding.0.RestlessMatchings.PhysicalPadding.tick_joint",
+    "_private.Proofs.PhysicalPadding.0.RestlessMatchings.PhysicalPadding.tick_joint._simp_1_3",
+    "_private.Proofs.PhysicalPadding.0.RestlessMatchings.PhysicalPadding.tick_mean",
+    "_private.Proofs.PhysicalPadding.0.RestlessMatchings.PhysicalPadding.tick_mean._simp_1_1",
+    "_private.Proofs.PhysicalSchedule.0.RestlessMatchings.PhysicalPadding.beliefs_after",
+    "_private.Proofs.PhysicalSchedule.0.RestlessMatchings.PhysicalPadding.product_atom",
+    "_private.Proofs.PhysicalSchedule.0.RestlessMatchings.PhysicalPadding.read_agrees",
+    "_private.Proofs.PhysicalSchedule.0.RestlessMatchings.PhysicalPadding.read_write",
+    "_private.Proofs.PhysicalSchedule.0.RestlessMatchings.PhysicalPadding.recorded",
+    "_private.Statements.BPMScheduler.0.RestlessMatchings.Planning.BPM.Schedule.update_cases"
+  ],
+  "used_local_statements": [
+    "RestlessMatchings.Planning.BPM.Prices.Valid",
+    "RestlessMatchings.Planning.DistinctEndpoints",
+    "RestlessMatchings.Planning.Matching",
+    "RestlessMatchings.Planning.MaximalMatching",
+    "RestlessMatchings.Prediction.UnitTest"
+  ],
+  "reachable_local_defs": 64,
+  "reachable_local_theorems": 32,
+  "statement": {
+    "expected": "RestlessMatchings.PhysicalPadding.PhysicalScheduleReward",
+    "sha256": "b679ae10d085594ec71c480d2cf3eb82d0e6189b7522fb85e2b153e5b163825e",
+    "constants": [
+      {
+        "name": "RestlessMatchings.BiasPerturbation.nextLabel",
+        "file": "Statements/BiasPerturbation.lean",
+        "lines": [
+          15,
+          21
+        ],
+        "sha256": "9fdfab3f9f298f97a1ed439d7446b955fc609b30807e6955935608cbf7cee578",
+        "noncomputable": true,
+        "pp_no_notation": "{E : Type} \u2192\n  [DecidableEq E] \u2192\n    {S T : E \u2192 Type} \u2192\n      ((e : E) \u2192 T e) \u2192\n        ((e : E) \u2192 S e \u2192 T e) \u2192 (A : List E) \u2192 RestlessMatchings.Prediction.Observations S A \u2192 (e : E) \u2192 T e := fun {E} [DecidableEq E] {S T} base record x x_1 =>\n  List.brecOn (motive := fun x => RestlessMatchings.Prediction.Observations S x \u2192 (e : E) \u2192 T e) x\n    (fun x f x_2 =>\n      RestlessMatchings.BiasPerturbation.nextLabel.match_1\n        (fun x x_3 =>\n          List.below (motive := fun x => RestlessMatchings.Prediction.Observations S x \u2192 (e : E) \u2192 T e) x \u2192\n            (e : E) \u2192 T e)\n        x x_2 (fun x x_3 => base) (fun e es x xs x_3 => Function.update (x_3.1 xs) e (record e x)) f)\n    x_1"
+      },
+      {
+        "name": "RestlessMatchings.BiasPerturbation.nextLabel.match_1",
+        "file": "Statements/BiasPerturbation.lean",
+        "lines": null,
+        "sha256": "d84c39260fb8968584a54f0d69ecb17485b3b20c0b46a4140bcdce6bbd65ff3b",
+        "noncomputable": false,
+        "pp_no_notation": "{E : Type} \u2192\n  {S : E \u2192 Type} \u2192\n    (motive : (x : List E) \u2192 RestlessMatchings.Prediction.Observations S x \u2192 Sort u_1) \u2192\n      (x : List E) \u2192\n        (x_1 : RestlessMatchings.Prediction.Observations S x) \u2192\n          ((x : RestlessMatchings.Prediction.Observations S List.nil) \u2192 motive List.nil x) \u2192\n            ((e : E) \u2192\n                (es : List E) \u2192\n                  (x : S e) \u2192\n                    (xs : RestlessMatchings.Prediction.Observations S es) \u2192 motive (List.cons e es) (Prod.mk x xs)) \u2192\n              motive x x_1 := fun {E} {S} motive x x_1 h_1 h_2 =>\n  List.casesOn (motive := fun x => (x_2 : RestlessMatchings.Prediction.Observations S x) \u2192 motive x x_2) x\n    (fun x => h_1 x) (fun head tail x => Prod.casesOn x fun fst snd => h_2 head tail fst snd) x_1"
+      },
+      {
+        "name": "RestlessMatchings.MainRegret.Label",
+        "file": "Statements/MainRegret.lean",
+        "lines": [
+          16,
+          18
+        ],
+        "sha256": "6e3342375033357595f6f42c137079e31cf1f69557ff6ab0fc983d84d6fabf70",
+        "noncomputable": false,
+        "pp_no_notation": "Type \u2192 Type"
+      },
+      {
+        "name": "RestlessMatchings.MainRegret.Label.casesOn",
+        "file": "Statements/MainRegret.lean",
+        "lines": [
+          16,
+          18
+        ],
+        "sha256": "c60be50ded1c9ea075dff13d8539618a319545459995fb89c7dd66b3195b2371",
+        "noncomputable": false,
+        "pp_no_notation": "{S : Type} \u2192\n  {motive : RestlessMatchings.MainRegret.Label S \u2192 Sort u} \u2192\n    (t : RestlessMatchings.MainRegret.Label S) \u2192\n      ((age : Nat) \u2192 motive (RestlessMatchings.MainRegret.Label.unseen age)) \u2192\n        ((s : S) \u2192 (age : Nat) \u2192 motive (RestlessMatchings.MainRegret.Label.seen s age)) \u2192 motive t := fun {S} {motive} t unseen seen =>\n  RestlessMatchings.MainRegret.Label.rec (fun age => unseen age) (fun s age => seen s age) t"
+      },
+      {
+        "name": "RestlessMatchings.MainRegret.Label.rec",
+        "file": "Statements/MainRegret.lean",
+        "lines": [
+          16,
+          18
+        ],
+        "sha256": "296f6fc198a9349398c32758a2f1c951080aa42f0716def15051ff1cf7fb5d31",
+        "noncomputable": false,
+        "pp_no_notation": "{S : Type} \u2192\n  {motive : RestlessMatchings.MainRegret.Label S \u2192 Sort u} \u2192\n    ((age : Nat) \u2192 motive (RestlessMatchings.MainRegret.Label.unseen age)) \u2192\n      ((s : S) \u2192 (age : Nat) \u2192 motive (RestlessMatchings.MainRegret.Label.seen s age)) \u2192\n        (t : RestlessMatchings.MainRegret.Label S) \u2192 motive t"
+      },
+      {
+        "name": "RestlessMatchings.MainRegret.Label.seen",
+        "file": "Statements/MainRegret.lean",
+        "lines": [
+          18,
+          18
+        ],
+        "sha256": "a449713c36c7ba9071f6298a0d92572af7e8e54fb8d5787078412b4f07903f95",
+        "noncomputable": false,
+        "pp_no_notation": "{S : Type} \u2192 S \u2192 Nat \u2192 RestlessMatchings.MainRegret.Label S"
+      },
+      {
+        "name": "RestlessMatchings.MainRegret.Label.unseen",
+        "file": "Statements/MainRegret.lean",
+        "lines": [
+          17,
+          17
+        ],
+        "sha256": "0857cfcec63f79d52ad917e68f6bd1ab0170ea0b46012a6fbb9634715a552fce",
+        "noncomputable": false,
+        "pp_no_notation": "{S : Type} \u2192 Nat \u2192 RestlessMatchings.MainRegret.Label S"
+      },
+      {
+        "name": "RestlessMatchings.PhysicalPadding.Controller",
+        "file": "Statements/PhysicalPadding.lean",
+        "lines": [
+          15,
+          22
+        ],
+        "sha256": "b230e309b3bfe4451448f51ccada7c7eb1301a3e430b5ebc84d9d20cc93fae3a",
+        "noncomputable": false,
+        "pp_no_notation": "(E : Type) \u2192 (E \u2192 Type) \u2192 Type \u2192 (A : Type) \u2192 [Fintype A] \u2192 Type"
+      },
+      {
+        "name": "RestlessMatchings.PhysicalPadding.Controller.contains",
+        "file": "Statements/PhysicalPadding.lean",
+        "lines": [
+          21,
+          21
+        ],
+        "sha256": "61e68842a4ec355143231a6e4b38ce8eb1ea5c5866bccf66d3988057be85e9fa",
+        "noncomputable": false,
+        "pp_no_notation": "\u2200 {E : Type} {S : E \u2192 Type} {Z A : Type} [inst : Fintype A]\n  (self : RestlessMatchings.PhysicalPadding.Controller E S Z A) (z : Z) (a : A),\n  Subset (self.retained z a) (self.padded z a)"
+      },
+      {
+        "name": "RestlessMatchings.PhysicalPadding.Controller.mk",
+        "file": "Statements/PhysicalPadding.lean",
+        "lines": [
+          15,
+          15
+        ],
+        "sha256": "df9f204ee50a79ce98245d20277a911d0b0c84661fdb1c0063afb07bff30ecb5",
+        "noncomputable": false,
+        "pp_no_notation": "{E : Type} \u2192\n  {S : E \u2192 Type} \u2192\n    {Z A : Type} \u2192\n      [inst : Fintype A] \u2192\n        (policy : Z \u2192 A \u2192 Real) \u2192\n          (\u2200 (z : Z) (a : A), LE.le 0 (policy z a)) \u2192\n            (\u2200 (z : Z), Eq (Finset.univ.sum fun a => policy z a) 1) \u2192\n              (retained padded : Z \u2192 A \u2192 Finset E) \u2192\n                (\u2200 (z : Z) (a : A), Subset (retained z a) (padded z a)) \u2192\n                  ((z : Z) \u2192 (a : A) \u2192 RestlessMatchings.PhysicalPadding.Obs S (retained z a) \u2192 Z) \u2192\n                    RestlessMatchings.PhysicalPadding.Controller E S Z A"
+      },
+      {
+        "name": "RestlessMatchings.PhysicalPadding.Controller.padded",
+        "file": "Statements/PhysicalPadding.lean",
+        "lines": [
+          20,
+          20
+        ],
+        "sha256": "8dd9593426a5d662bab03800585838489c0d4b8b313b2f8f953fddd027f68017",
+        "noncomputable": false,
+        "pp_no_notation": "{E : Type} \u2192\n  {S : E \u2192 Type} \u2192\n    {Z A : Type} \u2192 [inst : Fintype A] \u2192 RestlessMatchings.PhysicalPadding.Controller E S Z A \u2192 Z \u2192 A \u2192 Finset E := fun E S Z A [Fintype A] self => self.5"
+      },
+      {
+        "name": "RestlessMatchings.PhysicalPadding.Controller.policy",
+        "file": "Statements/PhysicalPadding.lean",
+        "lines": [
+          16,
+          16
+        ],
+        "sha256": "a63846d7ca4972998e5bdc6c0f2b6ddc3df8ad72edb59ff68d47f638f3dcb5a3",
+        "noncomputable": false,
+        "pp_no_notation": "{E : Type} \u2192\n  {S : E \u2192 Type} \u2192\n    {Z A : Type} \u2192 [inst : Fintype A] \u2192 RestlessMatchings.PhysicalPadding.Controller E S Z A \u2192 Z \u2192 A \u2192 Real := fun E S Z A [Fintype A] self => self.1"
+      },
+      {
+        "name": "RestlessMatchings.PhysicalPadding.Controller.retained",
+        "file": "Statements/PhysicalPadding.lean",
+        "lines": [
+          19,
+          19
+        ],
+        "sha256": "cfcad142dc2d002887db9f067ab48254dfeef5d074006a987457880ffd9b0afb",
+        "noncomputable": false,
+        "pp_no_notation": "{E : Type} \u2192\n  {S : E \u2192 Type} \u2192\n    {Z A : Type} \u2192 [inst : Fintype A] \u2192 RestlessMatchings.PhysicalPadding.Controller E S Z A \u2192 Z \u2192 A \u2192 Finset E := fun E S Z A [Fintype A] self => self.4"
+      },
+      {
+        "name": "RestlessMatchings.PhysicalPadding.Controller.update",
+        "file": "Statements/PhysicalPadding.lean",
+        "lines": [
+          22,
+          22
+        ],
+        "sha256": "9dd74a74a1f68648e8f221fb68f4b4b1bb88770b5a95346726321b05a5304bcf",
+        "noncomputable": false,
+        "pp_no_notation": "{E : Type} \u2192\n  {S : E \u2192 Type} \u2192\n    {Z A : Type} \u2192\n      [inst : Fintype A] \u2192\n        (self : RestlessMatchings.PhysicalPadding.Controller E S Z A) \u2192\n          (z : Z) \u2192 (a : A) \u2192 RestlessMatchings.PhysicalPadding.Obs S (self.retained z a) \u2192 Z := fun E S Z A [Fintype A] self => self.7"
+      },
+      {
+        "name": "RestlessMatchings.PhysicalPadding.Obs",
+        "file": "Statements/PhysicalPadding.lean",
+        "lines": [
+          13,
+          13
+        ],
+        "sha256": "2205a0098d88e3aa25120da99c2760d8285fb9add38056b03dc700411afce142",
+        "noncomputable": false,
+        "pp_no_notation": "{E : Type} \u2192 (E \u2192 Type) \u2192 Finset E \u2192 Type := fun {E} S A => (e : Subtype fun x => Membership.mem A x) \u2192 S \u2191e"
+      },
+      {
+        "name": "RestlessMatchings.PhysicalPadding.PhysicalScheduleReward",
+        "file": "Statements/PhysicalSchedule.lean",
+        "lines": [
+          41,
+          54
+        ],
+        "sha256": "2220b3ddfc6bae1f5be8ea3aadbcfe06c266e01c42b5013671ed34c6df3754ed",
+        "noncomputable": false,
+        "pp_no_notation": "Prop := \u2200 (E U V : Type) [inst : Fintype E] [inst_1 : DecidableEq E] (S : E \u2192 Type) [inst_2 : (e : E) \u2192 Fintype (S e)]\n  [inst_3 : (e : E) \u2192 DecidableEq (S e)] (ch : RestlessMatchings.Planning.BPM.Channels E S)\n  (P : (e : E) \u2192 Matrix (S e) (S e) Real),\n  (\u2200 (e : E) (i j : S e), LE.le 0 (P e i j)) \u2192\n    (\u2200 (e : E) (i : S e), Eq (Finset.univ.sum fun j => P e i j) 1) \u2192\n      (\u2200 (e : E) (i : S e) (n : Nat),\n          LE.le 1 n \u2192\n            \u2200 (f : S e \u2192 Real),\n              Eq ((ch.row e i n).mean f) (Finset.univ.sum fun j => HMul.hMul (HPow.hPow (P e) n i j) (f j))) \u2192\n        \u2200 (p : RestlessMatchings.Planning.BPM.Prices S) (left : E \u2192 U) (right : E \u2192 V)\n          (s : RestlessMatchings.Planning.BPM.Schedule p left right) (n : Nat)\n          (z : Subtype fun z => p.Valid left right z),\n          have c := RestlessMatchings.PhysicalPadding.scheduleController s;\n          Eq\n            (RestlessMatchings.PhysicalPadding.productMean (RestlessMatchings.PhysicalPadding.scheduleBeliefs P \u2191z)\n              (RestlessMatchings.PhysicalPadding.physical P c ch.reward c.padded (fun x x_1 => 0) n z))\n            (RestlessMatchings.Planning.blockReward (s.model ch) (fun x => Unit.unit) n z)"
+      },
+      {
+        "name": "RestlessMatchings.PhysicalPadding.State",
+        "file": "Statements/PhysicalPadding.lean",
+        "lines": [
+          11,
+          11
+        ],
+        "sha256": "ca3c87aa3034eab50d1234ba403084281de3320c2fd1813d9b7225be1c412015",
+        "noncomputable": false,
+        "pp_no_notation": "{E : Type} \u2192 (E \u2192 Type) \u2192 Type := fun {E} S => (e : E) \u2192 S e"
+      },
+      {
+        "name": "RestlessMatchings.PhysicalPadding.Weights",
+        "file": "Statements/PhysicalPadding.lean",
+        "lines": [
+          12,
+          12
+        ],
+        "sha256": "bc5df54144c8c8ac2bc24ca76c303a5cfcc083cf535745a05bbf078d7c624932",
+        "noncomputable": false,
+        "pp_no_notation": "{E : Type} \u2192 (E \u2192 Type) \u2192 Type := fun {E} S => (e : E) \u2192 S e \u2192 Real"
+      },
+      {
+        "name": "RestlessMatchings.PhysicalPadding.ageBeliefs",
+        "file": "Statements/PhysicalPadding.lean",
+        "lines": [
+          45,
+          51
+        ],
+        "sha256": "7452d844c0ec2411a5e60a42f6fa17578a652ee13664366788437b1acab961b1",
+        "noncomputable": false,
+        "pp_no_notation": "{E : Type} \u2192\n  {S : E \u2192 Type} \u2192\n    [(e : E) \u2192 Fintype (S e)] \u2192\n      [(e : E) \u2192 DecidableEq (S e)] \u2192\n        ((e : E) \u2192 Matrix (S e) (S e) Real) \u2192\n          RestlessMatchings.PhysicalPadding.Weights S \u2192\n            ((e : E) \u2192 RestlessMatchings.MainRegret.Label (S e)) \u2192 RestlessMatchings.PhysicalPadding.Weights S := fun {E} {S} [(e : E) \u2192 Fintype (S e)] [(e : E) \u2192 DecidableEq (S e)] P prior z e y =>\n  RestlessMatchings.PhysicalPadding.ageBeliefs.match_1 e (fun x => Real) (z e) (fun x n => HPow.hPow (P e) n x y)\n    fun n => Finset.univ.sum fun x => HMul.hMul (prior e x) (HPow.hPow (P e) n x y)"
+      },
+      {
+        "name": "RestlessMatchings.PhysicalPadding.ageBeliefs.match_1",
+        "file": "Statements/PhysicalPadding.lean",
+        "lines": null,
+        "sha256": "dbb5896ae861d1500ebe1f06f97f058c0723729b6741e6cae992864eb5b0def2",
+        "noncomputable": false,
+        "pp_no_notation": "{E : Type} \u2192\n  {S : E \u2192 Type} \u2192\n    (e : E) \u2192\n      (motive : RestlessMatchings.MainRegret.Label (S e) \u2192 Sort u_1) \u2192\n        (x : RestlessMatchings.MainRegret.Label (S e)) \u2192\n          ((x : S e) \u2192 (n : Nat) \u2192 motive (RestlessMatchings.MainRegret.Label.seen x n)) \u2192\n            ((n : Nat) \u2192 motive (RestlessMatchings.MainRegret.Label.unseen n)) \u2192 motive x := fun {E} {S} e motive x h_1 h_2 =>\n  RestlessMatchings.MainRegret.Label.casesOn x (fun age => h_2 age) fun s age => h_1 s age"
+      },
+      {
+        "name": "RestlessMatchings.PhysicalPadding.ageLabels",
+        "file": "Statements/PhysicalSchedule.lean",
+        "lines": [
+          34,
+          35
+        ],
+        "sha256": "da3d5c5f7e5017599afb7211df7bfbdadfb55007a8cb7132a795bf1f7875b754",
+        "noncomputable": false,
+        "pp_no_notation": "{E : Type} \u2192\n  {S : E \u2192 Type} \u2192 RestlessMatchings.Planning.BPM.Labels S \u2192 (e : E) \u2192 RestlessMatchings.MainRegret.Label (S e) := fun {E} {S} z e => RestlessMatchings.MainRegret.Label.seen (z e).1 (RestlessMatchings.Planning.BPM.age z e)"
+      },
+      {
+        "name": "RestlessMatchings.PhysicalPadding.discard",
+        "file": "Statements/PhysicalPadding.lean",
+        "lines": [
+          29,
+          30
+        ],
+        "sha256": "03017820308b07c4902cd97730aa04227a71d33d854a7932718bd5fc09f5e2fb",
+        "noncomputable": false,
+        "pp_no_notation": "{E : Type} \u2192\n  {S : E \u2192 Type} \u2192\n    {M B : Finset E} \u2192\n      Subset M B \u2192 RestlessMatchings.PhysicalPadding.Obs S B \u2192 RestlessMatchings.PhysicalPadding.Obs S M := fun {E} {S} {M B} incl y e => y \u27e8\u2191e, \u22ef\u27e9"
+      },
+      {
+        "name": "RestlessMatchings.PhysicalPadding.discard._proof_1",
+        "file": "Statements/PhysicalPadding.lean",
+        "lines": null,
+        "sha256": "236b314466b674dad5a74806eec3070e624d0f1839491c6d259c28576d360a58",
+        "noncomputable": false,
+        "pp_no_notation": "\u2200 {E : Type} {M B : Finset E}, Subset M B \u2192 \u2200 (e : Subtype fun x => Membership.mem M x), Membership.mem B \u2191e"
+      },
+      {
+        "name": "RestlessMatchings.PhysicalPadding.fill",
+        "file": "Statements/PhysicalSchedule.lean",
+        "lines": [
+          13,
+          15
+        ],
+        "sha256": "5ddb56e068e3840e35e3d211609e01bfc3ecededbdadd9c60809d8cafd2cb2fe",
+        "noncomputable": false,
+        "pp_no_notation": "{E : Type} \u2192\n  [DecidableEq E] \u2192\n    {S : E \u2192 Type} \u2192\n      RestlessMatchings.PhysicalPadding.State S \u2192\n        (M : Finset E) \u2192 RestlessMatchings.PhysicalPadding.Obs S M \u2192 RestlessMatchings.PhysicalPadding.State S := fun {E} [DecidableEq E] {S} base M o e => dite (Membership.mem M e) (fun h => o \u27e8e, h\u27e9) fun h => base e"
+      },
+      {
+        "name": "RestlessMatchings.PhysicalPadding.joint",
+        "file": "Statements/PhysicalPadding.lean",
+        "lines": [
+          32,
+          32
+        ],
+        "sha256": "475f4d608f79a1be0f2e077ef56fba2a81d9484d27a08307aefca0242e5588a2",
+        "noncomputable": false,
+        "pp_no_notation": "{E : Type} \u2192\n  {S : E \u2192 Type} \u2192\n    [Fintype E] \u2192 RestlessMatchings.PhysicalPadding.Weights S \u2192 RestlessMatchings.PhysicalPadding.State S \u2192 Real := fun {E} {S} [Fintype E] \u03bc x => Finset.univ.prod fun e => \u03bc e (x e)"
+      },
+      {
+        "name": "RestlessMatchings.PhysicalPadding.listRead",
+        "file": "Statements/PhysicalSchedule.lean",
+        "lines": [
+          8,
+          11
+        ],
+        "sha256": "371e4c3b0b1bcbbfb79e551ea83144a47ddd6173d2999eeaed1d07c65c5c9f95",
+        "noncomputable": false,
+        "pp_no_notation": "{E : Type} \u2192\n  {S : E \u2192 Type} \u2192\n    RestlessMatchings.PhysicalPadding.State S \u2192 (es : List E) \u2192 RestlessMatchings.Prediction.Observations S es := fun {E} {S} x x_1 =>\n  List.brecOn x_1 fun x_2 f =>\n    RestlessMatchings.PhysicalPadding.listRead.match_1\n      (fun x => List.below x \u2192 RestlessMatchings.Prediction.Observations S x) x_2 (fun _ x => Unit.unit)\n      (fun e es x_3 => Prod.mk (x e) x_3.1) f"
+      },
+      {
+        "name": "RestlessMatchings.PhysicalPadding.listRead.match_1",
+        "file": "Statements/PhysicalSchedule.lean",
+        "lines": null,
+        "sha256": "c7e7a0cbc2739e9fa6d5a503266252dc0514f5956436d5f2580f692f31d49d1e",
+        "noncomputable": false,
+        "pp_no_notation": "{E : Type} \u2192\n  (motive : List E \u2192 Sort u_1) \u2192\n    (x : List E) \u2192 (Unit \u2192 motive List.nil) \u2192 ((e : E) \u2192 (es : List E) \u2192 motive (List.cons e es)) \u2192 motive x := fun {E} motive x h_1 h_2 => List.casesOn x (h_1 Unit.unit) fun head tail => h_2 head tail"
+      },
+      {
+        "name": "RestlessMatchings.PhysicalPadding.physical",
+        "file": "Statements/PhysicalPadding.lean",
+        "lines": [
+          62,
+          72
+        ],
+        "sha256": "889f06753ddd42fe5d905ea51e5562adcf455850e0852cae25a0654b742da3dc",
+        "noncomputable": false,
+        "pp_no_notation": "{E Z A : Type} \u2192\n  {S : E \u2192 Type} \u2192\n    [Fintype E] \u2192\n      [DecidableEq E] \u2192\n        [(e : E) \u2192 Fintype (S e)] \u2192\n          [inst : Fintype A] \u2192\n            ((e : E) \u2192 S e \u2192 S e \u2192 Real) \u2192\n              RestlessMatchings.PhysicalPadding.Controller E S Z A \u2192\n                RestlessMatchings.PhysicalPadding.Weights S \u2192\n                  (Z \u2192 A \u2192 Finset E) \u2192\n                    (Z \u2192 RestlessMatchings.PhysicalPadding.State S \u2192 Real) \u2192\n                      Nat \u2192 Z \u2192 RestlessMatchings.PhysicalPadding.State S \u2192 Real := fun {E Z A} {S} [Fintype E] [DecidableEq E] [(e : E) \u2192 Fintype (S e)] [Fintype A] P c r charge terminal x x_1 x_2 =>\n  Nat.brecOn (motive := fun x => Z \u2192 RestlessMatchings.PhysicalPadding.State S \u2192 Real) x\n    (fun x f x_3 x_4 =>\n      RestlessMatchings.PhysicalPadding.physical.match_1\n        (fun x x_5 x_6 => Nat.below (motive := fun x => Z \u2192 RestlessMatchings.PhysicalPadding.State S \u2192 Real) x \u2192 Real)\n        x x_3 x_4 (fun z x x_5 => terminal z x)\n        (fun n z x x_5 =>\n          Finset.univ.sum fun a =>\n            HMul.hMul (c.policy z a)\n              (HAdd.hAdd ((charge z a).sum fun e => r e (x e))\n                (RestlessMatchings.PhysicalPadding.productMean (fun e => P e (x e))\n                  (x_5.1\n                    (c.update z a\n                      (RestlessMatchings.PhysicalPadding.discard \u22ef\n                        (RestlessMatchings.PhysicalPadding.read (c.padded z a) x)))))))\n        f)\n    x_1 x_2"
+      },
+      {
+        "name": "RestlessMatchings.PhysicalPadding.physical.match_1",
+        "file": "Statements/PhysicalPadding.lean",
+        "lines": null,
+        "sha256": "8283d8385bfc90cdf0138b4a0447f7319cedecfc7570d4d930ba9303b6f10f2d",
+        "noncomputable": false,
+        "pp_no_notation": "{E Z : Type} \u2192\n  {S : E \u2192 Type} \u2192\n    (motive : Nat \u2192 Z \u2192 RestlessMatchings.PhysicalPadding.State S \u2192 Sort u_1) \u2192\n      (x : Nat) \u2192\n        (x_1 : Z) \u2192\n          (x_2 : RestlessMatchings.PhysicalPadding.State S) \u2192\n            ((z : Z) \u2192 (x : RestlessMatchings.PhysicalPadding.State S) \u2192 motive 0 z x) \u2192\n              ((n : Nat) \u2192 (z : Z) \u2192 (x : RestlessMatchings.PhysicalPadding.State S) \u2192 motive n.succ z x) \u2192\n                motive x x_1 x_2 := fun {E Z} {S} motive x x_1 x_2 h_1 h_2 => Nat.casesOn x (h_1 x_1 x_2) fun n => h_2 n x_1 x_2"
+      },
+      {
+        "name": "RestlessMatchings.PhysicalPadding.productMean",
+        "file": "Statements/PhysicalPadding.lean",
+        "lines": [
+          60,
+          60
+        ],
+        "sha256": "9bcf89cd50f01c55c8116928413142427e2a44bd84d11dfad801af7bdb6501e2",
+        "noncomputable": false,
+        "pp_no_notation": "{E : Type} \u2192\n  {S : E \u2192 Type} \u2192\n    [Fintype E] \u2192\n      [DecidableEq E] \u2192\n        [(e : E) \u2192 Fintype (S e)] \u2192\n          RestlessMatchings.PhysicalPadding.Weights S \u2192 (RestlessMatchings.PhysicalPadding.State S \u2192 Real) \u2192 Real := fun {E} {S} [Fintype E] [DecidableEq E] [(e : E) \u2192 Fintype (S e)] \u03bc f =>\n  Finset.univ.sum fun x => HMul.hMul (RestlessMatchings.PhysicalPadding.joint \u03bc x) (f x)"
+      },
+      {
+        "name": "RestlessMatchings.PhysicalPadding.read",
+        "file": "Statements/PhysicalPadding.lean",
+        "lines": [
+          27,
+          27
+        ],
+        "sha256": "55f9f37d2f37552387ab52a9585d51c6b42e02365726ac0fd21b7c7ad33c1950",
+        "noncomputable": false,
+        "pp_no_notation": "{E : Type} \u2192\n  {S : E \u2192 Type} \u2192\n    (M : Finset E) \u2192 RestlessMatchings.PhysicalPadding.State S \u2192 RestlessMatchings.PhysicalPadding.Obs S M := fun {E} {S} M x e => x \u2191e"
+      },
+      {
+        "name": "RestlessMatchings.PhysicalPadding.scheduleBeliefs",
+        "file": "Statements/PhysicalSchedule.lean",
+        "lines": [
+          37,
+          39
+        ],
+        "sha256": "2708d089396a605adbdb158d794d91e70a202dcf0bbb66276c19f9ce720c1165",
+        "noncomputable": false,
+        "pp_no_notation": "{E : Type} \u2192\n  {S : E \u2192 Type} \u2192\n    [(e : E) \u2192 Fintype (S e)] \u2192\n      [(e : E) \u2192 DecidableEq (S e)] \u2192\n        ((e : E) \u2192 Matrix (S e) (S e) Real) \u2192\n          RestlessMatchings.Planning.BPM.Labels S \u2192 RestlessMatchings.PhysicalPadding.Weights S := fun {E} {S} [(e : E) \u2192 Fintype (S e)] [(e : E) \u2192 DecidableEq (S e)] P z =>\n  RestlessMatchings.PhysicalPadding.ageBeliefs P (fun x x_1 => 0) (RestlessMatchings.PhysicalPadding.ageLabels z)"
+      },
+      {
+        "name": "RestlessMatchings.PhysicalPadding.scheduleController",
+        "file": "Statements/PhysicalSchedule.lean",
+        "lines": [
+          20,
+          32
+        ],
+        "sha256": "72b9127d7bd11e1c39e6ce72686fd4df710078f5cc7ec4c69c90557686138a02",
+        "noncomputable": false,
+        "pp_no_notation": "{E U V : Type} \u2192\n  [inst : Fintype E] \u2192\n    [inst_1 : DecidableEq E] \u2192\n      {S : E \u2192 Type} \u2192\n        {p : RestlessMatchings.Planning.BPM.Prices S} \u2192\n          {left : E \u2192 U} \u2192\n            {right : E \u2192 V} \u2192\n              RestlessMatchings.Planning.BPM.Schedule p left right \u2192\n                RestlessMatchings.PhysicalPadding.Controller E S (Subtype fun z => p.Valid left right z) Unit := fun {E U V} [Fintype E] [DecidableEq E] {S} {p} {left} {right} s =>\n  { policy := fun x x_1 => 1, nonneg := \u22ef, normalized := \u22ef, retained := fun z x => s.choose z,\n    padded := fun z x => s.pad z, contains := \u22ef,\n    update := fun z x o =>\n      have obs :=\n        RestlessMatchings.PhysicalPadding.listRead\n          (RestlessMatchings.PhysicalPadding.fill (fun e => (\u2191z e).1) (s.choose z) o) (s.choose z).toList;\n      \u27e8RestlessMatchings.Planning.BPM.after (\u2191z) (s.choose z) obs, \u22ef\u27e9 }"
+      },
+      {
+        "name": "RestlessMatchings.PhysicalPadding.scheduleController._proof_1",
+        "file": "Statements/PhysicalSchedule.lean",
+        "lines": null,
+        "sha256": "7446b23d08121fd59a4da8646bcfd8db6660d6e79a72b160bc012e2b6335ff69",
+        "noncomputable": false,
+        "pp_no_notation": "\u2200 {E U V : Type} [inst : Fintype E] {S : E \u2192 Type} {p : RestlessMatchings.Planning.BPM.Prices S} {left : E \u2192 U}\n  {right : E \u2192 V} (x : Subtype fun z => p.Valid left right z), Eq (Finset.univ.sum fun a => 1) 1"
+      },
+      {
+        "name": "RestlessMatchings.Planning.BPM.Channels",
+        "file": "Statements/BPMModel.lean",
+        "lines": [
+          22,
+          25
+        ],
+        "sha256": "e155fc35c1d04d6a1c33d38f232a79403261ae3b1a6cee99090f1afb2c1a867c",
+        "noncomputable": false,
+        "pp_no_notation": "(E : Type) \u2192 (E \u2192 Type) \u2192 Type"
+      },
+      {
+        "name": "RestlessMatchings.Planning.BPM.Channels.mk",
+        "file": "Statements/BPMModel.lean",
+        "lines": [
+          22,
+          22
+        ],
+        "sha256": "ed8b6f747430e85d8ca306703508d8b3b4445d62ee38eabdce72f6abf59ea924",
+        "noncomputable": false,
+        "pp_no_notation": "{E : Type} \u2192\n  {S : E \u2192 Type} \u2192\n    (reward : (e : E) \u2192 S e \u2192 Real) \u2192\n      (\u2200 (e : E), RestlessMatchings.Prediction.UnitTest (reward e)) \u2192\n        ((e : E) \u2192 S e \u2192 Nat \u2192 RestlessMatchings.Prediction.Law (S e)) \u2192 RestlessMatchings.Planning.BPM.Channels E S"
+      },
+      {
+        "name": "RestlessMatchings.Planning.BPM.Channels.predictive",
+        "file": "Statements/BPMModel.lean",
+        "lines": [
+          27,
+          28
+        ],
+        "sha256": "d8874097c7545e89f244b51edb8b123c6dc861b8559dc20d2404be2b45310d4e",
+        "noncomputable": false,
+        "pp_no_notation": "{E : Type} \u2192\n  {S : E \u2192 Type} \u2192\n    RestlessMatchings.Planning.BPM.Channels E S \u2192\n      RestlessMatchings.Planning.BPM.Labels S \u2192 (e : E) \u2192 RestlessMatchings.Prediction.Law (S e) := fun {E} {S} ch z e => ch.row e (z e).1 (RestlessMatchings.Planning.BPM.age z e)"
+      },
+      {
+        "name": "RestlessMatchings.Planning.BPM.Channels.reward",
+        "file": "Statements/BPMModel.lean",
+        "lines": [
+          23,
+          23
+        ],
+        "sha256": "5b99d66d8d91b9ac20d9449c9a823c81b123f4989059e97f5bdef7bebd1ce413",
+        "noncomputable": false,
+        "pp_no_notation": "{E : Type} \u2192 {S : E \u2192 Type} \u2192 RestlessMatchings.Planning.BPM.Channels E S \u2192 (e : E) \u2192 S e \u2192 Real := fun E S self => self.1"
+      },
+      {
+        "name": "RestlessMatchings.Planning.BPM.Channels.row",
+        "file": "Statements/BPMModel.lean",
+        "lines": [
+          25,
+          25
+        ],
+        "sha256": "cc4a562a15bccf22430bb876c8d01026b700b08a0300ee841a29d3ef0a223471",
+        "noncomputable": false,
+        "pp_no_notation": "{E : Type} \u2192\n  {S : E \u2192 Type} \u2192\n    RestlessMatchings.Planning.BPM.Channels E S \u2192 (e : E) \u2192 S e \u2192 Nat \u2192 RestlessMatchings.Prediction.Law (S e) := fun E S self => self.3"
+      },
+      {
+        "name": "RestlessMatchings.Planning.BPM.Labels",
+        "file": "Statements/BPMModel.lean",
+        "lines": [
+          9,
+          9
+        ],
+        "sha256": "f3aaac2c01ec25f5110fe43c83eab39fe68da94fc9fd978698b9893dc70d9754",
+        "noncomputable": false,
+        "pp_no_notation": "{E : Type} \u2192 (E \u2192 Type) \u2192 Type := fun {E} S => (e : E) \u2192 Prod (S e) Nat"
+      },
+      {
+        "name": "RestlessMatchings.Planning.BPM.Prices",
+        "file": "Statements/BPMScheduler.lean",
+        "lines": [
+          9,
+          14
+        ],
+        "sha256": "b35e44040964cdd6a072e874eb594391b99620bb3c852206f0eba6da0dbda58b",
+        "noncomputable": false,
+        "pp_no_notation": "{E : Type} \u2192 (E \u2192 Type) \u2192 Type"
+      },
+      {
+        "name": "RestlessMatchings.Planning.BPM.Prices.Valid",
+        "file": "Statements/BPMScheduler.lean",
+        "lines": [
+          26,
+          27
+        ],
+        "sha256": "d9e8422ae0680b64c20f5e0310aa86f6a0bce0b17e1467b5152ddb95eda94301",
+        "noncomputable": false,
+        "pp_no_notation": "{E U V : Type} \u2192\n  [Fintype E] \u2192\n    {S : E \u2192 Type} \u2192\n      RestlessMatchings.Planning.BPM.Prices S \u2192 (E \u2192 U) \u2192 (E \u2192 V) \u2192 RestlessMatchings.Planning.BPM.Labels S \u2192 Prop := fun {E U V} [Fintype E] {S} p left right z =>\n  And (RestlessMatchings.Planning.Matching left right (p.good z))\n    (\u2200 (e : E), Membership.mem (p.good z) e \u2192 Eq (z e).2 0)"
+      },
+      {
+        "name": "RestlessMatchings.Planning.BPM.Prices.drift",
+        "file": "Statements/BPMScheduler.lean",
+        "lines": [
+          12,
+          12
+        ],
+        "sha256": "b211e2a26180136b517948c06b77b4b17aa947c5d374021d9fa63c27a2d46093",
+        "noncomputable": false,
+        "pp_no_notation": "{E : Type} \u2192 {S : E \u2192 Type} \u2192 RestlessMatchings.Planning.BPM.Prices S \u2192 (e : E) \u2192 S e \u2192 Real := fun E S self => self.3"
+      },
+      {
+        "name": "RestlessMatchings.Planning.BPM.Prices.eligible",
+        "file": "Statements/BPMScheduler.lean",
+        "lines": [
+          22,
+          24
+        ],
+        "sha256": "e49128b7e0f863f82d99cda540c0d719be33de41a1dfeab494fd53efed5a6302",
+        "noncomputable": false,
+        "pp_no_notation": "{E : Type} \u2192\n  [Fintype E] \u2192\n    {S : E \u2192 Type} \u2192 RestlessMatchings.Planning.BPM.Prices S \u2192 RestlessMatchings.Planning.BPM.Labels S \u2192 Finset E := fun {E} [Fintype E] {S} p z =>\n  Finset.filter\n    (fun e =>\n      And (LT.lt 0 (p.w e))\n        (Or (LT.lt (p.drift e (z e).1) 0) (LE.le (p.threshold e (z e).1) (RestlessMatchings.Planning.BPM.age z e))))\n    Finset.univ"
+      },
+      {
+        "name": "RestlessMatchings.Planning.BPM.Prices.good",
+        "file": "Statements/BPMScheduler.lean",
+        "lines": [
+          19,
+          20
+        ],
+        "sha256": "d9dd6ef6f15ac18881a2ea0714b67fb6f74e53739b816273128316c6c59e831e",
+        "noncomputable": false,
+        "pp_no_notation": "{E : Type} \u2192\n  [Fintype E] \u2192\n    {S : E \u2192 Type} \u2192 RestlessMatchings.Planning.BPM.Prices S \u2192 RestlessMatchings.Planning.BPM.Labels S \u2192 Finset E := fun {E} [Fintype E] {S} p z => Finset.filter (fun e => And (LT.lt 0 (p.w e)) (LT.lt (p.drift e (z e).1) 0)) Finset.univ"
+      },
+      {
+        "name": "RestlessMatchings.Planning.BPM.Prices.mk",
+        "file": "Statements/BPMScheduler.lean",
+        "lines": [
+          9,
+          9
+        ],
+        "sha256": "9d27fa86a8189b6315a5c23c3e14b97c6b58cca914d54ab45631df5be5b60109",
+        "noncomputable": false,
+        "pp_no_notation": "{E : Type} \u2192\n  {S : E \u2192 Type} \u2192\n    (E \u2192 Real) \u2192\n      ((e : E) \u2192 S e \u2192 Real) \u2192\n        ((e : E) \u2192 S e \u2192 Real) \u2192\n          ((e : E) \u2192 S e \u2192 Nat \u2192 Real) \u2192 ((e : E) \u2192 S e \u2192 Nat) \u2192 RestlessMatchings.Planning.BPM.Prices S"
+      },
+      {
+        "name": "RestlessMatchings.Planning.BPM.Prices.threshold",
+        "file": "Statements/BPMScheduler.lean",
+        "lines": [
+          14,
+          14
+        ],
+        "sha256": "c4848e04e97ae3b791a49900085098297f603acd21e172ad59d367bc8012ec50",
+        "noncomputable": false,
+        "pp_no_notation": "{E : Type} \u2192 {S : E \u2192 Type} \u2192 RestlessMatchings.Planning.BPM.Prices S \u2192 (e : E) \u2192 S e \u2192 Nat := fun E S self => self.5"
+      },
+      {
+        "name": "RestlessMatchings.Planning.BPM.Prices.w",
+        "file": "Statements/BPMScheduler.lean",
+        "lines": [
+          10,
+          10
+        ],
+        "sha256": "b8e1165f2826fce0be19c510cf404a3b59abb3c6a2a05f9912591ab4bfca4ee4",
+        "noncomputable": false,
+        "pp_no_notation": "{E : Type} \u2192 {S : E \u2192 Type} \u2192 RestlessMatchings.Planning.BPM.Prices S \u2192 E \u2192 Real := fun E S self => self.1"
+      },
+      {
+        "name": "RestlessMatchings.Planning.BPM.Schedule",
+        "file": "Statements/BPMScheduler.lean",
+        "lines": [
+          35,
+          46
+        ],
+        "sha256": "9b3cbc3f595623218dc3bcc619e0588c4665a01fae1de5ba078e529bcbb04f6a",
+        "noncomputable": false,
+        "pp_no_notation": "{E U V : Type} \u2192\n  [Fintype E] \u2192 [DecidableEq E] \u2192 {S : E \u2192 Type} \u2192 RestlessMatchings.Planning.BPM.Prices S \u2192 (E \u2192 U) \u2192 (E \u2192 V) \u2192 Type"
+      },
+      {
+        "name": "RestlessMatchings.Planning.BPM.Schedule.after_valid",
+        "file": "Statements/BPMScheduler.lean",
+        "lines": [
+          77,
+          92
+        ],
+        "sha256": "1ce6daa93aa1a1d0e29b24abd3bef4ca0a885cdd2528f1731c835d8c2eebebfb",
+        "noncomputable": false,
+        "pp_no_notation": "\u2200 {U V E : Type} [inst : Fintype E] [inst_1 : DecidableEq E] {S : E \u2192 Type}\n  {p : RestlessMatchings.Planning.BPM.Prices S} {left : E \u2192 U} {right : E \u2192 V}\n  (s : RestlessMatchings.Planning.BPM.Schedule p left right) (z : Subtype fun z => p.Valid left right z)\n  (obs : RestlessMatchings.Prediction.Observations S (s.choose z).toList),\n  p.Valid left right (RestlessMatchings.Planning.BPM.after (\u2191z) (s.choose z) obs)"
+      },
+      {
+        "name": "RestlessMatchings.Planning.BPM.Schedule.choose",
+        "file": "Statements/BPMScheduler.lean",
+        "lines": [
+          41,
+          41
+        ],
+        "sha256": "accbdd3f7eedfd6eea0a592416b64fa7462fffb92f32b040e9419b02a401d4c6",
+        "noncomputable": false,
+        "pp_no_notation": "{E U V : Type} \u2192\n  [inst : Fintype E] \u2192\n    [inst_1 : DecidableEq E] \u2192\n      {S : E \u2192 Type} \u2192\n        {p : RestlessMatchings.Planning.BPM.Prices S} \u2192\n          {left : E \u2192 U} \u2192\n            {right : E \u2192 V} \u2192\n              RestlessMatchings.Planning.BPM.Schedule p left right \u2192 (Subtype fun z => p.Valid left right z) \u2192 Finset E := fun E U V [Fintype E] [DecidableEq E] S p left right self => self.1"
+      },
+      {
+        "name": "RestlessMatchings.Planning.BPM.Schedule.mk",
+        "file": "Statements/BPMScheduler.lean",
+        "lines": [
+          39,
+          39
+        ],
+        "sha256": "27432e14e5e99377616a7e49315c2e2b0a83e124c7574c4c20534d7d90dc42f7",
+        "noncomputable": false,
+        "pp_no_notation": "{E U V : Type} \u2192\n  [inst : Fintype E] \u2192\n    [inst_1 : DecidableEq E] \u2192\n      {S : E \u2192 Type} \u2192\n        {p : RestlessMatchings.Planning.BPM.Prices S} \u2192\n          {left : E \u2192 U} \u2192\n            {right : E \u2192 V} \u2192\n              (choose pad : (Subtype fun z => p.Valid left right z) \u2192 Finset E) \u2192\n                (\u2200 (z : Subtype fun z => p.Valid left right z),\n                    RestlessMatchings.Planning.MaximalMatching left right (p.eligible \u2191z) (choose z)) \u2192\n                  (\u2200 (z : Subtype fun z => p.Valid left right z), Subset (p.good \u2191z) (choose z)) \u2192\n                    (\u2200 (z : Subtype fun z => p.Valid left right z), Subset (choose z) (pad z)) \u2192\n                      (\u2200 (z : Subtype fun z => p.Valid left right z),\n                          RestlessMatchings.Planning.Matching left right (pad z)) \u2192\n                        RestlessMatchings.Planning.BPM.Schedule p left right"
+      },
+      {
+        "name": "RestlessMatchings.Planning.BPM.Schedule.model",
+        "file": "Statements/BPMScheduler.lean",
+        "lines": [
+          94,
+          98
+        ],
+        "sha256": "09893b09118681045e1f71410b2fc7197207c1a147fc03439f3e1fcc5d41153e",
+        "noncomputable": false,
+        "pp_no_notation": "{U V E : Type} \u2192\n  [inst : Fintype E] \u2192\n    [inst_1 : DecidableEq E] \u2192\n      {S : E \u2192 Type} \u2192\n        {p : RestlessMatchings.Planning.BPM.Prices S} \u2192\n          {left : E \u2192 U} \u2192\n            {right : E \u2192 V} \u2192\n              RestlessMatchings.Planning.BPM.Schedule p left right \u2192\n                RestlessMatchings.Planning.BPM.Channels E S \u2192\n                  RestlessMatchings.Planning.Model (Subtype fun z => p.Valid left right z) Unit := fun {U V E} [Fintype E] [DecidableEq E] {S} {p} {left} {right} s ch =>\n  { reward := fun z x => (s.pad z).sum fun e => (ch.predictive (\u2191z) e).mean (ch.reward e),\n    next := fun z x =>\n      (RestlessMatchings.Prediction.productLaw (ch.predictive \u2191z) (s.choose z).toList).map fun obs =>\n        \u27e8RestlessMatchings.Planning.BPM.after (\u2191z) (s.choose z) obs, \u22ef\u27e9 }"
+      },
+      {
+        "name": "RestlessMatchings.Planning.BPM.Schedule.pad",
+        "file": "Statements/BPMScheduler.lean",
+        "lines": [
+          42,
+          42
+        ],
+        "sha256": "74b4da48ff393dac1493be664a84562a60cb0a7aa3c419adffec5f62ab85fd06",
+        "noncomputable": false,
+        "pp_no_notation": "{E U V : Type} \u2192\n  [inst : Fintype E] \u2192\n    [inst_1 : DecidableEq E] \u2192\n      {S : E \u2192 Type} \u2192\n        {p : RestlessMatchings.Planning.BPM.Prices S} \u2192\n          {left : E \u2192 U} \u2192\n            {right : E \u2192 V} \u2192\n              RestlessMatchings.Planning.BPM.Schedule p left right \u2192 (Subtype fun z => p.Valid left right z) \u2192 Finset E := fun E U V [Fintype E] [DecidableEq E] S p left right self => self.2"
+      },
+      {
+        "name": "RestlessMatchings.Planning.BPM.Schedule.pad_contains",
+        "file": "Statements/BPMScheduler.lean",
+        "lines": [
+          45,
+          45
+        ],
+        "sha256": "44fccacccc598512827cac2b0717d057011b66563a9123ff61e79608b71e8a93",
+        "noncomputable": false,
+        "pp_no_notation": "\u2200 {E U V : Type} [inst : Fintype E] [inst_1 : DecidableEq E] {S : E \u2192 Type}\n  {p : RestlessMatchings.Planning.BPM.Prices S} {left : E \u2192 U} {right : E \u2192 V}\n  (self : RestlessMatchings.Planning.BPM.Schedule p left right) (z : Subtype fun z => p.Valid left right z),\n  Subset (self.choose z) (self.pad z)"
+      },
+      {
+        "name": "RestlessMatchings.Planning.BPM.after",
+        "file": "Statements/BPMModel.lean",
+        "lines": [
+          18,
+          20
+        ],
+        "sha256": "0fb1dac421794eafe3906547aca7c5185aad994c8245d63aedc7cc057dc51c3e",
+        "noncomputable": false,
+        "pp_no_notation": "{E : Type} \u2192\n  [DecidableEq E] \u2192\n    {S : E \u2192 Type} \u2192\n      RestlessMatchings.Planning.BPM.Labels S \u2192\n        (M : Finset E) \u2192 RestlessMatchings.Prediction.Observations S M.toList \u2192 RestlessMatchings.Planning.BPM.Labels S := fun {E} [DecidableEq E] {S} z M =>\n  RestlessMatchings.BiasPerturbation.nextLabel (RestlessMatchings.Planning.BPM.aged z) (fun x x_1 => Prod.mk x_1 0)\n    M.toList"
+      },
+      {
+        "name": "RestlessMatchings.Planning.BPM.age",
+        "file": "Statements/BPMModel.lean",
+        "lines": [
+          11,
+          13
+        ],
+        "sha256": "4041e8f09249be10ac7c87bd6470aebbb5cab5cc0a30ddb2b56749b59665d07e",
+        "noncomputable": false,
+        "pp_no_notation": "{E : Type} \u2192 {S : E \u2192 Type} \u2192 RestlessMatchings.Planning.BPM.Labels S \u2192 E \u2192 Nat := fun {E} {S} z e => HAdd.hAdd (z e).2 1"
+      },
+      {
+        "name": "RestlessMatchings.Planning.BPM.aged",
+        "file": "Statements/BPMModel.lean",
+        "lines": [
+          15,
+          16
+        ],
+        "sha256": "fa02855c2d96082fb7c72702b8f485619d2f2ef48b17072bf214dddb4f9896f9",
+        "noncomputable": false,
+        "pp_no_notation": "{E : Type} \u2192 {S : E \u2192 Type} \u2192 RestlessMatchings.Planning.BPM.Labels S \u2192 RestlessMatchings.Planning.BPM.Labels S := fun {E} {S} z e => Prod.mk (z e).1 (HAdd.hAdd (z e).2 1)"
+      },
+      {
+        "name": "RestlessMatchings.Planning.DistinctEndpoints",
+        "file": "Statements/Planning.lean",
+        "lines": [
+          158,
+          159
+        ],
+        "sha256": "34a48758546e7b8b8280d36cb00ce04c364da5d6ee91c7fb26ac7ee3311bc0b8",
+        "noncomputable": false,
+        "pp_no_notation": "{E X : Type} \u2192 (E \u2192 X) \u2192 Finset E \u2192 Prop := fun {E X} f M => \u2200 (x : E), Membership.mem M x \u2192 \u2200 (y : E), Membership.mem M y \u2192 Eq (f x) (f y) \u2192 Eq x y"
+      },
+      {
+        "name": "RestlessMatchings.Planning.Matching",
+        "file": "Statements/Planning.lean",
+        "lines": [
+          161,
+          162
+        ],
+        "sha256": "29afa863a23927539f7cce364b0c58888803d9f1d574b258906daf86ba6c3c97",
+        "noncomputable": false,
+        "pp_no_notation": "{U V E : Type} \u2192 (E \u2192 U) \u2192 (E \u2192 V) \u2192 Finset E \u2192 Prop := fun {U V E} left right M =>\n  And (RestlessMatchings.Planning.DistinctEndpoints left M) (RestlessMatchings.Planning.DistinctEndpoints right M)"
+      },
+      {
+        "name": "RestlessMatchings.Planning.MaximalMatching",
+        "file": "Statements/Planning.lean",
+        "lines": [
+          164,
+          168
+        ],
+        "sha256": "834271dea35b162179323e57e784e79f47a24820e130db9091394c5f45b18658",
+        "noncomputable": false,
+        "pp_no_notation": "{U V E : Type} \u2192 [DecidableEq E] \u2192 (E \u2192 U) \u2192 (E \u2192 V) \u2192 Finset E \u2192 Finset E \u2192 Prop := fun {U V E} [DecidableEq E] left right eligible M =>\n  And (Subset M eligible)\n    (And (RestlessMatchings.Planning.Matching left right M)\n      (\u2200 (e : E),\n        Membership.mem eligible e \u2192\n          Not (Membership.mem M e) \u2192 Not (RestlessMatchings.Planning.Matching left right (insert e M))))"
+      },
+      {
+        "name": "RestlessMatchings.Planning.Model",
+        "file": "Statements/Planning.lean",
+        "lines": [
+          13,
+          16
+        ],
+        "sha256": "ebef9a0cbe383068c74e001f5c526c0da6f756ea67ae3b3db05b0608e023b2a6",
+        "noncomputable": false,
+        "pp_no_notation": "Type \u2192 Type \u2192 Type"
+      },
+      {
+        "name": "RestlessMatchings.Planning.Model.mk",
+        "file": "Statements/Planning.lean",
+        "lines": [
+          14,
+          14
+        ],
+        "sha256": "ddae744d99377b99c68e00db2fb34da7c1ff51b36e142db685ce0772def5cef4",
+        "noncomputable": false,
+        "pp_no_notation": "{Z A : Type} \u2192 (Z \u2192 A \u2192 Real) \u2192 (Z \u2192 A \u2192 RestlessMatchings.Prediction.Law Z) \u2192 RestlessMatchings.Planning.Model Z A"
+      },
+      {
+        "name": "RestlessMatchings.Planning.Model.next",
+        "file": "Statements/Planning.lean",
+        "lines": [
+          16,
+          16
+        ],
+        "sha256": "a79c715eeccc867eda8ff92045d83973d4c2c1fc1520f8f8cb5cea288f158ad2",
+        "noncomputable": false,
+        "pp_no_notation": "{Z A : Type} \u2192 RestlessMatchings.Planning.Model Z A \u2192 Z \u2192 A \u2192 RestlessMatchings.Prediction.Law Z := fun Z A self => self.2"
+      },
+      {
+        "name": "RestlessMatchings.Planning.Model.reward",
+        "file": "Statements/Planning.lean",
+        "lines": [
+          15,
+          15
+        ],
+        "sha256": "c38065f6452d9e14f83ae91512c13b9ae9be9663cea9b283179e4bc50da38dfd",
+        "noncomputable": false,
+        "pp_no_notation": "{Z A : Type} \u2192 RestlessMatchings.Planning.Model Z A \u2192 Z \u2192 A \u2192 Real := fun Z A self => self.1"
+      },
+      {
+        "name": "RestlessMatchings.Planning.blockReward",
+        "file": "Statements/Planning.lean",
+        "lines": [
+          37,
+          40
+        ],
+        "sha256": "680af24462416cec0037de03f818bf300567582064922238a90fe9a70d6155bc",
+        "noncomputable": false,
+        "pp_no_notation": "{Z A : Type} \u2192 RestlessMatchings.Planning.Model Z A \u2192 (Z \u2192 A) \u2192 Nat \u2192 Z \u2192 Real := fun {Z A} m \u03c0 x x_1 =>\n  Nat.brecOn (motive := fun x => Z \u2192 Real) x\n    (fun x f x_2 =>\n      RestlessMatchings.Planning.blockReward.match_1 (fun x x_3 => Nat.below (motive := fun x => Z \u2192 Real) x \u2192 Real) x\n        x_2 (fun x x_3 => 0) (fun n z x => RestlessMatchings.Planning.score m x.1 z (\u03c0 z)) f)\n    x_1"
+      },
+      {
+        "name": "RestlessMatchings.Planning.blockReward.match_1",
+        "file": "Statements/Planning.lean",
+        "lines": null,
+        "sha256": "b53d6cfe0e2cd35d0c73f81581069db046d9be203dcf08ad033efb80c3e0d62d",
+        "noncomputable": false,
+        "pp_no_notation": "{Z : Type} \u2192\n  (motive : Nat \u2192 Z \u2192 Sort u_1) \u2192\n    (x : Nat) \u2192 (x_1 : Z) \u2192 ((x : Z) \u2192 motive 0 x) \u2192 ((n : Nat) \u2192 (z : Z) \u2192 motive n.succ z) \u2192 motive x x_1 := fun {Z} motive x x_1 h_1 h_2 => Nat.casesOn x (h_1 x_1) fun n => h_2 n x_1"
+      },
+      {
+        "name": "RestlessMatchings.Planning.score",
+        "file": "Statements/Planning.lean",
+        "lines": [
+          18,
+          19
+        ],
+        "sha256": "06e16385a22077d49b4009540f7d399fc311e4b865887daf1b3d1be7cd519dc8",
+        "noncomputable": false,
+        "pp_no_notation": "{Z A : Type} \u2192 RestlessMatchings.Planning.Model Z A \u2192 (Z \u2192 Real) \u2192 Z \u2192 A \u2192 Real := fun {Z A} m h z a => HAdd.hAdd (m.reward z a) ((m.next z a).mean h)"
+      },
+      {
+        "name": "RestlessMatchings.Prediction.Law",
+        "file": "Statements/Prediction.lean",
+        "lines": [
+          11,
+          16
+        ],
+        "sha256": "6e3342375033357595f6f42c137079e31cf1f69557ff6ab0fc983d84d6fabf70",
+        "noncomputable": false,
+        "pp_no_notation": "Type \u2192 Type"
+      },
+      {
+        "name": "RestlessMatchings.Prediction.Law.bind",
+        "file": "Statements/Prediction.lean",
+        "lines": [
+          35,
+          40
+        ],
+        "sha256": "acf03914f488c991d56cfb848e45d0e47b88230722ffa35ced68ab1cd1d1c7bc",
+        "noncomputable": true,
+        "pp_no_notation": "{\u03b1 \u03b2 : Type} \u2192\n  RestlessMatchings.Prediction.Law \u03b1 \u2192 (\u03b1 \u2192 RestlessMatchings.Prediction.Law \u03b2) \u2192 RestlessMatchings.Prediction.Law \u03b2 := fun {\u03b1 \u03b2} \u03bc K => { mean := fun f => \u03bc.mean fun x => (K x).mean f, constant := \u22ef, mono := \u22ef, add := \u22ef, scale := \u22ef }"
+      },
+      {
+        "name": "RestlessMatchings.Prediction.Law.bind._proof_1",
+        "file": "Statements/Prediction.lean",
+        "lines": null,
+        "sha256": "1fcdf6fc3dab1a65533d0bc0a90e09c132134807d91b1fa6e0b359bfce7bfd04",
+        "noncomputable": false,
+        "pp_no_notation": "\u2200 {\u03b1 \u03b2 : Type} (\u03bc : RestlessMatchings.Prediction.Law \u03b1) (K : \u03b1 \u2192 RestlessMatchings.Prediction.Law \u03b2) (c : Real),\n  Eq (\u03bc.mean fun x => (K x).mean fun x => c) c"
+      },
+      {
+        "name": "RestlessMatchings.Prediction.Law.bind._proof_2",
+        "file": "Statements/Prediction.lean",
+        "lines": null,
+        "sha256": "a6a64b265b3730182e970d3e5b8de1ab64a5148b68f58573c5bf2ebe07c225cb",
+        "noncomputable": false,
+        "pp_no_notation": "\u2200 {\u03b1 \u03b2 : Type} (\u03bc : RestlessMatchings.Prediction.Law \u03b1) (K : \u03b1 \u2192 RestlessMatchings.Prediction.Law \u03b2) (f g : \u03b2 \u2192 Real),\n  (\u2200 (x : \u03b2), LE.le (f x) (g x)) \u2192 LE.le (\u03bc.mean fun x => (K x).mean f) (\u03bc.mean fun x => (K x).mean g)"
+      },
+      {
+        "name": "RestlessMatchings.Prediction.Law.bind._proof_3",
+        "file": "Statements/Prediction.lean",
+        "lines": null,
+        "sha256": "6a70b530a9840e04d4e9a37c4c37c626eaaaa28b20abf874fe8d77a1008acb0a",
+        "noncomputable": false,
+        "pp_no_notation": "\u2200 {\u03b1 \u03b2 : Type} (\u03bc : RestlessMatchings.Prediction.Law \u03b1) (K : \u03b1 \u2192 RestlessMatchings.Prediction.Law \u03b2) (f g : \u03b2 \u2192 Real),\n  Eq (\u03bc.mean fun x => (K x).mean fun x => HAdd.hAdd (f x) (g x))\n    (HAdd.hAdd (\u03bc.mean fun x => (K x).mean f) (\u03bc.mean fun x => (K x).mean g))"
+      },
+      {
+        "name": "RestlessMatchings.Prediction.Law.bind._proof_4",
+        "file": "Statements/Prediction.lean",
+        "lines": null,
+        "sha256": "dee2a210c929500e7417d99222d032a5998489150fc2e55716963d9411705ea7",
+        "noncomputable": false,
+        "pp_no_notation": "\u2200 {\u03b1 \u03b2 : Type} (\u03bc : RestlessMatchings.Prediction.Law \u03b1) (K : \u03b1 \u2192 RestlessMatchings.Prediction.Law \u03b2) (c : Real)\n  (f : \u03b2 \u2192 Real),\n  Eq (\u03bc.mean fun x => (K x).mean fun x => HMul.hMul c (f x)) (HMul.hMul c (\u03bc.mean fun x => (K x).mean f))"
+      },
+      {
+        "name": "RestlessMatchings.Prediction.Law.map",
+        "file": "Statements/Prediction.lean",
+        "lines": [
+          42,
+          43
+        ],
+        "sha256": "e1f147cf6d285a444c1794ee8fa58ab08b4c2d20e7a67b18ff244c5301e5978c",
+        "noncomputable": true,
+        "pp_no_notation": "{\u03b1 \u03b2 : Type} \u2192 RestlessMatchings.Prediction.Law \u03b1 \u2192 (\u03b1 \u2192 \u03b2) \u2192 RestlessMatchings.Prediction.Law \u03b2 := fun {\u03b1 \u03b2} \u03bc f => \u03bc.bind fun x => RestlessMatchings.Prediction.Law.point (f x)"
+      },
+      {
+        "name": "RestlessMatchings.Prediction.Law.mean",
+        "file": "Statements/Prediction.lean",
+        "lines": [
+          12,
+          12
+        ],
+        "sha256": "35caabd2fa81ccc5a86206316d7a55093d0a86f1b57f3367a162bdca6673f564",
+        "noncomputable": false,
+        "pp_no_notation": "{\u03b1 : Type} \u2192 RestlessMatchings.Prediction.Law \u03b1 \u2192 (\u03b1 \u2192 Real) \u2192 Real := fun \u03b1 self => self.1"
+      },
+      {
+        "name": "RestlessMatchings.Prediction.Law.mk",
+        "file": "Statements/Prediction.lean",
+        "lines": [
+          11,
+          11
+        ],
+        "sha256": "61b4d5f1f43dfecfcb0f973dd9c9c0efa5002f7d38fed07e32f6e7dc1662e399",
+        "noncomputable": false,
+        "pp_no_notation": "{\u03b1 : Type} \u2192\n  (mean : (\u03b1 \u2192 Real) \u2192 Real) \u2192\n    (\u2200 (c : Real), Eq (mean fun x => c) c) \u2192\n      (\u2200 (f g : \u03b1 \u2192 Real), (\u2200 (x : \u03b1), LE.le (f x) (g x)) \u2192 LE.le (mean f) (mean g)) \u2192\n        (\u2200 (f g : \u03b1 \u2192 Real), Eq (mean fun x => HAdd.hAdd (f x) (g x)) (HAdd.hAdd (mean f) (mean g))) \u2192\n          (\u2200 (c : Real) (f : \u03b1 \u2192 Real), Eq (mean fun x => HMul.hMul c (f x)) (HMul.hMul c (mean f))) \u2192\n            RestlessMatchings.Prediction.Law \u03b1"
+      },
+      {
+        "name": "RestlessMatchings.Prediction.Law.point",
+        "file": "Statements/Prediction.lean",
+        "lines": [
+          28,
+          33
+        ],
+        "sha256": "364e75ec28dd2c10b7485373eb04dbdfdd82d1d273c43bf713e78df7f1749496",
+        "noncomputable": false,
+        "pp_no_notation": "{\u03b1 : Type} \u2192 \u03b1 \u2192 RestlessMatchings.Prediction.Law \u03b1 := fun {\u03b1} x => { mean := fun f => f x, constant := \u22ef, mono := \u22ef, add := \u22ef, scale := \u22ef }"
+      },
+      {
+        "name": "RestlessMatchings.Prediction.Law.point._proof_1",
+        "file": "Statements/Prediction.lean",
+        "lines": null,
+        "sha256": "cc6dad930f7354928d2436c8d9211a83e33775f1abbbbed460c59ef8232c32bc",
+        "noncomputable": false,
+        "pp_no_notation": "\u2200 {\u03b1 : Type} (x : \u03b1) (x : Real), Eq x x"
+      },
+      {
+        "name": "RestlessMatchings.Prediction.Law.point._proof_2",
+        "file": "Statements/Prediction.lean",
+        "lines": null,
+        "sha256": "cb25755dc86b181c87a8a72385269a3fd4a4641737cee0e5bb4c953de85e9266",
+        "noncomputable": false,
+        "pp_no_notation": "\u2200 {\u03b1 : Type} (x : \u03b1) (x_1 x_2 : \u03b1 \u2192 Real), Eq (HAdd.hAdd (x_1 x) (x_2 x)) (HAdd.hAdd (x_1 x) (x_2 x))"
+      },
+      {
+        "name": "RestlessMatchings.Prediction.Law.point._proof_3",
+        "file": "Statements/Prediction.lean",
+        "lines": null,
+        "sha256": "f28e910ab3af002a60686a6af6f389b3e72947cd38b5840ddf9a8fd0e9707095",
+        "noncomputable": false,
+        "pp_no_notation": "\u2200 {\u03b1 : Type} (x : \u03b1) (x_1 : Real) (x_2 : \u03b1 \u2192 Real), Eq (HMul.hMul x_1 (x_2 x)) (HMul.hMul x_1 (x_2 x))"
+      },
+      {
+        "name": "RestlessMatchings.Prediction.Observations",
+        "file": "Statements/Prediction.lean",
+        "lines": [
+          61,
+          65
+        ],
+        "sha256": "5760ac3a6ce9b74551e5620a16f079a207a5a53e5b1faffdb5086a1071f84ae1",
+        "noncomputable": false,
+        "pp_no_notation": "{E : Type} \u2192 (E \u2192 Type) \u2192 List E \u2192 Type := fun {E} S x =>\n  List.brecOn x fun x f =>\n    RestlessMatchings.Prediction.Observations.match_1 (fun x => List.below x \u2192 Type) x (fun _ x => Unit)\n      (fun e es x => Prod (S e) x.1) f"
+      },
+      {
+        "name": "RestlessMatchings.Prediction.Observations.match_1",
+        "file": "Statements/Prediction.lean",
+        "lines": null,
+        "sha256": "c7e7a0cbc2739e9fa6d5a503266252dc0514f5956436d5f2580f692f31d49d1e",
+        "noncomputable": false,
+        "pp_no_notation": "{E : Type} \u2192\n  (motive : List E \u2192 Sort u_1) \u2192\n    (x : List E) \u2192 (Unit \u2192 motive List.nil) \u2192 ((e : E) \u2192 (es : List E) \u2192 motive (List.cons e es)) \u2192 motive x := fun {E} motive x h_1 h_2 => List.casesOn x (h_1 Unit.unit) fun head tail => h_2 head tail"
+      },
+      {
+        "name": "RestlessMatchings.Prediction.UnitTest",
+        "file": "Statements/Prediction.lean",
+        "lines": [
+          47,
+          47
+        ],
+        "sha256": "2aa5cf97785313d174f2c370926d92eba31c7b926aa0987104d25496131e3c06",
+        "noncomputable": false,
+        "pp_no_notation": "{\u03b1 : Type} \u2192 (\u03b1 \u2192 Real) \u2192 Prop := fun {\u03b1} f => \u2200 (x : \u03b1), And (LE.le 0 (f x)) (LE.le (f x) 1)"
+      },
+      {
+        "name": "RestlessMatchings.Prediction.productLaw",
+        "file": "Statements/Prediction.lean",
+        "lines": [
+          67,
+          70
+        ],
+        "sha256": "d0b2a2cd9d47d7e4b3ecbb0f92f6027c2de071a66fdefb84f3bfbb3aa1ed2912",
+        "noncomputable": true,
+        "pp_no_notation": "{E : Type} \u2192\n  {S : E \u2192 Type} \u2192\n    ((e : E) \u2192 RestlessMatchings.Prediction.Law (S e)) \u2192\n      (A : List E) \u2192 RestlessMatchings.Prediction.Law (RestlessMatchings.Prediction.Observations S A) := fun {E} {S} \u03bc x =>\n  List.brecOn x fun x f =>\n    RestlessMatchings.Prediction.Observations.match_1\n      (fun x => List.below x \u2192 RestlessMatchings.Prediction.Law (RestlessMatchings.Prediction.Observations S x)) x\n      (fun _ x => RestlessMatchings.Prediction.Law.point Unit.unit)\n      (fun e es x => (\u03bc e).bind fun x_1 => RestlessMatchings.Prediction.Law.map x.1 fun xs => Prod.mk x_1 xs) f"
+      }
+    ]
+  },
+  "defaults": []
+}

@@ -1,0 +1,496 @@
+{
+  "declaration": "RestlessMatchings.RedrawRuntime.Binary.onlineCountUpdates",
+  "contract": "Contracts/RedrawRuntimeCounters.lean",
+  "expected": "RestlessMatchings.RedrawRuntime.Binary.OnlineCountUpdates",
+  "toolchain": "leanprover/lean4:v4.27.0",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "axiom_profile": "Standard classical axioms (Classical.choice, Quot.sound, propext)",
+  "external_packages": [
+    {
+      "name": "aesop",
+      "rev": "cb837cc26236ada03c81837bebe0acd9c70ced7d",
+      "direct": false,
+      "third_party": false,
+      "url": "https://github.com/leanprover-community/aesop"
+    },
+    {
+      "name": "batteries",
+      "rev": "b25b36a7caf8e237e7d1e6121543078a06777c8a",
+      "direct": false,
+      "third_party": false,
+      "url": "https://github.com/leanprover-community/batteries"
+    },
+    {
+      "name": "Cli",
+      "rev": "55c37290ff6186e2e965d68cf853a57c0702db82",
+      "direct": false,
+      "third_party": false,
+      "url": "https://github.com/leanprover/lean4-cli"
+    },
+    {
+      "name": "importGraph",
+      "rev": "8f497d55985a189cea8020d9dc51260af1e41ad2",
+      "direct": false,
+      "third_party": false,
+      "url": "https://github.com/leanprover-community/import-graph"
+    },
+    {
+      "name": "LeanSearchClient",
+      "rev": "5ce7f0a355f522a952a3d678d696bd563bb4fd28",
+      "direct": false,
+      "third_party": false,
+      "url": "https://github.com/leanprover-community/LeanSearchClient"
+    },
+    {
+      "name": "mathlib",
+      "rev": "a3a10db0e9d66acbebf76c5e6a135066525ac900",
+      "direct": true,
+      "third_party": false,
+      "url": "https://github.com/leanprover-community/mathlib4.git"
+    },
+    {
+      "name": "plausible",
+      "rev": "009dc1e6f2feb2c96c081537d80a0905b2c6498f",
+      "direct": false,
+      "third_party": false,
+      "url": "https://github.com/leanprover-community/plausible"
+    },
+    {
+      "name": "proofwidgets",
+      "rev": "c04225ee7c0585effbd933662b3151f01b600e40",
+      "direct": false,
+      "third_party": false,
+      "url": "https://github.com/leanprover-community/ProofWidgets4"
+    },
+    {
+      "name": "Qq",
+      "rev": "bd58c9efe2086d56ca361807014141a860ddbf8c",
+      "direct": false,
+      "third_party": false,
+      "url": "https://github.com/leanprover-community/quote4"
+    }
+  ],
+  "theorem_info": true,
+  "targets": [
+    "Proofs.RedrawRuntimeCounters"
+  ],
+  "input_scope": "module-closure",
+  "checked_inputs": {
+    "Contracts/RedrawRuntimeCounters.lean": "d054616047ff3c6c35466c977ac74af0cc7177fe4e3147eb780dfc9c9ea9ed45",
+    "Proofs/AverageSpan.lean": "794454e3eeadbe41d4583bb131d84b6e1acccaf508714240b628993711d079a5",
+    "Proofs/BPMCertificate.lean": "2eb6e6c3c532312b9976fca62500a2cdb32b111e75caf57738ee0dbbc1a3b021",
+    "Proofs/BPMFactor.lean": "ed19765707cdaa8c87b88f2578e3e3aeb46b313370d0ab222785bf29dff1600f",
+    "Proofs/BPMGreedy.lean": "da178baaf5f6b3f83a98b9601a7955b5340fa31173c17a522cce0592a4e939a3",
+    "Proofs/BPMModel.lean": "cb0ca6e0b74948a6c24c24c9f3fe36f83043ad006e61f2b68d74da59972f70be",
+    "Proofs/BPMScheduler.lean": "bfee840152725da84ffdbf85838aeae9ff3aae80fca0b2fb99adfaf34fb22e67",
+    "Proofs/BPMTrueSlot.lean": "abf001d26bf7fcd8c518bafba6488b344241b3bf6dd8b86b548f8cd65f0ae371",
+    "Proofs/Balance.lean": "342eb677d8e04b22df7e392ca4cb0cea48aee76c9737c05f4e5424e61c606d1e",
+    "Proofs/BalanceExistence.lean": "d1cdecd8b960ba791ad1fba6472900d96eae167b015c531fb53eb40461b5a806",
+    "Proofs/BiasPerturbation.lean": "986085dcbd5aaca4317f9475fbfceef74abcac4339cfe3ec4a19568733a00df4",
+    "Proofs/CCM.lean": "2433ee9ff769a40e8eb11ec548dedc92a5c1ce28f1a8dc181b8f75cbcdb6c76c",
+    "Proofs/Capping.lean": "294500e305ce5e02232869df79e38a05d7713f1b381247d417b639bec37db2d1",
+    "Proofs/Certificate.lean": "e05b65e3a9539be8444056825ca10a0ef3c2c2d1318397459e9f7017b2694c53",
+    "Proofs/CorrectedRedrawCover.lean": "b28afbf4a2afe95c8b9cb10fee9e3ec4b397d3df869628988d534be05095448c",
+    "Proofs/CoverSearch.lean": "e19b63107a19dd3a5a7235a0ee8f16fbc20ca2d665c95c341793d417ffb9dca9",
+    "Proofs/Discount.lean": "1e2d264975043e208b1bef66f48adc10b4e0354b18f314db00f6990539728ed0",
+    "Proofs/DyadicPrices.lean": "8e716ff46460c11c9dc7865cf4679d5172f4589e9d0984b5a99da761fe4cf893",
+    "Proofs/DyadicSchedule.lean": "f13f01422888daea3b65aa5de634fd6792ea42dd02b5066baf5eded477cb5af0",
+    "Proofs/Estimation.lean": "a0e7523b2c8fc28bea35d531103cbd40070bce695718f54b884118c8998f2878",
+    "Proofs/FinitePlanner.lean": "22ee5339e327cc4d706929489ccd73fc06aae6e38806254e26eb4d6019554062",
+    "Proofs/GreedyFactor.lean": "e94f822ceeeba8dd0ccb67ddf5cbac6edca54cbe67a70a7ea529130e2bc8808f",
+    "Proofs/Horizon.lean": "2004f1bc9125ca00623026b7e1d6fd7e9c98c26632f288f7a44efd624b9c9942",
+    "Proofs/LocalOptimum.lean": "bce5dfdb5ddeec14d974a32285f8b81ce213456458a25b1cb255d50b8bc10a03",
+    "Proofs/MainRegret.lean": "af353f0967b37ad9c69acf1b38bea5773289cb9cc3378e2efc546d7f3750999f",
+    "Proofs/OracleRegret.lean": "e4abdf4fc555bfba09dc2c317be2afe7ee3a2f7fef915196b4a7ef453caa5bae",
+    "Proofs/PlannerConstruction.lean": "4cb31984720586cbc89fa343ea4af9d389772b101a55c4df5dcf8718362c1cd9",
+    "Proofs/Planning.lean": "58ef8a6f511641298d40c5e91da106a72ad84b505b7b674d5d60eb2a4465a0f0",
+    "Proofs/Prediction.lean": "3c74e1715ce42a25a610d4671c29407bce9a3b0072637174fb3030846bc7a263",
+    "Proofs/RationalLP.lean": "230175ca3e3099e66b831d5549cb0299373824e2269913a2b8d8dfcc8fda2ec7",
+    "Proofs/Redraw.lean": "dd6e0c2c4995c496436837faafc1c864fcd32e33b23f5dc26f0dbeb7e16bdf3e",
+    "Proofs/RedrawApprox.lean": "debbd66fd35866bf076cbf31d6378ab2061da49f32fae7a7c2492b746c446c0d",
+    "Proofs/RedrawAsymptotics.lean": "0dc066143883595c26926b34bec488aa82c98cdbf170a216094b070de3f21ca9",
+    "Proofs/RedrawCutoff.lean": "08017f473ee560c5fa40f1cbd4bdfbcf8147c7e6571c378b9a1fa0c42f34f295",
+    "Proofs/RedrawFit.lean": "5d29067364d6b2174a9fee36c9da1ab099aa07f617ef7f42b608bc3c971abfaf",
+    "Proofs/RedrawInitialization.lean": "037768f5b08af6f17a9a4e304bcaef647bc7445967fb0c9b561cb71d400fc2f8",
+    "Proofs/RedrawLP.lean": "32d760da9705f9e93db1051e940a814c0eb87cd0ae382a98708a65cea9bf35d3",
+    "Proofs/RedrawLearning.lean": "4a31a2d46896b7db059589c87641e0ef438dcb285e67fd0a6a15ad33bab5d150",
+    "Proofs/RedrawPlanner.lean": "eef6f2a6a023c4378691de935ada1021233dd8865d19548a6b2aadd901810330",
+    "Proofs/RedrawRegret.lean": "4a306183feb91512adbc3b6e933129f6755f73277f03f802aba5c1b3e6630185",
+    "Proofs/RedrawRuntimeCounters.lean": "b7b3b07013798f935ff9c1c1cdd753022f3a29346f73f3251f276ddd69034270",
+    "Proofs/RedrawScheduleRegret.lean": "954c8887d1a45e25b669755151c507f2170fb917837be2f0095102c2b7d0032f",
+    "Proofs/Regret.lean": "4726c6e4e7b423e895ee37a4ade91012f3fb21c4ed60fa12b5b550a9fb6bfa82",
+    "Proofs/RoundedPrices.lean": "b5d950a2ab3bddf973f392c64f248b9dd2cacc780d637a78b4b49cf67e3c66a0",
+    "Proofs/Span.lean": "6f4ae1c0043569edee71d497879d530ec2d64cac4342a3155500624f92f9a18e",
+    "Proofs/StatisticalRedraw.lean": "96c7ed92ea8b5c8308fbd1e12cd2d64f38924bd2db6adf89cdbed330ecd3bdb9",
+    "Proofs/Thresholds.lean": "95d81d2fbc15b5a218d54df6cc805ec0d9501dcbcdcc2c5b6023a8c8da407755",
+    "Proofs/UniformEstimation.lean": "3f4ad87efe0b802bc37c1e5198782c9467913143f149d8962fded758642d9b1b",
+    "Proofs/UniformRedraw.lean": "eef9b74443b9a40ca643e7e8543587508a1d207943dd4f4254e31f9211d122fb",
+    "Statements/AverageSpan.lean": "b69afa3b7c2a7b292e4409931bc73916ddb3083134343920422603e9c0084f7f",
+    "Statements/BPMCertificate.lean": "94f1b73323980304e64e18528fce103a6ec979de076d35b582157e56359a832d",
+    "Statements/BPMFactor.lean": "1940f1f573cc574b4130ece1e4d6feb72f83048c4f040fd4953c533e9ff0d398",
+    "Statements/BPMGreedy.lean": "7e2ef43661c5fe1bc362083804fbb6a88a0cf37d6b3f4fe6374548905a757165",
+    "Statements/BPMModel.lean": "edf1ea274396938bd5ec2f4a6bfc675f6bbad7fdc2d8746fb13db3be11ab233e",
+    "Statements/BPMScheduler.lean": "4e6e1323798d008512a69e4eafb9b76662756d0fb1d533ce4f4696f8676ba0fa",
+    "Statements/BPMTrueSlot.lean": "2ee5342e9cdd05a3da1f0d8f8118c57650713c6c9dff90991830b0d63811a083",
+    "Statements/Balance.lean": "c16a47be96cc023f746053d586c4edaf1f3a47a790c469b5550dfbfbf87dcb54",
+    "Statements/BiasPerturbation.lean": "c480e7827ce691eeeb88198f58f97aa25b8a6dad6c589a922d858e560f804358",
+    "Statements/CCM.lean": "5b6acf7e08c1968509c3999419f207c6f8e27988bf94631a609da4e677228f95",
+    "Statements/Capping.lean": "a7117aefe3e3c6e45b219ec9c63f0a09e14edb41b44890bea98b823937093f08",
+    "Statements/Certificate.lean": "7e11e2f82dc0d5b12c2b40e76c09b41aeaaab7bb76bd83f33e80047937ea55d7",
+    "Statements/CorrectedRedraw.lean": "77581d683fff08596958e3b99828032077d8cc18186d512d93d41ccd4e38cef7",
+    "Statements/CoverSearch.lean": "ce866408d26344085c6fb71fd791ce839d07406c91d4aedd4001f55b982a41ec",
+    "Statements/DesignatedCertificate.lean": "a12080b99d3f0960e4ef31a85e07d9e16f34f515b5215505ececcbac7b3248e5",
+    "Statements/Discount.lean": "356b7d820175af806b9653bab28df4afae508f8be73739708fefa99e0bd9d38d",
+    "Statements/DyadicPrices.lean": "5b1947636a4364ea1c2bf36ef1af91567b5a8797a33db40b796f076a2c6bdcfb",
+    "Statements/Estimation.lean": "e0ee5e4c1041521b709fabc464b38e0f62a6b4a41702228d458987619f9fb35c",
+    "Statements/FinitePlanner.lean": "c2ac0b517074e69dd6f4afd93c29d8926f6cb34afccccd32d6c4d982b2e66feb",
+    "Statements/GreedyFactor.lean": "ed4c9de64f8f1cdd92345f79fcc01dccefe04cf46e7f0a29740616465042cd6d",
+    "Statements/Horizon.lean": "73ecfc605ed5d334cd398bb2b4ca59865a711741c196c51836a096f543c99ce1",
+    "Statements/Implementation/RedrawCutoff.lean": "ddd8687c0279a53280c2de584ee629d9a7575ee5171e1d27779b04f59f9ef59f",
+    "Statements/Implementation/RedrawLP.lean": "13829a3a823891d07352bb147067e8d9abc2c6ca85084001cc3b0d47c0832e1a",
+    "Statements/LocalOptimum.lean": "8a51360013d5ac36f99dccc8f149f6e6d2df805d1902b892622cf84725968db9",
+    "Statements/MainRegret.lean": "13c456ed368b46c88bcffe87bd350fdba5528b78c774733c255cb520e3d0a69b",
+    "Statements/OracleRegret.lean": "9ce4ad789ce07681c2b371c3c14a6c1bef1165672a2d5711eaa39ff71701bb8e",
+    "Statements/PlannerConstruction.lean": "a53683e8375c086ba97d5e6b44f16f14e2d5c3fa0c6944aa9dca5280e876428c",
+    "Statements/Planning.lean": "8b32143fb11214ded0a9a0f8e309ad306ff5eed23adad7dd9f9a99b615fba2a9",
+    "Statements/Prediction.lean": "b3acf0333670082cd0d3147ac92d65cd0e61041535a87255ecc6d8ee5b154db0",
+    "Statements/Redraw.lean": "4ab40b1871070cb07ef8efe597ea1d00cc1fcbef167ddb3ab8a297b77fbaee67",
+    "Statements/RedrawApprox.lean": "cb1703ce6c03fc9117526a3acc898b4d53510388e3507277e78dbcb49def8d66",
+    "Statements/RedrawAsymptotics.lean": "77d36f4f03221a466cfba32dfc73cbc91ff801945b708985648c80a547c728ee",
+    "Statements/RedrawCutoff.lean": "631f5e5dd10327314fbe598df44ce11523ecf73bce087dc680ce030c3f26c630",
+    "Statements/RedrawFit.lean": "d7dff437b72675ad2734e474f1dfedcd064cf6556fa7633deb81b323d189564b",
+    "Statements/RedrawInitialization.lean": "ed962327077a13517f4e8ed4327321c586ce7b346178dd51210bc5a9fd432766",
+    "Statements/RedrawLP.lean": "d6790b513d1607d19462d5cb1b100bb4c09a868342524acf24938d2586b2e0d3",
+    "Statements/RedrawLearning.lean": "cd92ebcd20b1c121fe0a1fdf134d5c9ebcbe6e81962d1b92c784715a28e519b3",
+    "Statements/RedrawPlanner.lean": "e0d48b075de8953661bdb43c5b3341dc50519127a38d2fed2287f0ec2c005a79",
+    "Statements/RedrawRegret.lean": "08ea3f44c86a572cb7ed8230d6ee700389d7928f1870bda1b346e7f84619c1d1",
+    "Statements/RedrawRuntime.lean": "a95525954c3de3fb50872b4d66ecaa060b7202c250d4d928aa7f718d3a0cc4e5",
+    "Statements/RedrawRuntimeBits.lean": "2289ff711bd20d82d51fedf1f497a02f0d27ce569a82daa45f4845ddcedfb77a",
+    "Statements/RedrawRuntimeCounters.lean": "fa10c149a9a7083039a0b07f6bba69ed67615e30cb24f7e609863601f677bd56",
+    "Statements/RedrawRuntimeQueueScan.lean": "9e77efc15637bad0436c75b9784f5da8c675418d4be58ab77760ffa5c0e9cb36",
+    "Statements/RedrawScheduleRegret.lean": "ad79a2dee6b90f1ffd66329c1a1c35f19ee77fcef21db894fd2cc1550b8edc32",
+    "Statements/Regret.lean": "2c58720776f89d694e00a4f96e15d1c9cb98d3740b499e3cba5b853cfd9c02b9",
+    "Statements/RoundedPrices.lean": "2278f5ac8d732d682a68ca9de767dccab682f3df0b3df3139becbdfffaff1316",
+    "Statements/Span.lean": "cf91cc7e5e72dabb0c24a40f5e1c3e8bbbcd5eaae7126874839ed8f41ce46697",
+    "Statements/Thresholds.lean": "3dd405ea0746b83d35cd43cdcf577f27521213e122df38069ef696f26958bfe1",
+    "Statements/UniformEstimation.lean": "20a31c5238cd14d5bac525a053c018f7a07960d712b38f9164544b7618d3c83b",
+    "Statements/UniformRedraw.lean": "f3792af9070eae4ef45dd7a672c5c357215ec7af025b3054f2916dd732e3145a",
+    "lake-manifest.json": "0a160c5b861bfb9b89740d158320d6cd4b4f69b9354e4e1b6f83d82fd9cf0da8",
+    "lakefile.toml": "9b69cd5ee84d9b9a864d377382b505bc37d7da62ec18989871d5050e8d60b806",
+    "lean-toolchain": "d55ca0039a5479db5b38919d005b2c427b89b3be4f0184a20f2f4eae931f5bdb"
+  },
+  "checked_lean_loc": 720,
+  "statements": [
+    "Statements"
+  ],
+  "hygiene": {
+    "checked": true,
+    "statements_checked": true
+  },
+  "lean_output": "'RestlessMatchings.RedrawRuntime.Binary.onlineCountUpdates' depends on axioms: [propext, Classical.choice, Quot.sound]\nPROOF-ATLAS-DECL-KIND theorem",
+  "used_local_theorems": [
+    "RestlessMatchings.RedrawFit.count.congr_simp",
+    "RestlessMatchings.RedrawRegret.coverSearchCorrect",
+    "RestlessMatchings.RedrawRegret.coverSearchCorrect._simp_1_3",
+    "RestlessMatchings.RedrawRegret.cubicCover_spec",
+    "_private.Proofs.CoverSearch.0.RestlessMatchings.RedrawRegret.search_spec",
+    "_private.Proofs.RedrawRuntimeCounters.0.RestlessMatchings.RedrawRuntime.Binary.digits_value",
+    "_private.Proofs.RedrawRuntimeCounters.0.RestlessMatchings.RedrawRuntime.Binary.eq_word",
+    "_private.Proofs.RedrawRuntimeCounters.0.RestlessMatchings.RedrawRuntime.Binary.inc_bits",
+    "_private.Proofs.RedrawRuntimeCounters.0.RestlessMatchings.RedrawRuntime.Binary.inc_cost",
+    "_private.Proofs.RedrawRuntimeCounters.0.RestlessMatchings.RedrawRuntime.Binary.observe_equals",
+    "_private.Proofs.RedrawRuntimeCounters.0.RestlessMatchings.RedrawRuntime.Binary.observe_keys",
+    "_private.Proofs.RedrawRuntimeCounters.0.RestlessMatchings.RedrawRuntime.Binary.observed",
+    "_private.Proofs.RedrawRuntimeCounters.0.RestlessMatchings.RedrawRuntime.Binary.sameState"
+  ],
+  "used_local_statements": [
+    "RestlessMatchings.RedrawRegret.CoverQualifies",
+    "RestlessMatchings.RedrawRegret.CoverSearchCorrect"
+  ],
+  "reachable_local_defs": 24,
+  "reachable_local_theorems": 13,
+  "statement": {
+    "expected": "RestlessMatchings.RedrawRuntime.Binary.OnlineCountUpdates",
+    "sha256": "7e665ec64cf971578e865901c88f7795edacbd5eb45ca6d529a4b3b4f6f19d76",
+    "constants": [
+      {
+        "name": "RestlessMatchings.Estimation.Steps",
+        "file": "Statements/Estimation.lean",
+        "lines": [
+          7,
+          10
+        ],
+        "sha256": "dcceccb517dc35db5693d1a141621a0aeea3daf8fa31ac95cb27292fb235c428",
+        "noncomputable": false,
+        "pp_no_notation": "Type \u2192 Nat \u2192 Type := fun S x =>\n  Nat.brecOn x fun x f =>\n    RestlessMatchings.Estimation.Steps.match_1 (fun x => Nat.below x \u2192 Type) x (fun _ x => Unit) (fun n x => Prod S x.1)\n      f"
+      },
+      {
+        "name": "RestlessMatchings.Estimation.Steps.match_1",
+        "file": "Statements/Estimation.lean",
+        "lines": null,
+        "sha256": "6f5d759bb94354ae9d882c98d85922a0c69bc5343f3646804a8bb2a20a503e9c",
+        "noncomputable": false,
+        "pp_no_notation": "(motive : Nat \u2192 Sort u_1) \u2192 (x : Nat) \u2192 (Unit \u2192 motive 0) \u2192 ((n : Nat) \u2192 motive n.succ) \u2192 motive x := fun motive x h_1 h_2 => Nat.casesOn x (h_1 Unit.unit) fun n => h_2 n"
+      },
+      {
+        "name": "RestlessMatchings.RedrawFit.count",
+        "file": "Statements/RedrawFit.lean",
+        "lines": [
+          19,
+          21
+        ],
+        "sha256": "5590ec71b51ac8ea875a98238c3b1e061c61f226e0e362ba13e18feba0c83918",
+        "noncomputable": false,
+        "pp_no_notation": "{S : Type} \u2192 [DecidableEq S] \u2192 S \u2192 S \u2192 S \u2192 (q : Nat) \u2192 RestlessMatchings.Estimation.Steps S q \u2192 Nat := fun {S} [DecidableEq S] a j s x x_1 =>\n  Nat.brecOn (motive := fun x => S \u2192 RestlessMatchings.Estimation.Steps S x \u2192 Nat) x\n    (fun x f s x_2 =>\n      RestlessMatchings.RedrawFit.count.match_1\n        (fun x x_3 => Nat.below (motive := fun x => S \u2192 RestlessMatchings.Estimation.Steps S x \u2192 Nat) x \u2192 Nat) x x_2\n        (fun x x_3 => 0) (fun q y ys x => HAdd.hAdd (ite (Eq s a) (ite (Eq y j) 1 0) 0) (x.1 y ys)) f)\n    s x_1"
+      },
+      {
+        "name": "RestlessMatchings.RedrawFit.count.match_1",
+        "file": "Statements/RedrawFit.lean",
+        "lines": null,
+        "sha256": "774525b28dc890d8edf50752668a1ed092649db06d7ff4939e907c571b54efa3",
+        "noncomputable": false,
+        "pp_no_notation": "{S : Type} \u2192\n  (motive : (x : Nat) \u2192 RestlessMatchings.Estimation.Steps S x \u2192 Sort u_1) \u2192\n    (x : Nat) \u2192\n      (x_1 : RestlessMatchings.Estimation.Steps S x) \u2192\n        ((x : RestlessMatchings.Estimation.Steps S 0) \u2192 motive 0 x) \u2192\n          ((q : Nat) \u2192 (y : S) \u2192 (ys : RestlessMatchings.Estimation.Steps S q) \u2192 motive q.succ (Prod.mk y ys)) \u2192\n            motive x x_1 := fun {S} motive x x_1 h_1 h_2 =>\n  Nat.casesOn (motive := fun x => (x_2 : RestlessMatchings.Estimation.Steps S x) \u2192 motive x x_2) x (fun x => h_1 x)\n    (fun n x => Prod.casesOn x fun fst snd => h_2 n fst snd) x_1"
+      },
+      {
+        "name": "RestlessMatchings.RedrawRegret.binaryCoverSearch",
+        "file": "Statements/CoverSearch.lean",
+        "lines": [
+          6,
+          14
+        ],
+        "sha256": "8fd7368fd692306d330f2e4177ccd645d5c50704ee31890735ebc60e11dca041",
+        "noncomputable": false,
+        "pp_no_notation": "(Nat \u2192 Bool) \u2192 Nat \u2192 Nat \u2192 Prod Nat Nat := fun test x x_1 =>\n  Nat.brecOn (motive := fun x => Nat \u2192 Prod Nat Nat) x\n    (fun x f x_2 =>\n      RestlessMatchings.RedrawRegret.binaryCoverSearch.match_1\n        (fun x x_3 => Nat.below (motive := fun x => Nat \u2192 Prod Nat Nat) x \u2192 Prod Nat Nat) x x_2\n        (fun lo x => Prod.mk (HAdd.hAdd lo 1) 0)\n        (fun k lo x =>\n          let mid := HAdd.hAdd lo (HPow.hPow 2 k);\n          let result := x.1 (ite (Eq (test mid) true) lo mid);\n          Prod.mk result.1 (HAdd.hAdd result.2 1))\n        f)\n    x_1"
+      },
+      {
+        "name": "RestlessMatchings.RedrawRegret.binaryCoverSearch.match_1",
+        "file": "Statements/CoverSearch.lean",
+        "lines": null,
+        "sha256": "aec64cb452be3eceea58cc7a96d172c806ecbdc51ca2c3cb9b1707f603ffd3bf",
+        "noncomputable": false,
+        "pp_no_notation": "(motive : Nat \u2192 Nat \u2192 Sort u_1) \u2192\n  (x x_1 : Nat) \u2192 ((lo : Nat) \u2192 motive 0 lo) \u2192 ((k lo : Nat) \u2192 motive k.succ lo) \u2192 motive x x_1 := fun motive x x_1 h_1 h_2 => Nat.casesOn x (h_1 x_1) fun n => h_2 n x_1"
+      },
+      {
+        "name": "RestlessMatchings.RedrawRegret.executableCover",
+        "file": "Statements/CoverSearch.lean",
+        "lines": [
+          16,
+          22
+        ],
+        "sha256": "ac8702f5b879054f76a20f970a84c63b7dccb4fe1b14da2d5c154c0e3c151846",
+        "noncomputable": false,
+        "pp_no_notation": "Nat \u2192 Nat \u2192 Prod Nat Nat := fun n T =>\n  have k := Nat.clog 2 (HMul.hMul 2 T);\n  have target := HMul.hMul (HPow.hPow T 2) k;\n  have widthSquared := HPow.hPow n 2;\n  RestlessMatchings.RedrawRegret.binaryCoverSearch\n    (fun mid => decide (LE.le target (HMul.hMul widthSquared (HPow.hPow mid 3)))) k 0"
+      },
+      {
+        "name": "RestlessMatchings.RedrawRuntime.Binary.CounterCell",
+        "file": "Statements/RedrawRuntimeCounters.lean",
+        "lines": [
+          20,
+          24
+        ],
+        "sha256": "687db703d8245ef0b98577b38c60fd819dc3e86a1274a8ce9c09cffb4c5d7e42",
+        "noncomputable": false,
+        "pp_no_notation": "Type"
+      },
+      {
+        "name": "RestlessMatchings.RedrawRuntime.Binary.CounterCell.dest",
+        "file": "Statements/RedrawRuntimeCounters.lean",
+        "lines": [
+          22,
+          22
+        ],
+        "sha256": "5dfec8fd0e84c7769040d8150e01395e374aae8bb943e202af731c76a42676e8",
+        "noncomputable": false,
+        "pp_no_notation": "RestlessMatchings.RedrawRuntime.Binary.CounterCell \u2192 RestlessMatchings.RedrawRuntime.Binary.Word := fun self => self.2"
+      },
+      {
+        "name": "RestlessMatchings.RedrawRuntime.Binary.CounterCell.mk",
+        "file": "Statements/RedrawRuntimeCounters.lean",
+        "lines": [
+          20,
+          20
+        ],
+        "sha256": "17ed87acda95d395758c08de7449338243797909e196c2292e972a3fdc2286d6",
+        "noncomputable": false,
+        "pp_no_notation": "RestlessMatchings.RedrawRuntime.Binary.Word \u2192\n  RestlessMatchings.RedrawRuntime.Binary.Word \u2192\n    RestlessMatchings.RedrawRuntime.Binary.Word \u2192 RestlessMatchings.RedrawRuntime.Binary.CounterCell"
+      },
+      {
+        "name": "RestlessMatchings.RedrawRuntime.Binary.CounterCell.origin",
+        "file": "Statements/RedrawRuntimeCounters.lean",
+        "lines": [
+          21,
+          21
+        ],
+        "sha256": "89eddfd4f4cfe4eb1acc04a2ba4589ab7916c36240ee07ee075986e879618677",
+        "noncomputable": false,
+        "pp_no_notation": "RestlessMatchings.RedrawRuntime.Binary.CounterCell \u2192 RestlessMatchings.RedrawRuntime.Binary.Word := fun self => self.1"
+      },
+      {
+        "name": "RestlessMatchings.RedrawRuntime.Binary.CounterCell.tally",
+        "file": "Statements/RedrawRuntimeCounters.lean",
+        "lines": [
+          23,
+          23
+        ],
+        "sha256": "8f062f3a960b9567e9b58461f78f2641656bb1c29f1e18d61337ffbba7aba0cd",
+        "noncomputable": false,
+        "pp_no_notation": "RestlessMatchings.RedrawRuntime.Binary.CounterCell \u2192 RestlessMatchings.RedrawRuntime.Binary.Word := fun self => self.3"
+      },
+      {
+        "name": "RestlessMatchings.RedrawRuntime.Binary.OnlineCountUpdates",
+        "file": "Statements/RedrawRuntimeCounters.lean",
+        "lines": [
+          49,
+          60
+        ],
+        "sha256": "b7697f76fdc448ca637de863056d283cd7fd70b698c552346651f22e68b9469e",
+        "noncomputable": false,
+        "pp_no_notation": "Prop := And\n  (\u2200 (s q : Nat) (x : Fin s) (ys : RestlessMatchings.Estimation.Steps (Fin s) q),\n    Eq\n      (RestlessMatchings.RedrawRuntime.Binary.observePath\n        (RestlessMatchings.RedrawRuntime.Binary.countTable fun x x_1 => 0) x q ys)\n      (RestlessMatchings.RedrawRuntime.Binary.countTable fun i j => RestlessMatchings.RedrawFit.count i j x q ys))\n  (\u2200 (s n T : Nat),\n    LT.lt 0 n \u2192\n      \u2200 (x y : Fin s) (c : Fin s \u2192 Fin s \u2192 Nat),\n        (\u2200 (i j : Fin s), LE.le (c i j) (RestlessMatchings.RedrawRegret.executableCover n T).1) \u2192\n          have out :=\n            RestlessMatchings.RedrawRuntime.Binary.observe (\u2191x).bits (\u2191y).bits\n              (RestlessMatchings.RedrawRuntime.Binary.countTable c);\n          And\n            (Eq out.1\n              (RestlessMatchings.RedrawRuntime.Binary.countTable fun i j =>\n                HAdd.hAdd (c i j) (ite (And (Eq x i) (Eq y j)) 1 0)))\n            (LE.le out.2\n              (HAdd.hAdd 1\n                (HMul.hMul (HPow.hPow s 2)\n                  (HAdd.hAdd (HAdd.hAdd (HMul.hMul 4 s) (HMul.hMul 2 (HAdd.hAdd 1 (Nat.clog 2 (HMul.hMul 2 T))))) 9)))))"
+      },
+      {
+        "name": "RestlessMatchings.RedrawRuntime.Binary.Word",
+        "file": "Statements/RedrawRuntimeBits.lean",
+        "lines": [
+          5,
+          5
+        ],
+        "sha256": "a4082757e20b6ff12ab0ce86077aa77f5b3757db2d9459411c09738fdd76693c",
+        "noncomputable": false,
+        "pp_no_notation": "Type := List Bool"
+      },
+      {
+        "name": "RestlessMatchings.RedrawRuntime.Binary.countTable",
+        "file": "Statements/RedrawRuntimeCounters.lean",
+        "lines": [
+          29,
+          30
+        ],
+        "sha256": "22f1694c8ee00965475a61a3e44cee473ca08c5e90b766962f8d18d66567ac1d",
+        "noncomputable": false,
+        "pp_no_notation": "{s : Nat} \u2192 (Fin s \u2192 Fin s \u2192 Nat) \u2192 List RestlessMatchings.RedrawRuntime.Binary.CounterCell := fun {s} counts =>\n  List.map\n    (fun x =>\n      RestlessMatchings.RedrawRuntime.Binary.countTable.match_1\n        (fun x => RestlessMatchings.RedrawRuntime.Binary.CounterCell) x fun i j =>\n        { origin := (\u2191i).bits, dest := (\u2191j).bits, tally := (counts i j).bits })\n    (RestlessMatchings.RedrawRuntime.Binary.keys s)"
+      },
+      {
+        "name": "RestlessMatchings.RedrawRuntime.Binary.countTable.match_1",
+        "file": "Statements/RedrawRuntimeCounters.lean",
+        "lines": null,
+        "sha256": "35421f5161e08e51fafafd9c15b9eaf477d7dda1ae72a87c926120a3b3684e8a",
+        "noncomputable": false,
+        "pp_no_notation": "{s : Nat} \u2192\n  (motive : Prod (Fin s) (Fin s) \u2192 Sort u_1) \u2192\n    (x : Prod (Fin s) (Fin s)) \u2192 ((i j : Fin s) \u2192 motive (Prod.mk i j)) \u2192 motive x := fun {s} motive x h_1 => Prod.casesOn x fun fst snd => h_1 fst snd"
+      },
+      {
+        "name": "RestlessMatchings.RedrawRuntime.Binary.increment",
+        "file": "Statements/RedrawRuntimeCounters.lean",
+        "lines": [
+          8,
+          12
+        ],
+        "sha256": "db2838827c477e2b51588c9dfa5f87990260582af2200705c9752ab4c982bede",
+        "noncomputable": false,
+        "pp_no_notation": "RestlessMatchings.RedrawRuntime.Binary.Word \u2192 Prod RestlessMatchings.RedrawRuntime.Binary.Word Nat := fun x =>\n  List.brecOn x fun x f =>\n    RestlessMatchings.RedrawRuntime.Binary.increment.match_1\n      (fun x => List.below x \u2192 Prod RestlessMatchings.RedrawRuntime.Binary.Word Nat) x\n      (fun _ x => Prod.mk (List.cons true List.nil) 1) (fun xs x => Prod.mk (List.cons true xs) 1)\n      (fun xs x =>\n        let next := x.1;\n        Prod.mk (List.cons false next.1) (HAdd.hAdd next.2 1))\n      f"
+      },
+      {
+        "name": "RestlessMatchings.RedrawRuntime.Binary.increment.match_1",
+        "file": "Statements/RedrawRuntimeCounters.lean",
+        "lines": null,
+        "sha256": "295adc51b3f0eca800c1eb4a5cfe2ec6dc6dac180feb4d3bdcde4ff62c7ef19d",
+        "noncomputable": false,
+        "pp_no_notation": "(motive : RestlessMatchings.RedrawRuntime.Binary.Word \u2192 Sort u_1) \u2192\n  (x : RestlessMatchings.RedrawRuntime.Binary.Word) \u2192\n    (Unit \u2192 motive List.nil) \u2192\n      ((xs : List Bool) \u2192 motive (List.cons false xs)) \u2192 ((xs : List Bool) \u2192 motive (List.cons true xs)) \u2192 motive x := fun motive x h_1 h_2 h_3 => List.casesOn x (h_1 Unit.unit) fun head tail => Bool.casesOn head (h_2 tail) (h_3 tail)"
+      },
+      {
+        "name": "RestlessMatchings.RedrawRuntime.Binary.keys",
+        "file": "Statements/RedrawRuntimeCounters.lean",
+        "lines": [
+          26,
+          27
+        ],
+        "sha256": "60d70c46cb28391df1831d794cb4b196814371c2898974b9eeda46dbdf4951f6",
+        "noncomputable": false,
+        "pp_no_notation": "(s : Nat) \u2192 List (Prod (Fin s) (Fin s)) := fun s => (List.ofFn fun i => List.ofFn fun j => Prod.mk i j).flatten"
+      },
+      {
+        "name": "RestlessMatchings.RedrawRuntime.Binary.observe",
+        "file": "Statements/RedrawRuntimeCounters.lean",
+        "lines": [
+          32,
+          42
+        ],
+        "sha256": "dfd487a7e28f12aee03701eb7e7552e8a6c8ee7a8e46581d16fb4fc05e5eba65",
+        "noncomputable": false,
+        "pp_no_notation": "RestlessMatchings.RedrawRuntime.Binary.Word \u2192\n  RestlessMatchings.RedrawRuntime.Binary.Word \u2192\n    List RestlessMatchings.RedrawRuntime.Binary.CounterCell \u2192\n      Prod (List RestlessMatchings.RedrawRuntime.Binary.CounterCell) Nat := fun x y x_1 =>\n  List.brecOn x_1 fun x_2 f =>\n    RestlessMatchings.RedrawRuntime.Binary.observe.match_1\n      (fun x => List.below x \u2192 Prod (List RestlessMatchings.RedrawRuntime.Binary.CounterCell) Nat) x_2\n      (fun _ x => Prod.mk List.nil 1)\n      (fun c cs x_3 =>\n        let left := RestlessMatchings.RedrawRuntime.Binary.sameWord x c.origin;\n        let right := RestlessMatchings.RedrawRuntime.Binary.sameWord y c.dest;\n        let next :=\n          ite (Eq (left.1.and right.1) true) (RestlessMatchings.RedrawRuntime.Binary.increment c.tally)\n            (Prod.mk c.tally 1);\n        let rest := x_3.1;\n        Prod.mk (List.cons { origin := c.origin, dest := c.dest, tally := next.1 } rest.1)\n          (HAdd.hAdd\n            (HAdd.hAdd\n              (HAdd.hAdd\n                (HAdd.hAdd (HAdd.hAdd (HAdd.hAdd (HAdd.hAdd rest.2 left.2) right.2) next.2) (List.length c.origin))\n                (List.length c.dest))\n              (List.length next.1))\n            4))\n      f"
+      },
+      {
+        "name": "RestlessMatchings.RedrawRuntime.Binary.observe.match_1",
+        "file": "Statements/RedrawRuntimeCounters.lean",
+        "lines": null,
+        "sha256": "58249d5c742721a96dda3e8270fa2a25312c2aa9ce8090e30653abe1debd0b72",
+        "noncomputable": false,
+        "pp_no_notation": "(motive : List RestlessMatchings.RedrawRuntime.Binary.CounterCell \u2192 Sort u_1) \u2192\n  (x : List RestlessMatchings.RedrawRuntime.Binary.CounterCell) \u2192\n    (Unit \u2192 motive List.nil) \u2192\n      ((c : RestlessMatchings.RedrawRuntime.Binary.CounterCell) \u2192\n          (cs : List RestlessMatchings.RedrawRuntime.Binary.CounterCell) \u2192 motive (List.cons c cs)) \u2192\n        motive x := fun motive x h_1 h_2 => List.casesOn x (h_1 Unit.unit) fun head tail => h_2 head tail"
+      },
+      {
+        "name": "RestlessMatchings.RedrawRuntime.Binary.observePath",
+        "file": "Statements/RedrawRuntimeCounters.lean",
+        "lines": [
+          44,
+          47
+        ],
+        "sha256": "141813df16f8e771df384804272f553cb88d4752b6ff6ae5494c1daca83599fe",
+        "noncomputable": false,
+        "pp_no_notation": "{s : Nat} \u2192\n  List RestlessMatchings.RedrawRuntime.Binary.CounterCell \u2192\n    Fin s \u2192\n      (q : Nat) \u2192 RestlessMatchings.Estimation.Steps (Fin s) q \u2192 List RestlessMatchings.RedrawRuntime.Binary.CounterCell := fun {s} table x x_1 x_2 =>\n  Nat.brecOn (motive := fun x =>\n    List RestlessMatchings.RedrawRuntime.Binary.CounterCell \u2192\n      Fin s \u2192 RestlessMatchings.Estimation.Steps (Fin s) x \u2192 List RestlessMatchings.RedrawRuntime.Binary.CounterCell)\n    x_1\n    (fun x f table x_3 x_4 =>\n      RestlessMatchings.RedrawRuntime.Binary.observePath.match_1\n        (fun x x_5 =>\n          Nat.below (motive := fun x =>\n              List RestlessMatchings.RedrawRuntime.Binary.CounterCell \u2192\n                Fin s \u2192\n                  RestlessMatchings.Estimation.Steps (Fin s) x \u2192\n                    List RestlessMatchings.RedrawRuntime.Binary.CounterCell)\n              x \u2192\n            List RestlessMatchings.RedrawRuntime.Binary.CounterCell)\n        x x_4 (fun x x_5 => table)\n        (fun q y ys x => x.1 (RestlessMatchings.RedrawRuntime.Binary.observe (\u2191x_3).bits (\u2191y).bits table).1 y ys) f)\n    table x x_2"
+      },
+      {
+        "name": "RestlessMatchings.RedrawRuntime.Binary.observePath.match_1",
+        "file": "Statements/RedrawRuntimeCounters.lean",
+        "lines": null,
+        "sha256": "79a659f1059c90e673b154332c06d94317f8116021eb079af324aac4468a3640",
+        "noncomputable": false,
+        "pp_no_notation": "{s : Nat} \u2192\n  (motive : (x : Nat) \u2192 RestlessMatchings.Estimation.Steps (Fin s) x \u2192 Sort u_1) \u2192\n    (x : Nat) \u2192\n      (x_1 : RestlessMatchings.Estimation.Steps (Fin s) x) \u2192\n        ((x : RestlessMatchings.Estimation.Steps (Fin s) 0) \u2192 motive 0 x) \u2192\n          ((q : Nat) \u2192\n              (y : Fin s) \u2192 (ys : RestlessMatchings.Estimation.Steps (Fin s) q) \u2192 motive q.succ (Prod.mk y ys)) \u2192\n            motive x x_1 := fun {s} motive x x_1 h_1 h_2 =>\n  Nat.casesOn (motive := fun x => (x_2 : RestlessMatchings.Estimation.Steps (Fin s) x) \u2192 motive x x_2) x\n    (fun x => h_1 x) (fun n x => Prod.casesOn x fun fst snd => h_2 n fst snd) x_1"
+      },
+      {
+        "name": "RestlessMatchings.RedrawRuntime.Binary.sameWord",
+        "file": "Statements/RedrawRuntimeCounters.lean",
+        "lines": [
+          14,
+          18
+        ],
+        "sha256": "96467efacb11a5c4b722442f8c9858949f7000cf098bf0cc541c38db9df8e329",
+        "noncomputable": false,
+        "pp_no_notation": "RestlessMatchings.RedrawRuntime.Binary.Word \u2192 RestlessMatchings.RedrawRuntime.Binary.Word \u2192 Prod Bool Nat := fun x x_1 =>\n  List.brecOn (motive := fun x => RestlessMatchings.RedrawRuntime.Binary.Word \u2192 Prod Bool Nat) x\n    (fun x f x_2 =>\n      RestlessMatchings.RedrawRuntime.Binary.sameWord.match_1\n        (fun x x_3 =>\n          List.below (motive := fun x => RestlessMatchings.RedrawRuntime.Binary.Word \u2192 Prod Bool Nat) x \u2192 Prod Bool Nat)\n        x x_2 (fun _ x => Prod.mk true 1)\n        (fun x xs y ys x_3 =>\n          ite (Eq x y)\n            (let r := x_3.1 ys;\n            Prod.mk r.1 (HAdd.hAdd r.2 1))\n            (Prod.mk false 1))\n        (fun x x_3 x_4 => Prod.mk false 1) f)\n    x_1"
+      },
+      {
+        "name": "RestlessMatchings.RedrawRuntime.Binary.sameWord._sparseCasesOn_1",
+        "file": "Statements/RedrawRuntimeCounters.lean",
+        "lines": [
+          14,
+          18
+        ],
+        "sha256": "a03e6d30ae77bc9caf00d9dcd7bac5b062fad1f53c403e7fb4bda3ba84f558e7",
+        "noncomputable": false,
+        "pp_no_notation": "{\u03b1 : Type u} \u2192\n  {motive : List \u03b1 \u2192 Sort u_1} \u2192 (t : List \u03b1) \u2192 motive List.nil \u2192 (Nat.hasNotBit 1 t.ctorIdx \u2192 motive t) \u2192 motive t := fun {\u03b1} {motive} t nil =>\n  List.rec (motive := fun t => (Nat.hasNotBit 1 t.ctorIdx \u2192 motive t) \u2192 motive t) (fun x => nil)\n    (fun head tail tail_ih x => x \u22ef) t"
+      },
+      {
+        "name": "RestlessMatchings.RedrawRuntime.Binary.sameWord._sparseCasesOn_2",
+        "file": "Statements/RedrawRuntimeCounters.lean",
+        "lines": [
+          14,
+          18
+        ],
+        "sha256": "5ff5f49a61ad4f44231965db2c963e1e3d2a113036d0bb0ad03c89a393d890c5",
+        "noncomputable": false,
+        "pp_no_notation": "{\u03b1 : Type u} \u2192\n  {motive : List \u03b1 \u2192 Sort u_1} \u2192\n    (t : List \u03b1) \u2192\n      ((head : \u03b1) \u2192 (tail : List \u03b1) \u2192 motive (List.cons head tail)) \u2192 (Nat.hasNotBit 2 t.ctorIdx \u2192 motive t) \u2192 motive t := fun {\u03b1} {motive} t cons =>\n  List.rec (motive := fun t => (Nat.hasNotBit 2 t.ctorIdx \u2192 motive t) \u2192 motive t) (fun x => x \u22ef)\n    (fun head tail tail_ih x => cons head tail) t"
+      },
+      {
+        "name": "RestlessMatchings.RedrawRuntime.Binary.sameWord.match_1",
+        "file": "Statements/RedrawRuntimeCounters.lean",
+        "lines": null,
+        "sha256": "42379df0bf27cba6d30c6de89fa960cfbedb127181f166be71e77d2cb136f5f1",
+        "noncomputable": false,
+        "pp_no_notation": "(motive : RestlessMatchings.RedrawRuntime.Binary.Word \u2192 RestlessMatchings.RedrawRuntime.Binary.Word \u2192 Sort u_1) \u2192\n  (x x_1 : RestlessMatchings.RedrawRuntime.Binary.Word) \u2192\n    (Unit \u2192 motive List.nil List.nil) \u2192\n      ((x : Bool) \u2192 (xs : List Bool) \u2192 (y : Bool) \u2192 (ys : List Bool) \u2192 motive (List.cons x xs) (List.cons y ys)) \u2192\n        ((x x_2 : RestlessMatchings.RedrawRuntime.Binary.Word) \u2192 motive x x_2) \u2192 motive x x_1 := fun motive x x_1 h_1 h_2 h_3 =>\n  List.casesOn x\n    (RestlessMatchings.RedrawRuntime.Binary.sameWord._sparseCasesOn_1 x_1 (h_1 Unit.unit) fun h => h_3 List.nil x_1)\n    fun head tail =>\n    RestlessMatchings.RedrawRuntime.Binary.sameWord._sparseCasesOn_2 x_1\n      (fun head_1 tail_1 => h_2 head tail head_1 tail_1) fun h => h_3 (List.cons head tail) x_1"
+      }
+    ]
+  },
+  "defaults": []
+}

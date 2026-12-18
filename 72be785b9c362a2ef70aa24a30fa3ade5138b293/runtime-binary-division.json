@@ -1,0 +1,354 @@
+{
+  "declaration": "RestlessMatchings.Planning.BPMRuntime.Word.binaryDivision",
+  "contract": "Contracts/BinaryDivision.lean",
+  "expected": "RestlessMatchings.Planning.BPMRuntime.Word.BinaryDivision",
+  "toolchain": "leanprover/lean4:v4.27.0",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "axiom_profile": "Standard classical axioms (Classical.choice, Quot.sound, propext)",
+  "external_packages": [
+    {
+      "name": "aesop",
+      "rev": "cb837cc26236ada03c81837bebe0acd9c70ced7d",
+      "direct": false,
+      "third_party": false,
+      "url": "https://github.com/leanprover-community/aesop"
+    },
+    {
+      "name": "batteries",
+      "rev": "b25b36a7caf8e237e7d1e6121543078a06777c8a",
+      "direct": false,
+      "third_party": false,
+      "url": "https://github.com/leanprover-community/batteries"
+    },
+    {
+      "name": "Cli",
+      "rev": "55c37290ff6186e2e965d68cf853a57c0702db82",
+      "direct": false,
+      "third_party": false,
+      "url": "https://github.com/leanprover/lean4-cli"
+    },
+    {
+      "name": "importGraph",
+      "rev": "8f497d55985a189cea8020d9dc51260af1e41ad2",
+      "direct": false,
+      "third_party": false,
+      "url": "https://github.com/leanprover-community/import-graph"
+    },
+    {
+      "name": "LeanSearchClient",
+      "rev": "5ce7f0a355f522a952a3d678d696bd563bb4fd28",
+      "direct": false,
+      "third_party": false,
+      "url": "https://github.com/leanprover-community/LeanSearchClient"
+    },
+    {
+      "name": "mathlib",
+      "rev": "a3a10db0e9d66acbebf76c5e6a135066525ac900",
+      "direct": true,
+      "third_party": false,
+      "url": "https://github.com/leanprover-community/mathlib4.git"
+    },
+    {
+      "name": "plausible",
+      "rev": "009dc1e6f2feb2c96c081537d80a0905b2c6498f",
+      "direct": false,
+      "third_party": false,
+      "url": "https://github.com/leanprover-community/plausible"
+    },
+    {
+      "name": "proofwidgets",
+      "rev": "c04225ee7c0585effbd933662b3151f01b600e40",
+      "direct": false,
+      "third_party": false,
+      "url": "https://github.com/leanprover-community/ProofWidgets4"
+    },
+    {
+      "name": "Qq",
+      "rev": "bd58c9efe2086d56ca361807014141a860ddbf8c",
+      "direct": false,
+      "third_party": false,
+      "url": "https://github.com/leanprover-community/quote4"
+    }
+  ],
+  "theorem_info": true,
+  "targets": [
+    "Proofs.BinaryDivision"
+  ],
+  "input_scope": "module-closure",
+  "checked_inputs": {
+    "Contracts/BinaryDivision.lean": "25c6a4bf69da77efcb72b3547fca91d4cc4889256b0afbb162fcf06990525d08",
+    "Proofs/BPMRuntimeBinary.lean": "f4a6d2a6140cbd96c552b9a954a9293febbbea5e320d49acfeea2b76f6041a97",
+    "Proofs/BPMRuntimeRows.lean": "ee4816237a585a5fe1b1835fcb29486dd6955d230e4f5727824de1e2679255ea",
+    "Proofs/BPMRuntimeSlack.lean": "a67ac1c401ec05900a9d62046270f4bb08e8be4dd9d441d5b823e47cd2dfc21f",
+    "Proofs/BinaryDivision.lean": "29937f09120ea1bfb96b42d99b8068aafa054b88e7e1562c9c1d1987d3177a2f",
+    "Statements/BPMRuntimeBinary.lean": "bc67d331d96aba1cb956c0617b93c09845dc1699eae77bd4bb3f354f159de71b",
+    "Statements/BPMRuntimeRows.lean": "ec986837046aa72d220d83b23ac2835ef7e4083f62efb80c22567616067bbc7a",
+    "Statements/BPMRuntimeSlack.lean": "4628efd0e15f4b2dbf722c174c22cd8aa23386002db13110d0c85369f2761010",
+    "Statements/BPMRuntimeThresholds.lean": "226863c3f376e3c4d92cb6844e18f0ca57034b48981fb112e42e91bb8d1adb24",
+    "Statements/BiasPerturbation.lean": "c480e7827ce691eeeb88198f58f97aa25b8a6dad6c589a922d858e560f804358",
+    "Statements/BinaryDivision.lean": "1ef09dda073196ed2c5c0a92a49b1ab230d923ae0483949a76d4706349aeccff",
+    "Statements/Implementation/BPMRuntimeRows.lean": "cd6f18f9ff5c058208e2af5fbfb58233ae42ea6147659756d400463d7dc53578",
+    "Statements/LocalPriceLP.lean": "dd2c1486d1ba081d500446ade5ac083f3abf8fc807da1d20feb1a4680f3f0300",
+    "Statements/Planning.lean": "8b32143fb11214ded0a9a0f8e309ad306ff5eed23adad7dd9f9a99b615fba2a9",
+    "Statements/Prediction.lean": "b3acf0333670082cd0d3147ac92d65cd0e61041535a87255ecc6d8ee5b154db0",
+    "Statements/Thresholds.lean": "3dd405ea0746b83d35cd43cdcf577f27521213e122df38069ef696f26958bfe1",
+    "lake-manifest.json": "0a160c5b861bfb9b89740d158320d6cd4b4f69b9354e4e1b6f83d82fd9cf0da8",
+    "lakefile.toml": "9b69cd5ee84d9b9a864d377382b505bc37d7da62ec18989871d5050e8d60b806",
+    "lean-toolchain": "d55ca0039a5479db5b38919d005b2c427b89b3be4f0184a20f2f4eae931f5bdb"
+  },
+  "checked_lean_loc": 370,
+  "statements": [
+    "Statements"
+  ],
+  "hygiene": {
+    "checked": true,
+    "statements_checked": true
+  },
+  "lean_output": "'RestlessMatchings.Planning.BPMRuntime.Word.binaryDivision' depends on axioms: [propext, Classical.choice, Quot.sound]\nPROOF-ATLAS-DECL-KIND theorem",
+  "used_local_theorems": [
+    "RestlessMatchings.Planning.BPMRuntime.Word.invert_spec",
+    "RestlessMatchings.Planning.BPMRuntime.Word.ripple_spec",
+    "RestlessMatchings.Planning.BPMRuntime.word_bound",
+    "_private.Proofs.BinaryDivision.0.RestlessMatchings.Planning.BPMRuntime.Word.zeroValue"
+  ],
+  "used_local_statements": [],
+  "reachable_local_defs": 7,
+  "reachable_local_theorems": 4,
+  "statement": {
+    "expected": "RestlessMatchings.Planning.BPMRuntime.Word.BinaryDivision",
+    "sha256": "ef388b8051846c8c24b40f20e1a4f8aebc02f141124d71383efd6fe55e7d21fe",
+    "constants": [
+      {
+        "name": "RestlessMatchings.Planning.BPMRuntime.Word",
+        "file": "Statements/BPMRuntimeBinary.lean",
+        "lines": [
+          5,
+          9
+        ],
+        "sha256": "ab3921c508cb5ac69196afe5aabca615e889146a1707f11542cdf48c8a491259",
+        "noncomputable": false,
+        "pp_no_notation": "Nat \u2192 Type"
+      },
+      {
+        "name": "RestlessMatchings.Planning.BPMRuntime.Word.BinaryDivision",
+        "file": "Statements/BinaryDivision.lean",
+        "lines": [
+          16,
+          20
+        ],
+        "sha256": "be65be1117d03c3fd2f5d877c0e763f743ca54c96b75a22dfa44f944606914fd",
+        "noncomputable": false,
+        "pp_no_notation": "Prop := \u2200 (n w : Nat) (x : RestlessMatchings.Planning.BPMRuntime.Word n) (d : RestlessMatchings.Planning.BPMRuntime.Word w),\n  LT.lt 0 d.value \u2192\n    LE.le (HMul.hMul 2 d.value) (HPow.hPow 2 w) \u2192\n      RestlessMatchings.Planning.BPMRuntime.Word.BinaryDivision.match_1 n w (fun x => Prop) (d.divModWord x)\n        fun q r cost =>\n        And (Eq q.value (HDiv.hDiv x.value d.value))\n          (And (Eq r.value (HMod.hMod x.value d.value))\n            (Eq cost (HAdd.hAdd (HAdd.hAdd (HMul.hMul 2 w) 2) (HMul.hMul n (HAdd.hAdd (HMul.hMul 23 w) 7)))))"
+      },
+      {
+        "name": "RestlessMatchings.Planning.BPMRuntime.Word.BinaryDivision.match_1",
+        "file": "Statements/BinaryDivision.lean",
+        "lines": null,
+        "sha256": "3b79106da1c6a83f10628db0b9dfb3c6b80750a555247b3e31130da7fbf2f9fc",
+        "noncomputable": false,
+        "pp_no_notation": "(n w : Nat) \u2192\n  (motive :\n      Prod (RestlessMatchings.Planning.BPMRuntime.Word n) (Prod (RestlessMatchings.Planning.BPMRuntime.Word w) Nat) \u2192\n        Sort u_1) \u2192\n    (x :\n        Prod (RestlessMatchings.Planning.BPMRuntime.Word n) (Prod (RestlessMatchings.Planning.BPMRuntime.Word w) Nat)) \u2192\n      ((q : RestlessMatchings.Planning.BPMRuntime.Word n) \u2192\n          (r : RestlessMatchings.Planning.BPMRuntime.Word w) \u2192 (cost : Nat) \u2192 motive (Prod.mk q (Prod.mk r cost))) \u2192\n        motive x := fun n w motive x h_1 => Prod.casesOn x fun fst snd => Prod.casesOn snd fun fst_1 snd => h_1 fst fst_1 snd"
+      },
+      {
+        "name": "RestlessMatchings.Planning.BPMRuntime.Word.below",
+        "file": "Statements/BPMRuntimeBinary.lean",
+        "lines": [
+          5,
+          9
+        ],
+        "sha256": "51227d99d49e0499cf6360ee072dee3e7423e2366bd351140828777f21f4d17d",
+        "noncomputable": false,
+        "pp_no_notation": "{motive : (a : Nat) \u2192 RestlessMatchings.Planning.BPMRuntime.Word a \u2192 Sort u} \u2192\n  {a : Nat} \u2192 RestlessMatchings.Planning.BPMRuntime.Word a \u2192 Sort (max 1 u) := fun {motive} {a} t =>\n  RestlessMatchings.Planning.BPMRuntime.Word.rec PUnit.{max 1 u} (fun {n} a a_1 a_ih => PProd (motive n a_1) a_ih) t"
+      },
+      {
+        "name": "RestlessMatchings.Planning.BPMRuntime.Word.brecOn",
+        "file": "Statements/BPMRuntimeBinary.lean",
+        "lines": [
+          5,
+          9
+        ],
+        "sha256": "cd140819758cec8909ad553f9853c2bf1de659bce9303808441c8f41e64be466",
+        "noncomputable": false,
+        "pp_no_notation": "{motive : (a : Nat) \u2192 RestlessMatchings.Planning.BPMRuntime.Word a \u2192 Sort u} \u2192\n  {a : Nat} \u2192\n    (t : RestlessMatchings.Planning.BPMRuntime.Word a) \u2192\n      ((a : Nat) \u2192\n          (t : RestlessMatchings.Planning.BPMRuntime.Word a) \u2192\n            RestlessMatchings.Planning.BPMRuntime.Word.below t \u2192 motive a t) \u2192\n        motive a t := fun {motive} {a} t F_1 => (RestlessMatchings.Planning.BPMRuntime.Word.brecOn.go t F_1).1"
+      },
+      {
+        "name": "RestlessMatchings.Planning.BPMRuntime.Word.brecOn.go",
+        "file": "Statements/BPMRuntimeBinary.lean",
+        "lines": null,
+        "sha256": "73498703585cffd21f63c3ccd7f5b1775a24e29e46a4a7be2d757284802c82e3",
+        "noncomputable": false,
+        "pp_no_notation": "{motive : (a : Nat) \u2192 RestlessMatchings.Planning.BPMRuntime.Word a \u2192 Sort u} \u2192\n  {a : Nat} \u2192\n    (t : RestlessMatchings.Planning.BPMRuntime.Word a) \u2192\n      ((a : Nat) \u2192\n          (t : RestlessMatchings.Planning.BPMRuntime.Word a) \u2192\n            RestlessMatchings.Planning.BPMRuntime.Word.below t \u2192 motive a t) \u2192\n        PProd (motive a t) (RestlessMatchings.Planning.BPMRuntime.Word.below t) := fun {motive} {a} t F_1 =>\n  RestlessMatchings.Planning.BPMRuntime.Word.rec\n    { fst := F_1 0 RestlessMatchings.Planning.BPMRuntime.Word.nil PUnit.unit, snd := PUnit.unit }\n    (fun {n} a a_1 a_ih =>\n      { fst := F_1 (HAdd.hAdd n 1) (RestlessMatchings.Planning.BPMRuntime.Word.cons a a_1) a_ih, snd := a_ih })\n    t"
+      },
+      {
+        "name": "RestlessMatchings.Planning.BPMRuntime.Word.casesOn",
+        "file": "Statements/BPMRuntimeBinary.lean",
+        "lines": [
+          5,
+          9
+        ],
+        "sha256": "4edf499e00d3bdd16d4c1b12176a0ffee3eba75f425a06a8bf6e159d8321093a",
+        "noncomputable": false,
+        "pp_no_notation": "{motive : (a : Nat) \u2192 RestlessMatchings.Planning.BPMRuntime.Word a \u2192 Sort u} \u2192\n  {a : Nat} \u2192\n    (t : RestlessMatchings.Planning.BPMRuntime.Word a) \u2192\n      motive 0 RestlessMatchings.Planning.BPMRuntime.Word.nil \u2192\n        ({n : Nat} \u2192\n            (a : Bool) \u2192\n              (a_1 : RestlessMatchings.Planning.BPMRuntime.Word n) \u2192\n                motive (HAdd.hAdd n 1) (RestlessMatchings.Planning.BPMRuntime.Word.cons a a_1)) \u2192\n          motive a t := fun {motive} {a} t nil cons => RestlessMatchings.Planning.BPMRuntime.Word.rec nil (fun {n} a a_1 a_ih => cons a a_1) t"
+      },
+      {
+        "name": "RestlessMatchings.Planning.BPMRuntime.Word.cons",
+        "file": "Statements/BPMRuntimeBinary.lean",
+        "lines": [
+          9,
+          9
+        ],
+        "sha256": "8ec0584c893546aa273f4bc4fcb20b5e64e25c5a41a9884b05255dc8184445ef",
+        "noncomputable": false,
+        "pp_no_notation": "{n : Nat} \u2192\n  Bool \u2192 RestlessMatchings.Planning.BPMRuntime.Word n \u2192 RestlessMatchings.Planning.BPMRuntime.Word (HAdd.hAdd n 1)"
+      },
+      {
+        "name": "RestlessMatchings.Planning.BPMRuntime.Word.divModWord",
+        "file": "Statements/BinaryDivision.lean",
+        "lines": [
+          5,
+          14
+        ],
+        "sha256": "eeffb772d0fcfdff94a83d4c653366cf1f48b2b075b1ef620c033ea2b74d30c3",
+        "noncomputable": false,
+        "pp_no_notation": "{w : Nat} \u2192\n  RestlessMatchings.Planning.BPMRuntime.Word w \u2192\n    {n : Nat} \u2192\n      RestlessMatchings.Planning.BPMRuntime.Word n \u2192\n        Prod (RestlessMatchings.Planning.BPMRuntime.Word n) (Prod (RestlessMatchings.Planning.BPMRuntime.Word w) Nat) := fun {w} d x x_1 =>\n  RestlessMatchings.Planning.BPMRuntime.Word.brecOn x_1 fun x x_2 f =>\n    RestlessMatchings.Planning.BPMRuntime.Word.divModWord.match_5\n      (fun x x_3 =>\n        RestlessMatchings.Planning.BPMRuntime.Word.below x_3 \u2192\n          Prod (RestlessMatchings.Planning.BPMRuntime.Word x) (Prod (RestlessMatchings.Planning.BPMRuntime.Word w) Nat))\n      x x_2\n      (fun _ x =>\n        Prod.mk RestlessMatchings.Planning.BPMRuntime.Word.nil\n          (Prod.mk (RestlessMatchings.Planning.BPMRuntime.Word.zero w) (HAdd.hAdd (HMul.hMul 2 w) 2)))\n      (fun n b xs x =>\n        RestlessMatchings.Planning.BPMRuntime.Word.divModWord.match_3 n\n          (fun x =>\n            Prod (RestlessMatchings.Planning.BPMRuntime.Word (HAdd.hAdd n 1))\n              (Prod (RestlessMatchings.Planning.BPMRuntime.Word w) Nat))\n          x.1 fun q r spent =>\n          RestlessMatchings.Planning.BPMRuntime.Word.divModWord.match_1\n            (fun x =>\n              Prod (RestlessMatchings.Planning.BPMRuntime.Word (HAdd.hAdd n 1))\n                (Prod (RestlessMatchings.Planning.BPMRuntime.Word w) Nat))\n            (r.ripple r b) fun shifted fst first =>\n            RestlessMatchings.Planning.BPMRuntime.Word.divModWord.match_1\n              (fun x =>\n                Prod (RestlessMatchings.Planning.BPMRuntime.Word (HAdd.hAdd n 1))\n                  (Prod (RestlessMatchings.Planning.BPMRuntime.Word w) Nat))\n              (shifted.ripple d.invert true) fun diff take second =>\n              Prod.mk (RestlessMatchings.Planning.BPMRuntime.Word.cons take q)\n                (Prod.mk (ite (Eq take true) diff shifted)\n                  (HAdd.hAdd (HAdd.hAdd (HAdd.hAdd (HAdd.hAdd spent first) second) (HMul.hMul 3 w)) 5)))\n      f"
+      },
+      {
+        "name": "RestlessMatchings.Planning.BPMRuntime.Word.divModWord.match_1",
+        "file": "Statements/BinaryDivision.lean",
+        "lines": null,
+        "sha256": "17343c1959eb161dc0127059e2df1225af093d56d61858425d71ac97e0062949",
+        "noncomputable": false,
+        "pp_no_notation": "{w : Nat} \u2192\n  (motive : Prod (RestlessMatchings.Planning.BPMRuntime.Word w) (Prod Bool Nat) \u2192 Sort u_1) \u2192\n    (x : Prod (RestlessMatchings.Planning.BPMRuntime.Word w) (Prod Bool Nat)) \u2192\n      ((diff : RestlessMatchings.Planning.BPMRuntime.Word w) \u2192\n          (take : Bool) \u2192 (second : Nat) \u2192 motive (Prod.mk diff (Prod.mk take second))) \u2192\n        motive x := fun {w} motive x h_1 => Prod.casesOn x fun fst snd => Prod.casesOn snd fun fst_1 snd => h_1 fst fst_1 snd"
+      },
+      {
+        "name": "RestlessMatchings.Planning.BPMRuntime.Word.divModWord.match_3",
+        "file": "Statements/BinaryDivision.lean",
+        "lines": null,
+        "sha256": "02732ebedd4ab0bcea61b45813aa53e79863b6029fa6df7917bd6bf2bdce95a3",
+        "noncomputable": false,
+        "pp_no_notation": "{w : Nat} \u2192\n  (n : Nat) \u2192\n    (motive :\n        Prod (RestlessMatchings.Planning.BPMRuntime.Word n) (Prod (RestlessMatchings.Planning.BPMRuntime.Word w) Nat) \u2192\n          Sort u_1) \u2192\n      (x :\n          Prod (RestlessMatchings.Planning.BPMRuntime.Word n)\n            (Prod (RestlessMatchings.Planning.BPMRuntime.Word w) Nat)) \u2192\n        ((q : RestlessMatchings.Planning.BPMRuntime.Word n) \u2192\n            (r : RestlessMatchings.Planning.BPMRuntime.Word w) \u2192 (spent : Nat) \u2192 motive (Prod.mk q (Prod.mk r spent))) \u2192\n          motive x := fun {w} n motive x h_1 => Prod.casesOn x fun fst snd => Prod.casesOn snd fun fst_1 snd => h_1 fst fst_1 snd"
+      },
+      {
+        "name": "RestlessMatchings.Planning.BPMRuntime.Word.divModWord.match_5",
+        "file": "Statements/BinaryDivision.lean",
+        "lines": null,
+        "sha256": "7a3229f4fa0e03b092b5e726736bdca53d20f4cad892a6f05cda7db5c9b02802",
+        "noncomputable": false,
+        "pp_no_notation": "(motive : (x : Nat) \u2192 RestlessMatchings.Planning.BPMRuntime.Word x \u2192 Sort u_1) \u2192\n  (x : Nat) \u2192\n    (x_1 : RestlessMatchings.Planning.BPMRuntime.Word x) \u2192\n      (Unit \u2192 motive 0 RestlessMatchings.Planning.BPMRuntime.Word.nil) \u2192\n        ((n : Nat) \u2192\n            (b : Bool) \u2192\n              (xs : RestlessMatchings.Planning.BPMRuntime.Word n) \u2192\n                motive (HAdd.hAdd n 1) (RestlessMatchings.Planning.BPMRuntime.Word.cons b xs)) \u2192\n          motive x x_1 := fun motive x x_1 h_1 h_2 =>\n  (fun x_2 =>\n      RestlessMatchings.Planning.BPMRuntime.Word.casesOn (motive := fun a x_3 => Eq x a \u2192 HEq x_1 x_3 \u2192 motive x x_1)\n        x_2\n        (fun h =>\n          Eq.ndrec (motive := fun x =>\n            (x_3 : RestlessMatchings.Planning.BPMRuntime.Word x) \u2192\n              HEq x_3 RestlessMatchings.Planning.BPMRuntime.Word.nil \u2192 motive x x_3)\n            (fun x h => Eq.ndrec (h_1 Unit.unit) \u22ef) \u22ef x_1)\n        fun {n} a a_1 h =>\n        Eq.ndrec (motive := fun x =>\n          (x_3 : RestlessMatchings.Planning.BPMRuntime.Word x) \u2192\n            HEq x_3 (RestlessMatchings.Planning.BPMRuntime.Word.cons a a_1) \u2192 motive x x_3)\n          (fun x h => Eq.ndrec (h_2 n a a_1) \u22ef) \u22ef x_1)\n    x_1 \u22ef \u22ef"
+      },
+      {
+        "name": "RestlessMatchings.Planning.BPMRuntime.Word.invert",
+        "file": "Statements/BPMRuntimeBinary.lean",
+        "lines": [
+          30,
+          32
+        ],
+        "sha256": "5f6643544515539cce846e21bbf2fcac6507f19d669dfcff26ed0b00f69410cc",
+        "noncomputable": false,
+        "pp_no_notation": "{w : Nat} \u2192 RestlessMatchings.Planning.BPMRuntime.Word w \u2192 RestlessMatchings.Planning.BPMRuntime.Word w := fun x x_1 =>\n  RestlessMatchings.Planning.BPMRuntime.Word.brecOn x_1 fun x x_2 f =>\n    RestlessMatchings.Planning.BPMRuntime.Word.value.match_1\n      (fun x x_3 => RestlessMatchings.Planning.BPMRuntime.Word.below x_3 \u2192 RestlessMatchings.Planning.BPMRuntime.Word x)\n      x x_2 (fun _ x => RestlessMatchings.Planning.BPMRuntime.Word.nil)\n      (fun n b bs x => RestlessMatchings.Planning.BPMRuntime.Word.cons b.not x.1) f"
+      },
+      {
+        "name": "RestlessMatchings.Planning.BPMRuntime.Word.nil",
+        "file": "Statements/BPMRuntimeBinary.lean",
+        "lines": [
+          8,
+          8
+        ],
+        "sha256": "f73ca4c50c5671be2fa285d292e4d0b0ba0affbcca0418bf9e110388dace1cb6",
+        "noncomputable": false,
+        "pp_no_notation": "RestlessMatchings.Planning.BPMRuntime.Word 0"
+      },
+      {
+        "name": "RestlessMatchings.Planning.BPMRuntime.Word.rec",
+        "file": "Statements/BPMRuntimeBinary.lean",
+        "lines": [
+          5,
+          9
+        ],
+        "sha256": "b643f971a34de3fc0c1e7936e455d4f2072644ed3d4e82b2a732f4efd1084e30",
+        "noncomputable": false,
+        "pp_no_notation": "{motive : (a : Nat) \u2192 RestlessMatchings.Planning.BPMRuntime.Word a \u2192 Sort u} \u2192\n  motive 0 RestlessMatchings.Planning.BPMRuntime.Word.nil \u2192\n    ({n : Nat} \u2192\n        (a : Bool) \u2192\n          (a_1 : RestlessMatchings.Planning.BPMRuntime.Word n) \u2192\n            motive n a_1 \u2192 motive (HAdd.hAdd n 1) (RestlessMatchings.Planning.BPMRuntime.Word.cons a a_1)) \u2192\n      {a : Nat} \u2192 (t : RestlessMatchings.Planning.BPMRuntime.Word a) \u2192 motive a t"
+      },
+      {
+        "name": "RestlessMatchings.Planning.BPMRuntime.Word.ripple",
+        "file": "Statements/BPMRuntimeBinary.lean",
+        "lines": [
+          21,
+          28
+        ],
+        "sha256": "6538aa7f4ef34438ff375c57548bf5be35c2ba3b90d599007be2324dd26e40dd",
+        "noncomputable": false,
+        "pp_no_notation": "{w : Nat} \u2192\n  RestlessMatchings.Planning.BPMRuntime.Word w \u2192\n    RestlessMatchings.Planning.BPMRuntime.Word w \u2192\n      Bool \u2192 Prod (RestlessMatchings.Planning.BPMRuntime.Word w) (Prod Bool Nat) := fun x x_1 x_2 x_3 =>\n  RestlessMatchings.Planning.BPMRuntime.Word.brecOn (motive := fun x x_4 =>\n    RestlessMatchings.Planning.BPMRuntime.Word x \u2192\n      Bool \u2192 Prod (RestlessMatchings.Planning.BPMRuntime.Word x) (Prod Bool Nat))\n    x_1\n    (fun x x_4 f x_5 x_6 =>\n      RestlessMatchings.Planning.BPMRuntime.Word.ripple.match_3\n        (fun x x_7 x_8 x_9 =>\n          RestlessMatchings.Planning.BPMRuntime.Word.below (motive := fun x x_10 =>\n              RestlessMatchings.Planning.BPMRuntime.Word x \u2192\n                Bool \u2192 Prod (RestlessMatchings.Planning.BPMRuntime.Word x) (Prod Bool Nat))\n              x_7 \u2192\n            Prod (RestlessMatchings.Planning.BPMRuntime.Word x) (Prod Bool Nat))\n        x x_4 x_5 x_6 (fun c x => Prod.mk RestlessMatchings.Planning.BPMRuntime.Word.nil (Prod.mk c 1))\n        (fun n a as b bs c x =>\n          let t := a.xor b;\n          RestlessMatchings.Planning.BPMRuntime.Word.ripple.match_1 n\n            (fun x => Prod (RestlessMatchings.Planning.BPMRuntime.Word (HAdd.hAdd n 1)) (Prod Bool Nat))\n            (x.1 bs ((a.and b).or (t.and c))) fun high out charge =>\n            Prod.mk (RestlessMatchings.Planning.BPMRuntime.Word.cons (t.xor c) high)\n              (Prod.mk out (HAdd.hAdd charge 10)))\n        f)\n    x_2 x_3"
+      },
+      {
+        "name": "RestlessMatchings.Planning.BPMRuntime.Word.ripple.match_1",
+        "file": "Statements/BPMRuntimeBinary.lean",
+        "lines": null,
+        "sha256": "10e8fc2eeca138541caff0a3c98a6b4fadd7267be972d44cf429b2328a257434",
+        "noncomputable": false,
+        "pp_no_notation": "(n : Nat) \u2192\n  (motive : Prod (RestlessMatchings.Planning.BPMRuntime.Word n) (Prod Bool Nat) \u2192 Sort u_1) \u2192\n    (x : Prod (RestlessMatchings.Planning.BPMRuntime.Word n) (Prod Bool Nat)) \u2192\n      ((high : RestlessMatchings.Planning.BPMRuntime.Word n) \u2192\n          (out : Bool) \u2192 (charge : Nat) \u2192 motive (Prod.mk high (Prod.mk out charge))) \u2192\n        motive x := fun n motive x h_1 => Prod.casesOn x fun fst snd => Prod.casesOn snd fun fst_1 snd => h_1 fst fst_1 snd"
+      },
+      {
+        "name": "RestlessMatchings.Planning.BPMRuntime.Word.ripple.match_3",
+        "file": "Statements/BPMRuntimeBinary.lean",
+        "lines": null,
+        "sha256": "79ead42ae30c6929dc6bdac8d44c975668ab21700d210059dffcf6d39c5aa764",
+        "noncomputable": false,
+        "pp_no_notation": "(motive :\n    (x : Nat) \u2192\n      RestlessMatchings.Planning.BPMRuntime.Word x \u2192 RestlessMatchings.Planning.BPMRuntime.Word x \u2192 Bool \u2192 Sort u_1) \u2192\n  (x : Nat) \u2192\n    (x_1 x_2 : RestlessMatchings.Planning.BPMRuntime.Word x) \u2192\n      (x_3 : Bool) \u2192\n        ((c : Bool) \u2192\n            motive 0 RestlessMatchings.Planning.BPMRuntime.Word.nil RestlessMatchings.Planning.BPMRuntime.Word.nil c) \u2192\n          ((n : Nat) \u2192\n              (a : Bool) \u2192\n                (as : RestlessMatchings.Planning.BPMRuntime.Word n) \u2192\n                  (b : Bool) \u2192\n                    (bs : RestlessMatchings.Planning.BPMRuntime.Word n) \u2192\n                      (c : Bool) \u2192\n                        motive (HAdd.hAdd n 1) (RestlessMatchings.Planning.BPMRuntime.Word.cons a as)\n                          (RestlessMatchings.Planning.BPMRuntime.Word.cons b bs) c) \u2192\n            motive x x_1 x_2 x_3 := fun motive x x_1 x_2 x_3 h_1 h_2 =>\n  (fun x_4 =>\n      RestlessMatchings.Planning.BPMRuntime.Word.casesOn (motive := fun a x_5 =>\n        Eq x a \u2192 HEq x_1 x_5 \u2192 motive x x_1 x_2 x_3) x_4\n        (fun h =>\n          Eq.ndrec (motive := fun x =>\n            (x_5 x_6 : RestlessMatchings.Planning.BPMRuntime.Word x) \u2192\n              HEq x_5 RestlessMatchings.Planning.BPMRuntime.Word.nil \u2192 motive x x_5 x_6 x_3)\n            (fun x x_5 h =>\n              Eq.ndrec\n                (RestlessMatchings.Planning.BPMRuntime.Word.casesOn (motive := fun a x =>\n                  Eq 0 a \u2192 HEq x_5 x \u2192 motive 0 RestlessMatchings.Planning.BPMRuntime.Word.nil x_5 x_3) x_5\n                  (fun h h_3 => Eq.ndrec (h_1 x_3) \u22ef) (fun {n} a a_1 h => False.elim \u22ef) \u22ef \u22ef)\n                \u22ef)\n            \u22ef x_1 x_2)\n        fun {n} a a_1 h =>\n        Eq.ndrec (motive := fun x =>\n          (x_5 x_6 : RestlessMatchings.Planning.BPMRuntime.Word x) \u2192\n            HEq x_5 (RestlessMatchings.Planning.BPMRuntime.Word.cons a a_1) \u2192 motive x x_5 x_6 x_3)\n          (fun x x_5 h =>\n            Eq.ndrec\n              (RestlessMatchings.Planning.BPMRuntime.Word.casesOn (motive := fun a_2 x =>\n                Eq (HAdd.hAdd n 1) a_2 \u2192\n                  HEq x_5 x \u2192 motive (HAdd.hAdd n 1) (RestlessMatchings.Planning.BPMRuntime.Word.cons a a_1) x_5 x_3)\n                x_5 (fun h => False.elim \u22ef)\n                (fun {n_1} a_2 a_3 h =>\n                  n.elimOffset n_1 1 h fun x =>\n                    Eq.ndrec (motive := fun {n_2} =>\n                      (a_4 : RestlessMatchings.Planning.BPMRuntime.Word n_2) \u2192\n                        HEq x_5 (RestlessMatchings.Planning.BPMRuntime.Word.cons a_2 a_4) \u2192\n                          motive (HAdd.hAdd n 1) (RestlessMatchings.Planning.BPMRuntime.Word.cons a a_1) x_5 x_3)\n                      (fun a_4 h => Eq.ndrec (h_2 n a a_1 a_2 a_4 x_3) \u22ef) x a_3)\n                \u22ef \u22ef)\n              \u22ef)\n          \u22ef x_1 x_2)\n    x_1 \u22ef \u22ef"
+      },
+      {
+        "name": "RestlessMatchings.Planning.BPMRuntime.Word.value",
+        "file": "Statements/BPMRuntimeBinary.lean",
+        "lines": [
+          13,
+          15
+        ],
+        "sha256": "ebd9e0ad483d8e988a2b472d6152ab8691d54bf7ac470a4895bfa209e08b8fb1",
+        "noncomputable": false,
+        "pp_no_notation": "{n : Nat} \u2192 RestlessMatchings.Planning.BPMRuntime.Word n \u2192 Nat := fun x x_1 =>\n  RestlessMatchings.Planning.BPMRuntime.Word.brecOn x_1 fun x x_2 f =>\n    RestlessMatchings.Planning.BPMRuntime.Word.value.match_1\n      (fun x x_3 => RestlessMatchings.Planning.BPMRuntime.Word.below x_3 \u2192 Nat) x x_2 (fun _ x => 0)\n      (fun n b bs x => HAdd.hAdd b.toNat (HMul.hMul 2 x.1)) f"
+      },
+      {
+        "name": "RestlessMatchings.Planning.BPMRuntime.Word.value.match_1",
+        "file": "Statements/BPMRuntimeBinary.lean",
+        "lines": null,
+        "sha256": "7a3229f4fa0e03b092b5e726736bdca53d20f4cad892a6f05cda7db5c9b02802",
+        "noncomputable": false,
+        "pp_no_notation": "(motive : (x : Nat) \u2192 RestlessMatchings.Planning.BPMRuntime.Word x \u2192 Sort u_1) \u2192\n  (x : Nat) \u2192\n    (x_1 : RestlessMatchings.Planning.BPMRuntime.Word x) \u2192\n      (Unit \u2192 motive 0 RestlessMatchings.Planning.BPMRuntime.Word.nil) \u2192\n        ((n : Nat) \u2192\n            (b : Bool) \u2192\n              (bs : RestlessMatchings.Planning.BPMRuntime.Word n) \u2192\n                motive (HAdd.hAdd n 1) (RestlessMatchings.Planning.BPMRuntime.Word.cons b bs)) \u2192\n          motive x x_1 := fun motive x x_1 h_1 h_2 =>\n  (fun x_2 =>\n      RestlessMatchings.Planning.BPMRuntime.Word.casesOn (motive := fun a x_3 => Eq x a \u2192 HEq x_1 x_3 \u2192 motive x x_1)\n        x_2\n        (fun h =>\n          Eq.ndrec (motive := fun x =>\n            (x_3 : RestlessMatchings.Planning.BPMRuntime.Word x) \u2192\n              HEq x_3 RestlessMatchings.Planning.BPMRuntime.Word.nil \u2192 motive x x_3)\n            (fun x h => Eq.ndrec (h_1 Unit.unit) \u22ef) \u22ef x_1)\n        fun {n} a a_1 h =>\n        Eq.ndrec (motive := fun x =>\n          (x_3 : RestlessMatchings.Planning.BPMRuntime.Word x) \u2192\n            HEq x_3 (RestlessMatchings.Planning.BPMRuntime.Word.cons a a_1) \u2192 motive x x_3)\n          (fun x h => Eq.ndrec (h_2 n a a_1) \u22ef) \u22ef x_1)\n    x_1 \u22ef \u22ef"
+      },
+      {
+        "name": "RestlessMatchings.Planning.BPMRuntime.Word.zero",
+        "file": "Statements/BPMRuntimeBinary.lean",
+        "lines": [
+          17,
+          19
+        ],
+        "sha256": "573e6662e568b27b12c862d256f9f06770b06ec4fc6b5a1555aaeae8ce822037",
+        "noncomputable": false,
+        "pp_no_notation": "(n : Nat) \u2192 RestlessMatchings.Planning.BPMRuntime.Word n := fun x =>\n  Nat.brecOn x fun x f =>\n    RestlessMatchings.Planning.BPMRuntime.Word.zero.match_1\n      (fun x => Nat.below x \u2192 RestlessMatchings.Planning.BPMRuntime.Word x) x\n      (fun _ x => RestlessMatchings.Planning.BPMRuntime.Word.nil)\n      (fun n x => RestlessMatchings.Planning.BPMRuntime.Word.cons false x.1) f"
+      },
+      {
+        "name": "RestlessMatchings.Planning.BPMRuntime.Word.zero.match_1",
+        "file": "Statements/BPMRuntimeBinary.lean",
+        "lines": null,
+        "sha256": "6f5d759bb94354ae9d882c98d85922a0c69bc5343f3646804a8bb2a20a503e9c",
+        "noncomputable": false,
+        "pp_no_notation": "(motive : Nat \u2192 Sort u_1) \u2192 (x : Nat) \u2192 (Unit \u2192 motive 0) \u2192 ((n : Nat) \u2192 motive n.succ) \u2192 motive x := fun motive x h_1 h_2 => Nat.casesOn x (h_1 Unit.unit) fun n => h_2 n"
+      }
+    ]
+  },
+  "defaults": [
+    {
+      "constant": "RestlessMatchings.Planning.BPMRuntime.Word.BinaryDivision",
+      "file": "Statements/BinaryDivision.lean",
+      "lines": [
+        16,
+        20
+      ],
+      "construct": "HDiv.hDiv",
+      "type": "\u2115"
+    }
+  ]
+}

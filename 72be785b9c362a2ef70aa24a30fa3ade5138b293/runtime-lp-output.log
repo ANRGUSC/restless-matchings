@@ -1,0 +1,5 @@
+$ /home/runner/.elan/bin/elan run leanprover/lean4:v4.27.0 lake --no-cache build Proofs.CostedLPBridge
+ℹ [1534/1534] Replayed Proofs.CostedLPBridge
+info: Proofs/CostedLPBridge.lean:76:0: 'RestlessMatchings.CostedLP.pricingAndFittingSolverOutputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (1534 jobs).
+Warning: no --witness was given, so nothing shows that the hypotheses of the expected proposition can hold. See 'Show the hypotheses can hold' in SKILL.md.
