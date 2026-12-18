@@ -1,0 +1,109 @@
+\begin{proof}
+The same edge prices serve two purposes. Each unit of edge price contributes three units to an upper bound on the oracle, one locally and one at each endpoint. We will show that each such unit can be earned once per slot through reward or an increase in potential. We keep price imbalance explicit throughout.
+
+\step{1}{Price the oracle}
+For each vertex let
+$d_v=\lambda_v-\sum_{e\in\delta(v)}w_e$.
+For any subset $D$ of vertices,
+\begin{equation}
+ \sum_{v\in D}\lambda_v
+ =\sum_e |e\cap D|w_e+\sum_{v\in D}d_v,\qquad
+ \left|\sum_{v\in D}d_v\right|\le\xi .\label{eq:subsetprice}
+\end{equation}
+Indeed each incidence of an edge in $D$ contributes its price once. Taking all vertices gives $\sum_v\lambda_v\le2B+\xi$. At the given endpoint prices choose optimal local potentials for every edge, including edges whose $F_e$ vanishes. They make the dual feasible. The occupation upper bound therefore gives
+\begin{equation}
+ g_Q\le\sum_v\lambda_v+B\le3B+\xi .\label{eq:bpmupper}
+\end{equation}
+Dropping zero-price edges from scheduling does not remove their constraints from this comparison.
+
+\step{2}{Start with a feasible set of good edges}
+At a minimum of $v_{e,k}$ all differences $v_{e,j}-v_{e,k}$ are nonnegative. Thus each retained edge has at least one bad state. When clearing an edge, make a first designated play and then play it every slot until it is bad. After the first play all further attempts use age one. In a finite strongly connected graph there is a path of length at most $|\cS_e|-1$ from each state to a fixed minimum. The product of the positive age-one transition probabilities on each chosen path is positive. Taking the minimum over starting states gives a positive lower bound $p_e$ on reaching a bad state within $b_e=\max(1,|\cS_e|)$ attempts.
+
+Condition on the past each time a block of $b_e$ attempts starts. The probability of needing more than $j$ such blocks is at most $(1-p_e)^j$ by induction. Hence the expected number of plays is at most $1+b_e/p_e$. There are finitely many retained edges, so the total clearing length $S_0$ has finite mean. Already cleared edges keep their designated last state while they wait. Admissible completion ensures the same designated evolution for full assignments.
+
+Immediately after clearing every retained edge is bad. If the good edges at a decision form a matching, we can first designate all of them and extend greedily. Every edge outside this matching of designated plays was bad and stays bad in the designated record. Thus all good edges at the next decision belong to the matching just played, and each has age one. Induction proves feasibility and the age-one assertion at every subsequent decision.
+
+\step{3}{Compute credit on a designated edge}
+Omit the edge index and write $k,y$ for the last state and age. Let $t_k$ be its tight threshold. Conditional on $\mathcal F_t$, the next potential after designation is $v_j$ with probability $K(y)_{kj}$ because the new age is one. The expected new state potential minus $v_k$ is $f_k(y)\Delta v_k$. Thus the charged reward plus expected change of the entire edge potential is
+\begin{align*}
+ C_e(k,y)&=r_k+f_k(y)\Delta v_k\\
+ &\quad-w(\min\{y,t_k\}-1).
+\end{align*}
+The charge $r_k$ is known at decision time. By tightness,
+\[
+ r_k+f_k(t_k)\Delta v_k=c+t_k w .
+\]
+For a good edge Lemma~\ref{lem:gmsthreshold} gives $t_k=1$, and the induction gives $y=1$. Its credit is $c+w$. For a ready bad edge, $y\ge t_k$ and $\Delta v_k\ge0$, so
+\begin{align*}
+ C_e(k,y)
+ &\ge r_k+f_k(t_k)\Delta v_k-w(t_k-1)\\
+ &=c+t_kw-w(t_k-1)=c+w.
+\end{align*}
+Restoring edge indices yields for every designated edge
+\begin{equation}
+ r_{e,k}+\E[\Delta\Phi_e\mid\mathcal F_t]\ge c_e+w_e .
+ \label{eq:gmsplaycredit}
+\end{equation}
+The sign of the drift explains the scheduling rule. Additional waiting may reduce the credit in a good state, while it cannot reduce the credit once a bad state is ready.
+
+\step{4}{Account for edges left waiting}
+An undesignated retained edge is bad, retains state $k$ and has its age increased by one. Its potential increment is exactly
+\[
+ w_e\big(\min\{y+1,t_k\}-\min\{y,t_k\}\big)
+ =\begin{cases}w_e&y<t_k,\\0&y\ge t_k.\end{cases}
+\]
+Let $N$ be the nonready bad edges and $\mathcal G$ the remaining retained edges. All of $N$ wait. If $M$ is the designated matching and $\widetilde Y_t$ the sum of its previous-state charges, summation gives
+\begin{align*}
+ \E[\widetilde Y_t+\Delta\Phi\mid\mathcal F_t]
+ &\ge\sum_{e\in M}(c_e+w_e)+\sum_{e\in N}w_e\\
+ &=\sum_{v\in V(M)}\lambda_v
+   +\sum_{e\in M}w_e+\sum_{e\in N}w_e .
+\end{align*}
+The equality counts each covered vertex exactly once since edges of $M$ are disjoint.
+
+\step{5}{Pay for eligible edges that were blocked}
+If an edge in $\mathcal G$ had neither endpoint in $V(M)$, the greedy extension could still add it. Maximality excludes that possibility. Apply~\eqref{eq:subsetprice} with $D=V(M)$. All prices are nonnegative, so each eligible edge contributes at least once and other incidences can only help:
+\[
+ \sum_{v\in V(M)}\lambda_v\ge\sum_{e\in\mathcal G}w_e-\xi .
+\]
+For example, if two ready edges share one user and only the first is chosen, the user's balanced price already includes both edge prices. We do not need to assign the full charge of the chosen edge separately to every blocked neighbor. Dropping the extra nonnegative $\sum_{e\in M}w_e$ now gives
+\begin{equation}
+ \E[\widetilde Y_t+\Delta\Phi\mid\mathcal F_t]
+ \ge\sum_{e\in\mathcal G}w_e+\sum_{e\in N}w_e-\xi
+ =B-\xi .\label{eq:gmsdrift3}
+\end{equation}
+This is the only use of maximality. Computing a maximum-weight matching is unnecessary.
+
+\step{6}{Convert per-slot credit into reward}
+Normalize the local potentials to have minimum zero. Their sum has a finite upper bound
+\[
+ D_\Phi=\sum_{e:w_e>0}
+ \big[\max_k v_{e,k}+w_e(\max_k t_{e,k}-1)\big].
+\]
+Only finitely many states and finite thresholds appear. Let $I_t=\mathbf1_{\{S_0<t\}}$. Whether clearing is over is known at decision time. Multiply~\eqref{eq:gmsdrift3} by $I_t$, take expectations and sum through $L$. The active indices are a single suffix, possibly empty. Therefore
+\[
+ \E\sum_{t=1}^L I_t\widetilde Y_t
+ \ge (B-\xi)\E[(L-S_0)_+]-D_\Phi .
+\]
+On that suffix the difference between the actual designated reward and the charge telescopes on each edge to its last reward minus its starting reward. Its magnitude is at most one per edge. Clearing and filler rewards are nonnegative. Consequently
+\[
+ \E\sum_{t=1}^L Y_t
+ \ge(B-\xi)\E[(L-S_0)_+]-D_\Phi-E .
+\]
+Since $0\le L-\E[(L-S_0)_+]=\E[\min(L,S_0)]\le\E S_0$, division by $L$ yields a limit inferior at least $B-\xi$.
+
+\step{7}{Read off the approximation factor}
+For exact balance $\xi=0$, Steps 1 and 6 give reward at least $B\ge g_Q/3$. For $\xi\le\eta B$ and $0\le\eta<1$, the upper and lower bounds become $(3+\eta)B$ and $(1-\eta)B$. If $B=0$, the residual also vanishes and~\eqref{eq:bpmupper} gives zero optimal gain. Otherwise the ratio is at most
+\[
+ \frac{3+\eta}{1-\eta}=3+\frac{4\eta}{1-\eta}
+ \le3+\epsilon
+\]
+precisely when $(4+\epsilon)\eta\le\epsilon$ for the displayed last inequality. In the learning analysis we will instead use the additive form
+\[
+ B-\xi\ge g_Q/3-4\xi/3,
+\]
+which works at arbitrarily small $B$ without a relative accuracy requirement.
+
+\step{8}{Implement the prices and the action}
+For any maximizing occupation vertex in~\eqref{eq:localdual}, $w_e=a_e-b_e c_e$ with $b_e\in[0,1]$. Substituting into balance gives a positive definite linear system for the prices. Its unknown active vertices are used only to bound denominators. Appendix~\ref{app:pricebits} proves that a rounded contraction iteration followed by rational recovery finds the exact solution in polynomial bit cost without enumerating the vertices. The same appendix shows how to extract tight ages and scan the eligible edges. A full assignment additionally pays for the stipulated completion procedure.
+\end{proof}
