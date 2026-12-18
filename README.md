@@ -2,6 +2,8 @@
 
 LaTeX source for *Learning Restless Matchings: Dynamic-Oracle Regret and Efficient Approximation* by Bhaskar Krishnamachari and Mevan Wijewardena (long edition).
 
+**[Try the simulator](https://anrgusc.github.io/restless-matchings/demo/)** in a browser. It runs 32 paired trials automatically. Change persistence, horizon or seed, share a run or download its CSV. This two-user example illustrates the binary protocol. For the paper's experiments, see [replication instructions](wiopt2027/BUILD.md). To run offline, open `lean-proofs/demo/index.html` from a checkout.
+
 The [detailed proof edition](wiopt2027/PROOF-AUDIT.md) includes a page guide, the 13 proof-to-Lean mappings and notes on the sharper estimates. Build `wiopt2027/extended.tex` on this branch to read the expanded arguments. The published PDFs below follow the main branch.
 
 The [mathematical tutorial](wiopt2027/mathematical-tutorial.md) works from a two-user scheduling example through the estimation, regret, and balanced-price proofs. It includes a short probability refresher, worked calculations, and readings for each technique.

@@ -105,3 +105,4 @@ import Proofs.RedrawRuntimeCounters
 import Proofs.RedrawRuntimeEnvelope
 import Proofs.RedrawRuntimeRelaxation
 import Proofs.RedrawRuntimePriceLoop
+import Proofs.SharpRegret

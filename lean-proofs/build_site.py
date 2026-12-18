@@ -54,3 +54,7 @@ for page in ("index.html", "proofs/index.html", "progress.html"):
                      '<a href="latest/tutorial.pdf">Mathematical tutorial (PDF)</a>')
     html = html.replace(link, editions)
     path.write_text(html, encoding="utf-8")
+
+if options.published_pdfs:
+    from detailed import publish
+    publish(dist)

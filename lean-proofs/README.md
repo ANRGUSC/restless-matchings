@@ -1,6 +1,16 @@
 # Restless Matchings · Proof Rosetta
 
-The [reader](https://anrgusc.github.io/restless-matchings/) maps the 13 numbered results in the long manuscript to source passages, dependencies and Lean files. The [dashboard](https://anrgusc.github.io/restless-matchings/progress.html) distinguishes completed paper contracts, checked parts and work in progress. The site hosts the latest [short paper](https://anrgusc.github.io/restless-matchings/latest/short.pdf) and [long paper](https://anrgusc.github.io/restless-matchings/latest/long.pdf). Page references inside the reader open the edition used to check the proofs.
+The [reader](https://anrgusc.github.io/restless-matchings/) maps the 13 numbered results in the long manuscript to source passages, dependencies and Lean files. The [dashboard](https://anrgusc.github.io/restless-matchings/progress.html) distinguishes completed paper contracts, checked parts and work in progress. The site hosts the latest [short paper](https://anrgusc.github.io/restless-matchings/latest/short.pdf) and [long paper](https://anrgusc.github.io/restless-matchings/latest/long.pdf). The Paper tab opens the 36-page edition. The original excerpts and receipts remain tied to the archived manuscript.
+
+## Mevan Wijewardena’s sharper constants
+
+Run `lake build Proofs.SharpRegret` to check the refinement, including its dependencies. The default build also imports this module. The original 13 contracts and their evidence are unchanged.
+
+* [SharpMoment](Proofs/SharpMoment.lean) bounds the centered Bernoulli moment by exp(t²/8) and uses t = 4r at the random departure count.
+* [Lemma 1](Statements/SharpEstimation.lean) and [its proof](Proofs/SharpEstimation.lean) use a sample multiplier of 16 with log(4ES/δ) and a projected radius multiplier of 4 with log(2ES/δ). Lean unions both signs. The extra factor fits because log(2) ≤ 1 ≤ S.
+* [Theorem 1](Statements/SharpRegret.lean) and [its proof](Proofs/SharpRegret.lean) propagate these constants through fixed and optimized training budgets and construct the oracles. The coefficient multiplying the square root in the balancing term falls from 24 to 8.
+
+The new conclusions are `RestlessMatchings.Estimation.Sharp.uniform_transition_estimation` and `RestlessMatchings.MainRegret.Sharp.oracleRegretBounds`. Both modules print their axiom dependencies.
 
 ## Check the Lean source
 

@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Two users, three channels · Restless matchings</title>
+<style>
+*{box-sizing:border-box}body{font:17px/1.52 system-ui;margin:0;background:#f5f4ef;color:#162e40}main{max-width:840px;margin:auto;padding:28px 5%}
+a{color:#046b69}h1,h2{font:normal 2.35em/1.1 Georgia;margin:22px 0 12px}h2{font-size:1.48em}
+section{background:white;border:1px solid #dadcd9;border-radius:16px;padding:4px 5% 20px;margin:20px 0}
+form{display:flex;gap:14px;flex-wrap:wrap;align-items:end}label{flex:1;min-width:128px;font-size:.86em;font-weight:600}
+input,select,button{font:inherit;border:1px solid #9da9ab;background:white;padding:10px;border-radius:7px;width:100%;margin-top:5px;color:inherit}
+button{background:#075f5d;color:white;cursor:pointer;width:auto;padding:9px 15px}button:hover{background:#164056}
+.track{background:#e8efef;border-radius:5px;overflow:hidden;margin:5px 0 16px}.bar{height:15px;background:#087971}.value{float:right;font-variant-numeric:tabular-nums}
+small,details{font-size:.88em}summary{cursor:pointer;font-weight:600}#diff{border-left:3px solid #e2aa58;padding-left:13px}
+</style>
+<main>
+<a href="../">← Proof Rosetta</a>
+<h1>Two users, three channels</h1>
+<p>Assign a different channel to each user. A working link earns one point, so the best possible score is two per slot. All six links keep changing, even when nobody observes them.</p>
+<section>
+<h2>Try a different network</h2>
+<p>With high persistence, a link that worked just now is likely to work again. Try lowering persistence while holding the seed fixed.</p>
+<form id="controls">
+<label>Persistence<select id="h"><option value="0">None · 0</option><option value="0.5">Medium · 0.50</option><option selected value="0.85">High · 0.85</option><option value="0.94">Very high · 0.94</option></select></label>
+<label>Slots per trial<select id="slots"><option>256</option><option selected>1024</option><option>4096</option></select></label>
+<label>Random seed<input required type="number" min="0" max="999999" id="seed" value="781"></label>
+<button>Run 32 trials</button>
+</form>
+</section>
+<section aria-live="polite"><h2>Successful transmissions per slot</h2>
+<p id="context"></p><div id="results"></div><p id="diff"></p>
+<a id="download" download="matchings.csv">Download trial data (CSV)</a> · <a id="share">Link to this run</a></section>
+<h2>How the three policies choose</h2>
+<p><b>CCM-BPM</b> first learns how each link changes. It uses prices to account for competition at both endpoints, keeps successful links and waits before retrying failed ones.</p>
+<p><b>Fitted myopic</b> uses the same training observations. Each slot it picks the pair with the largest predicted immediate reward.</p>
+<p><b>Round robin</b> cycles through three fixed assignments from the first slot. Each link is tried once per cycle.</p>
+<details><summary>Experiment design and interpretation</summary>
+<p>The same simulated link histories are replayed for each policy. Training and initialization slots count. Bars show means across 32 trials on a 0–2 scale. The paired standard error measures variation in the difference across trials. Performance on this network cannot establish a regret bound.</p>
+<p>Stationary success probabilities are (0.62, 0.24, 0.45) and (0.55, 0.48, 0.17). Each link starts at stationarity and independently keeps its state with the selected persistence, otherwise redrawing it. We fit binary rows by minimum maximum row error with persistence in [0, 0.96] and entries at least 0.002. Ties may differ from the Python solver. Prices use tolerance 1/T. The demo uses floating-point arithmetic.</p>
+<p>This small example uses different dimensions and seeds from the paper. The full 4 × 6 experiment includes CLRMR and a true-model upper bound.</p></details>
+<p><a href="https://github.com/ANRGUSC/restless-matchings/blob/main/wiopt2027/BUILD.md">Reproduce the paper experiments</a> · <a href="model.js">Simulation code</a></p>
+</main>
+<script src="model.js"></script>
+<script>
+const get=id=>document.getElementById(id)
+const form=get('controls')
+const params=new URLSearchParams(location.search)
+for(const id of ['h','slots','seed']) {
+  const el=get(id), saved=el.value
+  if(params.has(id)) el.value=params.get(id)
+  if(!el.value||!el.validity.valid) el.value=saved
+}
+const mean=xs=>xs.reduce((x,y)=>x+y,0)/xs.length
+function run(){
+  const T=+get('slots').value,h=+get('h').value,seed=+get('seed').value
+  const url='?h='+h+'&slots='+T+'&seed='+seed
+  get('share').href=url
+  const rows=Array.from({length:32},(_,i)=>trial(T,h,seed+i))
+  get('context').textContent='Persistence '+h+' · '+T+' slots · '+3*(Math.ceil((T/3)**(2/3))+1)+' training slots for both learners · seed '+seed
+  get('results').innerHTML=['CCM-BPM','Fitted myopic','Round robin'].map((label,i)=>{
+    const score=mean(rows.map(r=>r[i]))
+    return label+'<b class="value">'+score.toFixed(3)+'</b><div class="track"><div class="bar" style="width:'+score*50+'%;background:'+['#087971','#436295','#927553'][i]+'"></div></div>'
+  }).join('')
+  const d=rows.map(r=>r[0]-r[1]), m=mean(d), se=Math.sqrt(mean(d.map(x=>(x-m)**2))/31)
+  get('diff').textContent='CCM-BPM minus fitted myopic: '+m.toFixed(4)+' per slot (paired standard error '+se.toFixed(4)+').'
+  get('download').href='data:text/csv;charset=utf-8,'+encodeURIComponent(['slots,persistence,seed,ccm_bpm,myopic,round_robin',...rows.map((r,i)=>[T,h,seed+i,...r].join(','))].join('\n'))
+}
+form.onsubmit=e=>{e.preventDefault();run()}
+run()
+</script></html>
