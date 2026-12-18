@@ -418,7 +418,7 @@ The functions are nondecreasing, positive at one and have a bounded piecewise-li
 A bounded finite-piece linear age function is eventually constant. For genuine Markov powers this would force $P^D=P^{D+1}$ for some $D$. We use breakpoints as a planning representation and handle actual persistent Markov channels through approximation below. Charging the previously observed reward at each play changes an edge's cumulative reward by at most one.
 
 \ifdefined\fullpaper
-The local time constraint follows by telescoping consecutive inter-play gaps; an edge's first gap adds only its initial age. For a finite-breakpoint model, pool play ages beyond the last breakpoint there without changing the observation law. For real breakpoints use their integer floor and ceiling as candidates; within each integer segment rows interpolate between endpoint rows and the time constraint is affine. Conservation of the last-observed state gives incoming mass equal to outgoing mass after division by the horizon. Compactness of the resulting finite occupation vectors gives a feasible limit along every convergent subsequence, including for history-dependent policies. Rewards charged to the preceding observation differ from the observed rewards by one endpoint per edge. This also bounds $g_Q=\limsup_{L\to\infty}V^*_{Q,L}(z_1)/L$ by applying the argument to expected counts for horizon-$L$ optimal policies.
+\subsection{An upper bound from play frequencies}
 \fi
 For an ergodic policy, the \emph{occupation variable} $x_{e,k,t}$ is the long-run fraction of slots in which
 edge $e$, last observed in $k$ at age $t$, is selected.  The matching Whittle
@@ -441,6 +441,9 @@ c_e+t w_e\ge r_{e,k}+f_{e,k}(t)\Delta v_{e,k},\qquad
 \sum_v\lambda_v+\sum_ew_e.                                  \label{eq:mwdual}
 \end{equation}
 
+\ifdefined\fullpaper
+\input{proofs/occupation}
+\fi
 For activation price $c\ge0$, define the single-edge excess value
 \begin{equation}
 F_e(c)=\min_{h\ge0,v}\{h:c+th\ge r_{e,k}+f_{e,k}(t)\Delta v_{e,k},
@@ -449,7 +452,7 @@ F_e(c)=\min_{h\ge0,v}\{h:c+th\ge r_{e,k}+f_{e,k}(t)\Delta v_{e,k},
 It is continuous, convex, nonincreasing, $1$-Lipschitz, and polynomially
 evaluable by a finite LP.
 \ifdefined\fullpaper
-Indeed its local occupation dual is the maximum of affine objectives $\sum(r_k-c)x_{k,t}$. Their slopes lie in $[-1,0]$ because $\sum x\le\sum tx\le1$; zero occupation is feasible. This proves the asserted convexity, monotonicity, continuity and Lipschitz bound. With unsigned incidence matrix $M_G$, the gradient of the price objective is $\lambda-M_GF(M_G^\top\lambda)$ and $\|M_G\|_2^2\le2\Delta(G)$. Its Jacobian in each linear region is the identity plus a positive semidefinite incidence term. At a minimizing zero coordinate the gradient is both nonnegative by optimality and nonpositive by the formula, hence zero. The objective is coercive since $F_e\le1$, and strong convexity gives uniqueness.
+\input{proofs/local}
 \fi
 
 \begin{lemma}[Local thresholds]\label{lem:gmsthreshold}
@@ -457,11 +460,15 @@ If $w_e=F_e(c_e)>0$, an optimal normalized $v_e$ can be chosen so that every
 state has a tight constraint in~\eqref{eq:mwdual}.  Let $t_{e,k}$ be its
 smallest tight integer endpoint.  If $\Delta v_{e,k}<0$, then $t_{e,k}=1$.
 \end{lemma}
+\ifdefined\fullpaper
+\input{proofs/threshold}
+\else
 \noindent\emph{Argument.} Strong connectivity propagates positive optimal play mass to every state. Complementary slackness then gives a tight age for each state.
 \ifdefined\fullpaper
 \begin{proof}
 The local primal maximizes $\sum_{k,t}(r_k-c)x_{k,t}$ over nonnegative flows with $\sum t x_{k,t}\le1$ and state-flow balance. Finite LP duality at the candidate integer endpoints gives paired optima. Since $h>0$, the time constraint is tight and at least one state carries positive play mass. From any such state every positive switching arc carries positive outgoing flow, since $f_k(t)\ge f_k(1)>0$. Flow balance propagates positive mass to its successor. Strong connectivity reaches every state. Each therefore has some positive $x_{k,t}$, whose dual constraint is tight by complementary slackness. For $\Delta v_k<0$ the slack $c+th-r_k-f_k(t)\Delta v_k$ strictly increases with $t$: $h>0$ and $f_k$ is nondecreasing. At age one the slack is already nonnegative, so any tight age must equal one.
 \end{proof}
+\fi
 \fi
 
 
@@ -476,11 +483,14 @@ The solution is the unique minimizer over $\lambda\ge0$ of
 \end{equation}
 a strongly convex potential. We use its gradient to compute prices.
 
+\ifdefined\fullpaper
+\input{proofs/balance}
+\fi
 Discard edges with $w_e=0$. On each remaining edge a state is \emph{good} if $\Delta v_{e,k}<0$ and \emph{bad} otherwise. A bad edge is ready at age $y\ge t_{e,k}$. To initialize, play each retained edge consecutively until it reaches a bad state. A minimum-potential state is bad and age-one irreducibility gives finite mean clearing time. Thereafter designate all good edges and greedily extend them to a maximal matching of good or ready edges. The next good edges form a subset of this matching.
 
 Unmatched users may idle or use private zero-reward dummies. Let $\mathcal F_t$ contain the designated history and the randomized choices through the current action. A real completion is admissible for BPM if the designated observation vector conditional on $\mathcal F_t$ has its partial-play law. The controller discards all filler feedback, including during clearing. Independent autonomous channels satisfy this condition because integrating out an ignored play gives $P_e^aP_e^b=P_e^{a+b}$.
 \ifdefined\fullpaper
-From a known last state, inserting a single ignored play between gaps $a$ and $b$ replaces $K_e(a+b)$ by $K_e(a)K_e(b)$. Thus arbitrary such insertions preserve all subsequent predictions precisely when these matrices agree for every $a,b\ge1$. In that case $K_e(t)=K_e(1)^t$. With compatible initial laws, the edge observations can be realized on independent autonomous paths. Given $\mathcal F_t$, which includes the private random choices and exploration history, the edge laws factor. Upon an observation, the designated marginals become point masses. One transition then propagates all marginals. This induction covers adaptive completions. For general physical-play kernels, using only discarded edges as fillers also suffices whenever such a completion exists.
+\input{proofs/completion}
 \fi
 The potential on the retained labels is
 \begin{equation}

@@ -1,0 +1,20 @@
+Fix one edge and omit its index. Let $X$ be the nonnegative vectors on states and candidate ages satisfying state balance and $\sum_{k,t}t x_{k,t}\le1$. The only capacity constraint left after charging $c$ for activation is the edge's own time budget. To see the dual explicitly, add to $\sum_{k,t}(r_k-c)x_{k,t}$ the term $h(1-\sum t x_{k,t})$, $h\ge0$, and the inflow minus outflow at each state multiplied by $v_j$. Collecting terms gives
+\[
+ h+\sum_{k,t}x_{k,t}
+       (r_k-c-th+f_k(t)\Delta v_k).
+\]
+Its supremum over unconstrained nonnegative $x$ is finite exactly when every coefficient in parentheses is nonpositive. In that case the supremum is $h$. An inequality holding at adjacent candidates holds at intermediate integer ages by interpolation. On the final constant piece $h\ge0$ makes the left side of~\eqref{eq:singleH} nondecreasing. The endpoint dual thus suffices for every integer age.
+
+The primal is feasible at zero and compact since $\sum x_{k,t}\le1$. The dual is feasible at $h=1,v=0$. Finite linear programming duality gives attained optima and
+\begin{equation}
+ F_e(c)=\max_{x\in X}\{a(x)-cb(x)\},\quad
+ \begin{aligned}
+ a(x)&=\sum_{k,t}r_k x_{k,t},\\
+ b(x)&=\sum_{k,t}x_{k,t}.
+ \end{aligned}\label{eq:localdual}
+\end{equation}
+Here $0\le a(x)\le b(x)\le1$. A maximum of affine functions is convex. For $c'\ge c$ every objective decreases by between zero and $c'-c$. Evaluating at an optimizer for $c$ and then using monotonicity yields
+\[
+ F_e(c)-(c'-c)\le F_e(c')\le F_e(c).
+\]
+This proves continuity and the Lipschitz bound even at changes of optimizer. It also gives $0\le F_e(c)\le(1-c)_+$ directly from the bounds on $a,b$ and the zero vector.

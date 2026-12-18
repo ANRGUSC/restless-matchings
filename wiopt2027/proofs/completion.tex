@@ -1,0 +1,10 @@
+\paragraph{What information is discarded}
+An ignored observation can still affect a physical-play kernel. Suppose an edge was last observed in state $i$. Inserting one ignored play after $a$ transitions and observing again $b$ transitions later gives probability
+\[
+ \sum_j K_e(a)_{ij}K_e(b)_{jk}
+\]
+of state $k$. Without the insertion the probability is $K_e(a+b)_{ik}$. Equality for every starting state, destination and pair of gaps is exactly the matrix identity $K_e(a)K_e(b)=K_e(a+b)$. Repeatedly taking $b=1$ gives $K_e(t)=K_e(1)^t$. Conversely these powers compose, so a fixed list of ignored insertions can be removed one at a time.
+
+For adaptive decisions on independent autonomous paths, condition on the designated history, including the initial observations, and on the controller's random choices through the action. Before the first decision the edge laws factor conditional on the known labels. Choosing the action reveals no new state. Upon receiving the designated vector, the conditional laws on those edges become point masses. Integrating out the filler observations leaves every other marginal unchanged. Independent physical transitions propagate each marginal one step, restoring the product prediction at the next decision. Induction proves the required conditional law, including during clearing. This argument requires that future decisions use no discarded feedback.
+
+For general kernels one can instead restrict fillers to discarded edges whenever the free endpoints admit such a matching. Retained edges then have the same physical and designated gaps. If neither construction is available, the partial-matching guarantee still applies when idling is allowed.

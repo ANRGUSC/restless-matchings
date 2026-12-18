@@ -1,0 +1,15 @@
+\paragraph{Existence and uniqueness of balanced prices}
+Let $M_G$ be the unsigned vertex-edge incidence matrix. Thus $M_G^\top\lambda$ adds the two endpoint prices and $M_G w$ adds incident edge prices. For $s\ge0$ the derivative of $-\int_0^s F_e(u)\,du$ equals $-F_e(s)$ and is nondecreasing. This integral term is convex even at a kink of $F_e$. Composition with the linear endpoint sum preserves convexity. Adding the quadratic in~\eqref{eq:pricepotential} makes $\Psi$ strongly convex with parameter one.
+
+Since $F_e\le1$ and $\lambda\ge0$,
+\[
+ \Psi(\lambda)\ge\tfrac12\|\lambda\|_2^2-
+                       \sum_v\deg(v)\lambda_v .
+\]
+The quadratic dominates the linear term as the norm tends to infinity. A minimizing sequence is bounded and has a convergent subsequence in the closed orthant. Continuity gives a minimizer and strict convexity gives uniqueness. Its coordinate derivative is
+\[
+ G_v(\lambda)=\lambda_v-\sum_{e\in\delta(v)}F_e(c_e).
+\]
+At a positive coordinate, both directions are available so $G_v=0$. At a zero coordinate the derivative to the right must be nonnegative, while the formula gives $G_v\le0$. Thus $G_v=0$ there too. These are precisely~\eqref{eq:vectorbalance}. Conversely a zero gradient minimizes a convex function. This proof also covers isolated vertices, whose price is zero.
+
+\subsection{The designated schedule and physical completion}
