@@ -1,26 +1,41 @@
 \begin{proof}
-A tight constraint gives the earliest age at which a play can earn its required credit. The issue is whether a state that an optimizer seems to avoid can lack such an age.
+Fix an edge $e$ for which $w_e>0$. In this proof we omit the subscript $e$ and write $c=c_e$, $h=w_e$. Let $x=(x_{k,t})$ be an optimal solution of~\eqref{eq:localdual} and let $(h,v)$ be any optimal solution of~\eqref{eq:singleH}. Subtracting $\min_j v_j$ from each $v_k$ leaves all the differences $v_j-v_k$ unchanged. Thus we may assume $\min_j v_j=0$.
 
-Fix primal and dual optima $x$ and $(h,v)$ at the given $c$. Adding a constant to $v$ changes no difference. Normalize its minimum to zero. Write
-$s_{k,t}=c+th-r_k-f_k(t)\Delta v_k\ge0$. Subtracting the primal value from the dual value and using state balance gives
+For a state $k$ and a candidate age $t$, put
+\[
+ s_{k,t}=c+th-r_k-f_k(t)\Delta v_k .
+\]
+By feasibility $s_{k,t}\ge0$. We first show that $s_{k,t}=0$ whenever $x_{k,t}>0$. To see this, recall that
+\[
+ f_k(t)\Delta v_k=\sum_j K(t)_{kj}v_j-v_k .
+\]
+Multiplying by $x_{k,t}$ and summing over $k,t$ gives
 \begin{align*}
- 0&=h-\sum_{k,t}(r_k-c)x_{k,t}\\
-  &=h\Big(1-\sum_{k,t}t x_{k,t}\Big)
-       +\sum_{k,t}x_{k,t}s_{k,t}.
+ \sum_{k,t}x_{k,t} f_k(t)\Delta v_k
+ &=\sum_j v_j\sum_{k,t}x_{k,t}K(t)_{kj}
+    -\sum_k v_k\sum_t x_{k,t}\\
+ &=\sum_j v_j\sum_t x_{j,t}-\sum_k v_k\sum_t x_{k,t}=0 .
 \end{align*}
-Every term on the right is nonnegative. Since $h=w_e>0$, time is fully used, so some $x_{k,t}>0$. Each positive coordinate forces the corresponding slack to vanish.
+Here the second equality is precisely the flow balance equation at each state $j$. Since the two optimal objective values are equal,
+\begin{align}
+ 0&=h-\sum_{k,t}(r_k-c)x_{k,t}\nonumber\\
+ &=h\Big(1-\sum_{k,t}t x_{k,t}\Big)+\sum_{k,t}x_{k,t}s_{k,t}.
+ \label{eq:slack}
+\end{align}
+Every term on the last line is nonnegative. Thus $x_{k,t}s_{k,t}=0$ for every $k,t$, as claimed. Also $h>0$, so~\eqref{eq:slack} implies $\sum_{k,t}t x_{k,t}=1$.
 
-Let $m_k=\sum_t x_{k,t}$. For $m_k>0$ and any arc with $\nu(k,j)>0$, balance at $j$ implies
-\[
- m_j\ge\sum_t x_{k,t}f_k(t)\nu(k,j)
- \ge m_k f_k(1)\nu(k,j)>0 .
-\]
-Starting from a state of positive mass, follow a directed path to any desired state. Strong connectivity propagates positivity along the path. Each state therefore has a positive coordinate at a candidate age, and hence a tight inequality. The finite candidate set gives a smallest such age. The reasoning works for any optimal dual potential, including at ties.
+It remains to show that for each state $k$ there is at least one age $t$ with $x_{k,t}>0$. Put $m_k=\sum_t x_{k,t}$. We have just shown that at least one $m_k$ is positive. Suppose $m_k>0$ and $j\ne k$ satisfies $\nu(k,j)>0$. Then
+\begin{align*}
+ m_j&=\sum_{i,t}x_{i,t}K(t)_{ij}\\
+ &\ge\sum_t x_{k,t}K(t)_{kj}\\
+ &=\sum_t x_{k,t}f_k(t)\nu(k,j)\\
+ &\ge m_k f_k(1)\nu(k,j)>0 .
+\end{align*}
+The first equality uses flow balance at $j$. The last inequality uses monotonicity of $f_k$ and $f_k(1)>0$. From a state with positive $m_k$ there is a directed path of positive switching weights to every other state. Applying the preceding implication successively along this path proves $m_j>0$ for every $j$. Since $m_j$ is a finite sum of nonnegative numbers, at least one of them is positive. This proves the existence of a tight candidate age at every state.
 
-For $t'>t$,
+Finally, suppose $\Delta v_k<0$. For $t>1$,
 \[
- s_{k,t'}-s_{k,t}
- =(t'-t)h-[f_k(t')-f_k(t)]\Delta v_k .
+ s_{k,t}-s_{k,1}=(t-1)h-[f_k(t)-f_k(1)]\Delta v_k.
 \]
-When $\Delta v_k<0$ the second contribution is nonnegative and the first is strictly positive. Since $s_{k,1}\ge0$, no later age can be tight. The existence just proved forces $t_{e,k}=1$. For nonnegative drift we retain the smallest tight endpoint. Positivity of $h$ was essential to the argument, which is why the policy drops zero-price edges.
+The first term is strictly positive and the second term, including its minus sign, is nonnegative. Hence $s_{k,t}>s_{k,1}\ge0$ for every $t>1$. Since there is a tight age at $k$, it must be age one. Thus $t_{e,k}=1$.
 \end{proof}

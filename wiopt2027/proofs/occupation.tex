@@ -1,7 +1,13 @@
 \subsection{Why every scheduling policy satisfies the relaxation}
-We justify the upper bound even when the policy is history dependent and changes with the horizon. An occupation vector records how often a play occurs with each last state and waiting time. It forgets the order of the plays. Forgetting that order allows more vectors and thus gives an upper bound for a maximization problem.
+Fix a horizon $L$ and a policy $\phi$. We do not assume that the frequencies of its plays have limits. We first derive the inequalities satisfied by their expectations for this finite $L$. This will allow us to apply the same argument to a different policy for each horizon.
 
-Start with known last observations and ages $a_e\ge1$. For a horizon $L$ define $N_{e,k,t}$ as the number of plays of $e$ with preceding state $k$ and age $t$. Set $x^L_{e,k,t}=\E N_{e,k,t}/L$. On every sample path at most one edge at a vertex is played in each slot. Summing over slots, taking expectations and dividing by $L$ gives~\eqref{eq:mwvertex} exactly.
+Start with known last observations and ages $a_e\ge1$. For a horizon $L$ define $N_{e,k,t}$ as the number of plays of $e$ with preceding state $k$ and age $t$. Set $x^L_{e,k,t}=\E N_{e,k,t}/L$. For any vertex $v$,
+\begin{align*}
+ \sum_{e\in\delta(v),k,t}x^L_{e,k,t}
+ &=\frac1L\E\sum_{s=1}^L\sum_{e\in\delta(v)}\mathbf1\{e\in A_s\}\\
+ &\le\frac1L\E\sum_{s=1}^L1=1.
+\end{align*}
+The equality counts each play of an incident edge once, according to its last state and age. The inequality holds because the assignment in slot $s$ contains at most one edge incident to $v$. This proves~\eqref{eq:mwvertex} for the finite-horizon frequencies.
 
 Suppose an edge is played at slots $s_1<\cdots<s_b$. For $b>0$, its successive waiting times sum to
 \[
@@ -14,7 +20,17 @@ Write $J_0$ for the last known state and $J_i$ for the observation on play $i$ o
  &\sum_{i=1}^b(\mathbf1_{\{J_i=j\}}-\mathbf1_{\{J_{i-1}=j\}})\\
  &\qquad=\mathbf1_{\{J_b=j\}}-\mathbf1_{\{J_0=j\}} .
 \end{align*}
-The identity holds pathwise even at a random play count. In expectation each arrival is computed by conditioning at the slot of the action, before its observation. Thus
+The identity holds pathwise even at a random play count. To compute the expected number of arrivals, let $I_{s,k,t}$ indicate that $e$ is played in slot $s$ with preceding state $k$ and age $t$. This event is known given $H_s,A_s$. Consequently
+\begin{align*}
+ &\E[I_{s,k,t}\mathbf1\{X_{e,s}=j\}\mid H_s,A_s]\\
+ &\qquad=I_{s,k,t}K_e(t)_{kj}.
+\end{align*}
+Taking expectations and summing over $s,k,t$ gives
+\[
+ \E\sum_{i=1}^b\mathbf1\{J_i=j\}
+ =\sum_{k,t}\E[N_{e,k,t}]K_e(t)_{kj}.
+\]
+On the other hand, the number of departures from state $j$ is exactly $\sum_t N_{e,j,t}$. Dividing the difference by $L$ and using the preceding cancellation gives
 \[
  \left|\sum_{k,t} x^L_{e,k,t}K_e(t)_{kj}
                  -\sum_t x^L_{e,j,t}\right|\le 1/L .
@@ -29,6 +45,8 @@ Include age one and the positive integer floors and ceilings of all breakpoints 
  K_e(t)=\lambda K_e(a)+(1-\lambda)K_e(b).
 \]
 Split the mass at $t$ in these proportions between the two ages. This preserves its reward, vertex use, flow and time. Beyond the last candidate the bounded final affine piece is constant. Move all later mass to that candidate, preserving everything except possibly decreasing time. If the entire law is constant, age one suffices.
+
+For example, if two consecutive candidate ages are 3 and 7, a play at age 4 contributes $3/4$ of its mass to age 3 and $1/4$ to age 7. Its contribution to the time constraint is still $(3/4)3+(1/4)7=4$. No physical play is moved. This replacement concerns only the expected counts in the relaxation.
 
 The resulting vectors lie in a fixed finite box because each coordinate is a play frequency in $[0,1]$. Choose horizons along which expected average reward approaches its limit superior and extract a convergent subsequence of the reduced vectors. In the limit the time excess and state discrepancies vanish, so the vector is feasible and has objective equal to that limit superior. This applies even if a different optimal policy is used for each $L$. If an edge initially lacks an observation, omit its first play in the counting argument. This changes total reward by at most one per edge and all remaining gaps lie inside the horizon.
 

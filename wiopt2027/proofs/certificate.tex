@@ -1,54 +1,102 @@
 \begin{proof}
-The planner can be wrong in two different comparisons. First its best attainable gain may differ from the true gain. Second the same decision may produce a different expected potential increment on the physical channel. The true optimal bias controls the first error and the planner's local potentials control the second.
+Write $R$ for the observation model used by the planner. For an edge $e$ and label $z$, let $p_e$ and $q_e$ be the distributions of its next observation under $P$ and $R$, respectively, if it is selected at $z$. By assumption,
+\[
+ \TV(p_e,q_e)\le u
+\]
+for every $e$ and $z$. We will use this inequality twice. First we compare the expected reward of the same policy under $P$ and $R$. Then, for a given decision of BPM, we compare the expected changes in its potential under the two models.
 
-On a retained edge write $c,w,v$ for its prices and state potential, with $\min_j v_j=0$. Taking $v=0$ and $h=(1-c)_+$ in~\eqref{eq:singleH} is feasible since $t\ge1$ and $r_k\le1$. Optimality gives $0<w\le(1-c)_+$, hence $c<1$ and $c+w\le1$. Let $k_0$ minimize $v$ and let $j_*$ maximize it. At age one,
+\medskip\noindent\emph{Comparison of the two gains.}
+Let $\pi_P$ be a maximizing selector for $(g_P,h_P)$ in~\eqref{eq:spanacoe}, with $Q=P$. Consider the following policy in the planner model. Starting at the given label $z$, it chooses $\pi_P(z)$, observes the states on the chosen edges under $R$, and updates its label using these observations. At each subsequent slot it again applies $\pi_P$ to its own current label. The policy can keep the actual ages by remembering the slots in which it selected each edge. Also every full assignment is an allowable partial matching. Thus this is one of the policies over which the supremum defining $g_{\rm plan}$ is taken.
+
+For any label $z'$ and action $A$, the calculation in~\eqref{eq:rewardone} gives
+\[
+ |\bar r_P(z',A)-\bar r_R(z',A)|
+ \le\sum_{e\in A}\TV(p_e,q_e)\le Hu,
+\]
+where $p_e,q_e$ are now evaluated at $z'$. To compare the expected next values of $h_P$, fix all but one of the observations as in~\eqref{eq:hybrid}. Lemma~\ref{lem:span} bounds the resulting range of $h_P$ by $\Lambda$. Applying~\eqref{eq:tvtest} to each selected edge gives
+\[
+ |(K_P^A-K_R^A)h_P(z')|\le\sum_{e\in A}\Lambda\TV(p_e,q_e)
+ \le H\Lambda u.
+\]
+Consequently, for $A=\pi_P(z')$,
+\begin{align*}
+ &\bar r_R(z',A)+K_R^A h_P(z')\\
+ &\ge\bar r_P(z',A)+K_P^A h_P(z')-Hu-H\Lambda u\\
+ &=g_P+h_P(z')-H(1+\Lambda)u .
+\end{align*}
+In the last equality we used the optimality of $A$ under $P$. No optimality under $R$ is needed.
+
+At the planner's label $Z_t$ the left-hand side is the conditional expectation of $Y_t+h_P(Z_{t+1})$ given $H_t,A_t$ under $R$. Taking expectations and summing over $t=1,\ldots,n$, we obtain
+\begin{align*}
+ \E_z^{\pi_P,R}\sum_{t=1}^n Y_t
+ &\ge n(g_P-H(1+\Lambda)u)\\
+ &\quad+h_P(z)-\E_z^{\pi_P,R}h_P(Z_{n+1})\\
+ &\ge n(g_P-H(1+\Lambda)u)-B_0 .
+\end{align*}
+Divide by $n$ and take the limit inferior. Since the policy just constructed is feasible in the planner model,
+\begin{align}
+ g_{\rm plan}
+ &\ge\liminf_{n\to\infty}\frac1n\E_z^{\pi_P,R}\sum_{t=1}^n Y_t\nonumber\\
+ &\ge g_P-H(1+\Lambda)u .\label{eq:gainplan}
+\end{align}
+Here we used a single policy for every $n$. In particular, the proof does not interchange the supremum over policies with a limit over horizons.
+
+\medskip\noindent\emph{Range of a local potential.}
+Fix a retained edge and omit its index. Normalize $v$ so that $\min_j v_j=0$. We first show that $c+w\le1$. Indeed, setting all the state potentials equal to zero and taking $h=(1-c)_+$ in~\eqref{eq:singleH} gives, for every $k,t$,
+\[
+ c+th\ge c+(1-c)_+\ge1\ge r_k .
+\]
+Thus $w=F_e(c)\le(1-c)_+$. Since $w>0$, we must have $c<1$, and hence $c+w\le1$.
+
+Choose $k_0,j_*$ such that $v_{k_0}=0$ and $v_{j_*}=\max_j v_j$. At state $k_0$ and age one the dual inequality gives
 \begin{align*}
  1&\ge c+w\\
  &\ge r_{k_0}+\sum_j K(1)_{k_0j}v_j-v_{k_0}\\
- &\ge p_0 v_{j_*}.
+ &\ge K(1)_{k_0j_*}v_{j_*}\ge p_0 v_{j_*}.
 \end{align*}
-All discarded terms in the last inequality are nonnegative. Thus $\spn(v)\le1/p_0$. At the tight age of any state $k$,
+The third inequality uses $r_{k_0}\ge0$ and $v_j\ge0$ for every $j$. Thus $\spn(v)=v_{j_*}\le1/p_0$. At the tight age $t_k$ of any state $k$ we also have
 \[
- c+t_k w=r_k+\sum_j K(t_k)_{kj}v_j-v_k
- \le1+1/p_0 .
+ c+t_k w=r_k+\sum_j K(t_k)_{kj}v_j-v_k\le1+1/p_0 .
 \]
-It follows that $0\le\Phi_e(k,y)\le1+2/p_0$ for every age. We need this larger bound only for the initial and final potential of a block.
+It follows that for every age $y$,
+\begin{align}
+ 0\le\Phi_e(k,y)&=v_k+w(\min\{y,t_k\}-1)\nonumber\\
+ &\le v_k+t_kw\le1+2/p_0.\label{eq:phirange}
+\end{align}
 
-Write $R$ for the planner's law. In that law simulate the true optimal selector $\pi_P$ using the planner's own observations and actual elapsed ages. This is a comparison policy, so it may use the fixed matrix $P$ in its decision rule. Every full matching is also an admissible partial matching. The construction requires no observation of an unselected edge.
+\medskip\noindent\emph{Comparison at a given history.}
+Fix the designated history after initialization and the matching $M$ chosen at the current decision. In comparing the two models we keep this history and this matching fixed. Thus $\widetilde Y_t$ and the current potential $\Phi_t$ have the same values in both calculations. An edge outside $M$ has the same next designated label under both laws. If $e\in M$ and the observation is $j$, the next potential of $e$ is
+\[
+ \Phi_e(j,1)=v_{e,j}+w_e(\min\{1,t_{e,j}\}-1)=v_{e,j}.
+\]
+In particular, only the range of $v_e$ enters the comparison on this edge.
 
-At any label and action the reward changes by at most $Hu$ by~\eqref{eq:tvtest}. Replace one observation factor at a time, as in Lemma~\ref{lem:biaspert}. The true bias changes by at most $\Lambda$ in each coordinate, giving
-\[
- |(K_R^A-K_P^A)h_P(z)|\le H\Lambda u .
-\]
-For $A=\pi_P(z)$ the true Bellman equality now implies
-\[
- \bar r_R(z,A)+K_R^A h_P(z)
- \ge g_P+h_P(z)-H(1+\Lambda)u .
-\]
-Telescope this inequality under $R$ over $n$ decisions, using the true bias on the planner's labels. The result is
-\[
- \frac1n\E_{R,z}^{\pi_P}\sum_{t=1}^nY_t
- \ge g_P-H(1+\Lambda)u-B_0/n .
-\]
-Take the limit inferior for this one policy. The supremum over planner policies can only increase it. Hence
-\begin{equation}
- g_{\rm plan}\ge g_P-H(1+\Lambda)u .\label{eq:gainplan}
-\end{equation}
-This order of operations avoids interchanging a policy supremum with a limit. No optimal planner selector needs to exist.
-
-Fix a designated history and action after initialization. The previous-state charges and current potential are then fixed. Each unselected edge has the same deterministic next potential under both laws. On a selected edge the next potential is $\Phi_e(j,1)=v_{e,j}$. Its range is at most $1/p_0$, independently of the waiting threshold. Equation~\eqref{eq:tvtest} therefore bounds the error of its expectation by $u/p_0$. Add over at most $H$ selected edges. If $C_R,C_P$ denote conditional expected charged reward plus drift at this history, then
+Write $C_P$ and $C_R$ for the two conditional expectations of $\widetilde Y_t+\Phi_{t+1}-\Phi_t$. Subtracting the common terms gives
+\begin{align*}
+ |C_P-C_R|
+ &=\left|\sum_{e\in M}\sum_j(p_e(j)-q_e(j))v_{e,j}\right|\\
+ &\le\sum_{e\in M}\spn(v_e)\TV(p_e,q_e)\\
+ &\le |M|u/p_0\le Hu/p_0 .
+\end{align*}
+Here the first inequality is~\eqref{eq:tvtest}. By the assumed certificate and~\eqref{eq:gainplan},
 \begin{align*}
  C_P&\ge C_R-Hu/p_0\\
  &\ge g_{\rm plan}/\alpha-\kappa-Hu/p_0\\
- &\ge g_P/\alpha-Hu\big((1+\Lambda)/\alpha+1/p_0\big)-\kappa .
+ &\ge (g_P-H(1+\Lambda)u)/\alpha-\kappa-Hu/p_0\\
+ &=g_P/\alpha-Hu\big((1+\Lambda)/\alpha+1/p_0\big)-\kappa .
 \end{align*}
-The final step uses~\eqref{eq:gainplan}. Each comparison uses the same history as input. The probabilities of reaching that history can differ in the two systems. The certificate is applied pointwise to the histories generated by the physical policy.
-
-For a true transition matrix with entries at least $p_0$ and any $y\ge1$,
-\[
- P^y(i,j)=\sum_k P^{y-1}(i,k)P(k,j)\ge p_0 .
-\]
-Thus the first clearing attempt and each subsequent one hit a specified minimum-potential state with probability at least $p_0$ conditionally on previous failures. The probability of more than $n$ attempts is at most $(1-p_0)^n$. Summing over $n\ge0$ gives expected time at most $1/p_0$ per retained edge and at most $E/p_0$ in total. Truncation at the end of a block can only reduce this time.
-
-On the remaining suffix, the sum of potential increments costs at most $E(1+2/p_0)$ in the reward lower bound. Replacing charges by observations costs at most another $E$ by the endpoint identity in Theorem~\ref{thm:gmsmatching}. These are block costs. Only the two prediction errors and the price slack accumulate at every active slot.
+This proves the stated inequality. The probabilities of reaching the given history under $P$ and $R$ need not be equal.
 \end{proof}
+
+We record two consequences for a finite block of slots. For a true transition matrix with entries at least $p_0$ and any $y\ge1$,
+\[
+ P^y(i,j)=\sum_kP^{y-1}(i,k)P(k,j)
+ \ge p_0\sum_k P^{y-1}(i,k)=p_0 .
+\]
+Thus, even on the first clearing play of an edge, the probability of observing a specified minimum-potential state is at least $p_0$. On every subsequent attempt the same bound holds conditionally on the preceding failures. If $N$ is the number of plays needed to observe a bad state on this edge, then $\Pr(N>n)\le(1-p_0)^n$. Therefore
+\[
+ \E N=\sum_{n\ge0}\Pr(N>n)\le\sum_{n\ge0}(1-p_0)^n=1/p_0 .
+\]
+Summing over retained edges gives expected clearing time at most $E/p_0$, also when clearing is stopped at the end of the horizon.
+
+Finally, by~\eqref{eq:phirange}, $0\le\Phi_t\le E(1+2/p_0)$. When summing the conditional inequalities after clearing, the difference of the two endpoint potentials therefore costs at most $E(1+2/p_0)$. Converting the previous-state charges to actual rewards costs at most another $E$, as in the proof of Theorem~\ref{thm:gmsmatching}. Together these terms are at most $E(2+2/p_0)$, independently of the block length.

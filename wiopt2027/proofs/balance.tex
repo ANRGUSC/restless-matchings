@@ -1,5 +1,17 @@
 \paragraph{Existence and uniqueness of balanced prices}
-Let $M_G$ be the unsigned vertex-edge incidence matrix. Thus $M_G^\top\lambda$ adds the two endpoint prices and $M_G w$ adds incident edge prices. For $s\ge0$ the derivative of $-\int_0^s F_e(u)\,du$ equals $-F_e(s)$ and is nondecreasing. This integral term is convex even at a kink of $F_e$. Composition with the linear endpoint sum preserves convexity. Adding the quadratic in~\eqref{eq:pricepotential} makes $\Psi$ strongly convex with parameter one.
+Let $M_G$ be the unsigned vertex-edge incidence matrix. Thus $M_G^\top\lambda$ adds the two endpoint prices and $M_G w$ adds incident edge prices. For $s\ge0$ the derivative of $-\int_0^s F_e(u)\,du$ equals $-F_e(s)$ and is nondecreasing. This integral term is convex even at a kink of $F_e$. For $0\le a\le1$, the endpoint sum at $a\lambda+(1-a)\lambda'$ equals $a c_e+(1-a)c'_e$. Applying convexity at these two endpoint sums and using
+\begin{align*}
+ \|a\lambda+(1-a)\lambda'\|_2^2
+ &=a\|\lambda\|_2^2+(1-a)\|\lambda'\|_2^2\\
+ &\quad-a(1-a)\|\lambda-\lambda'\|_2^2
+\end{align*}
+gives
+\begin{align*}
+ \Psi(a\lambda+(1-a)\lambda')
+ &\le a\Psi(\lambda)+(1-a)\Psi(\lambda')\\
+ &\quad-\tfrac12 a(1-a)\|\lambda-\lambda'\|_2^2 .
+\end{align*}
+This proves strong convexity with parameter one. In particular, if there were two distinct minimizers, their midpoint would have a strictly smaller value.
 
 Since $F_e\le1$ and $\lambda\ge0$,
 \[
