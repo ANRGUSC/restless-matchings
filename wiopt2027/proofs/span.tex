@@ -1,0 +1,99 @@
+\begin{proof}
+The difficulty is that a controller can remember a discrepancy forever. Even a single different observation could cause two copies of the same policy to choose different matchings from then on. We instead realize a policy in the second system which imitates the first system's actions. This lets us count discrepancies at the successive observations of each edge.
+
+\step{1}{Specify what the controller can simulate}
+Fix $Q$ and two initial labels $z,z'$. Call the run starting at $z$ virtual and the run starting at $z'$ real. Fix any randomized policy $\varphi$ in the virtual system. A history before slot $t$ consists of the initial label, past actions and the observations on those actions. Write
+\[
+ H^v_t=(z,A_1,X^v_{A_1,1},\ldots,A_{t-1},X^v_{A_{t-1},t-1})
+\]
+and define $H^r_t$ using $z'$ and real observations. Let $V_t,R_t$ be the respective labels computed from these histories. Initially they equal $z,z'$. A private seed $U_0$ supplies all the randomness of $\varphi$ and an independent sequence of uniforms supplies the simulations below. At time $t$ play
+\[
+ A_t=\varphi_t(H^v_t,U_0)
+\]
+in the real system as well. Its controller has stored $H^v_t$ from the preceding simulations. In particular it need not see any current state to choose $A_t$.
+
+For $e\in A_t$ let $p_e=b_e^Q(V_t)$, $q_e=b_e^Q(R_t)$. Choose the coupling $C_e$ in Preliminary Lemma~\ref{pre:couple} with the virtual observation first. After seeing the real observation $v$, draw a virtual value $u$ with probabilities
+\[
+ D_e(u\mid v)=C_e(u,v)/q_e(v)\qquad(q_e(v)>0).
+\]
+If $q_e(v)=0$, use any distribution there. This branch has conditional probability zero. Simulate separately on the selected edges and append the results to the virtual history.
+
+\step{2}{Verify the two marginal laws}
+Let $\mathcal D_t$ contain the paired past, the policy seed, the simulation randomness used so far and the current action, just before observing its outcome. Given the real past and the controller's private randomness used so far, the virtual past is computed data. It supplies no additional measurement of the autonomous paths. Thus the conditional law of the current real vector is the product of the $q_e$'s. Equivalently, one can generate the real process directly from its label kernel. Using fresh simulation randomness gives
+\begin{align*}
+ &\Pr(X^v_{A_t,t}=u,X^r_{A_t,t}=v\mid\mathcal D_t)\\
+ &\qquad=\prod_{e\in A_t}q_e(v_e)D_e(u_e\mid v_e)
+ =\prod_{e\in A_t}C_e(u_e,v_e).
+\end{align*}
+Summing over $v$ gives exactly the virtual product prediction. It depends only on the virtual history and action. Conditioning down to that history and the policy seed leaves it unchanged. Induction from $H^v_1=(z)$ proves that the virtual rewards have the law of $\varphi$ from $z$. Summing over $u$ gives the real prediction. The real policy is feasible from $z'$ because all auxiliary draws use only observed data and private randomness.
+
+\step{3}{Index disagreements by plays}
+Let $\sigma_{e,k}$ be the slot of the $k$th selection of $e$, with value $\infty$ if it never occurs. Put $M_{e,k}=1$ if that play occurs and the paired observations differ, and put it equal to zero otherwise. The first disagreement has probability at most one. For $k\ge2$, on $\{\sigma_{e,k}=t\}$ the previous selection occurred at some $s<t$ in both systems. Both ages are now $d=t-s$. If the observations at $s$ agreed, the laws are identical. Otherwise they are two rows of $Q_e^d$, whose distance is at most $\rho^d\le\rho$.
+
+The occurrence of play $k$ at $t$ is known before its outcome. On this event the previous disagreement is also known. Hence, with $D_t^e$ the indicator of a disagreement on edge $e$ in slot $t$ (zero off the action),
+\begin{align*}
+ \E M_{e,k}
+ &=\sum_{t\ge1}\E[\mathbf1_{\{\sigma_{e,k}=t\}}
+                         \E(D_t^e\mid\mathcal D_t)]\\
+ &\le\rho\sum_{t\ge1}\E[\mathbf1_{\{\sigma_{e,k}=t\}}M_{e,k-1}]\\
+ &=\rho\E[\mathbf1_{\{\sigma_{e,k}<\infty\}}M_{e,k-1}]\\
+ &\le\rho\E M_{e,k-1}.
+\end{align*}
+Nonnegativity justifies summation. We did not assume that the next selection time is independent of previous outcomes. Iterating and using monotone convergence,
+\begin{equation}
+ \E M_{e,k}\le\rho^{k-1},\qquad
+ \E\sum_{k\ge1}M_{e,k}\le\sum_{k\ge1}\rho^{k-1}=\Lambda .
+ \label{eq:coupling}
+\end{equation}
+For an edge with identical initial labels the first predictions agree whatever the first selection time. All its disagreement indicators then vanish almost surely.
+
+\step{4}{Compare optimal returns}
+Let $J=\{e:z_e\ne z'_e\}$. Because both actions coincide and each edge reward lies in $[0,1]$, for any weights $0\le a_t\le1$ and any finite $L$,
+\[
+ \left|\sum_{t=1}^L a_t(Y^v_t-Y^r_t)\right|
+ \le\sum_{e\in J}\sum_{k\ge1}M_{e,k}\quad\text{a.s.}
+\]
+Taking expectations with $a_t=1$ bounds the return of $\varphi$ from $z$ by the optimal real return from $z'$ plus $|J|\Lambda$. The real policy may depend on $\varphi$, but the bound does not. Take the supremum over $\varphi$ and interchange $z,z'$. This proves the finite-horizon assertion, including $L=0$.
+
+For $0<\gamma<1$ use $a_t=\gamma^{t-1}$. The discounted tail after $L$ is at most $H\gamma^L/(1-\gamma)$ in each run. Passing to the limit and repeating the two comparisons gives, for the optimal discounted return $V_\gamma$,
+\begin{equation}
+ |V_\gamma(z)-V_\gamma(z')|\le |J|\Lambda .\label{eq:discountspan}
+\end{equation}
+
+\step{5}{Derive the discounted equation}
+The zero-slot return is zero. With one more slot, condition on the first action and observation, then use the best remaining policy at each successor. A random choice among first actions can only average their returns. Thus the discounted finite-horizon recursion is~\eqref{eq:finiteDP} with the continuation multiplied by $\gamma$. The tail estimate above is uniform in the policy and label, so the finite-horizon optima converge uniformly to $V_\gamma$. Passing to the limit gives
+\[
+ V_\gamma(z)=\max_A\{\bar r_Q(z,A)+\gamma K_Q^A V_\gamma(z)\}.
+\]
+Here and below $K_Q^A V_\gamma(z)$ means the expectation of the function $V_\gamma$ at the next label, as in~\eqref{eq:kernel}.
+
+\step{6}{Remove the diverging constant}
+Fix a reference label $z_0$ and put
+\[
+ h_\gamma(z)=V_\gamma(z)-V_\gamma(z_0),\qquad
+ g_\gamma=(1-\gamma)V_\gamma(z_0).
+\]
+By~\eqref{eq:discountspan}, $|h_\gamma(z)|\le E\Lambda$. Since each slot earns between zero and $H$, $0\le g_\gamma\le H$. Substitution into the preceding Bellman equation uses $K_Q^A1=1$. Moving the constant continuation to the left gives
+\[
+ g_\gamma+h_\gamma(z)=
+ \max_A\{\bar r_Q(z,A)+\gamma K_Q^A h_\gamma(z)\}.
+\]
+
+Start with any sequence increasing to one. Extract a subsequence along which $g_\gamma$ converges. The label space is countable because there are finitely many edges and each records a finite state and an integer age or an initial law with elapsed time. Enumerate the labels. From the last subsequence extract one along which $h_\gamma$ converges at the first label, then at the second, and so on. Taking the $n$th member of the $n$th subsequence gives convergence at every fixed label. Call the limits $g_Q,h_Q$.
+
+For fixed $z,A$ there are only finitely many observation vectors. The expectation is therefore a finite sum of convergent terms. The maximum also passes to the limit since
+$|\max_i a_i-\max_i b_i|\le\max_i|a_i-b_i|$ for a finite index set. We obtain~\eqref{eq:ACOE}. Taking limits of the \emph{pairwise} inequalities~\eqref{eq:discountspan} gives both bounds on $h_Q$. Using only the absolute bound on the centered functions would lose a factor of two.
+
+\step{7}{Return to the finite horizon}
+Let $Z_t$ be the pre-action label and let $\mathcal F_t$ contain the history and chosen action through that decision. For every admissible policy, the maximizing property implies
+\[
+ \E[Y_t+h_Q(Z_{t+1})\mid\mathcal F_t]
+ \le g_Q+h_Q(Z_t).
+\]
+Take expectations, subtract the next-bias terms and add from $1$ to $L$. Each interior term appears once with each sign, leaving
+\[
+ \E_z\sum_{t=1}^L Y_t
+ \le Lg_Q+h_Q(z)-\E_z h_Q(Z_{L+1})\le Lg_Q+B_0 .
+\]
+Fix a maximizing action at every label, breaking ties in a fixed order. The first inequality is equality for that selector, so its return is at least $Lg_Q-B_0$. The optimum dominates this feasible return. Dividing by $L$ and letting $L$ grow proves that the selector attains gain $g_Q$ from every label and that no policy can exceed it in limiting expected average reward.
+\end{proof}

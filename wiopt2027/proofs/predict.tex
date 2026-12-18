@@ -1,0 +1,46 @@
+\begin{proof}
+We first compare two beliefs at the same age. We then assemble the individual errors into a bound for a matching. This order matters because ages can be arbitrarily large.
+
+\step{1}{Perturb one transition}
+Fix an edge, suppress its subscript on $P,Q$, and write $\epsilon_e=\max_x\TV(P(x,\cdot),Q(x,\cdot))$. For any common starting distribution $\mu$ and any destination set $F$,
+\begin{align*}
+ (\mu P)(F)-(\mu Q)(F)
+ &=\sum_x\mu(x)[P(x,F)-Q(x,F)]\\
+ &\le\sum_x\mu(x)\epsilon_e=\epsilon_e .
+\end{align*}
+Maximizing over $F$ proves the row bound for a mixture. Now put $a_d=\TV(\mu P^d,\mu Q^d)$. Insert the intermediate distribution $\mu P^d Q$. By the triangle inequality and Preliminary Lemma~\ref{pre:dob},
+\begin{align*}
+ a_{d+1}
+ &\le\TV(\mu P^d P,\mu P^d Q)\\
+ &\quad+\TV((\mu P^d)Q,(\mu Q^d)Q)\\
+ &\le\epsilon_e+\rho a_d.
+\end{align*}
+The first term pays for changing the last transition. In the second, both distributions undergo the same transition, so their earlier discrepancy contracts. Starting at $a_0=0$ gives
+\[
+ a_d\le\epsilon_e\sum_{j=0}^{d-1}\rho^j
+ =\epsilon_e\frac{1-\rho^d}{1-\rho}\le\Lambda\epsilon_e .
+\]
+This also holds at zero age with the empty sum. Taking $\mu=\delta_x$ proves~\eqref{eq:power}. Taking $\mu$ to be the common initial law proves the corresponding statement before the first observation, with the elapsed time included in the unobserved label.
+
+\step{2}{Control the expected reward}
+Fix $z,A$ and abbreviate $p_e=b_e^P(z)$ and $q_e=b_e^Q(z)$. Since $0\le r_e\le1$, equations~\eqref{eq:barreward} and~\eqref{eq:tvtest} imply
+\begin{align*}
+ |\bar r_P(z,A)-\bar r_Q(z,A)|
+ &\le\sum_{e\in A}|p_e r_e-q_e r_e|\\
+ &\le\sum_{e\in A}\TV(p_e,q_e)\\
+ &\le\Lambda\sum_{e\in A}\epsilon_e.
+\end{align*}
+Each summand is bounded by $\Lambda\Delta(P,Q)$, giving~\eqref{eq:rpert}.
+
+\step{3}{Compare the entire observation vector}
+Given the past and the chosen action, each model has a product law. Indeed, the action uses the observed past and fresh private randomness. Revealing the selected coordinates fixes those states and leaves the conditional laws of other independent coordinates unchanged. Independent transitions then give the product law at the next slot. Starting from independent initial laws proves this assertion by induction even for adaptive actions.
+
+Draw a maximal pair $(X_e,X'_e)$ for each selected edge independently of the other pairs. The first vector has law $\bigotimes_{e\in A}p_e$ and the second has law $\bigotimes_{e\in A}q_e$. For any event $D$ on observation vectors,
+\begin{align*}
+ \Pr(X_A\in D)-\Pr(X'_A\in D)
+ &\le\Pr(X_A\ne X'_A)\\
+ &\le\sum_{e\in A}\Pr(X_e\ne X'_e)\\
+ &=\sum_{e\in A}\TV(p_e,q_e).
+\end{align*}
+For a set of next labels $B$, take $D=\{x_A:U(z,A,x_A)\in B\}$. This preimage has the same definition in both models. Maximizing over $B$ gives~\eqref{eq:kpert}. For an empty matching both updates simply age all labels and the difference is zero.
+\end{proof}

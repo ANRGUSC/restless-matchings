@@ -28,6 +28,11 @@
 \newcommand{\Reg}{\mathcal R}
 
 \newtheorem{theorem}{Theorem}
+\ifdefined\fullpaper
+\newtheorem{prelim}{Preliminary Lemma}
+\newcommand{\step}[2]{\par\smallskip\noindent\textbf{Step #1. #2.}\enspace}
+\setlength{\emergencystretch}{1.5em}
+\fi
 \newtheorem{lemma}{Lemma}
 \newtheorem{proposition}{Proposition}
 \newtheorem{corollary}{Corollary}
@@ -226,6 +231,9 @@ How long should the scheduler explore? For fixed graph and mixing parameters, ob
 
 Assume the minimum in the maximum-row-total-variation projection onto $\cP$ is attained, and fix any minimizing rule. If a state has no observed departures, the generic CCM estimator assigns that row a point mass at the state, while the redraw learner uses the uniform distribution. The visit-count bound in Lemma~\ref{lem:estimate} ensures all rows have observed departures on its high-probability event.
 
+\ifdefined\fullpaper
+\input{proofs/tools}
+\fi
 \begin{lemma}[Uniform transition estimation]\label{lem:estimate}
 There are numerical constants $c_0,c_1,c_2$ such that, if
 \begin{equation}
@@ -239,26 +247,7 @@ then the projected CCM estimate satisfies, with probability at least $1-\delta$,
 The union is over $ES$ transition rows, not matchings.
 \end{lemma}
 \ifdefined\fullpaper
-\begin{proof}
-Fix an edge $e$ and a state $x$. Write $X_0,\ldots,X_q$ for the states observed in this edge's single cover block. The $q$ eligible transitions are $(X_i,X_{i+1})$, $0\le i<q$; no transition crosses a block boundary. For a destination subset $F\subseteq\cS_e$, put $I_i=\mathbf1\{X_i=x\}$ and $P_e(x,F)=\sum_{j\in F}P_e(x,j)$. Define the departure count and centered destination count by
-\[
- N=\sum_{i=0}^{q-1}I_i,\qquad
- M_F=\sum_{i=0}^{q-1}I_i\big(\mathbf1\{X_{i+1}\in F\}-P_e(x,F)\big).
-\]
-When $N>0$, $M_F/N$ is the empirical row's error on $F$.
-
-\emph{Lower-bound the count.} The initial origin $X_0$ may have any law. For $1\le i<q$, conditional on the past through $X_{i-1}$, $I_i$ has mean at least $p_0$. Since $N\ge\sum_{i=1}^{q-1}I_i$, iterating the conditional multiplicative Chernoff bound gives, for $k=p_0(q-1)/2$,
-\[
- \Pr(N<k)\le \exp[-p_0(q-1)/8].
-\]
-\emph{Control the error at this random count.} Given the past through $X_i$, the $i$th summand in $M_F$ is centered and has range of length $I_i$. Conditional Hoeffding and iteration give $\E\exp(\lambda M_F-\lambda^2N/8)\le1$. On $\{M_F\ge rN,\ N\ge k\}$, choosing $\lambda=4r$ makes the exponent at least $2r^2 k$. Thus this event has probability at most $e^{-2kr^2}$.
-
-Total variation is the maximum positive discrepancy over destination subsets (the complement accounts for the other sign). Across all rows the probability of either a low count or empirical TV error above $r$ on a row with sufficient count is at most
-\[
- ES\,e^{-p_0(q-1)/8}+ES\,2^S e^{-2kr^2}.
-\]
-The stated lower bound on $q$ makes the first term at most $\delta/2$. Taking $r^2=\log(2ES\,2^S/\delta)/(2k)$ does the same for the second. Except on an event of probability at most $\delta$, every empirical row is within $r$ of its true row in TV. Since $P$ is feasible, a nearest feasible model lies within $r$ of the empirical model and hence within $2r$ of $P$. Absorbing numerical factors into $c_0$ gives~\eqref{eq:confidence}.
-\end{proof}
+\input{proofs/estimate}
 \else
 \noindent\emph{Argument.} For one edge's block $X_0,\ldots,X_q$, fix an origin $x$ and a destination set $F$. Put $I_i=\mathbf1\{X_i=x\}$. The departure count and centered count into $F$ are
 \[
@@ -281,31 +270,15 @@ For every information label $z$ and matching $A$,
 \end{align}
 \end{lemma}
 \ifdefined\fullpaper
-\begin{proof}
-Fix $e$ and write $\epsilon_e=\max_x\TV(P_e(x,\cdot),Q_e(x,\cdot))$. For $d\ge1$, telescope the powers starting from the state $x$:
-\[
- \delta_xP_e^d-\delta_xQ_e^d
- =\sum_{i=0}^{d-1}\delta_xP_e^i(P_e-Q_e)Q_e^{d-1-i}.
-\]
-The row mixture $\delta_xP_e^i(P_e-Q_e)$ has mass zero and TV norm at most $\epsilon_e$. Each subsequent $Q_e$ contracts its norm by at most $\rho$. Summing the geometric series bounds the TV distance by $\Lambda\epsilon_e$; at $d=0$ it is zero. The same bound holds from a common initial law by averaging over $x$. Applying it at the last state and age in~\eqref{eq:belief} therefore gives
-\[
- \TV(b_e^P(z),b_e^Q(z))\le\Lambda\epsilon_e\le\Lambda\Delta(P,Q).
-\]
-
-\emph{Reward.} Since $0\le r_e\le1$, changing edge $e$'s belief changes its expected reward by at most this TV distance. Summing over $e\in A$ in~\eqref{eq:barreward} proves~\eqref{eq:rpert}.
-
-\emph{Next label.} Conditional on $z,A$, the selected observations under model $R$ have product law $\bigotimes_{e\in A} b_e^R(z)$. Replacing one factor at a time gives
-\[
- \TV\!\left(\bigotimes_{e\in A} b_e^P(z),\bigotimes_{e\in A} b_e^Q(z)\right)
- \le\sum_{e\in A}\TV(b_e^P(z),b_e^Q(z)).
-\]
-Applying the same deterministic update $x_A\mapsto U(z,A,x_A)$ to both laws cannot increase this distance, proving~\eqref{eq:kpert}. Thus for a bounded continuation value $v$, the change in its expectation is at most $\spn(v)$ times the next-label TV distance. Lemma~\ref{lem:biaspert} sharpens this estimate for a bias whose variation is bounded separately on each edge.
-\end{proof}
+\input{proofs/predict}
 \else
 \noindent\emph{Argument.} Telescope from $\delta_x$ and sum the geometric contractions. At the age in~\eqref{eq:belief} this gives $\TV(b_e^P(z),b_e^Q(z))\le\Lambda\Delta(P,Q)$, also from a common initial law by averaging. Summing expected-reward errors gives~\eqref{eq:rpert}. For~\eqref{eq:kpert}, replace one factor at a time in the conditional product law of $X_A$. Its TV change bounds the TV change after the deterministic update $U$.
 \fi
 
 
+\ifdefined\fullpaper
+\subsection{Why old observations have bounded value}
+\fi
 \begin{lemma}[Observation-indexed bias span]\label{lem:span}
 For every $Q\in\cP$, the information-state control problem has an ACOE solution~\eqref{eq:ACOE} with
 \begin{equation}
@@ -315,7 +288,18 @@ If two labels differ only in the information coordinate of edge $e$, then $|h_Q(
 \begin{equation}
 V_{Q,L}^*(z)\le Lg_Q+B_0.                                            \label{eq:bridge}
 \end{equation}
+\ifdefined\fullpaper
+In fact $|V^*_{Q,L}(z)-Lg_Q|\le B_0$ and
+\[
+ |V^*_{Q,L}(z)-V^*_{Q,L}(z')|
+ \le\Lambda\,|\{e:z_e\ne z'_e\}|
+\]
+for every $L\ge0$.
+\fi
 \end{lemma}
+\ifdefined\fullpaper
+\input{proofs/span}
+\else
 \begin{proof}
 \emph{Couple the observations.} A coupling draws a pair of observations with the prescribed marginal laws; a maximal coupling makes their disagreement probability equal to their TV distance. Fix two initial information labels and a policy in the first system.  In the second system, run the same actions using a private virtual history.  At each selected edge observation, maximally couple the real and virtual predictive laws and feed the virtual observation to the policy.  Let $M_{e,k}$ indicate disagreement at the $k$th time edge $e$ is selected.  If the preceding observations agree, the next predictions agree; otherwise a gap of at least one transition contracts their total variation by at most $\rho$.  Even under adaptive selection,
 \begin{equation}
@@ -333,6 +317,7 @@ Indeed, the ACOE gives $\bar r_Q(z,A)\le g_Q+h_Q(z)-K_Q^Ah_Q(z)$ for every actio
 \fi
 \end{proof}
 
+\fi
 \begin{lemma}[Componentwise ACOE perturbation]\label{lem:biaspert}
 For $R\in\{P,Q\}$ and the bias $h_R$ of Lemma~\ref{lem:span},
 \begin{equation}

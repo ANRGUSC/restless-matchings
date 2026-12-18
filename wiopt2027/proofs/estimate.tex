@@ -1,0 +1,85 @@
+\begin{proof}
+We prove the more explicit assertion that
+\begin{align}
+ q&\ge16p_0^{-1}\log(4ES/\delta)
+ \quad\Longrightarrow\nonumber\\
+ \Delta(P,\widehat P)&\le4\sqrt{\frac{S+\log(2ES/\delta)}{p_0q}}
+ .
+ \label{eq:explicit}
+\end{align}
+The conclusion holds with probability at least $1-\delta$. Thus $c_1=16,c_2=4,c_0=4$ suffice in the common notation of the lemma. All logarithms without a subscript are natural.
+
+\step{1}{Separate visits from outcomes}
+Fix an edge and an origin $x$. Denote its consecutive observations by $X_0,\ldots,X_q$, and its past through $X_i$ by $\mathcal D_i=\sigma(X_0,\ldots,X_i)$. We may include the history before the block in each $\mathcal D_i$. No assumption about the starting distribution is needed. For $0\le i<q$ define $I_i=\mathbf1_{\{X_i=x\}}$, and for a set $F$ of destinations let $p_F=P_e(x,F)$. Write
+\begin{align*}
+ N&=\sum_{i=0}^{q-1}I_i,&
+ D_i&=I_i(\mathbf1_{\{X_{i+1}\in F\}}-p_F),&
+ M_F&=\sum_{i=0}^{q-1}D_i .
+\end{align*}
+Each visit to $x$ by time $q-1$ contributes exactly one departure. If $N>0$, the empirical row $\widetilde P_e$ satisfies
+\[
+ \widetilde P_e(x,F)-p_F
+ =\frac{\sum_i I_i\mathbf1_{\{X_{i+1}\in F\}}-Np_F}{N}
+ =M_F/N.
+\]
+The denominator depends on the same path as the numerator. We will bound a joint event involving both.
+
+\step{2}{Secure enough departures}
+Ignore $X_0$ for the lower bound. Let $N'=\sum_{i=1}^{q-1}I_i$, $\mu=p_0(q-1)$ and $k=\mu/2$. Given $\mathcal D_{i-1}$, the probability of $I_i=1$ is $P_e(X_{i-1},x)\ge p_0$. For $\lambda>0$,
+\begin{align*}
+ \E[e^{-\lambda I_i}\mid\mathcal D_{i-1}]
+ &=1-(1-e^{-\lambda})P_e(X_{i-1},x)\\
+ &\le \exp[-p_0(1-e^{-\lambda})].
+\end{align*}
+All earlier factors are measurable at this conditioning time. Removing one factor at a time by the tower rule gives
+$\E e^{-\lambda N'}\le e^{-\mu(1-e^{-\lambda})}$.
+Since $N\ge N'$, Markov's inequality gives
+\begin{align*}
+ \Pr(N<k)&\le\Pr(e^{-\lambda N'}>e^{-\lambda k})\\
+ &\le\exp\{\mu(\lambda/2-1+e^{-\lambda})\}.
+\end{align*}
+With $\lambda=\log 2$, the exponent is $-\mu(1-\log 2)/2\le-\mu/8$. In particular the bound includes the event $N=0$.
+
+\step{3}{Control the numerator at the observed count}
+Here we condition one step later. Given $\mathcal D_i$ we know whether the transition starts at $x$. Its centered increment satisfies
+\[
+ \E[D_i\mid\mathcal D_i]
+ =I_i(P_e(X_i,F)-p_F)=0.
+\]
+If $I_i=0$ the increment vanishes. Otherwise the two possible values are $-p_F$ and $1-p_F$. The interval length is $I_i$, whose square is also $I_i$. Preliminary Lemma~\ref{pre:hoeff} gives
+\[
+ \E[\exp(\lambda D_i-\lambda^2 I_i/8)
+        \mid\mathcal D_i]\le1.
+\]
+For $j\le q$ let $W_j$ be the product of these exponential factors over $0\le i<j$, so $W_0=1$. Because $W_j$ is $\mathcal D_j$-measurable,
+$\E[W_{j+1}\mid\mathcal D_j]\le W_j$. Hence
+\[
+ \E W_q=\E\exp(\lambda M_F-\lambda^2N/8)\le1.
+\]
+Take $\lambda=4r$ for $r>0$. On $\{M_F\ge rN,N\ge k\}$ the exponent is at least $(4r^2-2r^2)N\ge2r^2k$. A second application of Markov's inequality gives
+\[
+ \Pr(M_F\ge rN,\ N\ge k)\le e^{-2kr^2}.
+\]
+Conditioning on a final value of $N$ would have exposed future states when centering $D_i$. The exponential bound avoids that problem.
+
+\step{4}{Pass from subsets to rows}
+On $N\ge k>0$, equation~\eqref{eq:tvset} identifies empirical row TV with $\max_F M_F/N$. There are at most $2^S$ choices of $F$. The low-count event is common to them all. A union bound first over subsets and then over at most $ES$ rows gives failure probability at most
+\[
+ ES e^{-p_0(q-1)/8}+ES\,2^S e^{-2kr^2}.
+\]
+The assumed threshold gives $q\ge2$, so $q-1\ge q/2$ and the first term is at most $\delta/4$. Choose
+\[
+ r^2=\frac{S\log2+\log(2ES/\delta)}{p_0(q-1)}.
+\]
+Then $2k=p_0(q-1)$ makes the second term $\delta/2$. This leaves probability at least $1-\delta$ for simultaneous accuracy. No independence across rows is required.
+
+\step{5}{Project the empirical model}
+On this event $\Delta(P,\widetilde P)\le r$. The true model is a feasible competitor in the projection. Thus
+\begin{align*}
+ \Delta(P,\widehat P)
+ &\le\Delta(P,\widetilde P)+\Delta(\widetilde P,\widehat P)\\
+ &\le 2r
+ \le 2\sqrt{2}\sqrt{\frac{S+\log(2ES/\delta)}{p_0q}} .
+\end{align*}
+Rounding the numerical coefficient up to four proves~\eqref{eq:explicit}. Unvisited rows can be assigned either convention specified above because every row is visited on this event.
+\end{proof}

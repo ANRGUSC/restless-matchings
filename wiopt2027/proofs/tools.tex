@@ -1,0 +1,72 @@
+\subsection{Three probability tools}
+We will use concentration to learn a row, coupling to compare two observation histories, and contraction to control the effect of an old observation. We give the details because each argument will be applied conditionally, after some of the observations are already known.
+
+\begin{prelim}[Conditional Hoeffding]\label{pre:hoeff}
+Let $\mathcal D$ be a sigma field. Suppose $\E[Z\mid\mathcal D]=0$ and $a\le Z\le b$ almost surely, where the endpoints are finite and $\mathcal D$-measurable. For every real $\lambda$,
+\[
+ \E[e^{\lambda Z}\mid\mathcal D]
+ \le \exp\{\lambda^2(b-a)^2/8\}\quad\text{a.s.}
+\]
+\end{prelim}
+\begin{proof}
+The endpoints are known when we condition. The conditional mean lies between them, so $a\le0\le b$. On $a=b$ we have $Z=0$. Otherwise put $d=b-a$, $p=-a/d$ and $s=\lambda d$. Convexity bounds the exponential on the interval by the line through its endpoint values:
+\[
+ e^{\lambda Z}\le \frac{b-Z}{d}e^{\lambda a}
+                      +\frac{Z-a}{d}e^{\lambda b}.
+\]
+Taking conditional expectations replaces the two weights by $1-p$ and $p$. Thus the logarithm of our upper bound is
+\[
+ \psi(s)=\log(1-p+p e^s)-ps.
+\]
+We have $\psi(0)=\psi'(0)=0$. For $u=p e^s/(1-p+p e^s)$, differentiation gives
+$\psi''(s)=u(1-u)\le1/4$. Taylor's formula with its integral remainder gives, for either sign of $s$,
+\[
+ \psi(s)=s^2\int_0^1(1-t)\psi''(ts)\,dt\le s^2/8.
+\]
+Exponentiating proves the claim. All computations may first be restricted to the events $|a|+|b|\le n$, $d\ge1/n$ and then extended by taking their union.
+\end{proof}
+
+For laws $p,q$ on a finite set, the signed difference has total mass zero. The sum of its positive entries therefore equals the sum of the magnitudes of its negative entries. A set $F$ collects at most the positive mass, and $F=\{x:p(x)>q(x)\}$ collects all of it. Consequently
+\begin{align}
+ \TV(p,q)&=\max_F[p(F)-q(F)]\nonumber\\
+ &=1-\sum_x\min\{p(x),q(x)\}.\label{eq:tvset}
+\end{align}
+Taking complements reverses the difference. For $a\le f\le b$, subtracting $a$ from $f$ leaves $(p-q)f$ unchanged. Bounding $f-a$ by $b-a$ on the positive entries and interchanging $p,q$ gives
+\begin{equation}
+ |pf-qf|\le(b-a)\TV(p,q).\label{eq:tvtest}
+\end{equation}
+Here $pf=\sum_x p(x)f(x)$. This estimate will apply to a continuation value as well as to a reward.
+
+\begin{prelim}[Maximal coupling]\label{pre:couple}
+There is a joint law $C$ of $(X,Y)$ with marginal laws $p,q$ and $\Pr(X\ne Y)=\TV(p,q)$.
+\end{prelim}
+\begin{proof}
+Set $c_x=\min(p(x),q(x))$, $m=1-\sum_xc_x$. Every joint law has diagonal mass at $(x,x)$ at most $c_x$. Thus disagreement has probability at least $m$. Assign all the available diagonal mass first. When $m=0$ this completes the construction. Otherwise put
+\[
+ C(x,y)=\mathbf1_{\{x=y\}}c_x+
+             \frac{(p(x)-c_x)(q(y)-c_y)}{m}.
+\]
+Both residual vectors are nonnegative and sum to $m$. Summing over $y$ gives $c_x+p(x)-c_x=p(x)$, and summing over $x$ gives $q(y)$. At each $x$ at least one residual vanishes. Hence the second term puts no mass on the diagonal and the lower bound is attained.
+\end{proof}
+
+\begin{prelim}[Dobrushin contraction]\label{pre:dob}
+For any stochastic matrix $Q$ on a finite set,
+\[
+ \TV(pQ,qQ)\le\operatorname{Dob}(Q)\TV(p,q).
+\]
+In particular, if $\operatorname{Dob}(Q)\le\rho$, the factor after $d$ transitions is at most $\rho^d$.
+\end{prelim}
+\begin{proof}
+If $m=\TV(p,q)=0$ there is nothing to prove. Otherwise $\alpha=(p-q)_+/m$ and $\beta=(q-p)_+/m$ are probability vectors, with positive parts taken entrywise. Since each sums to one, for any set $F$,
+\begin{align*}
+ &(pQ)(F)-(qQ)(F)\\
+ &\quad=m\sum_{i,j}\alpha_i\beta_j[Q(i,F)-Q(j,F)]\\
+ &\quad\le m\sum_{i,j}\alpha_i\beta_j\operatorname{Dob}(Q)
+ =m\operatorname{Dob}(Q).
+\end{align*}
+Maximize over $F$ using~\eqref{eq:tvset}. Reapply the inequality to the two new distributions at each step, starting with factor one for $d=0$.
+\end{proof}
+A useful interpretation of the regularity assumption follows immediately. Two rows of an $s$-state matrix with entries at least $p_0$ overlap by at least $sp_0$. Equation~\eqref{eq:tvset} then bounds the contraction coefficient by $1-sp_0$.
+
+\subsection{Learning from consecutive observations}
+The shift in~\eqref{eq:cover} maps distinct user indices to distinct channels because $m\le n$. For a fixed $(i,j)$ exactly one shift, $c=(j-i)\bmod n$, selects it. Thus a block gives every edge in it an uninterrupted path with $q$ transitions. Adjacent transitions share a state. Our concentration argument must accommodate this dependence.
