@@ -1,40 +1,77 @@
 \begin{proof}
-We show first that every row redraws from the same distribution, possibly at a different rate. Stationarity will then force the rates to agree. Throughout, the state space has at least two elements as in the model.
+Let $P$ be a strictly positive transition matrix on a finite state space $\cS$ with $s=|\cS|\ge2$. We first show that the rows of $P^t$ converge to a common probability distribution as $t$ tends to infinity.
 
-Let $s$ be the number of states and $p_*=\min_{i,j}P(i,j)>0$. A stationary probability vector exists: take a convergent subsequence of the averages $\mu_n=n^{-1}\sum_{t=0}^{n-1}\mu P^t$ in the finite simplex. Since
+For any probability distribution $\mu$ on $\cS$ and any integer $n\ge1$, put
 \[
- \mu_nP-\mu_n=(\mu P^n-\mu)/n\longrightarrow0 ,
+ \mu_n=\frac1n\sum_{t=0}^{n-1}\mu P^t .
 \]
-its limit $\pi$ satisfies $\pi P=\pi$. Every $\pi_j=\sum_i\pi_iP(i,j)\ge p_*$. By Preliminary Lemma~\ref{pre:dob} and the overlap of any two rows,
-\[
- \TV(\delta_i P^t,\pi)\le(1-sp_*)^t\TV(\delta_i,\pi).
-\]
-Hence $P^t(i,j)\to\pi_j$ for every $i,j$. The same contraction applied to two stationary laws proves uniqueness.
+Each $\mu_n$ is a probability distribution. Since $\cS$ is finite, there is a subsequence along which every coordinate of $\mu_n$ converges. Denote the limiting distribution by $\pi$. Now
+\begin{align*}
+ \mu_n P-\mu_n
+ &=\frac1n\left(\sum_{t=1}^n\mu P^t-\sum_{t=0}^{n-1}\mu P^t\right)\\
+ &=\frac1n(\mu P^n-\mu).
+\end{align*}
+Each coordinate of the last expression is at most $1/n$ in absolute value. Taking limits along the chosen subsequence therefore gives $\pi P=\pi$.
 
-Assume separability. Fix an origin $i$ and any $j\ne i$. Since $P(i,j)>0$ and $f_i(1)>0$, the weight $\nu(i,j)$ is positive. Dividing by it gives
+Put $p_*=\min_{i,j}P(i,j)$. By strict positivity and finiteness $p_*>0$. For any $j$, stationarity gives
+\[
+ \pi_j=\sum_i\pi_i P(i,j)\ge p_*\sum_i\pi_i=p_*.
+\]
+Also, for any $i,i'$,
+\begin{align*}
+ \TV(P(i,\cdot),P(i',\cdot))
+ &=1-\sum_j\min\{P(i,j),P(i',j)\}\\
+ &\le1-sp_*<1 .
+\end{align*}
+Since $\pi P^t=\pi$, Preliminary Lemma~\ref{pre:dob} gives
+\begin{align*}
+ |P^t(i,j)-\pi_j|&\le\TV(\delta_iP^t,\pi P^t)\\
+ &\le(1-sp_*)^t\TV(\delta_i,\pi)\longrightarrow0 .
+\end{align*}
+The first inequality follows by taking the singleton set $\{j\}$ in the definition of total variation. In particular, the limit $\pi_j$ is the same for every starting state $i$.
+
+Now suppose that~\eqref{eq:monosep} holds at every positive integer age. Fix a state $i$. For any $j\ne i$ we have
+\[
+ P^t(i,j)=f_i(t)\nu(i,j),\qquad t\ge1 .
+\] Since $P(i,j)>0$ and $f_i(1)>0$, the weight $\nu(i,j)$ is positive. Dividing by it gives
 \[
  f_i(t)=\frac{P^t(i,j)}{\nu(i,j)}
  \longrightarrow \ell_i=\frac{\pi_j}{\nu(i,j)}>0 .
 \]
-The left side is the same sequence whichever off-diagonal destination is used, so the limit is common to the row. Set $c_i=f_i(1)/\ell_i$. Monotonicity gives $0<c_i\le1$. For $j\ne i$,
+The left side is the same sequence whichever off-diagonal destination is used, so the limit is common to the row. In particular $\nu(i,j)=\pi_j/\ell_i$ for each $j\ne i$. Since $f_i$ is nondecreasing and $f_i(1)>0$, we have $0<f_i(1)\le\ell_i$. Set $c_i=f_i(1)/\ell_i$, so $0<c_i\le1$. For $j\ne i$,
 \[
  P(i,j)=f_i(1)\nu(i,j)=c_i\pi_j .
 \]
-Subtracting the off-diagonal sum from one gives $P(i,i)=1-c_i+c_i\pi_i$. Thus the entire row is $(1-c_i)\delta_i+c_i\pi$.
+The diagonal entry is determined by the row sum:
+\[
+ P(i,i)=1-\sum_{j\ne i}P(i,j)
+ =1-c_i\sum_{j\ne i}\pi_j=1-c_i+c_i\pi_i .
+\] Thus the entire row is $(1-c_i)\delta_i+c_i\pi$.
 
 In column $j$ stationarity now reads
 \begin{align*}
  \pi_j&=\sum_i\pi_i[(1-c_i)\mathbf1_{\{i=j\}}+c_i\pi_j]\\
  &=\pi_j(1-c_j)+\pi_j\sum_i\pi_i c_i .
 \end{align*}
-Divide by $\pi_j>0$ and rearrange. Every $c_j$ equals the same weighted average $\sum_i\pi_i c_i$. Denote it by $c$. Then $\theta=1-c\in[0,1)$ and $P=\theta I+(1-\theta)\mathbf1\pi^\top$ in the column-vector convention for $\pi$.
+Since $\pi_j>0$, dividing by $\pi_j$ gives
+\[
+ 1=1-c_j+\sum_i\pi_i c_i,\qquad
+ c_j=\sum_i\pi_i c_i .
+\]
+The expression on the right does not depend on $j$. Thus all the $c_j$ have the same value, say $c$. Putting $\theta=1-c$, we have $0\le\theta<1$ and
+\[
+ P(i,j)=\theta\mathbf1\{i=j\}+(1-\theta)\pi_j
+\]
+for all $i,j$. This proves one direction.
 
-Let $R$ have each row equal to $\pi$. Then $R^2=R$ because $\sum_j\pi_j=1$. For a redraw matrix,
+Conversely, suppose $P$ has this form. Let $R(i,j)=\pi_j$ for all $i,j$. Then $(R^2)(i,j)=\sum_k\pi_k\pi_j=\pi_j$, so $R^2=R$. We claim that $P^t=\theta^t I+(1-\theta^t)R$ for all $t\ge1$. The assertion holds at $t=1$. If it holds at age $t$, then
 \begin{align*}
- P&=R+\theta(I-R),\\
- R(I-R)&=(I-R)R=0,\qquad (I-R)^2=I-R .
+ P^{t+1}
+ &=(\theta^t I+(1-\theta^t)R)(\theta I+(1-\theta)R)\\
+ &=\theta^{t+1}I+\theta^t(1-\theta)R+(1-\theta^t)R\\
+ &=\theta^{t+1}I+(1-\theta^{t+1})R .
 \end{align*}
-Multiplying repeatedly gives $P^t=R+\theta^t(I-R)$ for $t\ge1$. Off the diagonal this is $(1-\theta^t)\pi_j$. Take $f_i(t)=1-\theta^t$ and $\nu(i,j)=\pi_j$. The factor is positive at one and has increment $(1-\theta)\theta^t\ge0$. At $\theta=0$ every positive age already has law $\pi$. For $0<\theta<1$ the factor approaches one without becoming constant, explaining the need for truncation in the finite planner.
+Here the second equality uses $RP=\theta R+(1-\theta)R^2=R$. This proves the claim by induction. Off the diagonal this is $(1-\theta^t)\pi_j$. Take $f_i(t)=1-\theta^t$ and $\nu(i,j)=\pi_j$. The factor is positive at one and has increment $(1-\theta)\theta^t\ge0$. At $\theta=0$ every positive age already has law $\pi$. For $0<\theta<1$ the factor approaches one without becoming constant, explaining the need for truncation in the finite planner.
 
 In a binary chain the two probabilities of reaching state one differ by $b-a=\theta$. For $b\ge a$ the choice $\omega=(1-b,a)$ has sum $1-\theta$ and reproduces both rows. If $b<a$, no nonnegative persistence gives these rows. The general learning guarantee still applies under its regularity assumptions.
 \end{proof}
