@@ -1,0 +1,55 @@
+\begin{proof}
+The oracle is allowed to use the first slots differently from the learner. We will place a single deterministic upper bound on its entire return and compare the learner to that bound after each possible exploration history.
+
+\step{1}{Freeze the information at commitment}
+Write $\tau=C(q+1)$, $L=T-\tau$, and let $\mathcal D$ contain the observations, actions and private choices through exploration. Then $\widehat P$ and $Z_{\tau+1}$ are known given $\mathcal D$. Define
+\[
+ \mathcal B=\{\Delta(P,\widehat P)\le\beta(q,\delta)\},
+ \qquad D_0=H(\Lambda+\Lambda^2).
+\]
+By Lemma~\ref{lem:estimate}, $\Pr(\mathcal B^c)\le\delta$. The event belongs to $\mathcal D$ for a fixed true model. Given this history, the next prediction is the one at $Z_{\tau+1}$ under $P$. The exploitation policy uses the selector of the now fixed model $\widehat P$. Thus Lemmas~\ref{lem:biaspert} and~\ref{lem:transfer} give on $\mathcal B$
+\[
+ \E_P\left[\sum_{t=\tau+1}^T Y_t\mid\mathcal D\right]
+ \ge Lg_P-2LD_0\beta(q,\delta)-B_0 .
+\]
+Uniformity in the initial label is essential here. The fitted matrix and the label are computed from the same data.
+
+\step{2}{Keep the comparator's own history}
+Let $W=V^*_{P,T}(z_1)$. This is a number determined before either policy acts. By Lemma~\ref{lem:span}, $W\le Tg_P+B_0$. Let $R(\mathcal D)=W-\E_P[\sum_{t=1}^T Y_t\mid\mathcal D]$. The learner's cover rewards are nonnegative. On $\mathcal B$,
+\begin{align*}
+ R(\mathcal D)
+ &\le Tg_P+B_0-\{Lg_P-2LD_0\beta-B_0\}\\
+ &=\tau g_P+2LD_0\beta+2B_0\\
+ &\le HC(q+1)+2TD_0\beta+2B_0 ,
+\end{align*}
+where $\beta=\beta(q,\delta)$ and $g_P\le H$. One endpoint comes from the oracle's horizon and one from exploitation. We never require the oracle to visit the learner's label at commitment.
+
+\step{3}{Average over the estimate}
+For any history, $W\le HT$ and learner reward is nonnegative, so $R(\mathcal D)\le HT$. The tower rule therefore yields
+\begin{align*}
+ \Reg_T(P)
+ &=\E[\mathbf1_{\mathcal B}R(\mathcal D)]
+   +\E[\mathbf1_{\mathcal B^c}R(\mathcal D)]\\
+ &\le HC(q+1)+2TD_0\beta+2B_0+\delta HT .
+\end{align*}
+This also covers $L=0$. The conditional difference itself can be negative, which is harmless because the upper bound on the good event is nonnegative.
+
+\step{4}{Optimize the integer block length}
+For $T>1$ choose $\delta=1/T$. Write
+\begin{align*}
+ a&=HC,\\
+ b&=2c_0D_0\sqrt{(S+\log(c_2EST))/p_0},\\
+ q_{\min}&=\left\lceil c_1p_0^{-1}\log(c_2EST)\right\rceil .
+\end{align*}
+Apart from $a+2B_0+H$, the bound is $f(q)=aq+bTq^{-1/2}$. For positive real $x$,
+\[
+ f'(x)=a-\frac{bT}{2x^{3/2}},\qquad
+ f''(x)=\frac{3bT}{4x^{5/2}}>0 .
+\]
+The stationary point $x_*=(bT/(2a))^{2/3}$ is the unique minimizer. There $bT/\sqrt{x_*}=2ax_*$, so $f(x_*)=3ax_*$. Choose $q=\max\{q_{\min},\lceil x_*\rceil\}$. Then $x_*\le q\le x_*+1+q_{\min}$, giving
+\begin{align*}
+ f(q)&\le 3ax_*+a(1+q_{\min})\\
+ &=3\cdot2^{-2/3}a^{1/3}(bT)^{2/3}+a(1+q_{\min}).
+\end{align*}
+Substituting $a,b$ yields~\eqref{eq:optimized}. The cover must fit. For fixed parameters $x_*/T\to0$ and $q_{\min}/T\to0$, so it fits eventually. At an earlier horizon with no feasible block length, the elementary bound $HT$ remains available. Only the row union and the number of edges selected per slot entered the statistical calculation.
+\end{proof}

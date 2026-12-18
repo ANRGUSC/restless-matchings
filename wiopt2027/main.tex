@@ -318,6 +318,9 @@ Indeed, the ACOE gives $\bar r_Q(z,A)\le g_Q+h_Q(z)-K_Q^Ah_Q(z)$ for every actio
 \end{proof}
 
 \fi
+\ifdefined\fullpaper
+\subsection{From prediction errors to regret}
+\fi
 \begin{lemma}[Componentwise ACOE perturbation]\label{lem:biaspert}
 For $R\in\{P,Q\}$ and the bias $h_R$ of Lemma~\ref{lem:span},
 \begin{equation}
@@ -333,13 +336,7 @@ c_\sharp(P,Q)\le H(\Lambda+\Lambda^2)\Delta(P,Q),                         \label
 Here $c_\sharp$ is the supremum over $z,A$ and $R\in\{P,Q\}$ of $|\bar r_P-\bar r_Q|+|(K_P^A-K_Q^A)h_R|$ at that label and action.
 \end{lemma}
 \ifdefined\fullpaper
-\begin{proof}
-Order the edges of $A$. In the product observation law, replace their $Q$-beliefs by $P$-beliefs in that order. Consecutive products agree on all factors except one, say $e$. With the other selected observations fixed, the function $x_e\mapsto h_R(U(z,A,x_A))$ varies by at most $\Lambda$ by Lemma~\ref{lem:span}, since only the next label of $e$ changes. The difference of its two expectations is at most
-\[
- \Lambda\,\TV(b_e^P(z),b_e^Q(z))\le\Lambda^2\epsilon_e
-\]
-by the edgewise estimate in Lemma~\ref{lem:tensor}. Average over the other factors and sum these differences to get~\eqref{eq:biaspert}. Add the reward bound~\eqref{eq:rpert}, use $\epsilon_e\le\Delta(P,Q)$ and $|A|\le H$, and take the supremum to obtain~\eqref{eq:csharp}.
-\end{proof}
+\input{proofs/perturb}
 \else
 \noindent\emph{Argument.} Replacing one observation law changes one next-label coordinate. Lemma~\ref{lem:span} bounds its bias oscillation by $\Lambda$; Lemma~\ref{lem:tensor} bounds the edge's prediction error by $\Lambda\epsilon_e$. Sum the products and add the reward error.
 \fi
@@ -353,15 +350,7 @@ Lg_P-\E_P^{\pi_Q}\!\left[\sum_{t=1}^L Y_t\right]
 \end{equation}
 \end{lemma}
 \ifdefined\fullpaper
-\begin{proof}
-Write $c=c_\sharp(P,Q)$. At any label $z$, the action $A=\pi_Q(z)$ attains equality in the $Q$-ACOE. Changing the reward and next-bias expectation to their true-model values loses at most $c$, so
-\[
- \bar r_P(z,A)+K_P^Ah_Q(z)\ge g_Q+h_Q(z)-c .
-\]
-Run this selector under $P$. Taking conditional expectations and summing gives expected reward at least $L(g_Q-c)+h_Q(z_1)-\E h_Q(z_{L+1})\ge L(g_Q-c)-B_0$.
-
-For the gain comparison, interchange $P$ and $Q$ and use $\pi_P$ under $Q$. Its expected reward over $n$ slots is at least $n(g_P-c)-B_0$, while~\eqref{eq:bridge} bounds even the $Q$ optimum by $ng_Q+B_0$. Divide by $n$ and let $n\to\infty$ to obtain $g_Q\ge g_P-c$. Substitution in the first bound gives~\eqref{eq:transfer}. One copy of $c$ compares optimal gains and the other pays for deploying the fitted selector.
-\end{proof}
+\input{proofs/transfer}
 \else
 \noindent\emph{Argument.} Evaluate $\pi_Q$ under $P$ and telescope its fitted bias. Its reward is at least $L(g_Q-c_\sharp)-B_0$. Reversing the models and taking the long-run average gives $g_Q\ge g_P-c_\sharp$, accounting for the second copy of $c_\sharp$.
 \fi
@@ -384,16 +373,23 @@ For $T>1$, when the optimized exploration budget $q$ satisfies $C(q+1)\le T$, se
 \end{align}
 where $q_{\min}=O(p_0^{-1}\log(EST))$.  No term depends on $|\cM|$.
 \end{theorem}
+\ifdefined\fullpaper
+\input{proofs/regret}
+\else
 \begin{proof}
 Exploration lasts $\tau=C(q+1)$ rounds and costs at most $H\tau$.  On the confidence event, Lemmas~\ref{lem:biaspert} and~\ref{lem:transfer} lower-bound the remaining $L=T-\tau$ learner reward by $Lg_P-2LH(\Lambda+\Lambda^2)\beta(q,\delta)-B_0$.  Lemma~\ref{lem:span} upper-bounds the unrestricted same-information genie by $Tg_P+B_0$.  Subtract and use $L\le T$.  On the confidence-event complement, regret is at most $HT$; averaging gives~\eqref{eq:mainbound}.  For $\delta=1/T$, balance the $q$ and $q^{-1/2}$ terms in~\eqref{eq:mainbound}, subject to the sample threshold, to obtain~\eqref{eq:optimized}.
 \ifdefined\fullpaper
 In detail, write $a=HC$ and $b=2c_0H(\Lambda+\Lambda^2)\sqrt{(S+\log(c_2EST))/p_0}$. The two terms are $aq+bT/\sqrt q$. Taking $q$ of order $(bT/a)^{2/3}$ gives a contribution of order $a^{1/3}(bT)^{2/3}$. Rounding up and enforcing $q\ge q_{\min}$ costs $O(a(1+q_{\min}))$ in exploration; the estimation term can only decrease.
 \fi
 \end{proof}
+\fi
 
 \begin{corollary}[Finite planner]\label{cor:finite}
 After exploration, use finite-horizon backward induction under the fitted model with all ages above $D$ recorded as $D$, where $\rho^D\le1/T$. Bound~\eqref{eq:mainbound} increases by at most $2H(1+\Lambda)$.
 \end{corollary}
+\ifdefined\fullpaper
+\input{proofs/finite}
+\else
 \noindent\emph{Argument.} Capping changes each predicted observation law by at most $\rho^D$. Two finite-horizon Bellman comparisons, one for the optimum and one for the deployed selector, cost at most $2TH(1+\Lambda)\rho^D$ beyond the model-estimation term.
 \ifdefined\fullpaper
 \begin{proof}
@@ -404,6 +400,7 @@ The TV error of each capped fitted prediction relative to truth is at most $u=\L
 For unknown horizons, restart in epochs of length $2^j$ with fresh cover blocks, $q_j=\lceil(2^j/C)^{2/3}\rceil$ and $\delta_j=(2^j+1)^{-2}$. Treat infeasible or pre-burn-in epochs as exploration. The geometric sum gives the same asymptotic rate, plus $O(B_0\log T)$ in restart endpoints and a finite burn-in cost. The projection still requires the regularity bounds.
 \ifdefined\fullpaper
 For epoch length $L$, replace the comparator by $Lg_P+B_0$ and telescope the selected model's bias over the actual exploitation prefix. The conditional failure loss is at most $HL\delta_j$ in expectation. These losses sum to a constant, while the two bias endpoints per epoch sum to $O(B_0\log T)$. For a final incomplete epoch its exploration and confidence losses are bounded by those of the entire epoch. Summing $L^{2/3}$ times the increasing logarithmic factor gives the claimed order.
+\fi
 \fi
 
 \section{Polynomial-Time Approximation and Approximation Regret}\label{sec:indexmatching}

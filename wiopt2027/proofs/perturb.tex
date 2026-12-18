@@ -1,0 +1,33 @@
+\begin{proof}
+Multiplying the kernel error in~\eqref{eq:kpert} by the global span $E\Lambda$ would charge all $E$ edges every time one predicted observation changes. We can isolate exactly which coordinate changes.
+
+\step{1}{Interpolate between product laws}
+Keep the label $z$, action $A$, and function $h_R$ fixed. Enumerate the selected edges as $e_1,\ldots,e_m$ locally, with $m=|A|$. Write $p_i=b_{e_i}^P(z)$, $q_i=b_{e_i}^Q(z)$, and define
+\[
+ \mu_i=\left(\bigotimes_{j\le i}p_j\right)
+           \otimes\left(\bigotimes_{j>i}q_j\right),\qquad 0\le i\le m.
+\]
+The empty product has mass one. For $f(x)=h_R(U(z,A,x))$ the desired signed difference is
+\[
+ \mu_m f-\mu_0 f=\sum_{i=1}^m(\mu_i f-\mu_{i-1}f).
+\]
+For example, for two edges we pass from $q_1q_2$ to $p_1q_2$ and then to $p_1p_2$. These intermediate measures describe a single comparison at $z$. They need not arise from a model in $\cP$.
+
+\step{2}{Bound one substitution}
+In the $i$th difference, all variables except $x_i$ have the same joint law $\nu_i$ in the two integrals. For fixed remaining observations $x_{-i}$ let $f_i(u)=f(x_{-i},u)$, inserting $u$ in position $i$. The two updates for $u,u'$ agree on every unselected edge and reset all other selected edges identically. Only the pair $(u,1)$ can change to $(u',1)$. Lemma~\ref{lem:span} therefore gives $\spn(f_i)\le\Lambda$ for every $x_{-i}$. Using~\eqref{eq:tvtest},
+\begin{align*}
+ |\mu_i f-\mu_{i-1}f|
+ &\le\sum_{x_{-i}}\nu_i(x_{-i})|(p_i-q_i)f_i|\\
+ &\le\Lambda\TV(p_i,q_i)
+ \le\Lambda^2\epsilon_{e_i}.
+\end{align*}
+The first $\Lambda$ measures the value of the changed observation. The second comes from prediction over its preceding age.
+
+\step{3}{Add immediate and future errors}
+Summing proves~\eqref{eq:biaspert}. The reward calculation in Lemma~\ref{lem:tensor} contributes at most $\Lambda\sum_{e\in A}\epsilon_e$. Thus the sum of absolute errors is at most
+\[
+ (\Lambda+\Lambda^2)\sum_{e\in A}\epsilon_e
+ \le H(\Lambda+\Lambda^2)\Delta(P,Q).
+\]
+This holds for either bias and all $z,A$, including the empty sum. Taking the supremum proves~\eqref{eq:csharp}.
+\end{proof}
