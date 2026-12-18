@@ -1,6 +1,6 @@
 # Detailed proof edition
 
-This edition expands the 14-page long paper at bd0812e into 36 pages. The linked guide on page 2 leads to each statement. The nine-page conference edition still uses its original text. The shared source selects the new files only for the long edition.
+This edition expands the 14-page long paper at bd0812e into 36 pages. The linked guide on page 2 leads to each statement. The eight-page WiOpt edition shares both authors, all 13 results and the sharper constants. It gives shorter proofs and summarizes the scaling plot in prose.
 
 ## Manuscript and Lean crosswalk
 
@@ -48,7 +48,7 @@ export SOURCE_DATE_EPOCH=1797500000
 latexmk -pdf -interaction=nonstopmode -halt-on-error main.tex extended.tex
 ```
 
-A clean build from the committed manuscript reproduced both PDFs locally. With the same engine, directory and fixed epoch, the conference PDF before and after was byte-identical. Its SHA-256 was `3dcb92dcebf46896ad18f3c28637b9774b4b174993a3d7bedce32b1a86c01abb`. The long PDF SHA-256 was `e385cc9da68f2379a26645113dd0ea3cd8e3e01bed08e9db2fbd7ababa63caac`. Other TeX installations can change byte hashes and pagination.
+A clean build from the committed manuscript reproduced both PDFs locally. The eight-page conference PDF SHA-256 was `fe2e4bb202f0acb0d73cbaae0915c03805c1aad72578cf41c0497ac5440020dc`. The long PDF SHA-256 was `e385cc9da68f2379a26645113dd0ea3cd8e3e01bed08e9db2fbd7ababa63caac`. Other TeX installations can change byte hashes and pagination.
 
 The long build had no unresolved references, missing citations or overfull boxes. All 13 linked statement pages matched the auxiliary labels. The binary pricing expression agreed within 1e-7 with 100 direct two-variable LP solves using SciPy HiGHS, NumPy seed 781, caps from 1 through 50, redraw probabilities from 0.01 to 0.99, persistence from 0 to 0.99 and activation prices from 0 to 1.3. This is a numerical consistency check.
 

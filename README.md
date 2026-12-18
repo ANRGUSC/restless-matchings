@@ -2,7 +2,7 @@
 
 [![cLEANsheet Static: Gold](https://img.shields.io/badge/cLEANsheet_Static-Gold-D4AF37?style=flat-square)](https://anrgusc.github.io/cLEANsheet/?repo=ANRGUSC%2Frestless-matchings&ref=72be785b9c362a2ef70aa24a30fa3ade5138b293&subdir=lean-proofs) [Audit reports](https://anrgusc.github.io/restless-matchings/cleansheet/)
 
-LaTeX source for *Learning Restless Matchings: Dynamic-Oracle Regret and Efficient Approximation* by Bhaskar Krishnamachari and Mevan Wijewardena (long edition).
+LaTeX source for *Learning Restless Matchings: Dynamic-Oracle Regret and Efficient Approximation* by Bhaskar Krishnamachari and Mevan Wijewardena.
 
 **[Try the simulator](https://anrgusc.github.io/restless-matchings/demo/)** in a browser. It runs 32 paired trials automatically. Change persistence, horizon or seed, share a run or download its CSV. This two-user example illustrates the binary protocol. For the paper's experiments, see [replication instructions](wiopt2027/BUILD.md). To run offline, open `lean-proofs/demo/index.html` from a checkout.
 
@@ -14,8 +14,8 @@ The [public Proof Rosetta site](https://anrgusc.github.io/restless-matchings/) l
 
 | Edition | Entry point | Contents |
 | --- | --- | --- |
-| Short | [main.tex](wiopt2027/main.tex) | Conference paper |
-| Long | [extended.tex](wiopt2027/extended.tex) | Conference paper with additional proofs, replication details, and appendices |
+| Short | [main.tex](wiopt2027/main.tex) | WiOpt 2027 edition, 8 pages including references |
+| Long | [extended.tex](wiopt2027/extended.tex) | Detailed edition, 36 pages with proofs, replication details and appendices |
 
 Read the latest [short PDF](https://anrgusc.github.io/restless-matchings/latest/short.pdf) or [long PDF](https://anrgusc.github.io/restless-matchings/latest/long.pdf) on the project site. A successful build of `main` publishes both files. The [PDF branch](https://github.com/ANRGUSC/restless-matchings/tree/pdfs) also retains the compiled editions.
 

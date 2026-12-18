@@ -25,49 +25,10 @@
 E.~N. Gilbert, ``Capacity of a burst-noise channel,'' \emph{Bell Syst. Tech.
   J.}, vol.~39, no.~5, pp. 1253--1265, 1960.
 
-\bibitem{elliott1963}
-E.~O. Elliott, ``Estimates of error rates for codes on burst-noise channels,''
-  \emph{Bell Syst. Tech. J.}, vol.~42, no.~5, pp. 1977--1997, 1963.
-
 \bibitem{zhao2008myopic}
 Q.~Zhao, B.~Krishnamachari, and K.~Liu, ``On myopic sensing for multi-channel
   opportunistic access: Structure, optimality, and performance,'' \emph{IEEE
   Trans. Wireless Commun.}, vol.~7, no.~12, pp. 5431--5440, 2008.
-
-\bibitem{ahmad2010multiplay}
-\BIBentryALTinterwordspacing
-S.~H.~A. Ahmad and M.~Liu, ``Multi-channel opportunistic access: A case of
-  restless bandits with multiple plays,'' \emph{Proc. Allerton Conf. Commun.,
-  Control, Comput.}, pp. 1361--1368, 2009. [Online]. Available:
-  \url{https://arxiv.org/abs/0910.1954}
-\BIBentrySTDinterwordspacing
-
-\bibitem{kaushik2014primary}
-\BIBentryALTinterwordspacing
-A.~Kaushik and F.~K. Jondral, ``On the estimation of channel state transitions
-  for cognitive radio systems,'' \emph{arXiv preprint arXiv:1402.4933}, 2014.
-  [Online]. Available: \url{https://arxiv.org/abs/1402.4933}
-\BIBentrySTDinterwordspacing
-
-\bibitem{mckeown1999switch}
-N.~McKeown, A.~Mekkittikul, V.~Anantharam, and J.~Walrand, ``Achieving 100\%
-  throughput in an input-queued switch,'' \emph{IEEE Trans. Commun.}, vol.~47,
-  no.~8, pp. 1260--1267, 1999.
-
-\bibitem{tassiulas1992stability}
-L.~Tassiulas and A.~Ephremides, ``Stability properties of constrained queueing
-  systems and scheduling policies for maximum throughput in multihop radio
-  networks,'' \emph{IEEE Trans. Autom. Control}, vol.~37, no.~12, pp.
-  1936--1948, 1992.
-
-\bibitem{gai2012clrmr}
-Y.~Gai, B.~Krishnamachari, and M.~Liu, ``Online learning for combinatorial
-  network optimization with restless markovian rewards,'' in \emph{Proc. IEEE
-  SECON}, 2012, pp. 28--36.
-
-\bibitem{guha2010approx}
-S.~Guha, K.~Munagala, and P.~Shi, ``Approximation algorithms for restless
-  bandit problems,'' \emph{J. ACM}, vol.~58, no.~1, pp. 3:1--3:50, 2010.
 
 \bibitem{whittle1988}
 P.~Whittle, ``Restless bandits: Activity allocation in a changing world,''
@@ -110,9 +71,15 @@ C.~Tekin and M.~Liu, ``Online learning in opportunistic spectrum access: A
 ------, ``Online learning of rested and restless bandits,'' \emph{IEEE Trans.
   Inf. Theory}, vol.~58, no.~8, pp. 5588--5611, 2012.
 
+\bibitem{gai2012clrmr}
+Y.~Gai, B.~Krishnamachari, and M.~Liu, ``Online learning for combinatorial
+  network optimization with restless markovian rewards,'' in \emph{Proc. IEEE
+  SECON}, 2012, pp. 28--36.
+
 \bibitem{tekin2011strong}
-------, ``Adaptive learning of uncontrolled restless bandits with logarithmic
-  regret,'' in \emph{Proc. Allerton Conf. Commun., Control, Comput.}, 2011.
+C.~Tekin and M.~Liu, ``Adaptive learning of uncontrolled restless bandits with
+  logarithmic regret,'' in \emph{Proc. Allerton Conf. Commun., Control,
+  Comput.}, 2011.
 
 \bibitem{ortner2014}
 R.~Ortner, D.~Ryabko, P.~Auer, and R.~Munos, ``Regret bounds for restless
@@ -152,6 +119,10 @@ H.~Liu, K.~Liu, and Q.~Zhao, ``Learning in a changing world: Restless
 Y.~Yang, K.~Liu, and P.~Fan, ``Distributed flow scheduling in an unknown
   environment,'' in \emph{Proc. International Symposium on Modeling and
   Optimization in Mobile, Ad Hoc and Wireless Networks (WiOpt)}, 2013.
+
+\bibitem{guha2010approx}
+S.~Guha, K.~Munagala, and P.~Shi, ``Approximation algorithms for restless
+  bandit problems,'' \emph{J. ACM}, vol.~58, no.~1, pp. 3:1--3:50, 2010.
 
 \bibitem{tekin2012approx}
 C.~Tekin and M.~Liu, ``Approximately optimal adaptive learning in opportunistic
