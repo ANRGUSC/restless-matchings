@@ -44,9 +44,9 @@ jobs:
             VERIFY_RUN=$(gh run list --workflow verify-lean.yml --branch main --commit "$GITHUB_SHA" --status success --limit 1 --json databaseId --jq '.[0].databaseId // empty')
             VERIFY_SHA="$GITHUB_SHA"
           fi
-          # Reuse the checked revision across report and Lamport-only publications.
+          # Reuse the checked revision across reports, root README badges and Lamport-only publications.
           if [[ -z "$VERIFY_RUN" ]]; then
-            inputs=(. ':(exclude)cleansheet/**' ':(exclude).github/workflows/pages.yml'
+            inputs=(. ':(exclude,top)README.md' ':(exclude)cleansheet/**' ':(exclude).github/workflows/pages.yml'
                     ':(exclude)lean-proofs/lamport/**' ':(exclude)lean-proofs/reader.json')
             edition=$(git log --first-parent -1 --format=%H -- "${inputs[@]}")
             reader_core() {

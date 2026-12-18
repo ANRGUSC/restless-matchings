@@ -78,6 +78,28 @@ def package(key, title, context, destination):
 def publish(dist):
     dest = dist / "cleansheet"
     dest.mkdir(parents=True, exist_ok=True)
+    current = []
+    for key, label in (("paper", "Full proof tree"), ("solver", "Native solver")):
+        for suffix in ("json", "md"):
+            name = f"{key}-current.{suffix}"
+            shutil.copyfile(ROOT / name, dest / name)
+        result = json.loads((dest / f"{key}-current.json").read_bytes())
+        scan = result["report"]
+        commit = scan["target"]["commitSha"]
+        summary = scan["summary"]
+        markdown = (dest / f"{key}-current.md").read_text().splitlines()[0]
+        alt, image, link = re.fullmatch(r"\[!\[([^]]+)\]\(([^)]+)\)\]\(([^)]+)\)", markdown).groups()
+        assert link == scan["target"]["permalink"] and summary["tier"] in alt
+        badge = f'<a href="{escape(link)}"><img alt="{escape(alt)}" src="{escape(image)}"></a>'
+        if key == "paper":
+            main_badge = badge
+        current.append(f'<h3>{label} · {escape(summary["badgeLabel"])}</h3><p>{badge} '
+                       f'<a href="{REPO}/commit/{commit}">{commit[:7]}</a> · '
+                       f'{summary["ownedLeanFiles"]} Lean files · {summary["ownedLoc"]:,} lines · '
+                       f'<a href="{key}-current.json">Audit JSON</a> · '
+                       f'<a href="{REPO}/blob/main/cleansheet/{key}-current.md">Scorecard</a></p>')
+        for reason in result["preGate"]["reasons"]:
+            current.append(f'<p>{escape(reason)}</p>')
     paper = package("paper", "Full proof tree",
                     "The static scan includes the nested solver. The kernel run builds the main "
                     "package’s default Lake target using a read-only cache of the nine dependencies "
@@ -98,6 +120,11 @@ def publish(dist):
 <link rel="stylesheet" href="report.css"></head><body><main>
 <nav aria-label="Project"><a href="../">Proof Rosetta</a><a href="../progress.html">Proof dashboard</a></nav>
 <h1>cLEANsheet report</h1><p class="subtitle">Learning Restless Matchings</p>
+<h2>Detailed proof edition</h2>
+<p>Static source audit using <a href="https://github.com/ANRGUSC/cLEANsheet/tree/2c618f7c8ae7b837310927f8d2aa5b9922ee0917">cLEANsheet 2.11.0</a>.
+The grade covers source hygiene. The kernel records below apply only to the earlier revision.</p>
+{"".join(current)}
+<h2>Archived checks</h2>
 <p>Audited {report['generatedAt'][:10]} · <a href="{REPO}/commit/{sha}">Source {sha[:7]}</a>
  · <a href="{TOOL}">cLEANsheet {report['toolVersion']}</a></p>
 <p>Static Gold is the highest source-hygiene grade. cLEANsheet labels the local Docker checks
@@ -109,8 +136,12 @@ def publish(dist):
     for page in ("index.html", "proofs/index.html", "progress.html"):
         path = dist / page
         text = path.read_text(encoding="utf-8")
+        if main_badge not in text:
+            text = text.replace('<aside class="badge-note"', '<p>' + main_badge +
+                            ' <a href="cleansheet/">Static audit of the detailed edition</a></p><aside class="badge-note"')
         link = '<a href="cleansheet/">cLEANsheet report</a>'
         if link in text:
+            path.write_text(text, encoding="utf-8")
             continue
         start = text.index('<nav aria-label="Project">')
         end = text.index("</nav>", start)
