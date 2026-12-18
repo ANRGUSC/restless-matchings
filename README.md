@@ -1,6 +1,6 @@
 # Learning Restless Matchings
 
-LaTeX source for *Learning Restless Matchings: Dynamic-Oracle Regret and Efficient Approximation* by Bhaskar Krishnamachari.
+LaTeX source for *Learning Restless Matchings: Dynamic-Oracle Regret and Efficient Approximation* by Bhaskar Krishnamachari and Mevan Wijewardena (long edition).
 
 The [detailed proof edition](wiopt2027/PROOF-AUDIT.md) includes a page guide, the 13 proof-to-Lean mappings and notes on the sharper estimates. Build `wiopt2027/extended.tex` on this branch to read the expanded arguments. The published PDFs below follow the main branch.
 
