@@ -1,5 +1,7 @@
 \subsection{From a distance target to a finite computation}
-We give the details behind the iteration bound, since exact edge solves alone do not imply a polynomial algorithm for a coupled system of prices. Write $M=M_G$, and let $\lambda,\lambda'$ be two nonnegative price vectors. Put $c=M^\top\lambda$ and $c'=M^\top\lambda'$. If $c_e\ne c'_e$ set
+The bound $J$ concerns the exact solution $\lambda^*$. In order to use it we need a way of approximating $\lambda^*$ without knowing which occupation vector maximizes~\eqref{eq:localdual} at that solution. We now show how to do this by solving the local problems at a sequence of known rational prices.
+
+Write $M=M_G$, and let $\lambda,\lambda'$ be two nonnegative price vectors. Put $c=M^\top\lambda$ and $c'=M^\top\lambda'$. If $c_e\ne c'_e$ set
 \[
  s_e=-\frac{F_e(c_e)-F_e(c'_e)}{c_e-c'_e},
 \]
@@ -17,9 +19,20 @@ For a vector $x$ on vertices,
  &\le\|x\|_2^2+2\sum_v\deg(v)x_v^2\\
  &\le(1+2\Delta_G)\|x\|_2^2 .
 \end{align*}
-All added squares are nonnegative, so $x^\top A x\ge\|x\|_2^2$. Put $L=1+2\Delta_G$ in this appendix. Every eigenvalue of the symmetric matrix $I-A/L$ lies in $[0,1-1/L]$. Subtracting two gradient steps therefore multiplies their distance by at most $1-1/L$. In particular, use $\lambda'=\lambda^*$, which is fixed by the step since $G(\lambda^*)=0$.
+All added squares are nonnegative, so $x^\top A x\ge\|x\|_2^2$. Put $L=1+2\Delta_G$ in this appendix. Every eigenvalue of the symmetric matrix $I-A/L$ lies in $[0,1-1/L]$. For a given $\lambda$, put $T(\lambda)=\lambda-G(\lambda)/L$. Subtracting the updates at two price vectors gives
+\begin{align*}
+ T(\lambda)-T(\lambda')
+ &=\lambda-\lambda'-\tfrac1L(G(\lambda)-G(\lambda'))\\
+ &=(I-A/L)(\lambda-\lambda').
+\end{align*}
+By the eigenvalue bound,
+\[
+ \|T(\lambda)-T(\lambda')\|_2
+ \le(1-1/L)\|\lambda-\lambda'\|_2 .
+\]
+In particular, $G(\lambda^*)=0$, so $T(\lambda^*)=\lambda^*$. Taking $\lambda'=\lambda^*$ gives the distance to the exact solution after one update.
 
-Balance and $0\le F_e\le1$ give $0\le\lambda^*_v\le\Delta_G$. Clipping each updated coordinate to this interval cannot increase its distance to the corresponding target coordinate. Round next to the nearest multiple of $2^{-p}$, breaking ties downwards. Both endpoints are grid points. The Euclidean norm of the rounding change is at most $\sqrt{n_V}\,2^{-p}$. Starting at zero, put $d_i=\|\lambda^{(i)}-\lambda^*\|_2$ and $r=1-1/L$. Then
+Balance and $0\le F_e\le1$ give $0\le\lambda^*_v\le\Delta_G$. If an updated coordinate $a$ is negative, replacing it by zero reduces its distance to $\lambda_v^*$ from $\lambda_v^*-a$ to $\lambda_v^*$. If $a>\Delta_G$, replacing it by $\Delta_G$ reduces the distance from $a-\lambda_v^*$ to $\Delta_G-\lambda_v^*$. All other coordinates are left unchanged. Thus clipping each coordinate to this interval cannot increase the Euclidean distance to $\lambda^*$. Round next to the nearest multiple of $2^{-p}$, breaking ties downwards. Both endpoints are grid points. The Euclidean norm of the rounding change is at most $\sqrt{n_V}\,2^{-p}$. Starting at zero, put $d_i=\|\lambda^{(i)}-\lambda^*\|_2$ and $r=1-1/L$. Then
 \begin{align*}
  d_{i+1}&\le r d_i+\sqrt{n_V}\,2^{-p},\\
  d_k&\le r^k d_0+\sqrt{n_V}\,2^{-p}\sum_{i=0}^{k-1}r^i\\
@@ -38,7 +51,7 @@ The grid term is at most $z/(2\sqrt{n_V})\le z/2$. Since $\log_2 x\ge\log x$ for
 \]
 Thus $d_k\le z$. For rational $z$ the ceiling is the least integer $j$ with $2^j z\ge z+2n_V\Delta_G$. Integer comparisons after clearing denominators suffice for both choices.
 
-The previous spectral estimate gives $\|G(\lambda)-G(\lambda^*)\|_2\le L\|\lambda-\lambda^*\|_2$. Cauchy--Schwarz yields
+Suppose first that it suffices to satisfy the balance equations within a prescribed total error. Recall that the residual at vertex $v$ is $G_v(\lambda)=\lambda_v-\sum_{e\in\delta(v)}F_e(c_e)$. Thus $\xi=\sum_v|G_v(\lambda)|=\|G(\lambda)\|_1$. The previous spectral estimate gives $\|G(\lambda)-G(\lambda^*)\|_2\le L\|\lambda-\lambda^*\|_2$. Cauchy--Schwarz yields
 \[
  \|G(\lambda)\|_1\le\sqrt{n_V}\|G(\lambda)\|_2
  \le L\sqrt{n_V}\|\lambda-\lambda^*\|_2 .

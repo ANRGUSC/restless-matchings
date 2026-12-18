@@ -1,7 +1,5 @@
 \begin{proof}
-There are three possible sources of loss. The true and fitted optimal gains differ, the approximate planner need not achieve the fitted optimum, and its fitted value may overstate its deployed reward. Only the third comparison uses the approximate policy's bias.
-
-Let $\pi(a\mid z)$ be its action probabilities. For $R=P,Q$ define
+Fix $P,Q\in\cP$ and let $\pi$ be the stationary policy in the proposition. For every label $z$, write $\pi(a\mid z)$ for the probability that the policy chooses action $a$ at $z$. The rule $\pi$ is the same in the two models. In particular, for a given $z$ the action probabilities are the same even though the probability of reaching $z$ may be different. For $R=P,Q$ define
 \begin{align*}
  \bar r_R^\pi(z)&=\sum_a\pi(a\mid z)\bar r_R(z,a),\\
  K_R^\pi u(z)&=\sum_a\pi(a\mid z)K_R^a u(z).
@@ -12,30 +10,48 @@ The policy is fixed in both expressions. By assumption there is a scalar $g_Q^\p
 \]
 This is the Poisson equation for the fitted policy. Unlike the optimality equation, it averages with the given action probabilities.
 
-Write $d=\Delta(P,Q)$. For fixed $z,a$, the immediate reward error is at most $H\Lambda d$ by~\eqref{eq:rpert}. To compare the expected next values, hold every selected observation except one fixed. Two outcomes on the remaining edge change only one coordinate of the successor. By the hypothesis on $u_Q$ the range of the resulting function is at most $b$. Equation~\eqref{eq:tvtest} bounds the change of its expectation by $b\Lambda d$. Substituting all $|a|\le H$ factors and averaging over the common action probabilities gives
+Write $d=\Delta(P,Q)$. For fixed $z,a$, the immediate reward error is at most $H\Lambda d$ by~\eqref{eq:rpert}. To compare the expected next values, hold every selected observation except one fixed. Two outcomes on the remaining edge change only one coordinate of the successor. By the hypothesis on $u_Q$ the range of the resulting function is at most $b$. Equation~\eqref{eq:tvtest} bounds the change of its expectation by $b\Lambda d$. Summing over the selected edges, as in the proof of Lemma~\ref{lem:biaspert}, therefore gives
 \[
- |\bar r_P^\pi-\bar r_Q^\pi|
- +|(K_P^\pi-K_Q^\pi)u_Q|\le H\Lambda(1+b)d.
+ |(K_P^a-K_Q^a)u_Q(z)|\le |a|b\Lambda d\le Hb\Lambda d.
 \]
-Indeed, the absolute value of each weighted sum is at most the weighted sum of the absolute values, and the weights sum to one.
-
-Insert this bound into the Poisson equation. Conditioning before the randomized decision under $P$ gives
-\begin{align*}
- &\E_P^\pi[Y_t+u_Q(Z_{t+1})\mid\cH_t]\\
- &\qquad\ge g_Q^\pi+u_Q(Z_t)-H\Lambda(1+b)d .
-\end{align*}
-Take expectations and sum over the block. The endpoint difference $u_Q(z)-\E u_Q(Z_{L+1})$ is bounded below by $-B_0$, so
+This holds for each action $a$. To see what happens when the action is randomized, put
 \[
- Lg_Q^\pi-\E_P^\pi\sum_{t=1}^L Y_t
- \le B_0+LH\Lambda(1+b)d .
+ D_a(z)=\bar r_P(z,a)-\bar r_Q(z,a)+(K_P^a-K_Q^a)u_Q(z).
 \]
-
-Let $R_L$ denote the expected block reward on the left. The following identity separates the sources:
+We have just proved that $|D_a(z)|\le H\Lambda(1+b)d$. Thus
 \begin{align*}
- Lg_P-R_L&=L(g_P-g_Q)+L(g_Q-g_Q^\pi)\\
- &\quad+Lg_Q^\pi-R_L .
+ &|\bar r_P^\pi(z)+K_P^\pi u_Q(z)-g_Q^\pi-u_Q(z)|\\
+ &=|\bar r_P^\pi(z)+K_P^\pi u_Q(z)-\bar r_Q^\pi(z)-K_Q^\pi u_Q(z)|\\
+ &=\left|\sum_a\pi(a\mid z)D_a(z)\right|\\
+ &\le\sum_a\pi(a\mid z)|D_a(z)|\le H\Lambda(1+b)d .
 \end{align*}
-By~\eqref{eq:gaincomparison} and~\eqref{eq:csharp}, the first term is at most $LH\Lambda(1+\Lambda)d$. The second is at most $L\varepsilon_{\rm plan}$. Adding the last bound gives $1+\Lambda+1+b=2+\Lambda+b$ in the coefficient. A span bound alone gives $b=B_0$ because single-coordinate pairs are a subset of all pairs. If $b\le\Lambda$ and $\varepsilon_{\rm plan}=0$, the coefficient reduces to at most $2H(\Lambda+\Lambda^2)$ as in the exact comparison.
+Here the first equality uses the Poisson equation and the last inequality uses $\sum_a\pi(a\mid z)=1$.
+
+Now run $\pi$ under $P$ starting at $Z_1=z$. Conditional on the history $H_t$ before the action is chosen, the label $Z_t$ is known but $A_t$ may still be random. Thus
+\begin{align*}
+ &\E_z^{\pi,P}[Y_t+u_Q(Z_{t+1})\mid H_t]\\
+ &=\sum_a\pi(a\mid Z_t)\big(\bar r_P(Z_t,a)+K_P^a u_Q(Z_t)\big)\\
+ &=\bar r_P^\pi(Z_t)+K_P^\pi u_Q(Z_t)\\
+ &\ge g_Q^\pi+u_Q(Z_t)-H\Lambda(1+b)d .
+\end{align*}
+Taking expectations and summing over $t=1,\ldots,L$, we get
+\begin{align*}
+ \E_z^{\pi,P}\sum_{t=1}^L Y_t
+ &\ge Lg_Q^\pi-LH\Lambda(1+b)d\\
+ &\quad+u_Q(z)-\E_z^{\pi,P}u_Q(Z_{L+1})\\
+ &\ge Lg_Q^\pi-LH\Lambda(1+b)d-B_0 .
+\end{align*}
+The last inequality follows from the assumed span of $u_Q$. Write $R_L$ for the expected reward on the left. Adding and subtracting $Lg_Q$ and $Lg_Q^\pi$ gives
+\begin{align*}
+ Lg_P-R_L
+ &=L(g_P-g_Q)+L(g_Q-g_Q^\pi)+(Lg_Q^\pi-R_L)\\
+ &\le LH\Lambda(1+\Lambda)d+L\varepsilon_{\rm plan}\\
+ &\quad+LH\Lambda(1+b)d+B_0\\
+ &=B_0+L\varepsilon_{\rm plan}+LH\Lambda(2+\Lambda+b)d .
+\end{align*}
+For the first term we used~\eqref{eq:gaincomparison} and~\eqref{eq:csharp}. For the second we used $g_Q^\pi\ge g_Q-\varepsilon_{\rm plan}$. The third was bounded above. This proves the proposition.
+
+If only $\spn(u_Q)\le B_0$ is known, then $|u_Q(z)-u_Q(z')|\le B_0$ for every pair of labels, in particular for labels differing at one edge. Thus one may take $b=B_0$. If $b\le\Lambda$, then $\Lambda(2+\Lambda+b)\le2(\Lambda+\Lambda^2)$, giving the coefficient in the exact planning bound.
 \end{proof}
 
 \section{Why the Clairvoyant Comparator Is Too Strong}
@@ -47,7 +63,14 @@ Let $\mathcal D_t$ contain all past observations and the random choices through 
  &=\sum_{i=1}^2\mathbf1_{\{A_t=i\}}\E[X_i(t)\mid\mathcal D_t]\\
  &=\tfrac12 .
 \end{align*}
-In contrast, seeing both bits before deciding yields reward $\max\{X_1(t),X_2(t)\}$. It vanishes only when both are zero, an event of probability $1/4$. The expected gap summed over $T$ slots is
+Taking expectations gives $\E X_{A_t}(t)=1/2$ for every $t$, regardless of the policy. A scheduler observing both bits before deciding can select an edge with reward one whenever at least one bit equals one. Its expected reward in slot $t$ is therefore
+\begin{align*}
+ \E\max\{X_1(t),X_2(t)\}
+ &=1-\Pr(X_1(t)=0,X_2(t)=0)\\
+ &=1-\Pr(X_1(t)=0)\Pr(X_2(t)=0)\\
+ &=1-\tfrac12\cdot\tfrac12=\tfrac34 .
+\end{align*}
+The second equality uses independence of the two channels. The expected gap summed over $T$ slots is
 \[
  T(1-1/4)-T/2=T/4 .
 \]
@@ -60,12 +83,16 @@ Define $\mathcal C_q=\{Q\in\cP:\Delta(Q,\widehat P)\le\beta(q,\delta)\}$. This i
 \]
 For example, a closed admissible class of finite transition matrices is compact, and~\eqref{eq:gaincomparison} with~\eqref{eq:csharp} gives continuity. More generally take a feasible $Q^+$ within $\varepsilon>0$ of the supremum. The gain is bounded by $H$, so this choice exists. A fixed choice for each possible cover record suffices because there are finitely many such records at a fixed horizon.
 
-On the confidence event, $P\in\mathcal C_q$ gives $g_{Q^+}\ge g_P-\varepsilon$. The two models can lie on opposite sides of the fitted center, hence
+On the event $\mathcal B$ of Theorem~\ref{thm:main}, $\Delta(P,\widehat P)\le\beta(q,\delta)$, so $P\in\mathcal C_q$. By the choice of $Q^+$,
+\[
+ g_{Q^+}\ge\sup_{Q\in\mathcal C_q}g_Q-\varepsilon\ge g_P-\varepsilon.
+\]
+Also $Q^+\in\mathcal C_q$. Both distances from $\widehat P$ are therefore at most $\beta(q,\delta)$ and the triangle inequality gives
 \[
  \Delta(P,Q^+)\le\Delta(P,\widehat P)
                     +\Delta(\widehat P,Q^+)\le2\beta(q,\delta).
 \]
-Use the single deployment inequality~\eqref{eq:deploy} for the remaining $L=T-C(q+1)$ decisions. Conditional on the cover record,
+Let $L=T-C(q+1)$. Recall that~\eqref{eq:deploy} bounds the expected reward of the selector in terms of the gain of the model used to choose it. In the present case this model is $Q^+$. Conditional on the cover record, we therefore have
 \begin{align*}
  Lg_P-\E_P^{\pi_{Q^+}}\sum_{t=1}^L Y_t
  &\le L(g_P-g_{Q^+})+Lc_\sharp(P,Q^+)+B_0\\

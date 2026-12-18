@@ -32,11 +32,31 @@ To see this directly, write $w=a-\operatorname{diag}(b)M_G^\top\lambda^*$ and us
 \]
 Thus the matrix is nonsingular even at a tie or a zero edge price. We need only the existence of one such choice of bases.
 
-Put the local occupation constraints in standard form with one time slack and clear denominators row by row. Let $d\ge1$ bound the dimensions of the local bases and $A\ge1$ bound the absolute integer entries, including right sides. Both are computable directly from the input. At each vertex all coordinates share a denominator dividing a single basis determinant of magnitude at most $K=(dA)^d$ by Hadamard's bound. Take $R$ to be the product of the denominators of all rewards. Thus the coefficients $a_e,b_e$ across all edges have a common denominator $Z\le R K^{E}$, obtained by multiplying $R$ by one determinant magnitude per edge. Multiplying~\eqref{eq:pricecell} by $Z$ gives a nonsingular integer system with matrix entries of magnitude at most $Z(1+\Delta_G)$. Cramer's rule now bounds the reduced denominator of each vertex price by
+We next bound the denominators appearing in this system. For each edge, introduce a slack variable for the local time constraint. Keep a maximal independent set of the equality rows, and multiply each retained row by the product of the denominators appearing in that row, including its right-hand side. The resulting system has integer coefficients. Let $d\ge1$ bound the number of independent rows on any one edge and let $A\ge1$ bound the magnitudes of the resulting entries and right-hand sides.
+
+Fix the maximizing vertex chosen on edge $e$. Denote a corresponding nonsingular basis matrix by $B_e$ and let $d_e'$ be its order. The basic coordinates solve $B_e x_B=b_B$ and all nonbasic coordinates vanish. Cramer's rule gives
 \[
- J=\big[n_V(1+\Delta_G) R K^{E}\big]^{n_V}.
+ (x_B)_i=\frac{\det B_e^{(i)}}{\det B_e},
 \]
-Indeed the absolute determinant of the cleared matrix is at most $[n_V Z(1+\Delta_G)]^{n_V}$ by bounding each row norm. Each solution coordinate is a ratio with this same nonzero determinant as denominator before cancellation. The bound $RK^E$ need not itself be a common multiple of the unknown denominators. It is an upper bound on the particular product $Z$, which is all that the determinant estimate requires.
+where $B_e^{(i)}$ replaces column $i$ by the integer right-hand side $b_B$. Thus every coordinate has a denominator dividing $D_e=|\det B_e|$. Each row of $B_e$ has Euclidean norm at most $\sqrt{d_e'}A$. By Hadamard's inequality,
+\[
+ 1\le D_e\le(\sqrt{d_e'}A)^{d_e'}\le(dA)^d=:K.
+\]
+The same $D_e$ works for all coordinates on this edge. This is useful when adding the terms in $a_e$ and $b_e$.
+
+Let $R$ be the product of the denominators of all the rewards. Since $b_e$ is a sum of the coordinates of $x$ and $a_e$ is the corresponding reward-weighted sum, $D_e b_e$ and $R D_e a_e$ are integers. Consequently
+\[
+ Z=R\prod_{e\in\mathcal E}D_e\le R K^E
+\]
+is a common denominator for every $a_e,b_e$. Multiplying~\eqref{eq:pricecell} by $Z$ gives an integer matrix and an integer right-hand side. The diagonal entry of the original matrix at vertex $v$ is $1+\sum_{e\in\delta(v)}b_e\le1+\Delta_G$. The off-diagonal entry for $u,v$ is a sum over edges incident to both vertices and is at most $\Delta_G$. Thus the absolute value of every entry after multiplication is at most $Z(1+\Delta_G)$.
+
+Applying Hadamard's inequality once more and then Cramer's rule, the reduced denominator of any coordinate of $\lambda^*$ is at most
+\begin{align*}
+ [\sqrt{n_V}Z(1+\Delta_G)]^{n_V}
+ &\le[n_V(1+\Delta_G)RK^E]^{n_V}\\
+ &=:J .
+\end{align*}
+Although the matrices $B_e$ depend on the unknown optimal prices, $d,A,R$ are determined by the input. In particular, computing $J$ requires no knowledge of $B_e$. We have used $RK^E$ only as an upper bound on $Z$. It need not be a multiple of $Z$.
 
 Only $\log J$ enters the running time. It is polynomial in the input length because clearing a row adds at most the sum of its denominator bit lengths, $d$ is at most the LP size, and $\log R$ is bounded by the total reward encoding length. Computing $J$ uses these input bounds without enumerating any vertices or identifying the maximizing ones.
 
@@ -46,11 +66,11 @@ Only $\log J$ enters the running time. It is polynomial in the input length beca
 The price algorithm produces numbers, while the policy needs a decision at every state. To make the conversion explicit, order the candidate ages once. At the final prices, solve one local LP per edge and drop precisely those with $w_e=0$. On the others subtract the smallest potential, compute $\Delta v_{e,k}$ and select the smallest tight candidate age in each state by exact rational comparisons. Lemma~\ref{lem:gmsthreshold} guarantees such a candidate for any optimal potential. The potential calculation and endpoint tests use $O(s^2d_e)$ rational operations per edge once the LP is solved. The matching step marks endpoints of the good edges, then scans eligible edges in a fixed order. Ages need only be stored up to the largest threshold. Each slot, including clearing, takes $O(E+n_V)$ comparisons and updates on polynomial-length data. On $K_{m,n}$ with autonomous channels, pairing the free users with distinct free channels completes the assignment in $O(n_V)$ additional operations. If only discarded edges may be used as fillers, solve a bipartite matching problem on their free endpoints to find a completion when one exists.
 
 \paragraph{Fitting and constructing the redraw planner}
-For empirical rows $\widehat p_{ij}$, minimize $u$ over $\theta,\omega_j,d_{ij},u$ under the redraw constraints in Theorem~\ref{thm:redraw} and
+For empirical entries $\widetilde p_{ij}$, minimize $u$ over $\theta,\omega_j,d_{ij},u$ under the redraw constraints in Theorem~\ref{thm:redraw} and
 \[
- \big|\widehat p_{ij}-\theta\mathbf1_{i=j}-\omega_j\big|\le d_{ij},
+ \big|\widetilde p_{ij}-\theta\mathbf1_{i=j}-\omega_j\big|\le d_{ij},
  \qquad \sum_jd_{ij}\le2u .
 \]
-Splitting each absolute value and writing the normalization as two inequalities gives $s^2+s+2$ variables and $3s^2+2s+4$ inequalities. There are $s^2$ deviations, $s$ redraw masses, one persistence and one objective variable. The two sides of every absolute value account for $2s^2$ inequalities and imply nonnegative deviations. Entry lower bounds add $s^2$. The row budgets and nonnegative masses add $2s$, the two persistence bounds add two and the normalization adds two. Nonnegativity of the objective follows from the row budgets. Counts require $O(\log(2T))$ bits, with a uniform row for an unvisited origin. The exact LP algorithm gives a polynomial-length optimizer even if the unknown true transition matrix has irrational entries. Choose a fixed deterministic solver and tie rule, so only the known inputs and cover observations specify the fitted policy. The block size $q$ is the least integer satisfying its cubic inequality and is computable by binary search. Find $D$ by multiplying the known rational $\rho$ until $T\rho^D\le1$. From a fit of bit length $b_Q$, compute $\pi=\omega/(1-\theta)$ and $\theta^t$ for $1\le t\le D$. Numerators and denominators of each predicted probability have $O((t+1)b_Q)$ bits by the redraw formula. This gives $O(s^2D)$ rational entries per edge with $D\le1+\Lambda\log T$.
+For fixed $\theta,\omega$, the smallest feasible $d_{ij}$ is the absolute error of entry $(i,j)$. For this choice the smallest $u$ is one half of the maximum of the row sums of those errors. Thus minimizing $u$ gives exactly the fit used in Theorem~\ref{thm:redraw}. Splitting each absolute value and writing the normalization as two inequalities gives $s^2+s+2$ variables and $3s^2+2s+4$ inequalities. There are $s^2$ deviations, $s$ redraw masses, one persistence and one objective variable. The two sides of every absolute value account for $2s^2$ inequalities and imply nonnegative deviations. Entry lower bounds add $s^2$. The row budgets and nonnegative masses add $2s$, the two persistence bounds add two and the normalization adds two. Nonnegativity of the objective follows from the row budgets. Counts require $O(\log(2T))$ bits, with a uniform row for an unvisited origin. The exact LP algorithm gives a polynomial-length optimizer even if the unknown true transition matrix has irrational entries. Choose a fixed deterministic solver and tie rule, so only the known inputs and cover observations specify the fitted policy. The block size $q$ is the least integer satisfying its cubic inequality and is computable by binary search. Find $D$ by multiplying the known rational $\rho$ until $T\rho^D\le1$. From a fit of bit length $b_Q$, compute $\pi=\omega/(1-\theta)$ and $\theta^t$ for $1\le t\le D$. Numerators and denominators of each predicted probability have $O((t+1)b_Q)$ bits by the redraw formula. This gives $O(s^2D)$ rational entries per edge with $D\le1+\Lambda\log T$.
 
 In total there are $E$ fitting LPs, $kE$ local LPs for the rounded updates and $E$ final local LPs. For $\xi=1/T$, $k=O(L\log(2+n_V^2 L(1+\Delta_G)T))$. This bounds the work to turn cover counts into a scheduler in the stated bit model. Collecting the cover samples takes $\tau$ physical slots, and running for $T$ slots incurs $T$ per-slot decision costs. Dependence on numerical $\Lambda$ through $D$ is pseudo-polynomial in the binary encoding of $\Lambda$.
