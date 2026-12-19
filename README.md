@@ -33,3 +33,7 @@ The outputs are `wiopt2027/main.pdf` (short) and `wiopt2027/extended.pdf` (long)
 ## Download PDFs from GitHub
 
 Each push and pull request builds both editions. Open **Actions → Build paper PDFs**, select the run for your commit, and download **restless-matchings-pdfs** under **Artifacts**. The archive contains `restless-matchings-short.pdf` and `restless-matchings-long.pdf`. You can also rebuild from the workflow’s **Run workflow** menu.
+
+## Contributing
+
+We welcome contributions, including AI-assisted work. See [CONTRIBUTING.md](CONTRIBUTING.md) for project-specific starting points and review guidelines.
