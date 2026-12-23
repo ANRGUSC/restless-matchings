@@ -37,3 +37,7 @@ Each push and pull request builds both editions. Open **Actions → Build paper 
 ## Contributing
 
 We welcome contributions, including AI-assisted work. See [CONTRIBUTING.md](CONTRIBUTING.md) for project-specific starting points and review guidelines.
+
+## License
+
+The [BSD 3-Clause License](LICENSE) covers original code, including Lean proofs. Manuscripts, publications, data, and third-party material are excluded and retain their existing terms.
