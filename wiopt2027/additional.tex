@@ -1,5 +1,6 @@
 \section{Further planning results}
 \begin{proposition}[Approximate planning decomposition]\label{prop:planning}
+Fix $P,Q\in\cP$, any starting label $z$ and integer $L\ge0$. Evaluate the same action probabilities at each label in both models.
 Suppose a stationary policy for $Q$ has scalar gain at least $g_Q-\varepsilon_{\rm plan}$ and a Poisson bias $u_Q$ of span at most $B_0$. Let $b$ bound the change in $u_Q$ when only one edge label changes. For an exploitation block of length $L$, its expected shortfall from $Lg_P$ under $P$ is at most
 \[
  B_0+L\varepsilon_{\rm plan}+LH\Lambda(2+\Lambda+b)\Delta(P,Q),

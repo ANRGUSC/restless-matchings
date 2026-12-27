@@ -1,4 +1,5 @@
 \paragraph{Eliminating the two potentials}
+The six blocks use $6(78+1)=474$ slots, leaving $4096-474=3622$ slots for clearing and scheduling. All reported per-slot averages use the full 4096 slots. The following calculation eliminates the LP variables used to choose a threshold at each price iterate.
 To derive the binary formula, set the potential difference $s=v_1-v_0$. A nonnegative $s$ makes the good constraint strongest at age one, since its switching probability increases with age and its drift is negative. For a proposed local value $h$, the age-one good constraint and each bad constraint require
 \[
  (1-c-h)/b\le s,\qquad s\le(c+th)/a_t .

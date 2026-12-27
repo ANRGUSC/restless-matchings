@@ -24,4 +24,6 @@ The quadratic dominates the linear term as the norm tends to infinity. A minimiz
 \]
 At a positive coordinate, both directions are available so $G_v=0$. At a zero coordinate the derivative to the right must be nonnegative, while the formula gives $G_v\le0$. Thus $G_v=0$ there too. These are precisely~\eqref{eq:vectorbalance}. Conversely a zero gradient minimizes a convex function. This proof also covers isolated vertices, whose price is zero.
 
+\paragraph{Why two endpoint charges appear}
+For a single retained edge of value $w$, balance sets both endpoint prices to $w$. Its contribution to the upper bound is $w+w+w$. With shared endpoints the same count holds after summation because the incidence matrix has exactly two ones in each column. The scheduling proof only has to recover one copy of the total edge value.
 \subsection{The designated schedule and physical completion}

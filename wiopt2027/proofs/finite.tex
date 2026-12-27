@@ -1,6 +1,8 @@
 \begin{proof}
 Fix a realization of the cover observations, let $Q=\widehat P$ for this realization, and put $L=T-C(q+1)$. All edges have now been observed. Let $z$ denote the label at the beginning of the first of the remaining $L$ slots.
 
+\emph{Separate memory error from fitting error.}
+We compare three quantities at the same initial label. These are the true optimum, the value predicted by the capped recursion, and the true reward of the policy selected by that recursion. Each adjacent comparison incurs one copy of the one-step error per remaining slot.
 For any label $z'$ write $c_D(z')$ for the label obtained by replacing every age $y$ by $\min\{y,D\}$, leaving the last observed states unchanged. For example, suppose the last observed state of an edge is $s$ and its age is $D+2$. Under the fitted model the prediction at that age would be $\delta_s Q_e^{D+2}$. The finite planner uses $\delta_s Q_e^D$. If the edge is left unselected for one more slot, the planner again uses $\delta_s Q_e^D$.
 
 More generally, if the edge is not selected, its new recorded age is
@@ -39,7 +41,7 @@ For two copies of the capped system, repeat the simulation in Lemma~\ref{lem:spa
 \end{align*}
 Set $K=H(1+\Lambda)u$.
 
-We first compare the two optimal values. Put
+\emph{Compare optimal values.} Put
 \[
  d_\ell=\sup_{z'}|V^*_{P,\ell}(z')-W_\ell(z')|,
 \]
@@ -63,7 +65,7 @@ since both zero-slot values are zero. In particular,
  W_L(z)\ge V^*_{P,L}(z)-LK.\label{eq:capopt}
 \end{equation}
 
-The left-hand side of~\eqref{eq:capopt} is the expected reward computed by the finite planner. We still need to bound the reward when its chosen actions are played on the true channels. Index the remaining slots by $t=1,\ldots,L$, so $Z_1=z$. At slot $t$ there are $\ell=L-t+1$ slots remaining, including the present one. By the choice of $A_t$,
+\emph{Evaluate the chosen policy.} The left-hand side of~\eqref{eq:capopt} is the expected reward computed by the finite planner. We still need to bound the reward when its chosen actions are played on the true channels. Index the remaining slots by $t=1,\ldots,L$, so $Z_1=z$. At slot $t$ there are $\ell=L-t+1$ slots remaining, including the present one. By the choice of $A_t$,
 \[
  W_\ell(Z_t)=\bar r_D(Z_t,A_t)+K_D^{A_t}W_{\ell-1}(Z_t).
 \]
@@ -93,6 +95,7 @@ On $\mathcal B$ the first term is at most $2LD_0\beta$ in the notation of~\eqref
 \end{proof}
 
 \subsection{Restarting without knowing the horizon}
+A restart discards estimation data. It does not reset any physical path. We compare each block to its length times $g_P$, so the oracle need never restart or share the learner's boundary labels.
 Take successive epochs of planned lengths $N_j=2^j$, $j\ge0$. On entering epoch $j$ choose $\delta_j=(N_j+1)^{-2}$ and use fresh cover data. Conditional on the entering history, the initial states need not be stationary. Lemma~\ref{lem:estimate} applies for every starting law. Use a whole epoch for exploration if the required cover cannot fit.
 
 For a completed epoch or a prefix of length $l\le N_j$, let $R_j(l)$ be its expected reward conditional on entry. Write $\tau_j=C(q_j+1)$ and $\beta_j=\beta(q_j,\delta_j)$. When the planned cover fits and meets the concentration threshold,

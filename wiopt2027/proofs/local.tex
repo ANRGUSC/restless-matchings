@@ -15,6 +15,12 @@ The primal is feasible at zero and compact since $\sum x_{k,t}\le1$. The dual is
  b(x)&=\sum_{k,t}x_{k,t}.
  \end{aligned}\label{eq:localdual}
 \end{equation}
+For a fixed occupation vector $x$, raising the price by $d$ reduces the objective by exactly $d\,b(x)$. Since $t\ge1$ and $0\le r_k\le1$,
+\[
+ 0\le\sum_{k,t}r_kx_{k,t}\le\sum_{k,t}x_{k,t}
+ \le\sum_{k,t}t x_{k,t}\le1 .
+\]
+This argument applies to every optimizer when several vertices tie.
 Here $0\le a(x)\le b(x)\le1$. For $c_1,c_2\ge0$ and $0\le\alpha\le1$, every feasible $x$ satisfies
 \begin{align*}
  &a(x)-(\alpha c_1+(1-\alpha)c_2)b(x)\\
