@@ -1,5 +1,6 @@
 """Paired K4,6 experiment. Run with Python, NumPy and SciPy."""
 import time
+from fractions import Fraction
 import numpy as np
 from scipy.optimize import linprog, linear_sum_assignment
 
@@ -76,9 +77,35 @@ def upper():
             b.append(-r)
     obj=np.r_[np.ones(M+N+E),np.zeros(E)]
     x=solve(obj,A,b,(0,None))
-    # Any positive numerical violation is absorbed in each edge time price.
-    gain=obj@x+E*max(0,np.max(np.asarray(A)@x-b))
-    return gain,gain+(E+x[-E:].sum())/T
+    # Treat each stored binary64 value as an exact rational. The solver
+    # proposes prices. The following calculation certifies the upper bound.
+    return certify_upper(x)
+
+
+def certify_upper(x):
+    if len(x) != M+N+2*E or not np.isfinite(x).all() or min(x) < 0:
+        raise ValueError("invalid price vector")
+    z = [Fraction.from_float(float(v)) for v in x]
+    deficit = Fraction(0)
+    for e in range(E):
+        pi, theta = (Fraction.from_float(float(v)) for v in (PI[e], THETA[e]))
+        c = z[e//N] + z[M+e%N]
+        w, span = z[M+N+e], z[M+N+E+e]
+        # Good-state RHS decreases with age. The tail envelope dominates
+        # every omitted bad age since span and w are nonnegative.
+        deficit = max(deficit, 1-(1-pi)*(1-theta)*span-c-w,
+                      pi*span-c-(D+1)*w)
+        power = Fraction(1)
+        for age in range(1, D+1):
+            power *= theta
+            deficit = max(deficit, pi*(1-power)*span-c-age*w)
+    # Each time-price increment adds age * deficit to the left side.
+    gain = sum(z[:-E]) + E*deficit
+    finite = gain + (E+sum(z[-E:]))/T
+    if gain > Fraction("3.21490") or finite > Fraction("3.23528"):
+        raise ArithmeticError("reported upper certificate not reproduced")
+    print("exact check: maximum deficit", float(deficit))
+    return float(gain), float(finite)
 
 
 def complete(edges):

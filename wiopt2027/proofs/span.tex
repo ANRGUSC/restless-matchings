@@ -4,7 +4,7 @@ For every $Q\in\cP$, every $L\ge0$ and labels $z,z'$,
 \begin{equation}
  |V^*_{Q,L}(z)-V^*_{Q,L}(z')|\le E\Lambda.\label{eq:finiteosc}
 \end{equation}
-If $z$ and $z'$ differ only at one edge, the bound is $\Lambda$. Also the information-state control problem has a solution $(g_Q,h_Q)$ to the average-reward optimality equation
+For labels differing on $d$ edges, both the finite-value difference and the bias difference below are at most $d\Lambda$. Also the information-state control problem has a solution $(g_Q,h_Q)$ to the average-reward optimality equation
 \begin{equation}
  g_Q+h_Q(z)=\max_{A\in\cM}\{\bar r_Q(z,A)+K_Q^A h_Q(z)\}.\label{eq:spanacoe}
 \end{equation}
@@ -194,11 +194,11 @@ Choose a reference label $z_0$ and define
  h_\gamma(z)=V_\gamma(z)-V_\gamma(z_0),\quad
  g_\gamma=(1-\gamma)V_\gamma(z_0).
 \]
-Equation~\eqref{eq:discountspan} implies $|h_\gamma(z)|\le B_0$ for all $z,\gamma$, with the corresponding one-edge bound $\Lambda$. Each slot reward lies in $[0,H]$, so
+Equation~\eqref{eq:discountspan} implies $|h_\gamma(z)|\le B_0$ for all $z,\gamma$, and $|h_\gamma(z)-h_\gamma(z')|\le\Lambda$ for one changed coordinate. For $d$ changes, interpolate by replacing one coordinate at a time. Each intermediate point is a label. The triangle inequality gives $d\Lambda$ for both centered discounted and finite-horizon values. This inequality persists in the limit below. Each slot reward lies in $[0,H]$, so
 \[
  0\le V_\gamma(z_0)\le\frac{H}{1-\gamma},\qquad 0\le g_\gamma\le H.
 \]
-The discounted Bellman equation is
+Truncating any discounted return after $n$ slots removes at most $H\gamma^n/(1-\gamma)$, uniformly over policies and labels. The same bound holds after taking suprema. The finite discounted recursion therefore converges uniformly, and taking the maximum over finitely many actions gives
 \[
  V_\gamma(z)=\max_{A\in\cM}\{\bar r_Q(z,A)+\gamma K_Q^A V_\gamma(z)\}.
 \]

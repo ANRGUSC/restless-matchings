@@ -4,23 +4,23 @@ The detailed edition builds to 38 pages locally. See the [editing plan](EXPOSITI
 
 ## Manuscript and Lean crosswalk
 
-Pages refer to the start of a statement in the compiled detailed edition. Each link in the second column opens its expanded argument. The last column points to the corresponding repository statement or native theorem. These links record a source comparison. They do not certify every step of the new exposition.
+Page numbers refer to the start of each statement. The proof links open the detailed derivations. The final column identifies the corresponding Lean statement or theorem. These links record a source comparison. They do not certify every step of the new exposition.
 
-| Page | Result and proof | Corresponding Lean source |
-| --- | --- | --- |
-| 6 | [Lemma 1 · uniform transition estimation](proofs/estimate.tex) | [UniformTransitionEstimation](../lean-proofs/Statements/UniformEstimation.lean) |
-| 8 | [Lemma 2 · prediction and matching tensorization](proofs/predict.tex) | [PredictionAndMatching](../lean-proofs/Statements/Prediction.lean) |
-| 10 | [Lemma 3 · observation-indexed bias span](proofs/span.tex) | [ObservationIndexedBiasSpan](../lean-proofs/Statements/AverageSpan.lean) |
-| 13 | [Lemma 4 · componentwise perturbation](proofs/perturb.tex) | [ComponentwiseBiasPerturbation](../lean-proofs/Statements/BiasPerturbation.lean) |
-| 14 | [Lemma 5 · plug-in policy transfer](proofs/transfer.tex) | [TransferStatement](../lean-proofs/Statements/Planning.lean) |
-| 14 | [Theorem 1 · strong regret](proofs/regret.tex) | [OracleRegretBounds](../lean-proofs/Statements/OracleRegret.lean) |
-| 16 | [Corollary 1 · finite planner](proofs/finite.tex) | [FinitePlannerCorollary](../lean-proofs/Statements/CappedRegret.lean) |
-| 20 | [Lemma 6 · local thresholds](proofs/threshold.tex) | [LocalThresholdStatement](../lean-proofs/Statements/Thresholds.lean) |
-| 22 | [Theorem 2 · balanced-price matching](proofs/bpm.tex) | [nativeBPM](../lean-proofs/solver-audit/SolverAudit/NativeBPM.lean) |
-| 25 | [Lemma 7 · certificate transfer](proofs/certificate.tex) | [BPMCertificateStatement](../lean-proofs/Statements/BPMCertificate.lean) |
-| 27 | [Proposition 1 · redraw characterization](proofs/character.tex) | [PaperRedrawCharacterization](../lean-proofs/Statements/Redraw.lean) |
-| 28 | [Theorem 3 · efficient learning](proofs/redraw.tex) | [nativeLearner](../lean-proofs/solver-audit/SolverAudit/NativeLearner.lean) |
-| 33 | [Proposition 2 · approximate planning](proofs/planning.tex) | [ApproximatePlanningStatement](../lean-proofs/Statements/Planning.lean) |
+| WiOpt | Long | Result and proof | Corresponding Lean source |
+| --- | --- | --- | --- |
+| 3 | 6 | [Lemma 1 · uniform transition estimation](proofs/estimate.tex) | [UniformTransitionEstimation](../lean-proofs/Statements/UniformEstimation.lean) |
+| 3 | 8 | [Lemma 2 · prediction and matching tensorization](proofs/predict.tex) | [PredictionAndMatching](../lean-proofs/Statements/Prediction.lean) |
+| 3 | 10 | [Lemma 3 · observation-indexed bias span](proofs/span.tex) | [ObservationIndexedBiasSpan](../lean-proofs/Statements/AverageSpan.lean) |
+| 4 | 13 | [Lemma 4 · componentwise perturbation](proofs/perturb.tex) | [ComponentwiseBiasPerturbation](../lean-proofs/Statements/BiasPerturbation.lean) |
+| 4 | 14 | [Lemma 5 · plug-in policy transfer](proofs/transfer.tex) | [TransferStatement](../lean-proofs/Statements/Planning.lean) |
+| 4 | 14 | [Theorem 1 · strong regret](proofs/regret.tex) | [OracleRegretBounds](../lean-proofs/Statements/OracleRegret.lean) |
+| 4 | 16 | [Corollary 1 · finite planner](proofs/finite.tex) | [FinitePlannerCorollary](../lean-proofs/Statements/CappedRegret.lean) |
+| 5 | 20 | [Lemma 6 · local thresholds](proofs/threshold.tex) | [LocalThresholdStatement](../lean-proofs/Statements/Thresholds.lean) |
+| 5 | 22 | [Theorem 2 · balanced-price matching](proofs/bpm.tex) | [nativeBPM](../lean-proofs/solver-audit/SolverAudit/NativeBPM.lean) |
+| 6 | 25 | [Lemma 7 · certificate transfer](proofs/certificate.tex) | [BPMCertificateStatement](../lean-proofs/Statements/BPMCertificate.lean) |
+| 6 | 27 | [Proposition 1 · redraw characterization](proofs/character.tex) | [PaperRedrawCharacterization](../lean-proofs/Statements/Redraw.lean) |
+| 6 | 28 | [Theorem 3 · efficient learning](proofs/redraw.tex) | [nativeLearner](../lean-proofs/solver-audit/SolverAudit/NativeLearner.lean) |
+| 7 | 33 | [Proposition 2 · approximate planning](proofs/planning.tex) | [ApproximatePlanningStatement](../lean-proofs/Statements/Planning.lean) |
 
 ## Comparison with Mevan’s notes
 
@@ -47,9 +47,17 @@ export SOURCE_DATE_EPOCH=1797500000
 latexmk -pdf -interaction=nonstopmode -halt-on-error main.tex extended.tex
 ```
 
-The revised local builds produced 8 and 38 pages. The short PDF matched the parent build under layout-preserving text extraction. The long edition had no unresolved references, missing citations or overfull boxes. All 13 result links in the guide reached the statement pages in the table. Page numbers can vary with the TeX installation.
+The revised local builds produced 8 and 38 pages. Both editions now state projection attainment, conditional observation laws, the LP domains, and the one-step scope of the transfer certificate. The long edition had no unresolved references, missing citations or overfull boxes. All 13 result links in the guide reached the statement pages in the table. Page numbers can vary with the TeX installation.
 
 The exploration optimizer, rounding inequality and age cap were checked on 120 parameter combinations. The relative and additive pricing bounds were checked on 24 cases including zero total price. These are arithmetic checks, not new simulation runs.
+
+## Independent review and numerical checks
+
+Three independent readings covered the full manuscript. They emphasized the occupation relaxation and balanced prices, transfer and pricing complexity, and consistency across proofs, experiments and editions. The principal bounds were retained. The review found a missing projection assumption and an overbroad computation claim. Both editions now separate counting, projection, exact planning and the polynomial redraw construction. The clearing time is random, and the complexity bound concerns preprocessing and individual scheduling decisions.
+
+The occupation variables are nonnegative, the time and vertex prices are nonnegative, and the state potentials are free. Theorem 2 uses an upper limit for the finite-horizon benchmark and a lower limit for the scheduler. Lemma 7 transfers conditional previous-state charge plus expected drift at each initialized decision. Theorem 3 uses a residual at most the prescribed tolerance. The restarted bound charges every initial epoch that fails either the cover or confidence test.
+
+The [reproduction notes](BUILD.md) distinguish the empirical budget from the theoretical budget. The three experiment programs were rerun. The exact rational check uses the stored binary64 inputs, including the proposed prices, and repairs the worst deficit across 4,944 inequalities. The numerical rewards remain Monte Carlo estimates. This review did not change or reverify the Lean artifacts.
 
 ## Earlier numerical evidence
 

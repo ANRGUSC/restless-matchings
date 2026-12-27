@@ -9,7 +9,7 @@ For every edge $e$, state $x\in\cS_e$, and integer $d\ge0$,
 \begin{equation}
  \TV(\delta_xP_e^d,\delta_xQ_e^d)\le\Lambda\epsilon_e\le\Lambda\Delta(P,Q)\label{eq:power}
 \end{equation}
-and
+and, for every label $z$,
 \begin{equation}
  \TV\big(b_e^P(z),b_e^Q(z)\big)\le\Lambda\epsilon_e.\label{eq:belieftv}
 \end{equation}
@@ -81,24 +81,7 @@ We next compare predicted observations at an information label $z$. If edge $e$ 
 \end{equation}
 Before the first observation of $e$, both models start from the same known initial distribution $\nu_e$. In that case $b_e^R(z)=\nu_e R_e^{a_e}$. Since $\nu_e R_e^{a_e}=\sum_x\nu_e(x)\delta_x R_e^{a_e}$, the triangle inequality and~\eqref{eq:power} give~\eqref{eq:observed} in this case as well. This proves~\eqref{eq:belieftv}.
 
-Now we focus on proving~\eqref{eq:rpert}. For an edge $e$, define
-\begin{align*}
- v_e(y)&=b_e^P(z)(y)-b_e^Q(z)(y),\\
- v_e^+(y)&=\max\{v_e(y),0\},\qquad v_e^-(y)=\max\{-v_e(y),0\}.
-\end{align*}
-Both $b_e^P(z)$ and $b_e^Q(z)$ are probability distributions, so $\sum_y v_e(y)=0$. Therefore
-\begin{align*}
- \sum_y v_e^+(y)=\sum_y v_e^-(y)
- &=\tfrac12\sum_y|v_e(y)|\\
- &=\TV\big(b_e^P(z),b_e^Q(z)\big).
-\end{align*}
-Since $v_e=v_e^+-v_e^-$ and $0\le r_e(y)\le1$,
-\begin{align*}
- \sum_y v_e(y)r_e(y)
- &=\sum_y v_e^+(y)r_e(y)-\sum_y v_e^-(y)r_e(y)\\
- &\le\sum_y v_e^+(y)=\TV\big(b_e^P(z),b_e^Q(z)\big).
-\end{align*}
-The same expression is at least $-\sum_y v_e^-(y)=-\TV(b_e^P(z),b_e^Q(z))$. Thus
+To prove~\eqref{eq:rpert}, apply Preliminary Lemma~\ref{pre:tv} with $f=r_e$ and $D=1$ to the two predictions. This gives
 \begin{equation}
  \left|\sum_y[b_e^P(z)(y)-b_e^Q(z)(y)]r_e(y)\right|
  \le\TV\big(b_e^P(z),b_e^Q(z)\big).\label{eq:rewardone}
