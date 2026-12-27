@@ -1,5 +1,5 @@
 \begin{proof}
-Fix an initial information label $z$. Write $c=c_\sharp(P,Q)$ and let $\pi_Q$ be a maximizing selector for the solution $(g_Q,h_Q)$ of~\eqref{eq:spanacoe}. For any label $z'$ put $a=\pi_Q(z')$. By the definition of $\pi_Q$,
+\emph{Evaluate the fitted selector.} Fix an initial information label $z$. Write $c=c_\sharp(P,Q)$ and let $\pi_Q$ be a maximizing selector for the solution $(g_Q,h_Q)$ of~\eqref{eq:spanacoe}. For any label $z'$ put $a=\pi_Q(z')$. By the definition of $\pi_Q$,
 \[
  \bar r_Q(z',a)+K_Q^a h_Q(z')=g_Q+h_Q(z').
 \]
@@ -29,7 +29,7 @@ Taking expectations in~\eqref{eq:transferslot}, rearranging and summing over $t=
 \end{align}
 Indeed, for every possible value of $Z_{L+1}$, the difference $h_Q(z)-h_Q(Z_{L+1})$ is at least $-\spn(h_Q)\ge-B_0$.
 
-The right-hand side of~\eqref{eq:deploy} contains $g_Q$, whereas the statement of the lemma involves $g_P$. To compare these two quantities, interchange $P$ and $Q$ in the preceding argument. This is permissible because $c_\sharp(P,Q)$ bounds the two errors also for $R=P$. Thus, for any positive integer $n$,
+\emph{Compare the gains.} Equation~\eqref{eq:defsharp} is symmetric in $P,Q$. We use an auxiliary horizon $n$ while keeping the deployment length $L$ fixed. The right-hand side of~\eqref{eq:deploy} contains $g_Q$, whereas the statement of the lemma involves $g_P$. To compare these two quantities, interchange $P$ and $Q$ in the preceding argument. This is permissible because $c_\sharp(P,Q)$ bounds the two errors also for $R=P$. Thus, for any positive integer $n$,
 \[
  \E_z^{\pi_P,Q}\sum_{t=1}^n Y_t\ge n(g_P-c)-B_0 .
 \]
@@ -41,7 +41,7 @@ Subtracting $ng_Q$, adding $nc+B_0$ and dividing by $n$ yields $g_P-g_Q\le c+2B_
 \begin{equation}
  |g_P-g_Q|\le c .\label{eq:gaincomparison}
 \end{equation}
-Finally, for the original horizon $L$,
+\emph{Account for both losses.} For the original horizon $L$,
 \begin{align*}
  Lg_P-\E_z^{\pi_Q,P}\sum_{t=1}^L Y_t
  &=L(g_P-g_Q)+Lg_Q-\E_z^{\pi_Q,P}\sum_{t=1}^L Y_t\\

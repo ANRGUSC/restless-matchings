@@ -108,3 +108,17 @@ Finally, apply this inequality repeatedly:
 \end{align*}
 For $d=0$, the same statement holds with $Q^0$ equal to the identity matrix.
 \end{proof}
+
+\begin{prelim}[Expectation difference and total variation]\label{pre:tv}
+Let $p,q$ be distributions on the same finite set and let the range of $f$ lie in an interval of length $D$. Then
+\begin{equation}
+ \left|\sum_y(p(y)-q(y))f(y)\right|\le D\,\TV(p,q).\label{eq:tvtest}
+\end{equation}
+\end{prelim}
+\begin{proof}
+Put $a=\min_y f(y)$ and $v=p-q$. Write $v_+(y)=\max\{v(y),0\}$ and $v_-(y)=\max\{-v(y),0\}$. Since $\sum_y v(y)=0$ and $v_++v_-=|v|$, each part has mass $\TV(p,q)$. Subtracting $a$ from $f$ leaves the signed sum unchanged. As $0\le f-a\le D$,
+\[
+ -D\sum_y v_-(y)\le\sum_y v(y)(f(y)-a)\le D\sum_y v_+(y).
+\]
+Substitution gives both sides of the claim, including the constant case $D=0$.
+\end{proof}

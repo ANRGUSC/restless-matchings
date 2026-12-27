@@ -319,6 +319,9 @@ Only initially different edges contribute. Each mismatch costs at most one. Summ
 \subsection{From prediction errors to regret}
 \fi
 \begin{lemma}[Componentwise ACOE perturbation]\label{lem:biaspert}
+\ifdefined\fullpaper
+Fix $P,Q\in\cP$. For every $z\in\mathcal Z$ and $A\in\cM$, the following bound holds for either bias.
+\fi
 For $R\in\{P,Q\}$ and the bias $h_R$ of Lemma~\ref{lem:span},
 \begin{equation}
 \begin{split}
@@ -326,11 +329,21 @@ For $R\in\{P,Q\}$ and the bias $h_R$ of Lemma~\ref{lem:span},
 \epsilon_e&=\max_x\TV(P_e(x,\cdot),Q_e(x,\cdot)).
 \end{split}                                                          \label{eq:biaspert}
 \end{equation}
+\ifdefined\fullpaper
+Compare reward and continuation value at the same label and assignment. Define
+\begin{equation}\label{eq:defsharp}
+\begin{aligned}
+c_\sharp(P,Q):={}&\sup_{\substack{z\in\mathcal Z,\ A\in\cM\\R\in\{P,Q\}}}
+\big\{|\bar r_P(z,A)-\bar r_Q(z,A)|\\
+&\qquad+|(K_P^A-K_Q^A)h_R(z)|\big\}.
+\end{aligned}
+\end{equation}
+\fi
 Consequently,
 \begin{equation}
 c_\sharp(P,Q)\le H(\Lambda+\Lambda^2)\Delta(P,Q),                         \label{eq:csharp}
 \end{equation}
-Here $c_\sharp$ is the supremum over $z,A$ and $R\in\{P,Q\}$ of $|\bar r_P-\bar r_Q|+|(K_P^A-K_Q^A)h_R|$ at that label and action.
+\ifdefined\fullpaper\else Here $c_\sharp$ is the supremum over $z,A$ and $R\in\{P,Q\}$ of $|\bar r_P-\bar r_Q|+|(K_P^A-K_Q^A)h_R|$ at that label and action.\fi
 \end{lemma}
 \ifdefined\fullpaper
 \input{proofs/perturb}
@@ -340,9 +353,17 @@ Here $c_\sharp$ is the supremum over $z,A$ and $R\in\{P,Q\}$ of $|\bar r_P-\bar 
 
 
 \begin{lemma}[Plug-in policy transfer]\label{lem:transfer}
+\ifdefined\fullpaper
+For $P,Q\in\cP$, let $\pi_Q$ choose at each label a maximizer in~\eqref{eq:spanacoe}. For every starting label $z$ and integer $L\ge0$, running this selector under $P$ gives
+\else
 If the $Q$-optimal selector is run under $P$ for $L$ rounds, then
+\fi
 \begin{equation}
+\ifdefined\fullpaper
+Lg_P-\E_z^{\pi_Q,P}\!\left[\sum_{t=1}^L Y_t\right]
+\else
 Lg_P-\E_P^{\pi_Q}\!\left[\sum_{t=1}^L Y_t\right]
+\fi
 \le2Lc_\sharp(P,Q)+B_0.                                              \label{eq:transfer}
 \end{equation}
 \end{lemma}
@@ -354,13 +375,33 @@ Lg_P-\E_P^{\pi_Q}\!\left[\sum_{t=1}^L Y_t\right]
 
 
 \begin{theorem}[Strong regret for restless matching]\label{thm:main}
-Let $G=K_{m,n}$, $m\le n$, with $H=m$, $C=n$, and $E=mn$.  Under Assumptions~\ref{ass:regularity}--\ref{ass:planner}, run CCM$(T,q)$ with $C(q+1)\le T$ and $q$ satisfying Lemma~\ref{lem:estimate}.  Then, for $0<\delta<1$,
+Let $G=K_{m,n}$, $m\le n$, with $H=m$, $C=n$, and $E=mn$.  Under Assumptions~\ref{ass:regularity}--\ref{ass:planner}, \ifdefined\fullpaper
+for every $0<\delta<1$ and integer $q$ satisfying
+\[
+ q\ge\left\lceil\frac{16}{p_0}\log\frac{4ES}{\delta}\right\rceil,
+ \qquad C(q+1)\le T,
+\]
+the expected regret of CCM$(T,q)$ satisfies
+\else
+run CCM$(T,q)$ with $C(q+1)\le T$ and $q$ satisfying Lemma~\ref{lem:estimate}.  Then, for $0<\delta<1$,
+\fi
 \begin{align}
 \Reg_T(P)\le{}&HC(q+1)
 +2H(\Lambda+\Lambda^2)T\beta(q,\delta)\nonumber\\[-1mm]
 &+2B_0+\delta HT.                                                     \label{eq:mainbound}
 \end{align}
+\ifdefined\fullpaper
+For $T>1$ take $\delta=1/T$. Define
+\begin{align}
+q_{\min}(T)&=\left\lceil\frac{16}{p_0}\log(4EST)\right\rceil,\nonumber\\
+x_*&=\left[\frac{4(\Lambda+\Lambda^2)T}{C}
+ \sqrt{\frac{S+\log(2EST)}{p_0}}\right]^{2/3},\nonumber\\
+q(T)&=\max\{q_{\min}(T),\lceil x_*\rceil\}.\label{eq:runccm}
+\end{align}
+For fixed problem parameters this choice satisfies $C(q(T)+1)\le T$ for all sufficiently large $T$, and
+\else
 For $T>1$, when the optimized exploration budget $q$ satisfies $C(q+1)\le T$, setting $\delta=T^{-1}$ gives
+\fi
 \begin{align}
 \Reg_T(P)=O\!\Bigg(&
 \left[HC\{H(\Lambda+\Lambda^2)\}^2
@@ -368,7 +409,11 @@ For $T>1$, when the optimized exploration budget $q$ satisfies $C(q+1)\le T$, se
 \nonumber\\[-1mm]
 &+HCq_{\min}+B_0+H\Bigg).                                           \label{eq:optimized}
 \end{align}
+\ifdefined\fullpaper
+Here $q_{\min}=q_{\min}(T)$. Thus $\Reg_T(P)=\widetilde O(T^{2/3})$, where the tilde suppresses logarithmic factors in $T$. No term depends on $|\cM|$.
+\else
 where $q_{\min}=O(p_0^{-1}\log(EST))$.  No term depends on $|\cM|$.
+\fi
 \end{theorem}
 \ifdefined\fullpaper
 \input{proofs/regret}
