@@ -96,6 +96,20 @@ Let $N$ be the set of retained bad edges with $y<t_k$, and let $\mathcal G$ be t
  \widetilde Y_t=\sum_{e\in M}r_{e,k_e},\qquad
  \Delta\Phi=\sum_{e:w_e>0}\Delta\Phi_e .
 \]
+The following table lists lower bounds on conditional charge plus drift for a retained edge. Membership is determined before the new observation.
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Status at the decision & Credit\\
+\midrule
+Good, necessarily designated & $c_e+w_e$\\
+Ready bad, designated & $c_e+w_e$\\
+Ready bad, omitted & $0$\\
+Bad, below threshold & $w_e$\\
+\bottomrule
+\end{tabular}
+\end{center}
+A ready omitted edge has reached its potential cap. Its contribution will be accounted for at a covered endpoint.
 There are three contributions to the conditional expectation below. For $e\in M$ we apply~\eqref{eq:gmsplaycredit}. For $e\in N$ the potential increases by $w_e$. For $e\in\mathcal G\setminus M$ neither a charge nor a change in potential occurs. Consequently,
 \begin{align}
  \E[\widetilde Y_t+\Delta\Phi\mid\mathcal F_t]
@@ -156,6 +170,11 @@ Since $0\le L-\E[(L-S_0)_+]=\E[\min(L,S_0)]\le\E S_0<\infty$, we have $\E[(L-S_0
  \liminf_{L\to\infty}\frac1L\E\sum_{t=1}^L Y_t\ge B-\xi .\label{eq:bpmlower}
 \end{equation}
 
+Combining~\eqref{eq:bpmupper} and~\eqref{eq:bpmlower} proves~\eqref{eq:twosides}. In particular
+\[
+ g_Q/3-\underline g_{\rm BPM}\le \xi/3+\xi=4\xi/3 .
+\]
+The first term pays for the oracle upper bound and the second for the scheduling lower bound. The same arithmetic will apply to a single conditional step before telescoping.
 If the prices balance exactly, then $\xi=0$. Equations~\eqref{eq:bpmupper} and~\eqref{eq:bpmlower} give $g_Q\le3B$ and expected average reward at least $B$, respectively. This proves the factor three.
 
 Now suppose $\xi\le\eta B$ with $0\le\eta\le\epsilon/(4+\epsilon)$. If $B=0$ then $\xi=0$ and~\eqref{eq:bpmupper} implies $g_Q=0$. Otherwise $\eta<1$ and

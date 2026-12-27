@@ -89,6 +89,11 @@ Suppose two users choose distinct channels from a pair. Each user--channel link 
 The links evolve even while idle, as in models of burst errors and channel occupancy~\cite{gilbert1960,zhao2008myopic}. We ask how to learn their dynamics when each observation requires committing both a user and a channel. Our cyclic cover gathers consecutive samples of every link. With exact planning, we bound regret against a dynamic scheduler with the same feedback. With efficient planning, we obtain a one-third benchmark for persistent-redraw channels.
 \fi
 \ifdefined\fullpaper
+The two regret guarantees answer different questions about the same finite-horizon value $V^*$. If $R$ denotes the learner's expected total reward, the identity
+\[
+ V^*-R=\tfrac23 V^*+(\tfrac13 V^*-R)
+\]
+shows exactly what the efficient guarantee leaves open. The expression in parentheses can even be negative. Theorem~\ref{thm:main} controls the entire left side with access to an exact planner. Theorem~\ref{thm:redraw} controls the parenthesized term with a polynomial-time implementation.
 \input{proofs/guide}
 \fi
 
@@ -102,6 +107,10 @@ In the classic restless multi-armed bandit, arms evolve even while idle. Whittle
 \emph{When does the learner explore?} Deterministic sequencing of exploration and exploitation (DSEE) fixes when to collect samples and uses those samples to choose exploitation actions. Prior work applies DSEE to multi-armed bandits~\cite{vakili2013dsee}, restless arms with a best-fixed-set benchmark~\cite{liu2013changing}, and distributed flow scheduling with unknown link costs~\cite{yang2013flow}. CCM holds a matching for consecutive slots to obtain one-step transition samples on every selected edge.
 
 \emph{What changes in planning?} Guha, Munagala, and Shi (GMS) give a factor-two approximation for known monotone bandits sharing an activation budget~\cite{guha2010approx}. Tekin and Liu adapt this approach to learning on binary Markov channels for a single user~\cite{tekin2012approx}. Under matching constraints two eligible edges can compete for either endpoint. Our proof charges both endpoints and uses maximality to account for edges left unserved. The resulting one-slot bound transfers from the fitted model to the true channels.
+
+\ifdefined\fullpaper
+The comparisons below separate information from computation. Fixing one assignment removes adaptation even if the transition law is known. A myopic policy adapts to observations but values a decision only through its current reward. The dynamic oracle also values what that decision will reveal. Only the clairvoyant benchmark changes which current states can be seen before the decision.
+\fi
 
 \section{Problem Formulation}
 \subsection{Restless Markov Matching}
@@ -142,6 +151,8 @@ K_P^A v(z)&=\E_P[v(U(z,A,X_A))\mid z,A]\nonumber\\
  \label{eq:kernel}
 \end{align}
 \ifdefined\fullpaper
+\paragraph{Why adaptive selection preserves the product law}
+Fix a realized history of positive probability. Its likelihood for a collection of hidden paths is the product of the action probabilities given the recorded prefixes and the indicators that the selected coordinates match the recorded observations. The action factors are constants once the history is fixed. Each indicator concerns just one edge at one time. Multiplying the independent path laws by these indicators and normalizing therefore preserves independence across edges. Histories giving the same label induce the same product of predictions by the Markov property. For instance, observing $x$ at slot $s$ gives $\delta_xP_e$ at $s+1$ and $\delta_xP_e^3$ at $s+3$ if the two intervening decisions skip the edge. Until its first observation the corresponding prediction at slot $t$ uses the initial law advanced $t-1$ steps.
 \subsection{Four Oracles and Strong Regret}
 
 \begin{enumerate}
@@ -190,6 +201,9 @@ Index users by $i\in\{0,\ldots,m-1\}$ and channels by $j\in\{0,\ldots,n-1\}$.  F
 \begin{equation}
 M_c=\{(i,(i+c)\bmod n):i=0,\ldots,m-1\}.                              \label{eq:cover}
 \end{equation}
+\ifdefined\fullpaper
+For fixed $c$, two users assigned the same channel would differ by a multiple of $n$. Their indices differ by less than $n$, so they coincide. Conversely, the unique block for $(i,j)$ is $c=(j-i)\bmod n$. Thus even for $m<n$ each edge has one block. The observations in that block overlap in adjacent pairs. A pair contributes a departure from $x$ only if its first state is $x$, which explains the random denominator in Lemma~\ref{lem:estimate}.
+\fi
 These $C=n$ matchings partition all $E=mn$ edges.  Playing each cover matching for $q+1$ \emph{consecutive} rounds provides $q$ one-step transitions for each of its edges.  If the cover were merely cycled one round at a time, an edge would be observed every $C$ rounds and the data would identify $P_e^C$, not $P_e$; stochastic roots need not be unique.
 
 The storage cost is $O(ES^2)$ for transition counts and $O(E)$ for last-state/age labels.  Constructing the cover and estimating all models are polynomial.  For a noncomplete bipartite graph, K\H{o}nig's edge-coloring theorem supplies at most $\Delta(G)$ color-class matchings if partial matchings are feasible or can be padded by dummy edges.
@@ -206,6 +220,7 @@ At $Q=P$ this gives the finite-horizon comparator~\eqref{eq:comparator}. CCM exp
  \{\bar r_Q(z,A)+K_Q^A h_Q(z)\}.                           \label{eq:ACOE}
 \end{equation}
 \ifdefined\fullpaper
+At one remaining slot, $V_{Q,0}=0$ makes the finite-horizon choice myopic. With two slots left, the second term is the expected best one-slot reward after seeing the chosen edges. A different first assignment can change that expectation even though all physical paths evolve autonomously. To compare a stationary rule to this horizon-dependent optimum we will use~\eqref{eq:bridge}, uniformly in the starting label.
 Both equations add immediate reward to the conditional expected next value. In~\eqref{eq:ACOE}, $g_Q$ is the optimal average reward per slot and the bias $h_Q$ measures the effect of the initial label. The \emph{span} $\spn(v)=\sup_z v(z)-\inf_z v(z)$ measures the largest variation of $v$ across labels. For the bias of Lemma~\ref{lem:span}, fix a selector $\pi_Q$ that assigns to each $z$ a maximizing action in~\eqref{eq:ACOE}. Assumption~\ref{ass:planner} gives CCM access to this selector. Figure~\ref{fig:algorithm} uses it with $Q=\widehat P$. Table~\ref{tab:notation} collects the notation used in planning and in the regret bounds.
 
 Even if the planner records every observation older than $D$ slots as $D$ slots old, the joint label count can grow as $(1+SD)^E$. For a single slot the Hungarian algorithm maximizes expected immediate reward~\cite{kuhn1955hungarian}. With several slots left, today's assignment also determines which edges will be observed. Section~\ref{sec:indexmatching} exploits the local edge structure to avoid joint backward induction.
@@ -319,6 +334,9 @@ Only initially different edges contribute. Each mismatch costs at most one. Summ
 \subsection{From prediction errors to regret}
 \fi
 \begin{lemma}[Componentwise ACOE perturbation]\label{lem:biaspert}
+\ifdefined\fullpaper
+Fix $P,Q\in\cP$. For every $z\in\mathcal Z$ and $A\in\cM$, the following bound holds for either bias.
+\fi
 For $R\in\{P,Q\}$ and the bias $h_R$ of Lemma~\ref{lem:span},
 \begin{equation}
 \begin{split}
@@ -326,11 +344,21 @@ For $R\in\{P,Q\}$ and the bias $h_R$ of Lemma~\ref{lem:span},
 \epsilon_e&=\max_x\TV(P_e(x,\cdot),Q_e(x,\cdot)).
 \end{split}                                                          \label{eq:biaspert}
 \end{equation}
+\ifdefined\fullpaper
+Compare reward and continuation value at the same label and assignment. Define
+\begin{equation}\label{eq:defsharp}
+\begin{aligned}
+c_\sharp(P,Q):={}&\sup_{\substack{z\in\mathcal Z,\ A\in\cM\\R\in\{P,Q\}}}
+\big\{|\bar r_P(z,A)-\bar r_Q(z,A)|\\
+&\qquad+|(K_P^A-K_Q^A)h_R(z)|\big\}.
+\end{aligned}
+\end{equation}
+\fi
 Consequently,
 \begin{equation}
-c_\sharp(P,Q)\le H(\Lambda+\Lambda^2)\Delta(P,Q),                         \label{eq:csharp}
+c_\sharp(P,Q)\le H(\Lambda+\Lambda^2)\Delta(P,Q)\ifdefined\fullpaper.\else,\fi                         \label{eq:csharp}
 \end{equation}
-Here $c_\sharp$ is the supremum over $z,A$ and $R\in\{P,Q\}$ of $|\bar r_P-\bar r_Q|+|(K_P^A-K_Q^A)h_R|$ at that label and action.
+\ifdefined\fullpaper\else Here $c_\sharp$ is the supremum over $z,A$ and $R\in\{P,Q\}$ of $|\bar r_P-\bar r_Q|+|(K_P^A-K_Q^A)h_R|$ at that label and action.\fi
 \end{lemma}
 \ifdefined\fullpaper
 \input{proofs/perturb}
@@ -340,9 +368,17 @@ Here $c_\sharp$ is the supremum over $z,A$ and $R\in\{P,Q\}$ of $|\bar r_P-\bar 
 
 
 \begin{lemma}[Plug-in policy transfer]\label{lem:transfer}
+\ifdefined\fullpaper
+For $P,Q\in\cP$, let $\pi_Q$ choose at each label a maximizer in~\eqref{eq:spanacoe}. For every starting label $z$ and integer $L\ge0$, running this selector under $P$ gives
+\else
 If the $Q$-optimal selector is run under $P$ for $L$ rounds, then
+\fi
 \begin{equation}
+\ifdefined\fullpaper
+Lg_P-\E_z^{\pi_Q,P}\!\left[\sum_{t=1}^L Y_t\right]
+\else
 Lg_P-\E_P^{\pi_Q}\!\left[\sum_{t=1}^L Y_t\right]
+\fi
 \le2Lc_\sharp(P,Q)+B_0.                                              \label{eq:transfer}
 \end{equation}
 \end{lemma}
@@ -354,13 +390,33 @@ Lg_P-\E_P^{\pi_Q}\!\left[\sum_{t=1}^L Y_t\right]
 
 
 \begin{theorem}[Strong regret for restless matching]\label{thm:main}
-Let $G=K_{m,n}$, $m\le n$, with $H=m$, $C=n$, and $E=mn$.  Under Assumptions~\ref{ass:regularity}--\ref{ass:planner}, run CCM$(T,q)$ with $C(q+1)\le T$ and $q$ satisfying Lemma~\ref{lem:estimate}.  Then, for $0<\delta<1$,
+Let $G=K_{m,n}$, $m\le n$, with $H=m$, $C=n$, and $E=mn$.  Under Assumptions~\ref{ass:regularity}--\ref{ass:planner}, \ifdefined\fullpaper
+for every $0<\delta<1$ and integer $q$ satisfying
+\[
+ q\ge\left\lceil\frac{16}{p_0}\log\frac{4ES}{\delta}\right\rceil,
+ \qquad C(q+1)\le T,
+\]
+the expected regret of CCM$(T,q)$ satisfies
+\else
+run CCM$(T,q)$ with $C(q+1)\le T$ and $q$ satisfying Lemma~\ref{lem:estimate}.  Then, for $0<\delta<1$,
+\fi
 \begin{align}
 \Reg_T(P)\le{}&HC(q+1)
 +2H(\Lambda+\Lambda^2)T\beta(q,\delta)\nonumber\\[-1mm]
 &+2B_0+\delta HT.                                                     \label{eq:mainbound}
 \end{align}
+\ifdefined\fullpaper
+For $T>1$ take $\delta=1/T$. Define
+\begin{align}
+q_{\min}(T)&=\left\lceil\frac{16}{p_0}\log(4EST)\right\rceil,\nonumber\\
+x_*&=\left[\frac{4(\Lambda+\Lambda^2)T}{C}
+ \sqrt{\frac{S+\log(2EST)}{p_0}}\right]^{2/3},\nonumber\\
+q(T)&=\max\{q_{\min}(T),\lceil x_*\rceil\}.\label{eq:runccm}
+\end{align}
+For fixed problem parameters this choice satisfies $C(q(T)+1)\le T$ for all sufficiently large $T$, and
+\else
 For $T>1$, when the optimized exploration budget $q$ satisfies $C(q+1)\le T$, setting $\delta=T^{-1}$ gives
+\fi
 \begin{align}
 \Reg_T(P)=O\!\Bigg(&
 \left[HC\{H(\Lambda+\Lambda^2)\}^2
@@ -368,7 +424,11 @@ For $T>1$, when the optimized exploration budget $q$ satisfies $C(q+1)\le T$, se
 \nonumber\\[-1mm]
 &+HCq_{\min}+B_0+H\Bigg).                                           \label{eq:optimized}
 \end{align}
+\ifdefined\fullpaper
+Here $q_{\min}=q_{\min}(T)$. Thus $\Reg_T(P)=\widetilde O(T^{2/3})$, where the tilde suppresses logarithmic factors in $T$. No term depends on $|\cM|$.
+\else
 where $q_{\min}=O(p_0^{-1}\log(EST))$.  No term depends on $|\cM|$.
+\fi
 \end{theorem}
 \ifdefined\fullpaper
 \input{proofs/regret}
@@ -379,6 +439,12 @@ Fix the exploration data, including the last label, and put $L=T-C(q+1)$ and $D_
 \fi
 
 \begin{corollary}[Finite planner]\label{cor:finite}
+\ifdefined\fullpaper
+Under the hypotheses of Theorem~\ref{thm:main}, fix an integer $D\ge1$. One admissible choice is $D=1$ for $\rho=0$ and otherwise
+\[
+ D=\max\{1,\lceil\log T/(-\log\rho)\rceil\}.
+\]
+\fi
 After exploration, use finite-horizon backward induction under the fitted model with all ages above $D$ recorded as $D$, where $\rho^D\le1/T$. Bound~\eqref{eq:mainbound} increases by at most $2H(1+\Lambda)$.
 \end{corollary}
 \ifdefined\fullpaper
@@ -390,6 +456,9 @@ For unknown $T$, restart in epochs of length $N=2^j$ with $\delta_j=(N+1)^{-2}$ 
 \fi
 
 \section{Polynomial-Time Approximation and Approximation Regret}\label{sec:indexmatching}
+\ifdefined\fullpaper
+We now replace joint planning by three calculations. First, a relaxation bounds the value of any schedule by charging for endpoint capacity and for each edge's elapsed time. Second, a scheduling rule earns enough reward plus potential change to cover the edge charges. Third, a comparison at a fixed decision transfers that inequality from a finite table to the physical channels. These steps respectively give the upper bound, the achievable fraction and the cost of learning.
+\fi
 Balanced-Price Matching (BPM) designates the edges whose observations it will use. Each edge's waiting threshold depends on prices at its two endpoints.
 
 \begin{assumption}[Monotone model class]\label{ass:gmsclass}
@@ -482,7 +551,20 @@ The potential on the retained labels is
 Its one-slot drift is the expected change in $\Phi$ from the current label to the next, conditional on the designated history and action.
 
 \begin{theorem}[Balanced-price matching with a known model]\label{thm:gmsmatching}
+\ifdefined\fullpaper
+Under Assumption~\ref{ass:gmsclass}, start with a last observation and its age for every edge. Use partial matchings or full assignments satisfying the designated observation condition above, including during initialization. For nonnegative vertex prices set
+\[
+ w_e=F_e(c_e),\quad B=\sum_e w_e,\quad
+ \xi=\sum_v\left|\lambda_v-\sum_{e\in\delta(v)}w_e\right|.
+\]
+Write $g_Q$ for the limit superior of optimal expected reward per slot over finite horizons from this start, and $\underline g_{\rm BPM}$ for BPM's limit inferior of expected reward per slot. Then
+\begin{equation}\label{eq:twosides}
+ g_Q\le3B+\xi,\qquad \underline g_{\rm BPM}\ge B-\xi .
+\end{equation}
+In particular balanced prices give $\underline g_{\rm BPM}\ge g_Q/3$. For $\epsilon>0$, the guarantee is $g_Q/(3+\epsilon)$ whenever $\xi\le\eta B$ and $0\le\eta\le\epsilon/(4+\epsilon)$. Given rational integer-endpoint tables, exact pricing and designated matching have polynomial bit cost. A full assignment also incurs the cost of completion.
+\else
 Assume that every edge has been observed at least once before BPM starts, and that its last observed state and the elapsed time since that observation are known. Under Assumption~\ref{ass:gmsclass}, the limit inferior of BPM's expected average reward at balanced prices is at least $g_Q/3$ for partial matchings and for full assignments satisfying the completion condition above. For nonnegative prices let $w_e=F_e(c_e)$, $B=\sum_e w_e$ and $\xi=\sum_v|\lambda_v-\sum_{e\in\delta(v)}w_e|$. For $\epsilon>0$, factor $3+\epsilon$ holds if $\xi\le\eta B$ and $\eta\le\epsilon/(4+\epsilon)$. Given the rational integer-endpoint tables, exact pricing and designated matching have polynomial bit cost, plus the cost of completion for a full assignment.
+\fi
 \end{theorem}
 \ifdefined\fullpaper
 \input{proofs/bpm}
@@ -524,6 +606,9 @@ For $\alpha\ge1$, define approximation-regret by
 For transfer to a physical channel, use the same designated history in both models. Only designated edges have random next potentials; all other retained edges age deterministically.
 
 \begin{lemma}[Transfer of a planning certificate]\label{lem:certificate}
+\ifdefined\fullpaper
+Fix $\alpha\ge1$, $\kappa,u\ge0$ and a starting label with a last observation on every edge. Require the prediction bound at every such label and the certificate at every initialized designated history. For full assignments assume the physical completion preserves the designated law.
+\fi
 Suppose a finite-breakpoint monotone planner has age-one entries at least $p_0$ and per-edge predictive TV error at most $u$ relative to a true regular Markov model $P$. From the given initial label, let $g_{\rm plan}$ be the supremum, over randomized partial-matching policies using their own observed histories, of the limit inferior of each policy's expected average reward in the planner model. If BPM has a certified lower bound on charged reward plus expected drift of $g_{\rm plan}/\alpha-\kappa$, then after initialization its true per-slot lower bound is
 \[
 g_P/\alpha-Hu\big((1+\Lambda)/\alpha+1/p_0\big)-\kappa .
@@ -554,6 +639,13 @@ Let $\pi$ be stationary. Since $P^t(i,j)\to\pi_j>0$, separability forces the age
 
 
 \begin{theorem}[Efficient learning for persistent redraw]\label{thm:redraw}
+\ifdefined\fullpaper
+Let $1\le m\le n$, $T\ge1$, $C=n$ and $b_T=\lceil\log_2(2T)\rceil$. Use the supplied rational bounds, or the conservative dyadic bounds specified in the proof for real inputs. With these effective bounds, choose the least positive integers $q,D$ satisfying
+\[
+ C^2q^3\ge T^2 b_T,\qquad T\rho^D\le1.
+\]
+Use residual tolerance $\xi_0=1/T$. Stop at $T$ even if the cover or initialization is unfinished. The fit and scheduling rule are specified below.
+\fi
 On $K_{m,n}$ let independent autonomous redraw channels have entries at least $p_0$ and $0\le\theta_e\le\rho<1$. One CCM--BPM learner, given these bounds, satisfies
 \[
  \Reg_T^{(3)}(P)\le C_0 T^{2/3}(\log(2T))^{1/3}
@@ -590,6 +682,7 @@ Average the one-step reward and transition comparisons over the policy's action 
 \subsection{Value of remembering selected edges}
 Consider $K_{2,2}$ with four independent stationary binary edges, unit reward in state one, and symmetric probability $s$ of retaining the current state. Every fixed perfect matching earns one per slot in expectation. Over eight slots, exact dynamic programming gives expected rewards of $8.0000$, $8.7752$, and $9.8081$ at $s=0.5,0.7,0.9$, respectively. The gain over a fixed matching reaches $22.60\%$ at $s=0.9$.
 \ifdefined\fullpaper
+The three experiments answer different questions. Exact enumeration isolates the value of observations. Repeated trajectories measure the cost of fitting and acting on one specified model. The larger graph uses a computable upper bound because the joint dynamic optimum is unavailable. In particular, a gap to that upper bound includes any looseness of the relaxation.
 To compute Table~\ref{tab:pilot} without age truncation, we enumerate both perfect matchings and all four selected-state outcomes at each decision using rational arithmetic. For an unobserved edge with prior good probability $b$, the next belief is $1-s+(2s-1)b$; for an observed edge substitute its observed bit for $b$. A partial matching cannot improve the optimum here because its completion supplies nonnegative reward and optional extra information.
 \begin{table}[ht]\centering
 \caption{Eight-slot expected successes on $K_{2,2}$. Persistence $s$ varies while all four stationary good probabilities remain $1/2$.}\label{tab:pilot}
@@ -626,6 +719,7 @@ We ran 2,048 replications at each $T=64,128,256,512,1024$ on $K_{2,2}$ with symm
 \includegraphics[width=.83\columnwidth]{experiments/regret.pdf}
 \caption{Strong regret of CCM with finite-horizon exact planning. Bars are $\pm1.96$ Monte Carlo standard errors. Log--log least-squares fits are $0.426T^{0.631}$ on $K_{2,2}$ and $0.996T^{0.620}$ on $K_{2,3}$. Five horizons illustrate scaling on these instances.}\label{fig:emp}
 \end{figure}
+A log--log slope summarizes the sampled horizons. Theorem~\ref{thm:main} supplies an upper bound, so it predicts neither equality with a power law nor a particular fitted exponent. The bars quantify sampling uncertainty at each horizon.
 At $T=1024$, cumulative regret was $35.50\pm2.46$ and $72.20\pm1.94$, respectively (Fig.~\ref{fig:emp}). Table~\ref{tab:pol} uses common channel trajectories. Known-model myopic scheduling keeps the current matching on ties. For BPM we select eligible edges in random greedy order and complete the matching with real edges. At $s=.9$ the fitted-model calculation at the true parameter gives bad-state threshold five and dual upper bound $1.563$ per slot on average reward.
 \begin{table}[ht]\centering
 \caption{Reward per slot on $K_{2,2}$, $T=1024$. The optimal column reference is $1.2575$.}\label{tab:pol}
@@ -636,6 +730,7 @@ CCM: fitted exact / fitted myopic & 1.2228 / 1.1924\\
 CCM--BPM: ignore / use padding feedback & 1.1794 / 1.1803\\
 CLRMR / fixed & 1.0032 / 1.0000\\\bottomrule
 \end{tabular}\end{table}
+As a units check, the rounded entries in Table~\ref{tab:pol} give $1024(1.2575-1.2228)=35.5328$ cumulative successes. Rounding each rate to four decimals can change their scaled difference by up to $1024(0.0001)=0.1024$, consistent with the reported $35.50$.
 On this symmetric instance the fitted and true-model continuations earned the same reward after the cover. Exploration accounted for the entire $35.50$-success gap to the known-model optimum. Using BPM cost a further $44.43$ successes, including initialization. Both BPM variants collect rewards from padding. Using those observations as well changed the mean by less than $0.001$ per slot. The certificate applies to the version that ignores padding observations: resetting an edge's age early can erase its waiting credit.
 \else
 At $T=1024$, cumulative regret was $35.50\pm2.46$ on $K_{2,2}$ and $72.20\pm1.94$ on $K_{2,3}$ ($1.96$ standard errors). Table~\ref{tab:pol} compares policies on common trajectories. On $K_{2,2}$, exploration accounted for the entire gap between CCM with exact planning and the optimum. Using BPM cost a further $44.43$ successes including initialization. Both BPM variants collect rewards from filler assignments. Only the variant ignoring filler observations has the stated guarantee.
@@ -681,6 +776,7 @@ The first maximizing age is the bad-state threshold when $F_e(c)>0$. The timing 
 \ifdefined\fullpaper
 The general learning theorem compares CCM with the full dynamic optimum and admits a finite, exponential planner. For the positive Markov chains characterized by Proposition~\ref{prop:character}, CCM with BPM instead gives a one-third benchmark with efficient model fitting and planning. On the 24-edge instance, both policies that fitted transition laws outperformed regenerative learning, and the myopic planner earned the highest reward.
 
+The price of the efficient guarantee becomes apparent when the optimum grows linearly with $T$. A learner attaining precisely one third of that optimum has zero approximation regret and linear strong regret. Thus the empirical ranking of two planners on a fixed graph and the proved worst-case guarantees answer different questions.
 Choosing an optimistic model after the fixed cover still balances $q$ exploration samples per edge against an exploitation error of order $T/\sqrt q$. An adaptive scheduler revisits edges at data-dependent gaps $y$, so its observations inform $P_e^y$ directly. A $\widetilde O(\sqrt T)$ analysis would need to control prediction errors at the ages its matchings actually use while accounting for the reward spent collecting informative observations. Whether this is possible with polynomial statistical dependence on graph size remains open.
 
 \section*{Research artifacts}
@@ -707,7 +803,7 @@ Bhaskar Krishnamachari proposed the research and guided its development. Mevan W
 \input{additional}
 \fi
 \ifdefined\fullpaper
-\clearpage\balance
+\balance
 \else
 \IEEEtriggercmd{\balance}
 \IEEEtriggeratref{6}

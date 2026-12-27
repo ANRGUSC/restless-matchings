@@ -15,7 +15,7 @@ The [public Proof Rosetta site](https://anrgusc.github.io/restless-matchings/) l
 | Edition | Entry point | Contents |
 | --- | --- | --- |
 | Short | [main.tex](wiopt2027/main.tex) | WiOpt 2027 edition, 8 pages including references |
-| Long | [extended.tex](wiopt2027/extended.tex) | Detailed edition, 36 pages with proofs, replication details and appendices |
+| Long | [extended.tex](wiopt2027/extended.tex) | Detailed edition with a [section-by-section exposition plan](wiopt2027/EXPOSITION.md), proofs, replication details and appendices |
 
 Read the latest [short PDF](https://anrgusc.github.io/restless-matchings/latest/short.pdf) or [long PDF](https://anrgusc.github.io/restless-matchings/latest/long.pdf) on the project site. A successful build of `main` publishes both files. The [PDF branch](https://github.com/ANRGUSC/restless-matchings/tree/pdfs) also retains the compiled editions.
 

@@ -115,6 +115,13 @@ The last inequality uses $T-L=\tau$. For histories in $\mathcal B^c$, the same d
  &\quad+(H\tau+B_0+HE/p_0)/3\nonumber\\
  &\quad+E(2+2/p_0)+\delta HT .\label{eq:redrawtotal}
 \end{align}
+To see which terms grow, put $\xi_0=\delta=1/T$ and use $T\rho^D\le1$. For a feasible cover meeting the confidence threshold and $T\ge2$, the preceding display implies
+\begin{align*}
+ \Reg_T^{(3)}(P)&\le HC(q+1)/3+HT A_0\Lambda\beta(q,1/T)+K_0,\\
+ K_0&=HA_0+4/3+H+(B_0+HE/p_0)/3\\
+ &\quad+E(2+2/p_0).
+\end{align*}
+Here $HA_0$ covers age truncation, $4/3$ covers pricing and $H$ covers estimation failure. The remaining constants account for the oracle, clearing and the two endpoint corrections.
 Only the terms for the oracle and lost benchmark slots are divided by three. Endpoint losses incurred by the learner are paid in full.
 
 \medskip\noindent\emph{Dependence on the horizon.}

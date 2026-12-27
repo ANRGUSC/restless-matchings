@@ -12,7 +12,11 @@ It satisfies
 \begin{equation}
  \spn(h_Q):=\sup_z h_Q(z)-\inf_z h_Q(z)\le B_0:=E\Lambda.\label{eq:span}
 \end{equation}
-If $z,z'$ differ only at edge $e$, then $|h_Q(z)-h_Q(z')|\le\Lambda$. For every label $z$ and horizon $L\ge0$, the optimal expected $L$-slot reward satisfies
+If $z,z'$ differ only at edge $e$, then
+\begin{equation}
+ |h_Q(z)-h_Q(z')|\le\Lambda.\label{eq:onebias}
+\end{equation}
+For every label $z$ and horizon $L\ge0$, the optimal expected $L$-slot reward satisfies
 \begin{equation}
  Lg_Q-B_0\le V^*_{Q,L}(z)\le Lg_Q+B_0.\label{eq:bridge}
 \end{equation}
@@ -127,11 +131,11 @@ Taking expectations,
  &=\sum_{e\in\mathcal E}\sum_{j\ge1}\E M_{e,j}\\
  &\le E\Lambda=B_0.
 \end{aligned}\label{eq:totaldiff}\end{equation}
-Summing~\eqref{eq:slotdiff}, taking expectation under the joint construction and using the above gives
+The inequality follows by applying~\eqref{eq:coupling} separately to each edge. Summing~\eqref{eq:slotdiff}, taking expectation under the joint construction and using the above gives
 \begin{equation}
  \left|\E\sum_{t=1}^LY_t^v-\E\sum_{t=1}^LY_t^r\right|\le B_0,\label{eq:jointreturns}
 \end{equation}
-where the last inequality uses~\eqref{eq:coupling}.
+by the triangle inequality and~\eqref{eq:totaldiff}.
 
 If $z$ and $z'$ differ only at edge $e_0$, the predicted observation distributions on every other edge initially agree. Under the coupling, observations on those edges agree whenever they are selected, so their labels continue to agree. Thus only edge $e_0$ contributes to~\eqref{eq:jointreturns}, and its right-hand side can be replaced by $\Lambda$.
 

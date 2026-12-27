@@ -92,6 +92,7 @@ Also $Q^+\in\mathcal C_q$. Both distances from $\widehat P$ are therefore at mos
  \Delta(P,Q^+)\le\Delta(P,\widehat P)
                     +\Delta(\widehat P,Q^+)\le2\beta(q,\delta).
 \]
+Optimism controls only the signed gain difference $g_P-g_{Q^+}$. The policy still acts using a possibly incorrect model. Both $P$ and $Q^+$ can lie on the boundary of the same confidence ball, so the deployment comparison must allow its diameter.
 Let $L=T-C(q+1)$. Recall that~\eqref{eq:deploy} bounds the expected reward of the selector in terms of the gain of the model used to choose it. In the present case this model is $Q^+$. Conditional on the cover record, we therefore have
 \begin{align*}
  Lg_P-\E_P^{\pi_{Q^+}}\sum_{t=1}^L Y_t

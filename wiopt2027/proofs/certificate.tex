@@ -88,6 +88,8 @@ Here the first inequality is~\eqref{eq:tvtest}. By the assumed certificate and~\
 This proves the stated inequality. The probabilities of reaching the given history under $P$ and $R$ need not be equal.
 \end{proof}
 
+\paragraph{Reading the two error terms}
+With $u=0$, the only slack is the planner's $\kappa$. With $\kappa=0$, dividing the benchmark by $\alpha$ scales the comparison of the two gains by $1/\alpha$. The reset error $Hu/p_0$ is incurred by the deployed decision itself. It is paid even when the benchmark has already been divided. This distinction determines the coefficient of $u$ in Theorem~\ref{thm:redraw}.
 We record two consequences for a finite block of slots. For a true transition matrix with entries at least $p_0$ and any $y\ge1$,
 \[
  P^y(i,j)=\sum_kP^{y-1}(i,k)P(k,j)
