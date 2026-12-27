@@ -26,3 +26,25 @@ The heterogeneous K4,6 experiment requires NumPy and SciPy. Run
 It reports the true-model LP bounds, paired policy rewards, Monte Carlo
 standard errors and median planning and scheduling times. Timings depend on
 the machine and solver versions.
+
+## Interpreting the reproduction
+
+| Program | What to compare | Reference result |
+| --- | --- | --- |
+| oracle.py | Eight slots at stay probabilities 0.5, 0.7 and 0.9 | 8, 8.77524948 and 9.80805294 expected successes |
+| review.py | Cumulative regret at 1,024 slots on the two small graphs | 35.50104 and 72.19834 |
+| heterogeneous.py | Mean successes per slot over 32 shared paths | BPM 2.485451, fitted myopic 2.610916, CLRMR 1.693993 |
+
+The small runs use special estimators. The two-by-two experiment pools 4q binary stay indicators and selects the nearest grid value. The two-by-three experiment estimates each mean from q independent samples and integrates out the cover reward. The fitted log–log slopes 0.6313 and 0.6196 summarize five horizons.
+
+The four-by-six run uses seed 781 for the model, 78 transitions per edge, cap 204 and price residual at most 1/4096. The six blocks take 474 slots. Theorem 3's logarithmic budget would use 183 transitions per edge. The paired advantage of fitted myopic over BPM is 0.125465 per slot with standard error 0.011124. Calculate this difference before rounding the means. Timings in the paper describe the original machine.
+
+## Check only the upper bound
+
+From this directory run
+
+    python -c "from experiments.heterogeneous import upper; print(upper())"
+
+HiGHS proposes vertex prices, edge time prices and potential differences. The verifier converts these and the stored channel parameters to exact fractions, checks nonnegativity, and computes the maximum positive deficit over 24 edges. Each has one good constraint, 204 bad constraints and a tail constraint covering all later ages. Raising every time price by the maximum deficit restores feasibility because each age is at least one. The program fails if the repaired average cost exceeds 3.21490 or the finite-horizon bound exceeds 3.23528. The reference run gave a deficit of about 1.11424e-15 and a finite bound of 3.2352712480. Solver versions can return different feasible prices.
+
+The fraction check certifies a feasible dual bound for these stored model parameters. It does not certify solver optimality, sampling precision or the regret theorem.

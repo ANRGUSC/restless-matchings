@@ -1,5 +1,5 @@
 \begin{proof}
-Write $R$ for the observation model used by the planner. For an edge $e$ and label $z$, let $p_e$ and $q_e$ be the distributions of its next observation under $P$ and $R$, respectively, if it is selected at $z$. By assumption,
+The hypothesis is pointwise. Even at a history of zero probability under the planner, evaluate its one-step expression by applying the planner kernel to the specified label and action. This avoids conditioning a planner trajectory on a null event. Write $R$ for the observation model used by the planner. For an edge $e$ and label $z$, let $p_e$ and $q_e$ be the distributions of its next observation under $P$ and $R$, respectively, if it is selected at $z$. By assumption,
 \[
  \TV(p_e,q_e)\le u
 \]

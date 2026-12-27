@@ -50,7 +50,7 @@ Split the mass at $t$ in these proportions between the two ages. This preserves 
 For example, if two consecutive candidate ages are 3 and 7, a play at age 4 contributes $3/4$ of its mass to age 3 and $1/4$ to age 7. Its contribution to the time constraint is still $(3/4)3+(1/4)7=4$. No physical play is moved. This replacement concerns only the expected counts in the relaxation.
 
 \emph{Pass to the limit after reducing the ages.}
-Without the endpoint reduction the number of age coordinates would grow with $L$. Coordinatewise convergence alone would then give no control over mass moving to larger ages. The reduced list depends only on the given tables.
+Without the endpoint reduction the number of age coordinates would grow with $L$. The time budget bounds the frequency at ages $t\ge M$ by $(1+(a_e-1)/L)/M$. It need not make their time-weighted contribution small. The reduced list depends only on the given tables.
 The resulting vectors lie in a fixed finite box because each coordinate is a play frequency in $[0,1]$. Choose horizons along which expected average reward approaches its limit superior and extract a convergent subsequence of the reduced vectors. In the limit the time excess and state discrepancies vanish, so the vector is feasible and has objective equal to that limit superior. This applies even if a different optimal policy is used for each $L$. If an edge initially lacks an observation, omit its first play in the counting argument. This changes total reward by at most one per edge and all remaining gaps lie inside the horizon.
 
 For each play type, the expected change in state potential is

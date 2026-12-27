@@ -118,6 +118,8 @@ There are two ways a longer block could still give a bad estimate.
 
 Let $E$ be the number of edges and $S$ the maximum number of states per edge. Take a union over at most $2^S$ destination subsets for each of at most $ES$ rows. This explains why the confidence radius counts states and edges even when the graph has an enormous number of feasible matchings. Finally, project the estimate onto the admissible model class: if truth is feasible and the empirical error is at most $r$, the nearest feasible fit is within $r$ of the empirical estimate and within $2r$ of truth.
 
+**What projection requires.** A nearest model must exist. For example, with a single Bernoulli parameter restricted to the open interval $(0.1,0.9)$, a sample proportion of zero has no closest feasible parameter. A closed admissible class of finite stochastic matrices is compact, so the continuous maximum row distance attains its minimum. This says nothing about the cost of computing the fit. Theorem 3 supplies a rational linear program for redraw channels.
+
 **Bridge to the paper.** This is Lemma 1. For the exponential-moment argument, read the bounded-variable result in [Hoeffding (1963)](https://doi.org/10.1080/01621459.1963.10500830). For the extension to evolving random processes, the introduction to [Howard, Ramdas, McAuliffe and Sekhon, *Time-uniform Chernoff bounds via nonnegative supermartingales*](https://arxiv.org/abs/1808.03204) explains the role of the supermartingale.
 
 ## 5. Why does the learning bound contain two errors and a two-thirds power?
@@ -132,7 +134,7 @@ $$
 
 The two copies of $c$ pay for different comparisons. One is the loss of deploying the fitted policy; the other is the difference between the two models’ optimal gains.
 
-With $C$ matchings in the cover, exploration takes $C(q+1)$ slots. Increasing $q$ costs reward roughly in proportion to $q$ but improves the estimation radius roughly as $1/\sqrt q$. With at most $T$ slots to exploit a fitted policy, the terms to balance have the form $a q+bT/\sqrt q$. Equating them gives $q=(bT/a)^{2/3}$. This explains the power of $T$; the theorem also accounts for confidence logarithms, the minimum visit count, and whether the cover fits within the horizon.
+With $C$ matchings in the cover, exploration takes $C(q+1)$ slots. Increasing $q$ costs reward roughly in proportion to $q$ but improves the estimation radius roughly as $1/\sqrt q$. With at most $T$ slots to exploit a fitted policy, the terms to balance have the form $a q+bT/\sqrt q$. Balancing their orders explains the exponent. To get the constant, set the derivative $a-bT/(2q^{3/2})$ to zero. This gives $x_*=(bT/(2a))^{2/3}$. Theorem 1 takes the larger of $\lceil x_*\rceil$ and the confidence threshold $\lceil(16/p_0)\log(4EST)\rceil$ for $\delta=1/T$. Check $C(q+1)\le T$ before using this bound.
 
 **Bridge to the paper.** Lemma 5 supplies the transfer bound and Theorem 1 adds the exploration cost and confidence-event failure probability. Corollary 1 caps remembered ages at $D$ with $\rho^D\le 1/T$, so a one-step truncation error can accumulate for $T$ steps at bounded total cost. The appendix’s Proposition 2 adds a planner’s own gain shortfall when its policy has a bounded Poisson bias, the relative value satisfying the fixed-policy form of the Bellman equation. For the exploration tradeoff in a simpler bandit setting, see [Lattimore and Szepesvári, *Bandit Algorithms*, Chapter 6](https://doi.org/10.1017/9781108571401.009).
 
@@ -141,6 +143,14 @@ With $C$ matchings in the cover, exploration takes $C(q+1)$ slots. Increasing $q
 Exact dynamic planning keeps a label for every edge. Even if every age is capped, the number of joint labels can grow exponentially with the number of edges. The paper’s second approach seeks an upper bound on the oracle and an achievable lower bound on the policy. To understand their ratio, start with a scheduling constraint you can count.
 
 **From sample paths to a linear program.** Imagine recording, over a long run, the fraction $x_{e,k,t}$ of slots in which edge $e$ is played at age $t$ after its last observed state was $k$. These are *occupation variables*. A user or channel can appear in at most one selected edge per slot. Hence summing the relevant play fractions at any vertex gives at most one. For a single edge, consecutive inter-play intervals use disjoint slots. Its play fractions weighted by their ages also sum to at most one in the long run. Finally, each observed state that is entered must eventually be left, up to endpoint counts. These facts give linear constraints on the frequencies. Maximizing reward over all frequencies obeying the constraints gives an upper bound because every actual policy must obey them.
+
+**Why flow is conserved.** On a fixed edge the recorded observations might be good, bad, bad, good. The three transitions leave good once and bad twice, and enter good once and bad twice. If we stop one play earlier, arrivals and departures differ by one at the two endpoints. After division by the horizon the discrepancy vanishes. Taking expectations at each play gives
+
+$$
+\sum_t x_{e,j,t}=\sum_{k,t}x_{e,k,t}K_e(t)_{kj}.
+$$
+
+This calculation conditions on the decision before the next observation. Conditioning on the final number of plays instead could bias the observed transitions.
 
 **Where the three comes from.** A feasible dual solution gives a price upper bound for that linear program. Write $\lambda_v$ for the price of the matching capacity at vertex $v$ and $w_e$ for an edge’s local time price. Balanced prices satisfy $\lambda_v=\sum_{e\ni v}w_e$. For $B=\sum_e w_e$, each edge is counted at its two endpoints, so
 
@@ -167,7 +177,21 @@ In the running example $\pi$ is uniform and $\theta=0.8$: the probability of see
 
 **Why discarded feedback matters.** The physical autonomous transitions satisfy $P^aP^b=P^{a+b}$. If an edge is played only to complete an assignment and the controller discards its observation, integrating over that unseen intermediate state reproduces the original prediction. Capped planning tables need not satisfy this identity. The completion argument uses it for the true physical channels.
 
+**What transfers in one slot?** A scheduled edge is charged its last observed reward. Its next observation determines the new potential. A lower bound on the sum of that charge and the conditional change in potential need not hold for the new reward alone. Over successive plays, previous and current rewards cancel except at the endpoints. Similarly, the potential increments telescope. This is how the conditional certificate becomes a cumulative reward guarantee.
+
+For predictive TV error $u$ the benchmark can fall by $H(1+\Lambda)u$. Dividing the target by three divides that loss by three. The selected edges reset to age one, where the potential span is at most $1/p_0$. Transferring their drift costs another $Hu/p_0$ in full. Pricing contributes at most $4\xi/3$ per slot. The total per-slot deduction is therefore
+
+$$
+Hu\left(\frac{1+\Lambda}{3}+\frac1{p_0}\right)+\frac{4\xi}{3}.
+$$
+
 **Bridge to the paper.** Proposition 1 identifies which positive kernels have the required separability at every age. Lemma 7 compares the planner’s gain and one-slot certificate with the corresponding quantities on the true process. Theorem 3 combines the fitted-model error, the age cap, and the pricing residual. Its benchmark is one third of the **true finite-horizon full-assignment optimum**. Its bit-cost claim concerns rational inputs and depends on the numerical value of $\Lambda$. The complexity appendix explains a further distinction: Theorem 2 recovers exact rational prices using a denominator bound, while Theorem 3 only needs the total price residual to be at most $1/T$.
+
+## 8. Reading the experimental results
+
+On the 24-edge graph, six blocks of 79 observations give 78 transitions per edge and use 474 of 4,096 slots. This is the empirical schedule. Theorem 3 uses the smallest positive integer satisfying $36q^3\ge4096^2\cdot13$, which gives 183. Neither schedule turns the plotted results into a finite-sample confidence guarantee.
+
+The experiment reports roughly 2.485 successes per slot against an upper bound of 3.236. The ratio 76.8% compares a simulation mean with a dual bound. The actual optimum can be smaller than the bound, and the simulation mean has sampling error. See the [reproduction notes](BUILD.md) for the exact inequality check and the paired comparisons.
 
 ## Three checks for the reader
 
