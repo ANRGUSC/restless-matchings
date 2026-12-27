@@ -8,19 +8,19 @@ Pages refer to the start of a statement in the compiled detailed edition. Each l
 
 | Page | Result and proof | Corresponding Lean source |
 | --- | --- | --- |
-| 8 | [Lemma 1 · uniform transition estimation](proofs/estimate.tex) | [UniformTransitionEstimation](../lean-proofs/Statements/UniformEstimation.lean) |
-| 10 | [Lemma 2 · prediction and matching tensorization](proofs/predict.tex) | [PredictionAndMatching](../lean-proofs/Statements/Prediction.lean) |
-| 13 | [Lemma 3 · observation-indexed bias span](proofs/span.tex) | [ObservationIndexedBiasSpan](../lean-proofs/Statements/AverageSpan.lean) |
-| 14 | [Lemma 4 · componentwise perturbation](proofs/perturb.tex) | [ComponentwiseBiasPerturbation](../lean-proofs/Statements/BiasPerturbation.lean) |
+| 6 | [Lemma 1 · uniform transition estimation](proofs/estimate.tex) | [UniformTransitionEstimation](../lean-proofs/Statements/UniformEstimation.lean) |
+| 8 | [Lemma 2 · prediction and matching tensorization](proofs/predict.tex) | [PredictionAndMatching](../lean-proofs/Statements/Prediction.lean) |
+| 10 | [Lemma 3 · observation-indexed bias span](proofs/span.tex) | [ObservationIndexedBiasSpan](../lean-proofs/Statements/AverageSpan.lean) |
+| 13 | [Lemma 4 · componentwise perturbation](proofs/perturb.tex) | [ComponentwiseBiasPerturbation](../lean-proofs/Statements/BiasPerturbation.lean) |
 | 14 | [Lemma 5 · plug-in policy transfer](proofs/transfer.tex) | [TransferStatement](../lean-proofs/Statements/Planning.lean) |
-| 16 | [Theorem 1 · strong regret](proofs/regret.tex) | [OracleRegretBounds](../lean-proofs/Statements/OracleRegret.lean) |
-| 20 | [Corollary 1 · finite planner](proofs/finite.tex) | [FinitePlannerCorollary](../lean-proofs/Statements/CappedRegret.lean) |
-| 22 | [Lemma 6 · local thresholds](proofs/threshold.tex) | [LocalThresholdStatement](../lean-proofs/Statements/Thresholds.lean) |
-| 25 | [Theorem 2 · balanced-price matching](proofs/bpm.tex) | [nativeBPM](../lean-proofs/solver-audit/SolverAudit/NativeBPM.lean) |
-| 27 | [Lemma 7 · certificate transfer](proofs/certificate.tex) | [BPMCertificateStatement](../lean-proofs/Statements/BPMCertificate.lean) |
-| 28 | [Proposition 1 · redraw characterization](proofs/character.tex) | [PaperRedrawCharacterization](../lean-proofs/Statements/Redraw.lean) |
-| 33 | [Theorem 3 · efficient learning](proofs/redraw.tex) | [nativeLearner](../lean-proofs/solver-audit/SolverAudit/NativeLearner.lean) |
-| 31 | [Proposition 2 · approximate planning](proofs/planning.tex) | [ApproximatePlanningStatement](../lean-proofs/Statements/Planning.lean) |
+| 14 | [Theorem 1 · strong regret](proofs/regret.tex) | [OracleRegretBounds](../lean-proofs/Statements/OracleRegret.lean) |
+| 16 | [Corollary 1 · finite planner](proofs/finite.tex) | [FinitePlannerCorollary](../lean-proofs/Statements/CappedRegret.lean) |
+| 20 | [Lemma 6 · local thresholds](proofs/threshold.tex) | [LocalThresholdStatement](../lean-proofs/Statements/Thresholds.lean) |
+| 22 | [Theorem 2 · balanced-price matching](proofs/bpm.tex) | [nativeBPM](../lean-proofs/solver-audit/SolverAudit/NativeBPM.lean) |
+| 25 | [Lemma 7 · certificate transfer](proofs/certificate.tex) | [BPMCertificateStatement](../lean-proofs/Statements/BPMCertificate.lean) |
+| 27 | [Proposition 1 · redraw characterization](proofs/character.tex) | [PaperRedrawCharacterization](../lean-proofs/Statements/Redraw.lean) |
+| 28 | [Theorem 3 · efficient learning](proofs/redraw.tex) | [nativeLearner](../lean-proofs/solver-audit/SolverAudit/NativeLearner.lean) |
+| 33 | [Proposition 2 · approximate planning](proofs/planning.tex) | [ApproximatePlanningStatement](../lean-proofs/Statements/Planning.lean) |
 
 ## Comparison with Mevan’s notes
 
