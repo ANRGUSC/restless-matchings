@@ -18,9 +18,26 @@ jobs:
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y --no-install-recommends latexmk texlive-latex-extra texlive-fonts-recommended texlive-publishers
-      - name: Compile both editions
+      - name: Compile all three editions
         working-directory: wiopt2027
-        run: latexmk -pdf -interaction=nonstopmode -halt-on-error main.tex extended.tex
+        run: |
+          latexmk -pdf -interaction=nonstopmode -halt-on-error main.tex extended.tex arxiv.tex
+          python3 package_arxiv.py
+          target=$(mktemp -d)
+          tar -xzf Restless-Matchings-arXiv.tar.gz -C "$target"
+          for script in oracle review heterogeneous; do
+            cmp experiments/$script.py "$target/anc/$script.py"
+          done
+          cd "$target"
+          latexmk -pdf -interaction=nonstopmode -halt-on-error main.tex
+          if grep -Eq 'undefined (references|citations)|multiply defined' main.log; then exit 1; fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: restless-matchings-arxiv
+          path: |
+            wiopt2027/arxiv.pdf
+            wiopt2027/Restless-Matchings-arXiv.tar.gz
+          if-no-files-found: error
       - name: Collect PDFs
         run: |
           mkdir -p output/pdf

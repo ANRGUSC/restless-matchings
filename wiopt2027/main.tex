@@ -1,4 +1,9 @@
+\ifdefined\arxivpaper
+\usepackage[margin=1in]{geometry}
+\usepackage{times}
+\else
 \documentclass[conference,letterpaper,10pt]{IEEEtran}
+\fi
 
 \usepackage{amsmath,amssymb,amsthm,mathtools}
 \usepackage{booktabs,array,multirow}
@@ -6,7 +11,11 @@
 \usepackage{xcolor}
 \usepackage{url}
 \usepackage{cite}
+\ifdefined\arxivpaper
+\usepackage[expansion=false]{microtype}
+\else
 \usepackage{balance}
+\fi
 \ifdefined\fullpaper
 \usepackage[hidelinks,bookmarks=true,bookmarksnumbered=true]{hyperref}
 \newcommand{\artifactlink}[2]{\href{#1}{#2}}
@@ -35,8 +44,13 @@
 \newtheorem{theorem}{Theorem}
 \ifdefined\fullpaper
 \newtheorem{prelim}{Preliminary Lemma}
+\ifdefined\arxivpaper
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2.5em}
+\else
 \linespread{1.10}
 \setlength{\emergencystretch}{1.5em}
+\fi
 \fi
 \newtheorem{lemma}{Lemma}
 \newtheorem{proposition}{Proposition}
@@ -50,11 +64,19 @@
 \title{Learning Restless Matchings:\\
 Dynamic-Oracle Regret and Efficient Approximation}
 
+\ifdefined\arxivpaper
+\author{Bhaskar Krishnamachari \and Mevan Wijewardena}
+\date{\small Ming Hsieh Department of Electrical and Computer Engineering\\
+University of Southern California, Los Angeles, CA, USA\\
+\texttt{bkrishna@usc.edu, mpathira@usc.edu}}
+\hypersetup{pdftitle={Learning Restless Matchings: Dynamic-Oracle Regret and Efficient Approximation},pdfauthor={Bhaskar Krishnamachari and Mevan Wijewardena}}
+\else
 \author{\IEEEauthorblockN{Bhaskar Krishnamachari and Mevan Wijewardena}
 \IEEEauthorblockA{Ming Hsieh Department of Electrical and Computer Engineering\\
 University of Southern California, Los Angeles, CA, USA\\
 bkrishna@usc.edu, mpathira@usc.edu}}
 
+\fi
 \begin{document}
 \maketitle
 \ifdefined\fullpaper
@@ -65,9 +87,11 @@ bkrishna@usc.edu, mpathira@usc.edu}}
 We propose Cyclic-Cover Match (CCM) for learning to assign users to channels whose independent Markov states evolve even when unobserved. CCM repeatedly plays matchings that cover all edges, estimates their transition laws, and uses the estimates to plan future assignments. We compare CCM with an optimal scheduler that knows the laws and observes only the edges it selects. Under uniform positivity and contraction, CCM with exact planning has expected regret bounded by $\widetilde O(T^{2/3})$ over $T$ slots, with polynomial statistical dependence on graph size. We also present a computationally efficient learner that combines CCM with Balanced-Price Matching (BPM), which prices the two endpoints of an edge. For uniformly positive chains that either keep their state or redraw it from a fixed distribution, its expected reward is at least one third of the dynamic optimum minus $\widetilde O(T^{2/3})$. Its planning time is polynomial in graph size, input precision, $\log T$, and the numerical mixing parameter $(1-\rho)^{-1}$, where $\rho<1$ bounds one-step contraction. We show that persistent redraw characterizes the positive finite-state Markov chains with monotone separability. On a heterogeneous 24-edge instance, CCM--BPM earns $76.8\%$ of a finite-horizon linear programming (LP) upper bound. Fitted myopic scheduling earns $0.125$ more successes per slot on this instance.
 \end{abstract}
 
+\ifdefined\arxivpaper\else
 \begin{IEEEkeywords}
 Combinatorial bandits, restless bandits, semi-bandit feedback, bipartite matching, opportunistic spectrum access, DSEE, partial observation, regret.
 \end{IEEEkeywords}
+\fi
 
 \section{Introduction}
 \ifdefined\fullpaper
@@ -100,7 +124,7 @@ shows exactly what the efficient guarantee leaves open. The expression in parent
 \section{Related Work}
 In the classic restless multi-armed bandit, arms evolve even while idle. Whittle relaxed the per-slot activation budget to an average constraint and used its price to define an index~\cite{whittle1988}. Weber and Weiss gave conditions for the index policy to be asymptotically optimal as the number of arms grows~\cite{weber1990}. In our setting each active edge occupies both a user and a channel.
 
-\emph{Regret benchmarks.} In i.i.d.\ matching, one mean per edge determines an assignment's expected reward~\cite{gai2010dyspan,gai2012ton,chen2013combinatorial,kveton2015tight}. For Markov rewards, Tekin and Liu used regenerative cycles to learn the best channel by stationary mean and extended their method to multiple plays~\cite{tekin2011osa,tekin2012restless}. CLRMR obtains nearly logarithmic regret for general combinatorial actions against the best fixed structure~\cite{gai2012clrmr}. Our comparator can change its matching after each observation.
+\emph{Regret benchmarks.} For i.i.d.\ rewards, edge means determine assignment values~\cite{gai2010dyspan,gai2012ton,chen2013combinatorial,kveton2015tight}. For Markov rewards, Tekin and Liu used regenerative cycles to learn the best channel by stationary mean and extended their method to multiple plays~\cite{tekin2011osa,tekin2012restless}. CLRMR obtains nearly logarithmic regret for general combinatorial actions against the best fixed structure~\cite{gai2012clrmr}. Our comparator can change its matching after each observation.
 
 \emph{Action constraints.} For one arm per slot, Tekin and Liu obtain logarithmic strong regret under policy stability and suitable exploration tuning~\cite{tekin2011strong}. Ortner et al.\ obtain $\widetilde O(\sqrt T)$ regret for irreducible arms~\cite{ortner2014}. Posterior sampling gives Bayesian $\widetilde O(\sqrt T)$ bounds under episodic or policy-mapping assumptions~\cite{jung2019episodic,jung2020nonepisodic}; Restless-UCB gives $\widetilde O(T^{2/3})$ for structured single-play chains~\cite{wang2020restlessucb}. CCM observes several edges simultaneously under matching constraints.
 
@@ -667,7 +691,7 @@ with $C_0$ depending only on the graph, state-size and regularity bounds, agains
 \ifdefined\fullpaper\else
 \subsection{Allowing planner error}
 \begin{proposition}[Approximate planning decomposition]\label{prop:planning}
-Suppose a stationary policy for $Q$ has scalar gain at least $g_Q-\varepsilon_{\rm plan}$ and a Poisson bias $u_Q$ of span at most $B_0$. Let $b$ bound the change in $u_Q$ when only one edge label changes. For an exploitation block of length $L$, its expected shortfall from $Lg_P$ under $P$ is at most
+Suppose a stationary randomized policy for $Q$ has scalar gain at least $g_Q-\varepsilon_{\rm plan}$ and a Poisson bias $u_Q$ of span at most $B_0$. Let $b$ bound the change in $u_Q$ when only one edge label changes. For an exploitation block of length $L$, its expected shortfall from $Lg_P$ under $P$ is at most
 \[
  B_0+L\varepsilon_{\rm plan}+LH\Lambda(2+\Lambda+b)\Delta(P,Q),
 \]
@@ -681,7 +705,7 @@ Average the one-step reward and transition comparisons over the policy's action 
 \subsection{Value of remembering selected edges}
 Consider $K_{2,2}$ with four independent stationary binary edges, unit reward in state one, and symmetric probability $s$ of retaining the current state. Every fixed perfect matching earns one per slot in expectation. Over eight slots, exact dynamic programming gives expected rewards of $8.0000$, $8.7752$, and $9.8081$ at $s=0.5,0.7,0.9$, respectively. The gain over a fixed matching reaches $22.60\%$ at $s=0.9$.
 \ifdefined\fullpaper
-The three experiments answer different questions. Exact enumeration isolates the value of observations. Repeated trajectories measure the cost of fitting and acting on one specified model. The larger graph uses a computable upper bound because the joint dynamic optimum is unavailable. In particular, a gap to that upper bound includes any looseness of the relaxation.
+The experiments distinguish three sources of performance differences. Exact enumeration isolates the value of observations. Repeated trajectories measure the cost of fitting and acting on one specified model. The larger graph uses a computable upper bound because the joint dynamic optimum is unavailable. In particular, a gap to that upper bound includes any looseness of the relaxation.
 To compute Table~\ref{tab:pilot} without age truncation, we enumerate both perfect matchings and all four selected-state outcomes at each decision using rational arithmetic. For an unobserved edge with prior good probability $b$, the next belief is $1-s+(2s-1)b$; for an observed edge substitute its observed bit for $b$. A partial matching cannot improve the optimum here because its completion supplies nonnegative reward and optional extra information.
 \begin{table}[ht]\centering
 \caption{Eight-slot expected successes on $K_{2,2}$. Persistence $s$ varies while all four stationary good probabilities remain $1/2$.}\label{tab:pilot}
@@ -712,7 +736,7 @@ Table~\ref{tab:mismatch} shows why the direction of correlation matters. Assumin
 We ran 2,048 replications at each $T=64,128,256,512,1024$ with $q=\lceil(T/C)^{2/3}\rceil$. These variants use specialized fits and exact finite-horizon planning. On $K_{2,2}$ the stay probability $s=0.9$ corresponds to $\theta=2s-1$. We round the pooled stay fraction over $4q$ transitions to the nearest of $0.5,0.7,0.9$. On $K_{2,3}$ independent edges give i.i.d.\ Bernoulli samples over time. We fit each mean from $q$ samples.
 The true mean rows are $(.75,.65,.20)$ and $(.80,.30,.55)$. The best assignment earns $1.45$ per slot. For $K_{2,2}$ backward induction tracks the latest matching's count and the other matching's last count and age.
 \else
-At $T=64,128,256,512,1024$ we ran 2,048 trials using $q=\lceil(T/C)^{2/3}\rceil$ and exact finite-horizon planning. On symmetric $K_{2,2}$ ($s=.9$) we round the pooled stay rate over $4q$ transitions to the nearest of $.5,.7,.9$. On $K_{2,3}$ we fit each independent Bernoulli edge mean from $q$ samples. CLRMR uses one bonus per edge with multiplier two and an initial sample clock of one. The respective regret fits $0.426T^{0.631}$ and $0.996T^{0.620}$ describe these five horizons only.
+At $T=64,128,256,512,1024$ we ran 2,048 trials using $q=\lceil(T/C)^{2/3}\rceil$ and exact finite-horizon planning. On symmetric $K_{2,2}$ ($s=.9$) we round the pooled stay rate over $4q$ transitions to the nearest of $.5,.7,.9$. On $K_{2,3}$ we fit each independent Bernoulli edge mean from $q$ samples. CLRMR uses one bonus per edge with multiplier two and an initial sample clock of one. The regret fits $0.426T^{0.631}$ and $0.996T^{0.620}$ describe these five horizons only.
 \fi
 \ifdefined\fullpaper
 \begin{figure}[t]\centering
@@ -731,7 +755,7 @@ CCM--BPM: ignore / use padding feedback & 1.1794 / 1.1803\\
 CLRMR / fixed & 1.0108 / 1.0000\\\bottomrule
 \end{tabular}\end{table}
 As a units check, the rounded entries in Table~\ref{tab:pol} give $1024(1.2575-1.2228)=35.5328$ cumulative successes. Rounding each rate to four decimals can change their scaled difference by up to $1024(0.0001)=0.1024$, consistent with the reported $35.50$.
-In these simulated trajectories the fitted and true-model continuations earned the same reward after the cover. The estimated loss from imposing the cover was $35.50$ successes. Using BPM cost a further $44.43$ successes, including initialization. Both BPM variants collect rewards from padding. Using those observations as well changed the mean by less than $0.001$ per slot. Only the version that ignores filler observations respects the certificate's feedback restriction. Resetting an age early can erase waiting credit.
+After the cover, the fitted and true-model continuations earned the same reward in these trials. The cover cost $35.50$ successes and BPM cost a further $44.43$, including initialization. Both BPM variants earn padding rewards. Using filler feedback changed the mean by less than $0.001$ per slot. The certificate requires ignoring this feedback because resetting an age early can erase waiting credit.
 
 \else
 At $T=1024$, cumulative regret was $35.50\pm2.46$ on $K_{2,2}$ and $72.20\pm1.94$ on $K_{2,3}$ ($1.96$ standard errors). Table~\ref{tab:pol} compares policies on common trajectories. On $K_{2,2}$ exploration accounted for all $35.50$ lost successes. BPM cost another $44.43$ including initialization. Both variants earn filler rewards. The proof requires ignoring filler feedback.
@@ -780,26 +804,33 @@ The general learning theorem compares CCM with the full dynamic optimum and admi
 The price of the efficient guarantee becomes apparent when the optimum grows linearly with $T$. A learner attaining precisely one third of that optimum has zero approximation regret and linear strong regret. Thus the empirical ranking of two planners on a fixed graph and the proved worst-case guarantees answer different questions.
 Choosing an optimistic model after the fixed cover still balances $q$ exploration samples per edge against an exploitation error of order $T/\sqrt q$. An adaptive scheduler revisits edges at data-dependent gaps $y$, so its observations inform $P_e^y$ directly. A $\widetilde O(\sqrt T)$ analysis would need to control prediction errors at the ages its matchings actually use while accounting for the reward spent collecting informative observations. Whether this is possible with polynomial statistical dependence on graph size remains open.
 
+\ifdefined\arxivpaper\clearpage\fi
 \section*{Research artifacts}
-The manuscript, replication scripts and \artifactlink{https://github.com/ANRGUSC/restless-matchings/tree/main/lean-proofs}{Lean~4 proofs} are at \url{https://github.com/ANRGUSC/restless-matchings}. Proof Rosetta at \url{https://anrgusc.github.io/restless-matchings/} links the 13 results to formal statements and \artifactlink{https://anrgusc.github.io/restless-matchings/cleansheet/}{cLEANsheet audit reports}.
+\ifdefined\arxivpaper
+The ancillary directory \texttt{anc/} contains \texttt{oracle.py}, \texttt{review.py} and \texttt{heterogeneous.py}, including the exact check of the finite-horizon upper bound. The experiments use synthetic trajectories generated from the supplied seeds.
+\fi
+
+The repository \url{https://github.com/ANRGUSC/restless-matchings} provides the code and \href{https://github.com/ANRGUSC/restless-matchings/tree/ac1eeadd638cffd5ff27c2a60b978c8f8b88f84d/lean-proofs}{Lean~4 proofs}. The file \href{https://github.com/ANRGUSC/restless-matchings/blob/ac1eeadd638cffd5ff27c2a60b978c8f8b88f84d/wiopt2027/PROOF-AUDIT.md}{\texttt{wiopt2027/PROOF-AUDIT.md}} maps all 13 results to Lean and lists WiOpt and extended edition pages. The \emph{Guide to the proofs} on page~\pageref{guide:proofs} uses this PDF's page numbers.
+
+Proof Rosetta at \url{https://anrgusc.github.io/restless-matchings/} links the archived checks and later refinements.
 \else
 Can adaptive sampling yield $\widetilde O(\sqrt T)$ regret with polynomial graph dependence? A gap of $y$ slots reveals a transition of $P_e^y$, so error control must follow the ages actually used.
 
-Proof Rosetta links the Lean proofs, Appendix D and code at \url{https://anrgusc.github.io/restless-matchings/}.
+Proof Rosetta links the code and Lean proofs, including the randomized policy in Proposition~\ref{prop:planning}, at \url{https://anrgusc.github.io/restless-matchings/}.
 \fi
 \ifdefined\fullpaper
-The online verification record refers to an archived manuscript. Separate Lean refinements in \texttt{SharpEstimation} and \texttt{SharpRegret} cover the improved constants in Lemma~\ref{lem:estimate} and Theorem~\ref{thm:main}. The formal version of Proposition~\ref{prop:planning} uses deterministic actions. The proof here extends it to randomized actions.
+\texttt{SharpEstimation} and \texttt{SharpRegret} prove the sharper bounds in Lemma~\ref{lem:estimate} and Theorem~\ref{thm:main}. The \href{https://github.com/ANRGUSC/restless-matchings/blob/ac1eeadd638cffd5ff27c2a60b978c8f8b88f84d/lean-proofs/Proofs/RandomizedPlanning.lean}{\texttt{RandomizedPlanning}} module proves Proposition~\ref{prop:planning} for stationary randomized policies and recovers the deterministic recursion for point masses.
 \fi
 
 \section*{AI use and author contributions}
 Bhaskar Krishnamachari contributed key research ideas and guided the development of the results through multiple iterations. Mevan Wijewardena helped review, develop, clarify and revise several detailed derivations and proofs. Generative AI (primarily ChatGPT including GPT-6.2 Astra, GPT-6.3 Astra and other models) helped develop mathematical arguments, draft proofs, implement numerical experiments, formalize results in Lean, and review and revise the manuscript. The authors retain overall responsibility for the paper.
 
 \ifdefined\fullpaper
-\appendices
+\ifdefined\arxivpaper\appendix\else\appendices\fi
 \input{additional}
 \fi
 \ifdefined\fullpaper
-\balance
+\ifdefined\arxivpaper\else\IEEEtriggeratref{14}\fi
 \else
 \IEEEtriggeratref{9}
 \fi

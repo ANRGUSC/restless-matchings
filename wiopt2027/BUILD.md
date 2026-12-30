@@ -1,13 +1,19 @@
 # Build and reproduce
 
-Run these commands inside this directory. The two editions share main.tex.
+Run these commands inside this directory. All three editions share main.tex.
 
     latexmk -pdf main.tex
     latexmk -pdf extended.tex
+    latexmk -pdf arxiv.tex
+    python3 package_arxiv.py
 
-The second entry point enables the additional proofs, replication notes and
-appendices. The bibliography, graph, tables, introduction and related work
-come from the same files in both editions.
+The extended and arXiv editions include the full proofs and appendices.
+The arXiv entry point uses a single column. Run the packager after compiling
+to bundle the TeX source with its embedded bibliography, the figure and the
+three scripts, license and instructions under anc/. To test the archive,
+extract Restless-Matchings-arXiv.tar.gz in a fresh directory and run
+pdflatex on main.tex three times there. The main.tex in the repository is
+the WiOpt entry point.
 
 To reproduce the numerical calculations with Python 3, NumPy and Matplotlib:
 

@@ -1,0 +1,32 @@
+Learning Restless Matchings
+Bhaskar Krishnamachari and Mevan Wijewardena
+
+Numerical replication for the arXiv edition
+Run in a writable copy of this directory. No downloaded data is needed.
+The scripts generate all channel parameters and paths from explicit seeds.
+Tested with Python 3.12.16, NumPy 2.3.5, SciPy 1.17.0 and Matplotlib 3.10.8.
+
+python oracle.py
+python review.py
+OPENBLAS_NUM_THREADS=1 python heterogeneous.py
+
+oracle.py uses exact fractions for eight slots and checks two-slot values.
+At s = 0.9 the optimal expected reward is 9.80805294. The four supplied
+persistence values produce 6.62002329, 8, 9.76255168 and 9.80805294.
+
+review.py writes regret.pdf in this directory. The manuscript uses the copy under experiments/. At T = 1024 the two cumulative regrets are 35.501038 and
+72.198340. Multiply the Monte Carlo standard errors by 1.96 for the bars.
+The mode named oracle runs the true model after the prescribed cover.
+The optimal value from the first slot is printed separately as opt.
+
+heterogeneous.py reports means, standard errors, paired contrasts, timing
+and an exact rational feasibility check. Expected mean rates are 2.485451
+(BPM), 2.610916 (fitted myopic) and 1.690445 (CLRMR). The upper bound is
+3.2352712480 per slot. Solver ties and runtimes can vary across systems.
+To check only the LP bound, run
+python -c "from heterogeneous import upper; print(upper())"
+
+The CLRMR sampling clock starts at one. For K2,2 the two equally sampled
+edges contribute two confidence bonuses. The K2,2 rate is 1.010841.
+The repository provides the Lean projects separately.
+The BSD license in this directory covers the original program code.

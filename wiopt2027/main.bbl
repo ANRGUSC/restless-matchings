@@ -73,7 +73,7 @@ C.~Tekin and M.~Liu, ``Online learning in opportunistic spectrum access: A
 
 \bibitem{gai2012clrmr}
 Y.~Gai, B.~Krishnamachari, and M.~Liu, ``Online learning for combinatorial
-  network optimization with restless markovian rewards,'' in \emph{Proc. IEEE
+  network optimization with restless {Markovian} rewards,'' in \emph{Proc. IEEE
   SECON}, 2012, pp. 28--36.
 
 \bibitem{tekin2011strong}
@@ -83,17 +83,17 @@ C.~Tekin and M.~Liu, ``Adaptive learning of uncontrolled restless bandits with
 
 \bibitem{ortner2014}
 R.~Ortner, D.~Ryabko, P.~Auer, and R.~Munos, ``Regret bounds for restless
-  markov bandits,'' \emph{Theor. Comput. Sci.}, vol. 558, pp. 62--76, 2014.
+  {Markov} bandits,'' \emph{Theor. Comput. Sci.}, vol. 558, pp. 62--76, 2014.
 
 \bibitem{jung2019episodic}
-Y.~H. Jung and A.~Tewari, ``Regret bounds for thompson sampling in episodic
+Y.~H. Jung and A.~Tewari, ``Regret bounds for {Thompson} sampling in episodic
   restless bandit problems,'' in \emph{Advances in Neural Information
   Processing Systems}, vol.~32, 2019, pp. 9005--9014.
 
 \bibitem{jung2020nonepisodic}
 \BIBentryALTinterwordspacing
 Y.~H. Jung, M.~Abeille, and A.~Tewari, ``Thompson sampling in non-episodic
-  restless bandits,'' \emph{arXiv preprint arXiv:1910.05654}, 2020. [Online].
+  restless bandits,'' \emph{arXiv preprint arXiv:1910.05654}, 2019. [Online].
   Available: \url{https://arxiv.org/abs/1910.05654}
 \BIBentrySTDinterwordspacing
 
@@ -129,7 +129,7 @@ C.~Tekin and M.~Liu, ``Approximately optimal adaptive learning in opportunistic
   spectrum access,'' in \emph{Proc. IEEE INFOCOM}, 2012, pp. 1566--1574.
 
 \bibitem{kuhn1955hungarian}
-H.~W. Kuhn, ``The hungarian method for the assignment problem,'' \emph{Naval
+H.~W. Kuhn, ``The {Hungarian} method for the assignment problem,'' \emph{Naval
   Res. Logist. Quart.}, vol.~2, no. 1--2, pp. 83--97, 1955.
 
 \bibitem{schrijver1986}

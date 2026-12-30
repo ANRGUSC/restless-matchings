@@ -19,6 +19,10 @@ The [public Proof Rosetta site](https://anrgusc.github.io/restless-matchings/) l
 
 Read the latest [short PDF](https://anrgusc.github.io/restless-matchings/latest/short.pdf) or [long PDF](https://anrgusc.github.io/restless-matchings/latest/long.pdf) on the project site. A successful build of `main` publishes both files. The [PDF branch](https://github.com/ANRGUSC/restless-matchings/tree/pdfs) also retains the compiled editions.
 
+## Single-column arXiv edition
+
+Build [arxiv.tex](wiopt2027/arxiv.tex) and use the [packaging instructions](wiopt2027/BUILD.md) to include the three ancillary programs. The [randomized Proposition 2 proof](lean-proofs/Proofs/RandomizedPlanning.lean) extends the archived deterministic result.
+
 ## Compile locally
 
 With pdfLaTeX, BibTeX, and latexmk installed, run these commands from the repository root.
