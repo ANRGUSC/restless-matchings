@@ -79,7 +79,7 @@ Y.~Gai, B.~Krishnamachari, and M.~Liu, ``Online learning for combinatorial
 \bibitem{tekin2011strong}
 C.~Tekin and M.~Liu, ``Adaptive learning of uncontrolled restless bandits with
   logarithmic regret,'' in \emph{Proc. Allerton Conf. Commun., Control,
-  Comput.}, 2011.
+  Comput.}, 2011, pp. 983--990.
 
 \bibitem{ortner2014}
 R.~Ortner, D.~Ryabko, P.~Auer, and R.~Munos, ``Regret bounds for restless
@@ -118,7 +118,8 @@ H.~Liu, K.~Liu, and Q.~Zhao, ``Learning in a changing world: Restless
 \bibitem{yang2013flow}
 Y.~Yang, K.~Liu, and P.~Fan, ``Distributed flow scheduling in an unknown
   environment,'' in \emph{Proc. International Symposium on Modeling and
-  Optimization in Mobile, Ad Hoc and Wireless Networks (WiOpt)}, 2013.
+  Optimization in Mobile, Ad Hoc and Wireless Networks (WiOpt)}, 2013, pp.
+  593--600.
 
 \bibitem{guha2010approx}
 S.~Guha, K.~Munagala, and P.~Shi, ``Approximation algorithms for restless
@@ -126,7 +127,7 @@ S.~Guha, K.~Munagala, and P.~Shi, ``Approximation algorithms for restless
 
 \bibitem{tekin2012approx}
 C.~Tekin and M.~Liu, ``Approximately optimal adaptive learning in opportunistic
-  spectrum access,'' in \emph{Proc. IEEE INFOCOM}, 2012, pp. 1566--1574.
+  spectrum access,'' in \emph{Proc. IEEE INFOCOM}, 2012, pp. 1548--1556.
 
 \bibitem{kuhn1955hungarian}
 H.~W. Kuhn, ``The {Hungarian} method for the assignment problem,'' \emph{Naval

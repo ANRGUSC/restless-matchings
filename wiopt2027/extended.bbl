@@ -112,7 +112,8 @@ C.~Tekin and M.~Liu, ``Online learning in opportunistic spectrum access: A
 
 \bibitem{tekin2011strong}
 ------, ``Adaptive learning of uncontrolled restless bandits with logarithmic
-  regret,'' in \emph{Proc. Allerton Conf. Commun., Control, Comput.}, 2011.
+  regret,'' in \emph{Proc. Allerton Conf. Commun., Control, Comput.}, 2011, pp.
+  983--990.
 
 \bibitem{ortner2014}
 R.~Ortner, D.~Ryabko, P.~Auer, and R.~Munos, ``Regret bounds for restless
@@ -151,11 +152,12 @@ H.~Liu, K.~Liu, and Q.~Zhao, ``Learning in a changing world: Restless
 \bibitem{yang2013flow}
 Y.~Yang, K.~Liu, and P.~Fan, ``Distributed flow scheduling in an unknown
   environment,'' in \emph{Proc. International Symposium on Modeling and
-  Optimization in Mobile, Ad Hoc and Wireless Networks (WiOpt)}, 2013.
+  Optimization in Mobile, Ad Hoc and Wireless Networks (WiOpt)}, 2013, pp.
+  593--600.
 
 \bibitem{tekin2012approx}
 C.~Tekin and M.~Liu, ``Approximately optimal adaptive learning in opportunistic
-  spectrum access,'' in \emph{Proc. IEEE INFOCOM}, 2012, pp. 1566--1574.
+  spectrum access,'' in \emph{Proc. IEEE INFOCOM}, 2012, pp. 1548--1556.
 
 \bibitem{kuhn1955hungarian}
 H.~W. Kuhn, ``The {Hungarian} method for the assignment problem,'' \emph{Naval
@@ -167,8 +169,8 @@ A.~Schrijver, \emph{Theory of Linear and Integer Programming}.\hskip 1em plus
 
 \bibitem{paddingatlas}
 \BIBentryALTinterwordspacing
-{ANRGUSC}, ``Real-edge padding in {Theorem 2},'' Restless Matchings Proof
-  Rosetta, 2026, revision ac1eead. [Online]. Available:
+{ANRGUSC}, ``The completion condition in the corrected {Theorem 2},'' Restless
+  Matchings Proof Rosetta, 2026, revision ac1eead. [Online]. Available:
   \url{https://github.com/ANRGUSC/restless-matchings/blob/ac1eeadd638cffd5ff27c2a60b978c8f8b88f84d/lean-proofs/padding.md}
 \BIBentrySTDinterwordspacing
 
