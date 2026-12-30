@@ -1,0 +1,8 @@
+$ /home/runner/.elan/bin/elan run leanprover/lean4:v4.27.0 lake --no-cache build Proofs.PriceDecoder
+ℹ [1866/1867] Replayed Proofs.CorrectedPricing
+info: Proofs/CorrectedPricing.lean:87:0: 'RestlessMatchings.CorrectedPricing.exactPriceReconstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Proofs/CorrectedPricing.lean:88:0: 'RestlessMatchings.CorrectedPricing.integerPriceSystem' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [1867/1867] Replayed Proofs.PriceDecoder
+info: Proofs/PriceDecoder.lean:120:0: 'RestlessMatchings.CorrectedPricing.priceDecoderCorrect' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (1867 jobs).
+Warning: no --witness was given, so nothing shows that the hypotheses of the expected proposition can hold. See 'Show the hypotheses can hold' in SKILL.md.

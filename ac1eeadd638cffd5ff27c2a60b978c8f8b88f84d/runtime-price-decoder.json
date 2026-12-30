@@ -1,0 +1,232 @@
+{
+  "declaration": "RestlessMatchings.CorrectedPricing.priceDecoderCorrect",
+  "contract": "Contracts/PriceDecoder.lean",
+  "expected": "RestlessMatchings.CorrectedPricing.PriceDecoderCorrect",
+  "toolchain": "leanprover/lean4:v4.27.0",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "axiom_profile": "Standard classical axioms (Classical.choice, Quot.sound, propext)",
+  "external_packages": [
+    {
+      "name": "aesop",
+      "rev": "cb837cc26236ada03c81837bebe0acd9c70ced7d",
+      "direct": false,
+      "third_party": false,
+      "url": "https://github.com/leanprover-community/aesop"
+    },
+    {
+      "name": "batteries",
+      "rev": "b25b36a7caf8e237e7d1e6121543078a06777c8a",
+      "direct": false,
+      "third_party": false,
+      "url": "https://github.com/leanprover-community/batteries"
+    },
+    {
+      "name": "Cli",
+      "rev": "55c37290ff6186e2e965d68cf853a57c0702db82",
+      "direct": false,
+      "third_party": false,
+      "url": "https://github.com/leanprover/lean4-cli"
+    },
+    {
+      "name": "importGraph",
+      "rev": "8f497d55985a189cea8020d9dc51260af1e41ad2",
+      "direct": false,
+      "third_party": false,
+      "url": "https://github.com/leanprover-community/import-graph"
+    },
+    {
+      "name": "LeanSearchClient",
+      "rev": "5ce7f0a355f522a952a3d678d696bd563bb4fd28",
+      "direct": false,
+      "third_party": false,
+      "url": "https://github.com/leanprover-community/LeanSearchClient"
+    },
+    {
+      "name": "mathlib",
+      "rev": "a3a10db0e9d66acbebf76c5e6a135066525ac900",
+      "direct": true,
+      "third_party": false,
+      "url": "https://github.com/leanprover-community/mathlib4.git"
+    },
+    {
+      "name": "plausible",
+      "rev": "009dc1e6f2feb2c96c081537d80a0905b2c6498f",
+      "direct": false,
+      "third_party": false,
+      "url": "https://github.com/leanprover-community/plausible"
+    },
+    {
+      "name": "proofwidgets",
+      "rev": "c04225ee7c0585effbd933662b3151f01b600e40",
+      "direct": false,
+      "third_party": false,
+      "url": "https://github.com/leanprover-community/ProofWidgets4"
+    },
+    {
+      "name": "Qq",
+      "rev": "bd58c9efe2086d56ca361807014141a860ddbf8c",
+      "direct": false,
+      "third_party": false,
+      "url": "https://github.com/leanprover-community/quote4"
+    }
+  ],
+  "theorem_info": true,
+  "targets": [
+    "Proofs.PriceDecoder"
+  ],
+  "input_scope": "module-closure",
+  "checked_inputs": {
+    "Contracts/PriceDecoder.lean": "d7ed89d31d90be9bd8e6b1aba51afaa07d3d4070203a73bc3e3d7c7e0ed56d41",
+    "Proofs/CorrectedPricing.lean": "1bf459b1483e35526e04154e10bfd346b8331d29fac174f1badd6397112b459d",
+    "Proofs/PriceDecoder.lean": "f1c9d5e71181e3399ab64f539141e8956a81b3786db96b515bd404dfdd3c2bc3",
+    "Statements/CorrectedPricing.lean": "ed245b88b16fe39f2442a13cb3dc2b62d8c4f02e1f77de53cd81bce1273c3e21",
+    "Statements/PriceDecoder.lean": "0e5852b34353cfbe5681be9d5b2ee1f0f3f6d342fbe2e5bdfc97131b2858778e",
+    "lake-manifest.json": "0a160c5b861bfb9b89740d158320d6cd4b4f69b9354e4e1b6f83d82fd9cf0da8",
+    "lakefile.toml": "9b69cd5ee84d9b9a864d377382b505bc37d7da62ec18989871d5050e8d60b806",
+    "lean-toolchain": "d55ca0039a5479db5b38919d005b2c427b89b3be4f0184a20f2f4eae931f5bdb"
+  },
+  "checked_lean_loc": 236,
+  "statements": [
+    "Statements"
+  ],
+  "hygiene": {
+    "checked": true,
+    "statements_checked": true
+  },
+  "lean_output": "'RestlessMatchings.CorrectedPricing.priceDecoderCorrect' depends on axioms: [propext, Classical.choice, Quot.sound]\nPROOF-ATLAS-DECL-KIND theorem",
+  "used_local_theorems": [
+    "RestlessMatchings.CorrectedPricing.convergentMem",
+    "RestlessMatchings.CorrectedPricing.convergentMem._unary",
+    "RestlessMatchings.CorrectedPricing.exactPriceReconstruction",
+    "RestlessMatchings.CorrectedPricing.prefixBounds",
+    "RestlessMatchings.CorrectedPricing.prefixBounds._unary",
+    "RestlessMatchings.CorrectedPricing.pricePrefixes._unary.eq_def",
+    "RestlessMatchings.CorrectedPricing.pricePrefixes.eq_def",
+    "_private.Proofs.CorrectedPricing.0.RestlessMatchings.CorrectedPricing.separation",
+    "_private.Proofs.PriceDecoder.0.RestlessMatchings.CorrectedPricing.prefixLength",
+    "_private.Proofs.PriceDecoder.0.RestlessMatchings.CorrectedPricing.prefixLength._unary",
+    "_private.Proofs.PriceDecoder.0.RestlessMatchings.CorrectedPricing.twiceModLt"
+  ],
+  "used_local_statements": [
+    "RestlessMatchings.CorrectedPricing.ExactPriceReconstruction"
+  ],
+  "reachable_local_defs": 6,
+  "reachable_local_theorems": 11,
+  "statement": {
+    "expected": "RestlessMatchings.CorrectedPricing.PriceDecoderCorrect",
+    "sha256": "d1accc4e4b781f5e0e23f99587f485942fc1a4f6e8238f1811bf445b85d5d332",
+    "constants": [
+      {
+        "name": "RestlessMatchings.CorrectedPricing.PriceDecoderCorrect",
+        "file": "Statements/PriceDecoder.lean",
+        "lines": [
+          24,
+          29
+        ],
+        "sha256": "5fc19fb1a7cd81fd38292e1564ac15919f12fa2737f99722a9ba1a8f96ac240e",
+        "noncomputable": false,
+        "pp_no_notation": "Prop := \u2200 (a b J : Nat),\n  LT.lt 0 b \u2192\n    And (LE.le (RestlessMatchings.CorrectedPricing.pricePrefixes a b).length (HAdd.hAdd (HMul.hMul 2 b.size) 1))\n      (And\n        (\u2200 (v : Prod Nat Nat),\n          Membership.mem (RestlessMatchings.CorrectedPricing.pricePrefixes a b) v \u2192\n            And (LE.le v.1 a) (And (LT.lt 0 v.2) (LE.le v.2 b)))\n        (\u2200 (p : Rat),\n          LE.le p.den J \u2192\n            LE.le (abs (HSub.hSub (HDiv.hDiv \u2191a \u2191b) p)) (HDiv.hDiv 1 (HMul.hMul 4 (HPow.hPow (\u2191J) 2))) \u2192\n              Eq (RestlessMatchings.CorrectedPricing.decodePrice a b J) (some p)))"
+      },
+      {
+        "name": "RestlessMatchings.CorrectedPricing.decodePrice",
+        "file": "Statements/PriceDecoder.lean",
+        "lines": [
+          18,
+          22
+        ],
+        "sha256": "45ee50fa4720777380aeb4965aa5f5565bab7e15903b71a168d21c010f100944",
+        "noncomputable": false,
+        "pp_no_notation": "Nat \u2192 Nat \u2192 Nat \u2192 Option Rat := fun a b J =>\n  List.find?\n    (fun q =>\n      decide\n        (And (LE.le q.den J)\n          (LE.le (abs (HSub.hSub (HDiv.hDiv \u2191a \u2191b) q)) (HDiv.hDiv 1 (HMul.hMul 4 (HPow.hPow (\u2191J) 2))))))\n    (List.map RestlessMatchings.CorrectedPricing.prefixValue (RestlessMatchings.CorrectedPricing.pricePrefixes a b))"
+      },
+      {
+        "name": "RestlessMatchings.CorrectedPricing.prefixValue",
+        "file": "Statements/PriceDecoder.lean",
+        "lines": [
+          16,
+          16
+        ],
+        "sha256": "0441b3b768014c48531bfa87a5506fb2d1263024b39dda37d9a96efdbe4fc4f0",
+        "noncomputable": false,
+        "pp_no_notation": "Prod Nat Nat \u2192 Rat := fun v => HDiv.hDiv \u2191v.1 \u2191v.2"
+      },
+      {
+        "name": "RestlessMatchings.CorrectedPricing.pricePrefixes",
+        "file": "Statements/PriceDecoder.lean",
+        "lines": [
+          6,
+          14
+        ],
+        "sha256": "0026976756e28aa524129ff6d41edce0ee913ef721076b5edd4605dc3f81facf",
+        "noncomputable": false,
+        "pp_no_notation": "Nat \u2192 Nat \u2192 List (Prod Nat Nat) := fun a b => RestlessMatchings.CorrectedPricing.pricePrefixes._unary \u27e8a, b\u27e9"
+      },
+      {
+        "name": "RestlessMatchings.CorrectedPricing.pricePrefixes._unary",
+        "file": "Statements/PriceDecoder.lean",
+        "lines": null,
+        "sha256": "c2d75b329d2e1a104380b9c3f07e2e416683e9d6e1bfa4666bbcb03685047068",
+        "noncomputable": false,
+        "pp_no_notation": "(PSigma fun a => Nat) \u2192 List (Prod Nat Nat) := WellFounded.Nat.fix (fun x => PSigma.casesOn x fun a b => b) fun _x a =>\n  PSigma.casesOn (motive := fun _x =>\n    ((y : PSigma fun a => Nat) \u2192\n        InvImage (fun x1 x2 => LT.lt x1 x2) (fun x => PSigma.casesOn x fun a b => b) y _x \u2192 List (Prod Nat Nat)) \u2192\n      List (Prod Nat Nat))\n    _x\n    (fun a b a_1 =>\n      dite (And (LT.lt 0 b) (LT.lt 0 (HMod.hMod a b)))\n        (fun _h =>\n          List.cons (Prod.mk (HDiv.hDiv a b) 1)\n            (List.map\n              (fun x =>\n                RestlessMatchings.CorrectedPricing.pricePrefixes.match_1 (fun x => Prod Nat Nat) x fun s t =>\n                  Prod.mk (HAdd.hAdd (HMul.hMul (HDiv.hDiv a b) s) t) s)\n              (a_1 \u27e8b, HMod.hMod a b\u27e9 \u22ef)))\n        fun _h => List.cons (Prod.mk (HDiv.hDiv a b) 1) List.nil)\n    a"
+      },
+      {
+        "name": "RestlessMatchings.CorrectedPricing.pricePrefixes._unary._proof_1",
+        "file": "Statements/PriceDecoder.lean",
+        "lines": null,
+        "sha256": "a6b3277c3201e565f2a8f1840109c5f2fc86b85d4282b5da306b72eb953ebccd",
+        "noncomputable": false,
+        "pp_no_notation": "\u2200 (a b : Nat),\n  And (LT.lt 0 b) (LT.lt 0 (HMod.hMod a b)) \u2192\n    InvImage (fun x1 x2 => LT.lt x1 x2) (fun x => PSigma.casesOn x fun a b => b) \u27e8b, HMod.hMod a b\u27e9 \u27e8a, b\u27e9"
+      },
+      {
+        "name": "RestlessMatchings.CorrectedPricing.pricePrefixes.match_1",
+        "file": "Statements/PriceDecoder.lean",
+        "lines": null,
+        "sha256": "80b7a1f00c5b6bff0ac84ef6fb71864a54747e9e5fe6b5615032b4606ab9bf89",
+        "noncomputable": false,
+        "pp_no_notation": "(motive : Prod Nat Nat \u2192 Sort u_1) \u2192 (x : Prod Nat Nat) \u2192 ((s t : Nat) \u2192 motive (Prod.mk s t)) \u2192 motive x := fun motive x h_1 => Prod.casesOn x fun fst snd => h_1 fst snd"
+      }
+    ]
+  },
+  "defaults": [
+    {
+      "constant": "RestlessMatchings.CorrectedPricing.PriceDecoderCorrect",
+      "file": "Statements/PriceDecoder.lean",
+      "lines": [
+        24,
+        29
+      ],
+      "construct": "HDiv.hDiv",
+      "type": "\u211a"
+    },
+    {
+      "constant": "RestlessMatchings.CorrectedPricing.decodePrice",
+      "file": "Statements/PriceDecoder.lean",
+      "lines": [
+        18,
+        22
+      ],
+      "construct": "HDiv.hDiv",
+      "type": "\u211a"
+    },
+    {
+      "constant": "RestlessMatchings.CorrectedPricing.prefixValue",
+      "file": "Statements/PriceDecoder.lean",
+      "lines": [
+        16,
+        16
+      ],
+      "construct": "HDiv.hDiv",
+      "type": "\u211a"
+    },
+    {
+      "constant": "RestlessMatchings.CorrectedPricing.pricePrefixes._unary",
+      "file": "Statements/PriceDecoder.lean",
+      "lines": null,
+      "construct": "HDiv.hDiv",
+      "type": "\u2115"
+    }
+  ]
+}

@@ -1,0 +1,238 @@
+{
+  "declaration": "RestlessMatchings.MatchingCost.scanCost",
+  "contract": "Contracts/MatchingCost.lean",
+  "expected": "RestlessMatchings.MatchingCost.ScanCost",
+  "toolchain": "leanprover/lean4:v4.27.0",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "axiom_profile": "Standard classical axioms (Classical.choice, Quot.sound, propext)",
+  "external_packages": [
+    {
+      "name": "aesop",
+      "rev": "cb837cc26236ada03c81837bebe0acd9c70ced7d",
+      "direct": false,
+      "third_party": false,
+      "url": "https://github.com/leanprover-community/aesop"
+    },
+    {
+      "name": "batteries",
+      "rev": "b25b36a7caf8e237e7d1e6121543078a06777c8a",
+      "direct": false,
+      "third_party": false,
+      "url": "https://github.com/leanprover-community/batteries"
+    },
+    {
+      "name": "Cli",
+      "rev": "55c37290ff6186e2e965d68cf853a57c0702db82",
+      "direct": false,
+      "third_party": false,
+      "url": "https://github.com/leanprover/lean4-cli"
+    },
+    {
+      "name": "importGraph",
+      "rev": "8f497d55985a189cea8020d9dc51260af1e41ad2",
+      "direct": false,
+      "third_party": false,
+      "url": "https://github.com/leanprover-community/import-graph"
+    },
+    {
+      "name": "LeanSearchClient",
+      "rev": "5ce7f0a355f522a952a3d678d696bd563bb4fd28",
+      "direct": false,
+      "third_party": false,
+      "url": "https://github.com/leanprover-community/LeanSearchClient"
+    },
+    {
+      "name": "mathlib",
+      "rev": "a3a10db0e9d66acbebf76c5e6a135066525ac900",
+      "direct": true,
+      "third_party": false,
+      "url": "https://github.com/leanprover-community/mathlib4.git"
+    },
+    {
+      "name": "plausible",
+      "rev": "009dc1e6f2feb2c96c081537d80a0905b2c6498f",
+      "direct": false,
+      "third_party": false,
+      "url": "https://github.com/leanprover-community/plausible"
+    },
+    {
+      "name": "proofwidgets",
+      "rev": "c04225ee7c0585effbd933662b3151f01b600e40",
+      "direct": false,
+      "third_party": false,
+      "url": "https://github.com/leanprover-community/ProofWidgets4"
+    },
+    {
+      "name": "Qq",
+      "rev": "bd58c9efe2086d56ca361807014141a860ddbf8c",
+      "direct": false,
+      "third_party": false,
+      "url": "https://github.com/leanprover-community/quote4"
+    }
+  ],
+  "theorem_info": true,
+  "targets": [
+    "Proofs.MatchingCost"
+  ],
+  "input_scope": "module-closure",
+  "checked_inputs": {
+    "Contracts/MatchingCost.lean": "89b3658901dc587a6163cf951fed2d82db64f1f729f0b4d48329c57449a16844",
+    "Proofs/MatchingCost.lean": "7296e4b0e902322a9708079d6709511a9b45a453fd062828bca1c8d7d7e4e6bd",
+    "Statements/BPMCertificate.lean": "94f1b73323980304e64e18528fce103a6ec979de076d35b582157e56359a832d",
+    "Statements/BPMFactor.lean": "1940f1f573cc574b4130ece1e4d6feb72f83048c4f040fd4953c533e9ff0d398",
+    "Statements/BPMGreedy.lean": "7e2ef43661c5fe1bc362083804fbb6a88a0cf37d6b3f4fe6374548905a757165",
+    "Statements/BPMModel.lean": "edf1ea274396938bd5ec2f4a6bfc675f6bbad7fdc2d8746fb13db3be11ab233e",
+    "Statements/BPMScheduler.lean": "4e6e1323798d008512a69e4eafb9b76662756d0fb1d533ce4f4696f8676ba0fa",
+    "Statements/BiasPerturbation.lean": "c480e7827ce691eeeb88198f58f97aa25b8a6dad6c589a922d858e560f804358",
+    "Statements/Certificate.lean": "7e11e2f82dc0d5b12c2b40e76c09b41aeaaab7bb76bd83f33e80047937ea55d7",
+    "Statements/MatchingCost.lean": "285c16df67f5825333e9d82ad3b9e4bc0dfd755555a512e59c54c9caa3009f69",
+    "Statements/Planning.lean": "8b32143fb11214ded0a9a0f8e309ad306ff5eed23adad7dd9f9a99b615fba2a9",
+    "Statements/Prediction.lean": "b3acf0333670082cd0d3147ac92d65cd0e61041535a87255ecc6d8ee5b154db0",
+    "Statements/Thresholds.lean": "3dd405ea0746b83d35cd43cdcf577f27521213e122df38069ef696f26958bfe1",
+    "lake-manifest.json": "0a160c5b861bfb9b89740d158320d6cd4b4f69b9354e4e1b6f83d82fd9cf0da8",
+    "lakefile.toml": "9b69cd5ee84d9b9a864d377382b505bc37d7da62ec18989871d5050e8d60b806",
+    "lean-toolchain": "d55ca0039a5479db5b38919d005b2c427b89b3be4f0184a20f2f4eae931f5bdb"
+  },
+  "checked_lean_loc": 140,
+  "statements": [
+    "Statements"
+  ],
+  "hygiene": {
+    "checked": true,
+    "statements_checked": true
+  },
+  "lean_output": "'RestlessMatchings.MatchingCost.scanCost' depends on axioms: [propext, Classical.choice, Quot.sound]\nPROOF-ATLAS-DECL-KIND theorem",
+  "used_local_theorems": [
+    "RestlessMatchings.MatchingCost.equalBits_spec",
+    "RestlessMatchings.Planning.BPM.greedy.congr_simp",
+    "_private.Proofs.MatchingCost.0.RestlessMatchings.MatchingCost.test"
+  ],
+  "used_local_statements": [],
+  "reachable_local_defs": 6,
+  "reachable_local_theorems": 3,
+  "statement": {
+    "expected": "RestlessMatchings.MatchingCost.ScanCost",
+    "sha256": "106edf91f702e1479446cfe7099411f23eada0b9a2320db7731364fc60b7faaf",
+    "constants": [
+      {
+        "name": "RestlessMatchings.MatchingCost.Edge",
+        "file": "Statements/MatchingCost.lean",
+        "lines": [
+          5,
+          7
+        ],
+        "sha256": "71264f4933772d9d4b2a75adce54d816fc223d7d7bb21dd0e73ac2a4700a373e",
+        "noncomputable": false,
+        "pp_no_notation": "Type := Prod (List Bool) (List Bool)"
+      },
+      {
+        "name": "RestlessMatchings.MatchingCost.ScanCost",
+        "file": "Statements/MatchingCost.lean",
+        "lines": [
+          37,
+          46
+        ],
+        "sha256": "c71b5a7f00b3dd3080180c5a00cf58efae5c12f8aca3d63c18af6c60bce39486",
+        "noncomputable": false,
+        "pp_no_notation": "Prop := \u2200 (candidates seed : List RestlessMatchings.MatchingCost.Edge) (w : Nat),\n  (\u2200 (e : RestlessMatchings.MatchingCost.Edge),\n      Membership.mem candidates e \u2192 And (LE.le e.1.length w) (LE.le e.2.length w)) \u2192\n    And\n      (Eq (RestlessMatchings.MatchingCost.scan candidates seed).1.toFinset\n        (RestlessMatchings.Planning.BPM.greedy Prod.fst Prod.snd candidates seed.toFinset))\n      (LE.le (RestlessMatchings.MatchingCost.scan candidates seed).2\n        (HAdd.hAdd 1\n          (HMul.hMul candidates.length\n            (HAdd.hAdd 2 (HMul.hMul (HAdd.hAdd (HMul.hMul 2 w) 3) (HAdd.hAdd seed.length candidates.length))))))"
+      },
+      {
+        "name": "RestlessMatchings.MatchingCost.equalBits",
+        "file": "Statements/MatchingCost.lean",
+        "lines": [
+          9,
+          17
+        ],
+        "sha256": "96f47150a9a57893ac1f23a0567ee294020114d0a294c3bb9ce618c77882fe78",
+        "noncomputable": false,
+        "pp_no_notation": "List Bool \u2192 List Bool \u2192 Prod Bool Nat := fun x x_1 =>\n  List.brecOn (motive := fun x => List Bool \u2192 Prod Bool Nat) x\n    (fun x f x_2 =>\n      RestlessMatchings.MatchingCost.equalBits.match_3\n        (fun x x_3 => List.below (motive := fun x => List Bool \u2192 Prod Bool Nat) x \u2192 Prod Bool Nat) x x_2\n        (fun _ x => Prod.mk true 1) (fun head tail x => Prod.mk false 1) (fun head tail x => Prod.mk false 1)\n        (fun a as b bs x =>\n          ite (Eq a b)\n            (RestlessMatchings.MatchingCost.equalBits.match_1 (fun x => Prod Bool Nat) (x.1 bs) fun same cost =>\n              Prod.mk same (HAdd.hAdd cost 1))\n            (Prod.mk false 1))\n        f)\n    x_1"
+      },
+      {
+        "name": "RestlessMatchings.MatchingCost.equalBits.match_1",
+        "file": "Statements/MatchingCost.lean",
+        "lines": null,
+        "sha256": "496e9a92bbb85adb6167a8c179a6c65c5b45628ecff8141d67760a888ffb54e2",
+        "noncomputable": false,
+        "pp_no_notation": "(motive : Prod Bool Nat \u2192 Sort u_1) \u2192\n  (x : Prod Bool Nat) \u2192 ((same : Bool) \u2192 (cost : Nat) \u2192 motive (Prod.mk same cost)) \u2192 motive x := fun motive x h_1 => Prod.casesOn x fun fst snd => h_1 fst snd"
+      },
+      {
+        "name": "RestlessMatchings.MatchingCost.equalBits.match_3",
+        "file": "Statements/MatchingCost.lean",
+        "lines": null,
+        "sha256": "3837b69864edce1dd09b4fe5401912553283cbec9410946a5bf8e581d7993527",
+        "noncomputable": false,
+        "pp_no_notation": "(motive : List Bool \u2192 List Bool \u2192 Sort u_1) \u2192\n  (x x_1 : List Bool) \u2192\n    (Unit \u2192 motive List.nil List.nil) \u2192\n      ((head : Bool) \u2192 (tail : List Bool) \u2192 motive List.nil (List.cons head tail)) \u2192\n        ((head : Bool) \u2192 (tail : List Bool) \u2192 motive (List.cons head tail) List.nil) \u2192\n          ((a : Bool) \u2192 (as : List Bool) \u2192 (b : Bool) \u2192 (bs : List Bool) \u2192 motive (List.cons a as) (List.cons b bs)) \u2192\n            motive x x_1 := fun motive x x_1 h_1 h_2 h_3 h_4 =>\n  List.casesOn x (List.casesOn x_1 (h_1 Unit.unit) fun head tail => h_2 head tail) fun head tail =>\n    List.casesOn x_1 (h_3 head tail) fun head_1 tail_1 => h_4 head tail head_1 tail_1"
+      },
+      {
+        "name": "RestlessMatchings.MatchingCost.occupied",
+        "file": "Statements/MatchingCost.lean",
+        "lines": [
+          19,
+          28
+        ],
+        "sha256": "b60a9e8460b067c2881d4cb2917e6168931507da1edb516c58f4dddde6cfd71c",
+        "noncomputable": false,
+        "pp_no_notation": "RestlessMatchings.MatchingCost.Edge \u2192 List RestlessMatchings.MatchingCost.Edge \u2192 Prod Bool Nat := fun e x =>\n  List.brecOn x fun x f =>\n    RestlessMatchings.MatchingCost.occupied.match_1 (fun x => List.below x \u2192 Prod Bool Nat) x\n      (fun _ x => Prod.mk false 1)\n      (fun s ss x =>\n        RestlessMatchings.MatchingCost.equalBits.match_1 (fun x => Prod Bool Nat)\n          (RestlessMatchings.MatchingCost.equalBits e.1 s.1) fun l lc =>\n          RestlessMatchings.MatchingCost.equalBits.match_1 (fun x => Prod Bool Nat)\n            (RestlessMatchings.MatchingCost.equalBits e.2 s.2) fun r rc =>\n            ite (Eq (l.or r) true) (Prod.mk true (HAdd.hAdd (HAdd.hAdd lc rc) 1))\n              (RestlessMatchings.MatchingCost.equalBits.match_1 (fun x => Prod Bool Nat) x.1 fun found rest =>\n                Prod.mk found (HAdd.hAdd (HAdd.hAdd (HAdd.hAdd lc rc) 1) rest)))\n      f"
+      },
+      {
+        "name": "RestlessMatchings.MatchingCost.occupied.match_1",
+        "file": "Statements/MatchingCost.lean",
+        "lines": null,
+        "sha256": "a4128934b54b6d000d6663270ecee4ffd2406f9218f201125499796f43d7f1e6",
+        "noncomputable": false,
+        "pp_no_notation": "(motive : List RestlessMatchings.MatchingCost.Edge \u2192 Sort u_1) \u2192\n  (x : List RestlessMatchings.MatchingCost.Edge) \u2192\n    (Unit \u2192 motive List.nil) \u2192\n      ((s : RestlessMatchings.MatchingCost.Edge) \u2192\n          (ss : List RestlessMatchings.MatchingCost.Edge) \u2192 motive (List.cons s ss)) \u2192\n        motive x := fun motive x h_1 h_2 => List.casesOn x (h_1 Unit.unit) fun head tail => h_2 head tail"
+      },
+      {
+        "name": "RestlessMatchings.MatchingCost.scan",
+        "file": "Statements/MatchingCost.lean",
+        "lines": [
+          30,
+          35
+        ],
+        "sha256": "73df2d38138e2928e936e67327790ead1ebd10a3a5ab9ee1b7da1ee36001b65d",
+        "noncomputable": false,
+        "pp_no_notation": "List RestlessMatchings.MatchingCost.Edge \u2192\n  List RestlessMatchings.MatchingCost.Edge \u2192 Prod (List RestlessMatchings.MatchingCost.Edge) Nat := fun x x_1 =>\n  List.brecOn (motive := fun x =>\n    List RestlessMatchings.MatchingCost.Edge \u2192 Prod (List RestlessMatchings.MatchingCost.Edge) Nat) x\n    (fun x f x_2 =>\n      RestlessMatchings.MatchingCost.scan.match_3\n        (fun x x_3 =>\n          List.below (motive := fun x =>\n              List RestlessMatchings.MatchingCost.Edge \u2192 Prod (List RestlessMatchings.MatchingCost.Edge) Nat) x \u2192\n            Prod (List RestlessMatchings.MatchingCost.Edge) Nat)\n        x x_2 (fun seed x => Prod.mk seed 1)\n        (fun e es seed x =>\n          RestlessMatchings.MatchingCost.equalBits.match_1\n            (fun x => Prod (List RestlessMatchings.MatchingCost.Edge) Nat)\n            (RestlessMatchings.MatchingCost.occupied e seed) fun blocked test =>\n            RestlessMatchings.MatchingCost.scan.match_1 (fun x => Prod (List RestlessMatchings.MatchingCost.Edge) Nat)\n              (x.1 (ite (Eq blocked true) seed (List.cons e seed))) fun matching rest =>\n              Prod.mk matching (HAdd.hAdd (HAdd.hAdd test 1) rest))\n        f)\n    x_1"
+      },
+      {
+        "name": "RestlessMatchings.MatchingCost.scan.match_1",
+        "file": "Statements/MatchingCost.lean",
+        "lines": null,
+        "sha256": "cc7978ca725f4a5454c7b8ada9600eb0ea3c456da22d2b09cfbec0558f3ca040",
+        "noncomputable": false,
+        "pp_no_notation": "(motive : Prod (List RestlessMatchings.MatchingCost.Edge) Nat \u2192 Sort u_1) \u2192\n  (x : Prod (List RestlessMatchings.MatchingCost.Edge) Nat) \u2192\n    ((matching : List RestlessMatchings.MatchingCost.Edge) \u2192 (rest : Nat) \u2192 motive (Prod.mk matching rest)) \u2192 motive x := fun motive x h_1 => Prod.casesOn x fun fst snd => h_1 fst snd"
+      },
+      {
+        "name": "RestlessMatchings.MatchingCost.scan.match_3",
+        "file": "Statements/MatchingCost.lean",
+        "lines": null,
+        "sha256": "4dbee82ed479743e9439d0f57eaa5e823b158cb1c2c79efc7f4e8066def4e9d9",
+        "noncomputable": false,
+        "pp_no_notation": "(motive : List RestlessMatchings.MatchingCost.Edge \u2192 List RestlessMatchings.MatchingCost.Edge \u2192 Sort u_1) \u2192\n  (x x_1 : List RestlessMatchings.MatchingCost.Edge) \u2192\n    ((seed : List RestlessMatchings.MatchingCost.Edge) \u2192 motive List.nil seed) \u2192\n      ((e : RestlessMatchings.MatchingCost.Edge) \u2192\n          (es seed : List RestlessMatchings.MatchingCost.Edge) \u2192 motive (List.cons e es) seed) \u2192\n        motive x x_1 := fun motive x x_1 h_1 h_2 => List.casesOn x (h_1 x_1) fun head tail => h_2 head tail x_1"
+      },
+      {
+        "name": "RestlessMatchings.Planning.BPM.greedy",
+        "file": "Statements/BPMGreedy.lean",
+        "lines": [
+          8,
+          13
+        ],
+        "sha256": "4f0ee5fc8944e60f6df67ff33e3ebd414144bbe830f9cefb3f86f32f6dd910c9",
+        "noncomputable": false,
+        "pp_no_notation": "{U V E : Type} \u2192 [DecidableEq U] \u2192 [DecidableEq V] \u2192 [DecidableEq E] \u2192 (E \u2192 U) \u2192 (E \u2192 V) \u2192 List E \u2192 Finset E \u2192 Finset E := fun {U V E} [DecidableEq U] [DecidableEq V] [DecidableEq E] left right x x_1 =>\n  List.brecOn (motive := fun x => Finset E \u2192 Finset E) x\n    (fun x f x_2 =>\n      RestlessMatchings.Planning.BPM.greedy.match_1\n        (fun x x_3 => List.below (motive := fun x => Finset E \u2192 Finset E) x \u2192 Finset E) x x_2 (fun M x => M)\n        (fun e tail M x =>\n          ite (Or (Membership.mem (Finset.image left M) (left e)) (Membership.mem (Finset.image right M) (right e)))\n            (x.1 M) (x.1 (insert e M)))\n        f)\n    x_1"
+      },
+      {
+        "name": "RestlessMatchings.Planning.BPM.greedy.match_1",
+        "file": "Statements/BPMGreedy.lean",
+        "lines": null,
+        "sha256": "f2a63a7a86e8f39b261728d51fbd4ce0d78585925c5bebdc7a2f1d4e35ec2fd7",
+        "noncomputable": false,
+        "pp_no_notation": "{E : Type} \u2192\n  (motive : List E \u2192 Finset E \u2192 Sort u_1) \u2192\n    (x : List E) \u2192\n      (x_1 : Finset E) \u2192\n        ((M : Finset E) \u2192 motive List.nil M) \u2192\n          ((e : E) \u2192 (tail : List E) \u2192 (M : Finset E) \u2192 motive (List.cons e tail) M) \u2192 motive x x_1 := fun {E} motive x x_1 h_1 h_2 => List.casesOn x (h_1 x_1) fun head tail => h_2 head tail x_1"
+      }
+    ]
+  },
+  "defaults": []
+}
