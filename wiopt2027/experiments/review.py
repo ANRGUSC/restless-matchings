@@ -3,6 +3,7 @@ from pathlib import Path
 from itertools import permutations
 import numpy as np
 import matplotlib.pyplot as plt
+plt.rcParams["pdf.fonttype"] = 42
 
 OUT = Path(__file__).resolve().parent
 TS = [64, 128, 256, 512, 1024]
@@ -78,7 +79,7 @@ def small(T, mode, learned=True):
                 fit=np.abs(same[:,None]/(4*q)-models).argmin(1)
             if mode=='clr':
                 fresh=phase==0
-                index=(wins+np.sqrt(2*np.log(2+cnt.sum(1))[:,None]*cnt))/np.maximum(1,cnt)
+                index=(wins+2*np.sqrt(2*np.log(1+cnt.sum(1))[:,None]*cnt))/np.maximum(1,cnt)
                 chosen=np.where(blocks<4,blocks//2,index.argmax(1))
                 a=np.where(fresh,chosen,a)
             elif mode in ('oracle','fitted'):

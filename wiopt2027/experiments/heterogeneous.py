@@ -169,7 +169,7 @@ def clrmr(path):
             if initial<E:
                 e=complete([initial])
             else:
-                index=wins/count+np.sqrt(2*np.log(max(2,used))/count)
+                index=wins/count+np.sqrt(2*np.log(1+used)/count)
                 e=ROWS*N+linear_sum_assignment(-index.reshape(M,N))[1]
             inside=False
             fresh=False

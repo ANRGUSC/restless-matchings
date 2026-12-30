@@ -33,7 +33,9 @@ the machine and solver versions.
 | --- | --- | --- |
 | oracle.py | Eight slots at stay probabilities 0.5, 0.7 and 0.9 | 8, 8.77524948 and 9.80805294 expected successes |
 | review.py | Cumulative regret at 1,024 slots on the two small graphs | 35.50104 and 72.19834 |
-| heterogeneous.py | Mean successes per slot over 32 shared paths | BPM 2.485451, fitted myopic 2.610916, CLRMR 1.693993 |
+| heterogeneous.py | Mean successes per slot over 32 shared paths | BPM 2.485451, fitted myopic 2.610916, CLRMR 1.690445 |
+
+Both scripts implement the CLRMR index in Algorithm 1 of Gai, Krishnamachari and Liu (SECON 2012). The clock starts at one and advances once per sampled slot. Each edge contributes its sample mean plus sqrt(2 log(clock) / count). On K2,2 each matching has two equally sampled edges, so its summed index includes two bonuses. The corrected K2,2 CLRMR reward is 1.010841 per slot at T = 1024. The paired BPM advantage over CLRMR on K4,6 is 0.795006 with standard error 0.023821.
 
 The small runs use special estimators. The two-by-two experiment pools 4q binary stay indicators and selects the nearest grid value. The two-by-three experiment estimates each mean from q independent samples and integrates out the cover reward. The fitted log–log slopes 0.6313 and 0.6196 summarize five horizons.
 
