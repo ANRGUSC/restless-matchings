@@ -26,7 +26,8 @@ SKETCH = {
 
 def publish(dist):
     guide = (ROOT.parent / "wiopt2027/PROOF-AUDIT.md").read_text()
-    rows = re.findall(r"^\| (\d+) \| \[([^]]+)\]\((proofs/[^)]+)\)", guide, re.M)
+    # The guide lists WiOpt first. The reader links to the long edition.
+    rows = re.findall(r"^\| \d+ \| (\d+) \| \[([^]]+)\]\((proofs/[^)]+)\)", guide, re.M)
     claims = json.loads((ROOT / "reader.json").read_text())["claims"]
     assert len(rows) == len(claims) == len(SKETCH)
     edition = {}
@@ -55,7 +56,7 @@ def publish(dist):
 <section style="background:#e6f1ef;color:#153d40;padding:1.1em;margin:1em 0">
 <strong><a href="demo/">Try the scheduling simulator →</a></strong>
 <p>Two users, three channels and 32 trials. Change persistence and compare CCM-BPM with myopic scheduling and round robin.</p>
-<strong>Sharper bounds in the 36-page edition</strong>
+<strong>Sharper bounds in the detailed edition</strong>
 <p><a href="latest/long.pdf#page=6">Lemma 1</a> uses 16 for the sample threshold and 4 for the radius.
 <a href="latest/long.pdf#page=14">Theorem 1</a> carries the factor 8 into regret.
 Read the Lean proofs for <a href="{SRC}lean-proofs/Proofs/SharpEstimation.lean">estimation</a> and
