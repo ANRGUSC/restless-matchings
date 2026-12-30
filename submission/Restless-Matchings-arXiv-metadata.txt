@@ -1,0 +1,26 @@
+Title
+Learning Restless Matchings: Dynamic-Oracle Regret and Efficient Approximation
+
+Authors
+Bhaskar Krishnamachari, Mevan Wijewardena
+
+Abstract
+We propose Cyclic-Cover Match (CCM) for learning to assign users to channels whose independent Markov states evolve even when unobserved. CCM repeatedly plays matchings that cover all edges, estimates their transition laws, and uses the estimates to plan future assignments. We compare CCM with an optimal scheduler that knows the laws and observes only the edges it selects. Under uniform positivity and contraction, CCM with exact planning has expected regret bounded by $\widetilde O(T^{2/3})$ over $T$ slots, with polynomial statistical dependence on graph size. We also present a computationally efficient learner that combines CCM with Balanced-Price Matching (BPM), which prices the two endpoints of an edge. For uniformly positive chains that either keep their state or redraw it from a fixed distribution, its expected reward is at least one third of the dynamic optimum minus $\widetilde O(T^{2/3})$. Its planning time is polynomial in graph size, input precision, $\log T$, and the numerical mixing parameter $(1-\rho)^{-1}$, where $\rho<1$ bounds one-step contraction. We show that persistent redraw characterizes the positive finite-state Markov chains with monotone separability. On a heterogeneous 24-edge instance, CCM-BPM earns 76.8 percent of a finite-horizon linear programming (LP) upper bound. Fitted myopic scheduling earns $0.125$ more successes per slot on this instance.
+
+Comments
+67 pages, 2 figures, 5 tables. Includes complete proofs and three ancillary Python scripts for numerical replication. Lean 4 proofs: https://anrgusc.github.io/restless-matchings/ Code: https://github.com/ANRGUSC/restless-matchings
+
+Suggested primary category
+cs.LG (Machine Learning)
+
+Suggested cross-list
+cs.NI (Networking and Internet Architecture)
+
+Suggested license (author to confirm)
+arXiv.org perpetual, non-exclusive license to distribute this article
+
+Submission notes
+Upload Restless-Matchings-arXiv.zip. Select main.tex and pdfLaTeX.
+The bibliography is embedded and the replication scripts are in anc/.
+Leave journal reference, DOI and report number blank unless assigned.
+Use this text file for the form fields only.
