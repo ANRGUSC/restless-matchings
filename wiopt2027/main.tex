@@ -781,23 +781,18 @@ The price of the efficient guarantee becomes apparent when the optimum grows lin
 Choosing an optimistic model after the fixed cover still balances $q$ exploration samples per edge against an exploitation error of order $T/\sqrt q$. An adaptive scheduler revisits edges at data-dependent gaps $y$, so its observations inform $P_e^y$ directly. A $\widetilde O(\sqrt T)$ analysis would need to control prediction errors at the ages its matchings actually use while accounting for the reward spent collecting informative observations. Whether this is possible with polynomial statistical dependence on graph size remains open.
 
 \section*{Research artifacts}
-The manuscript, replication scripts and \artifactlink{https://github.com/ANRGUSC/restless-matchings/tree/main/lean-proofs}{Lean~4 proofs} are at \url{https://github.com/ANRGUSC/restless-matchings}. The Proof Atlas at \url{https://anrgusc.github.io/restless-matchings/} links the 13 results to formal statements and \artifactlink{https://anrgusc.github.io/restless-matchings/cleansheet/}{cLEANsheet audit reports}.
+The manuscript, replication scripts and \artifactlink{https://github.com/ANRGUSC/restless-matchings/tree/main/lean-proofs}{Lean~4 proofs} are at \url{https://github.com/ANRGUSC/restless-matchings}. Proof Rosetta at \url{https://anrgusc.github.io/restless-matchings/} links the 13 results to formal statements and \artifactlink{https://anrgusc.github.io/restless-matchings/cleansheet/}{cLEANsheet audit reports}.
 \else
 Can adaptive sampling yield $\widetilde O(\sqrt T)$ regret with polynomial graph dependence? A gap of $y$ slots reveals a transition of $P_e^y$, so error control must follow the ages actually used.
 
-See the corresponding proofs, pricing appendix (D) and code at \url{https://anrgusc.github.io/restless-matchings/}.
+Proof Rosetta links the Lean proofs, Appendix D and code at \url{https://anrgusc.github.io/restless-matchings/}.
 \fi
 \ifdefined\fullpaper
 The online verification record refers to an archived manuscript. Separate Lean refinements in \texttt{SharpEstimation} and \texttt{SharpRegret} cover the improved constants in Lemma~\ref{lem:estimate} and Theorem~\ref{thm:main}. The formal version of Proposition~\ref{prop:planning} uses deterministic actions. The proof here extends it to randomized actions.
 \fi
 
 \section*{AI use and author contributions}
-\ifdefined\fullpaper
-Bhaskar Krishnamachari contributed the research ideas and guided the development of the results through a sequence of prompts. Mevan Wijewardena developed the detailed derivations of the preliminary probability results and Lemmas~\ref{lem:estimate}--\ref{lem:span}, including the sharper transition estimation bounds, and revised the proofs through Theorem~\ref{thm:main}. Generative AI (primarily ChatGPT including GPT-6.2 Astra and other models) helped develop mathematical arguments, draft proofs, implement numerical experiments, formalize results in Lean, and review and revise the manuscript. The authors retain overall responsibility for the paper.
-\else
-Bhaskar Krishnamachari proposed and directed the research. Mevan Wijewardena developed the probability arguments and Lemmas~\ref{lem:estimate}--\ref{lem:span} and revised proofs through Theorem~\ref{thm:main}. ChatGPT (including GPT-6.2 Astra) assisted with proofs, experiments, Lean and editing. Both authors take responsibility for the paper.
-\fi
-
+Bhaskar Krishnamachari contributed key research ideas and guided the development of the results through multiple iterations. Mevan Wijewardena helped review, develop, clarify and revise several detailed derivations and proofs. Generative AI (primarily ChatGPT including GPT-6.2 Astra, GPT-6.3 Astra and other models) helped develop mathematical arguments, draft proofs, implement numerical experiments, formalize results in Lean, and review and revise the manuscript. The authors retain overall responsibility for the paper.
 
 \ifdefined\fullpaper
 \appendices
