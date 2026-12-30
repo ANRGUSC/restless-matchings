@@ -34,7 +34,8 @@ def publish(dist):
     for (page, title, path), (key, claim) in zip(rows, claims.items()):
         assert title.split(" · ")[0] == claim["reference"]
         assert (ROOT.parent / "wiopt2027" / path).is_file()
-        module = {"lem:estimate": "SharpEstimation", "thm:main": "SharpRegret"}.get(key)
+        module = {"lem:estimate": "SharpEstimation", "thm:main": "SharpRegret",
+                  "prop:planning": "RandomizedPlanning"}.get(key)
         edition[key] = dict(page=int(page), sketch=SKETCH[key], module=module,
                             source=SRC+"wiopt2027/"+path)
     shutil.copytree(ROOT / "demo", dist / "demo", dirs_exist_ok=True)
@@ -62,7 +63,10 @@ def publish(dist):
 Read the Lean proofs for <a href="{SRC}lean-proofs/Proofs/SharpEstimation.lean">estimation</a> and
 <a href="{SRC}lean-proofs/Proofs/SharpRegret.lean">regret</a>.</p>
 <small>The badges on the 13 claims refer to the <a href="manuscript.pdf">archived edition</a>.
-The sharper proofs are separate build targets. <a href="{SRC}wiopt2027/PROOF-AUDIT.md">See the comparison</a>.</small>
+<a href="latest/long.pdf#page=33">Proposition 2</a> also covers stationary randomized policies.
+See its <a href="{SRC}lean-proofs/Statements/RandomizedPlanning.lean">statement</a> and
+<a href="{SRC}lean-proofs/Proofs/RandomizedPlanning.lean">Lean proof</a>.
+These extensions build alongside the archived results. <a href="{SRC}wiopt2027/PROOF-AUDIT.md">See the comparison</a>.</small>
 </section><section class="feature">""")
         file.write_text(html)
     script = dist / "explorer.js"
@@ -73,7 +77,7 @@ The sharper proofs are separate build targets. <a href="{SRC}wiopt2027/PROOF-AUD
   if(detail){
     const p=el("p","Detailed edition · ");
     p.append(link("Page "+detail.page,"latest/long.pdf#page="+detail.page)," · ",link("Proof source",detail.source));
-    if(detail.module) p.append(" · ",link("Sharper Lean proof",source+"Proofs/"+detail.module+".lean"),
+    if(detail.module) p.append(" · ",link(detail.module==="RandomizedPlanning"?"Randomized Lean proof":"Sharper Lean proof",source+"Proofs/"+detail.module+".lean"),
       " · ",link("Statement",source+"Statements/"+detail.module+".lean"));
     pane.append(p,el("small","Claim badges and original Lean view refer to the archived edition."));
   }

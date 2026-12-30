@@ -27,6 +27,7 @@
   "lem:biaspert": ["BiasPerturbation", "BiasPerturbation.ComponentwiseBiasPerturbation", "BiasPerturbation.componentwise_bias_perturbation"],
   "lem:transfer": ["Planning", "Planning.TransferStatement", "Planning.transfer"],
   "prop:planning": ["Planning", "Planning.ApproximatePlanningStatement", "Planning.approximate_planning"],
+  "prop:planning-randomized": ["RandomizedPlanning", "Planning.RandomizedPlanningStatement", "Planning.randomized_planning"],
   "prop:character": ["Redraw", "PaperRedrawCharacterization", "paperRedrawCharacterization"],
   "runtime-lp-output": ["CostedLPBridge", "CostedLP.PricingAndFittingSolverOutputs", "CostedLP.pricingAndFittingSolverOutputs"],
   "runtime-price-precision": ["PricePrecision", "CorrectedPricing.PricePrecision", "CorrectedPricing.pricePrecision"],

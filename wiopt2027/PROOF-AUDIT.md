@@ -20,7 +20,7 @@ Page numbers refer to the start of each statement. The proof links open the deta
 | 6 | 25 | [Lemma 7 · certificate transfer](proofs/certificate.tex) | [BPMCertificateStatement](../lean-proofs/Statements/BPMCertificate.lean) |
 | 6 | 27 | [Proposition 1 · redraw characterization](proofs/character.tex) | [PaperRedrawCharacterization](../lean-proofs/Statements/Redraw.lean) |
 | 6 | 28 | [Theorem 3 · efficient learning](proofs/redraw.tex) | [nativeLearner](../lean-proofs/solver-audit/SolverAudit/NativeLearner.lean) |
-| 7 | 33 | [Proposition 2 · approximate planning](proofs/planning.tex) | [ApproximatePlanningStatement](../lean-proofs/Statements/Planning.lean) |
+| 7 | 33 | [Proposition 2 · approximate planning](proofs/planning.tex) | [RandomizedPlanningStatement](../lean-proofs/Statements/RandomizedPlanning.lean) · [proof](../lean-proofs/Proofs/RandomizedPlanning.lean) |
 
 ## Comparison with Mevan’s notes
 
@@ -35,7 +35,7 @@ The paper now separates the TV test-function inequality, numbers the one-edge bi
 - Lemmas 4–5 keep the single-edge oscillation separate from the global span. Theorem 1 compares the conditional learner return with a fixed oracle value. It does not condition the oracle on the learner's data. The two error terms account separately for deployment and gain comparison.
 - The restart discussion distinguishes the original untuned schedule, which gives a square-root logarithm, from the logarithmically adjusted schedule, which gives the cube-root logarithm. The optimized fixed-horizon result is unchanged.
 - Theorem 2 requires the designated conditional observation law to survive completion. The price residual is relative to total edge price. Its additive form remains valid at zero total price. Lemma 7 first transfers the benchmark and then the reset potential. Theorem 3 uses the physical semigroup for ignored observations, never the truncated table.
-- Proposition 1 treats the singleton case separately before the off-diagonal argument. Proposition 2 explicitly averages over stationary randomized actions. The named Lean contract takes a deterministic selector. The extension follows by convex averaging in the paper.
+- Proposition 1 treats the singleton case separately before the off-diagonal argument. Proposition 2 explicitly averages over stationary randomized actions. The [randomized theorem](../lean-proofs/Proofs/RandomizedPlanning.lean) permits a separate action distribution at each label and assumes only the averaged Poisson equation. Its point-mass specialization recovers the original recursion. The archived deterministic receipt remains attached to its original statement.
 - The optimism argument allows an approximate maximizer when attainment is unavailable. The numerical example now derives the binary edge formula and the endpoint allowance for a finite horizon.
 
 ## Reproduction and scope
@@ -57,7 +57,7 @@ Three independent readings covered the full manuscript. They emphasized the occu
 
 The occupation variables are nonnegative, the time and vertex prices are nonnegative, and the state potentials are free. Theorem 2 uses an upper limit for the finite-horizon benchmark and a lower limit for the scheduler. Lemma 7 transfers conditional previous-state charge plus expected drift at each initialized decision. Theorem 3 uses a residual at most the prescribed tolerance. The restarted bound charges every initial epoch that fails either the cover or confidence test.
 
-The [reproduction notes](BUILD.md) distinguish the empirical budget from the theoretical budget. The three experiment programs were rerun. The exact rational check uses the stored binary64 inputs, including the proposed prices, and repairs the worst deficit across 4,944 inequalities. The numerical rewards remain Monte Carlo estimates. This review did not change or reverify the Lean artifacts.
+The [reproduction notes](BUILD.md) distinguish the empirical budget from the theoretical budget. The three experiment programs were rerun. The exact rational check uses the stored binary64 inputs, including the proposed prices, and repairs the worst deficit across 4,944 inequalities. The numerical rewards remain Monte Carlo estimates. The numerical checks are separate from the Lean verification.
 
 ## Earlier numerical evidence
 

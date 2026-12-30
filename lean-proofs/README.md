@@ -2,6 +2,12 @@
 
 The [reader](https://anrgusc.github.io/restless-matchings/) maps the 13 numbered results in the long manuscript to source passages, dependencies and Lean files. The [dashboard](https://anrgusc.github.io/restless-matchings/progress.html) distinguishes completed paper contracts, checked parts and work in progress. The site hosts the latest [short paper](https://anrgusc.github.io/restless-matchings/latest/short.pdf) and [long paper](https://anrgusc.github.io/restless-matchings/latest/long.pdf). The Paper tab opens the latest long edition. The original excerpts and receipts remain tied to the archived manuscript.
 
+## Proposition 2 with stationary randomized policies
+
+The [statement](Statements/RandomizedPlanning.lean) uses a distribution over feasible actions at each information label. The [proof](Proofs/RandomizedPlanning.lean) averages the one-step error over that distribution, then applies the finite-block bound to the induced model. The Poisson equation holds after averaging. A point-mass policy gives the deterministic recursion at every horizon.
+
+Run `lake build Proofs.RandomizedPlanning`. The default build includes this module. The independent CI target is `prop:planning-randomized`. The original `prop:planning` receipt is for the archived deterministic theorem.
+
 ## Mevan Wijewardena’s sharper constants
 
 Run `lake build Proofs.SharpRegret` to check the refinement, including its dependencies. The default build also imports this module. The original 13 contracts and their evidence are unchanged.
