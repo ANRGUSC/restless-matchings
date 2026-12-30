@@ -1,0 +1,26 @@
+$ /home/runner/.elan/bin/elan run leanprover/lean4:v4.27.0 lake --no-cache build Proofs.Prediction
+⚠ [976/976] Replayed Proofs.Prediction
+warning: Proofs/Prediction.lean:31:14: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Proofs/Prediction.lean:62:35: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Proofs/Prediction.lean:67:73: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Proofs/Prediction.lean:80:15: unused variable `hρ`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Proofs/Prediction.lean:92:33: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Proofs/Prediction.lean:121:16: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Proofs/Prediction.lean:137:16: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+info: Proofs/Prediction.lean:157:0: 'RestlessMatchings.Prediction.prediction_and_matching' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (976 jobs).
+Warning: no --witness was given, so nothing shows that the hypotheses of the expected proposition can hold. See 'Show the hypotheses can hold' in SKILL.md.
